@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "recoveryNumber": 52,
+  "hiddenResetNumber": 52,
+  "pattern": "الگوی ۳۱..۵۱ — ریست پنهان #۵۲",
+  "date": "2026-11-28",
+  "jalali": "۱۴۰۵/۹/۷",
+  "discoveredAt": "پیشا-گام A1-PRI-S11",
+  "ownerCommandTrace": "1a2227a676d2cad9"
+ },
+ "stateBefore": {
+  "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f (دورهٔ O6 — 2026-11-08)",
+  "localCommitCount": 316,
+  "remoteBackupMain": "5f6fc4efcf937159da9a38f146286f96fce1d4ff (پسا-S10 — محتوایی 0a0a0e7640ee215679510351ddb07b53a306a2fd + ثبت-اثبات 5f6fc4efcf937159da9a38f146286f96fce1d4ff)",
+  "behind": 237,
+  "ahead": 0,
+  "porcelainBefore": 455
+ },
+ "recoveryProcedure": [
+  "git fetch backup — صفر سطر بازیابی فوق‌العاده؛ فقط دو شاخهٔ جدید recovery/rc44 و rc45 (2026-11-25) دریافت شد",
+  "تشخیص: تنها فایل tracked متفاوت با ریموت = نقشه راه ها/نقشه-راه-چند-جزوه-ای.md — diff صفر خط محتوا [فقط bit مجوز 100644→100755]",
+  "chmod 644 فایل مذکور + git add -A — staged tree = 21c26a3a66586a82b8b91d62500d0f9b2523f718 [با mode stale]",
+  "git update-index --chmod=-x [اصلاح stale-mode با core.filemode=false] — staged tree پسا-اصلاح = db50de6e0cfbb88ac285e9b68a6a5738c7f68740 == backup/main^{tree} db50de6e0cfbb88ac285e9b68a6a5738c7f68740 — اثبات برابری بایت‌به‌بیت",
+  "git reset --mixed backup/main [ff-only خالص — صفر reset hard/rebase/force]",
+  "porcelain پسا-بازیابی = ۰/۰"
+ ],
+ "stateAfter": {
+  "head": "5f6fc4efcf937159da9a38f146286f96fce1d4ff == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+  "porcelain": 0,
+  "hookSha256_16": "ee679bc1b642db0f",
+  "db": "blob 9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606 — ۲,۵۸۸,۶۷۲B — sha256 67bd7e9327f35f3e8f16… برابر ریموت",
+  "diskTruth": "pri ۱–۱۲۰ [۱۲۰ فایل page] == ۳۱۷/۴۸۹ == رکورد سربرگ ۱۴۴مین"
+ },
+ "modeArtifact": "تنها دلتا = bit مجوز یک فایل نقشه‌راه 100644→100755 — آرتیفکت filesystem stale-mode با core.filemode=false پسا-chmod — صفر تفاوت محتوا [blob eff2c82eab777f0dd693af0ab6d5d40cae0d1b48 == eff2c82eab777f0dd693af0ab6d5d40cae0d1b48] — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱",
+ "zeroLoss": true
+}

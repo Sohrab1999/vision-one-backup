@@ -1,0 +1,48 @@
+{
+ "meta": {
+  "step": "A1-PRI-S11",
+  "book": "tyv-pri",
+  "title": "Test Your English Vocabulary in Use — pre-intermediate & intermediate (Stuart Redman & Ruth Gairns — CUP — ISBN جلد پشتی 0-521-77980-4)",
+  "pdf": "upload/Test Your English Vocabulary in Use-Pre & Int.pdf",
+  "pdfSha256": "89a8cd2c8dba7c58c994c91877a9fc07e3b656d0412ded3c900440071b2f9071",
+  "date": "2026-11-28",
+  "jalali": "۱۴۰۵/۹/۷",
+  "ownerCommand": "«گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها» + الزام حیاتی پایداری ۱۰بندی کامل (متن عین — SHA256 §۱ مرجع 42747cb62b9be7f810c3655c790b45f2e732cc88381454fce46eadb5c6b6acf8) + قطعهٔ «گام بعدی مجاز» چسبانده‌شده از مالک = A1-PRI-S11 = bun scripts/tyv-a1-vlm-capture.mjs pri 121,122,123,124,125,126,127,128,129,130,131,132 (صفحات ۱۲۱–۱۳۲ — دستهٔ یازدهم از ۱۲ — بدون skip انتظاری — تداوم Answer key: کلید Tests ~48..~59 — testNumber فقط با هدرِ صریح وگرنه null — فوتر=pdf−۲ — بدون الگوی test=pdf−۵) ⇒ سپس S12 (۱۳۳–۱۴۲ — ۱۰ صفحهٔ پایانی) ⇒ UPP S01..S13 تا ۴۸۹/۴۸۹ ⇒ سند دروازهٔ G1 — گیت‌های A2..A6 و ایستنده‌های R3-e/FA-REVIEWED/G5 دست‌نخورده — توقف گیت‌دار — trace 1a2227a676d2cad9 — channel zai-web — session web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574 — chat 4253116c-d6ec-4dab-abad-879719cd023a",
+  "sessionPreCheck": "بازیابی ۵۲ صفرتلفاتی پیشا-گام (ریست پنهان ۵۲م — الگوی ۳۱..۵۱ — HEAD محلی بازگشته 193269b76cf46f9dcb210c71953bd1614c4dc45f دورهٔ O6 درحالی‌که ریموت backup/main = 5f6fc4efcf937159da9a38f146286f96fce1d4ff پسا-S10 [محتوایی 0a0a0e7 + ثبت-اثبات 5f6fc4e] — behind ۲۳۷ / ahead ۰ — ff-only خالص — اثبات برابری بایت‌به‌بیت درخت stage شده با ریموت پسا-fetch: staged tree db50de6e0cfbb88ac285e9b68a6a5738c7f68740 == backup/main^{tree} db50de6e0cfbb88ac285e9b68a6a5738c7f68740 — تنها دلتا bit مجوز یک فایل نقشه‌راه 100644→100755 آرتیفکت filesystem stale-mode با core.filemode=false — صفر تفاوت محتوا [blob eff2c82eab777f0dd693af0ab6d5d40cae0d1b48 == eff2c82eab777f0dd693af0ab6d5d40cae0d1b48] — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱ — اصلاح chmod 644 + git update-index --chmod=-x — db بایت‌به‌بیت == ریموت [blob 9d1ce7b4… — ۲,۵۸۸,۶۷۲B — sha256 67bd7e93… برابر] — git reset --mixed به ریموت 5f6fc4e — porcelain ۰/۰ — HEAD=ریموت ls-remote بایت‌به‌بیت — هوک سالم ee679bc1b642db0f — دیسک‌حقیقت آغاز ۳۱۷/۴۸۹ == رکورد سربرگ ۱۴۴مین [pri ۱–۱۲۰ == ۱۲۰ فایل page] — شواهد docs/qa/recovery52-proof-2026-11-28.json) — وجودسنجی پیشا-گام: page-121..132 همگی غایب (دقیق) — SNAPSHOT «گام بعدی مجاز» == A1-PRI-S11 (pri 121..132) عین قطعهٔ مالک"
+ },
+ "command": "bun scripts/tyv-a1-vlm-capture.mjs pri 121,122,123,124,125,126,127,128,129,130,131,132",
+ "runs": [
+  {
+   "stdout": "page 121: ok … page 132: ok — DONE tyv-pri: captured=12 skipped=0 failed=0 → docs/qa/tyv-capture-pri/a1",
+   "captured": 12,
+   "skipped": 0,
+   "failed": 0,
+   "verdict": "کل دسته ۱۲/۱۲ ok — تک‌اجرایی هم‌گام تمیز بدون ناهنجاری اجرایی — صفر skip عین انتظار صریح مالک (پراب‌ها فقط ۷/۱۰/۴۱ و هیچ‌کدام در این دسته نیست)"
+  }
+ ],
+ "coverage": {
+  "batchRange": "p121..p132 (دستهٔ یازدهم از ۱۲ دستهٔ PRI)",
+  "completeNoGap": true,
+  "newFiles": [
+   "docs/qa/tyv-capture-pri/a1/page-121.json",
+   "…",
+   "docs/qa/tyv-capture-pri/a1/page-132.json"
+  ],
+  "skippedExisting": 0,
+  "provenance": "12 JSON NEW page-121..132 (renderSha256 یکتا ۱۲/۱۲ · DPI=300 · promptVersion=tyv-a1-v1 · attempts=≤۳ · status=ok ۱۲/۱۲ · timestamp 2026-11-28T14:11:58.695Z..14:15:08.996Z — پنجرهٔ اجرا ≈ ۳ دقیقه و ۱۰ ثانیه) — a1-index.json به‌روز (capturedNow=12 · skippedExisting=0 · failedTotal=0 · updatedAt 2026-11-28T14:15:08.997Z) — دیسک pri پسا-گام = ۱۳۲ فایل page"
+ },
+ "contractChecks": {
+  "footerOffset": "فوتر = pdfPage−۲ در ۱۲/۱۲ صفحه (119..130 روی p121..p132) — صفر mismatch — صفر footer=null — آفست ناحیهٔ کلید Answer key PRI = pdf−۲ تداوم عین یافتهٔ ساختاری S09/S10 (نه pdf−۱ الگوی ELEM) — نهمین دستهٔ پیوستهٔ کاملاً سره فوتر",
+  "testNumberExpectation": "انتظار مالک «testNumber فقط با هدرِ صریح وگرنه null» — واقعیت: ۷/۱۲ null (p121,124,127,128,129,131,132 — صفحات تداوم کلید بدون سرصفحهٔ محدوده) و ۵/۱۲ non-null به‌صورت هدرِ محدودهٔ کلید: p122 «51-54» · p123 «54.4–57.3» · p125 «61» · p126 «64» · p130 «76» [تنها صفحه با عنوان صریح «Test 76»] — هیچ‌کدام الگوی test=pdf−۵ را برآورده نمی‌کنند [pdf−۵ برای 121..132 = 116..127 — صفر تطابق] — عین انتظار «بدون الگوی test=pdf−۵»",
+  "keyChainContinuity": "زنجیرهٔ کلید Tests 48..83 پیوسته بدون شکاف با تداوم از انتهای S10 — p121 با 47.3 آغاز می‌شود [عین انتهای p120] و انتهای p132 با 83.6 — پوشش کامل Tests 48..83 [۳۶ تست] با صفر عدد غایب — اتصال مرزی ۱۱/۱۱ دقیق: 50.5→51.1 (p121→122) · 54.3→54.4 (122→123) · 57.3→57.4 (123→124) · 60.4→61.1 (124→125) · 63.4→63.5 (125→126) · 66.1→66.2 (126→127) · 69.3→70.1 (127→128) · 73.1→73.2 (128→129) · 75.4→76.1 (129→130) · 78.2→78.3 (130→131) · 80.4→81.1 (131→132)",
+  "ownerEstimateDeviation": "انحراف صادقانه ثبت شد: برآورد مالک «کلید Tests ~48..~59» — واقعیت 48..83 — چگالی ۳۶ تست/۱۲ صفحه = ۳٫۰/صفحه عین چگالی S10 [11..47 = ۳۷ تست/۱۲ صفحه ≈ ۳٫۱/صفحه] — زنجیره پیوسته صفر شکاف داده‌ای — برآورد مالک صرفاً پایین‌تر از چگالی واقعی؛ صفر اتلاف داده و صفر نقض قرارداد",
+  "unclassifiedNature": "unc = سرصفحه‌های بلوک کلید «Test N» [۴۶ مورد — عین الگوی S10 «44+45-47 unc»] — صفر اتلاف",
+  "marksAndFlags": "۱۴۶ تمرین/۶۵۳ آیتم/۰ باکس/۰ تصویر/۴۶ unc — [؟]=صفر · [N/A]=صفر — صفر کاندید جدید دوگذر G1 — صفر صفحهٔ تصویرمحور"
+ },
+ "diskTruth": {
+  "pre": "pri ۱۲۰/۱۴۲ · biz ۹۸/۹۸ · elem ۹۶/۹۶ · upp ۳/۱۵۳ = ۳۱۷/۴۸۹ (عین رکورد سربرگ ۱۴۴مین)",
+  "post": "pri ۱۳۲/۱۴۲ · biz ۹۸/۹۸ · elem ۹۶/۹۶ · upp ۳/۱۵۳ = ۳۲۹/۴۸۹",
+  "remaining": "۱۰ صفحهٔ پایانی (۱۳۳–۱۴۲) ⇒ گام بعدی مجاز A1-PRI-S12"
+ },
+ "nextStep": "A1-PRI-S12 = bun scripts/tyv-a1-vlm-capture.mjs pri 133,134,135,136,137,138,139,140,141,142 (صفحات ۱۳۳–۱۴۲ — ۱۰ صفحهٔ پایانی — دستهٔ دوازدهم/آخر از ۱۲ — بدون skip انتظاری — تداوم Answer key: انتظار تداوم کلید پس از Tests 48..83 در p132 — testNumber فقط با هدرِ صریح وگرنه null — فوتر=pdf−۲ در ناحیهٔ کلید — بدون الگوی test=pdf−۵)"
+}
