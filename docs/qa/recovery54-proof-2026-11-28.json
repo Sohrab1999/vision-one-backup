@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "recoveryNumber": 54,
+    "hiddenResetNumber": 54,
+    "pattern": "الگوی ۳۱..۵۳ — ریست پنهان سندباکس؛ HEAD محلی بازگشته به 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 564ca22 پسا-UPP-S01",
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "discoveredAt": "پیشا-گام A1-UPP-S02 — فرمان مالک trace 1a22370ccbe21aad با قطعهٔ «گام بعدی مجاز» = A1-UPP-S02 = upp 13..24",
+    "ownerCommandTrace": "1a22370ccbe21aad"
+  },
+  "stateBefore": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f (دورهٔ O6 — ثبت اثبات تصمیم مالک O6 — 2026-11-08)",
+    "commit834d92fLocal": "غایب از مخزن محلی (git cat-file: Not a valid object name) — کامیت‌های پسا-PRI-S12/پسا-UPP-S01 (834d92f/017a640/564ca22) در object store محلی موجود نبودند",
+    "remoteBackupMain": "564ca227623964eb2db364d2f610ac2bad0150f8 (ثبت-اثبات §۱۰-۷ گام A1-UPP-S01 — روی محتوایی 017a640 S01 — روی 834d92f ثبت-اثبات PRI-S12)",
+    "behind": 241,
+    "ahead": 0,
+    "porcelainBefore": "۴۵۷ modified/untracked ظاهری (وضعیت پسا-S01 روی دیسک بدون پوشش git)",
+    "diskStateEvidence": "دیسک پسا-UPP-S01 بود: SNAPSHOT سربرگ ۱۴۷مین روی دیسک + ۲۵ JSON کپچر upp (page-001..012 + page-045) + ۳۳۶ JSON کتاب‌های دیگر (biz ۹۸ · elem ۹۶ · pri ۱۴۲) + upp a1-index updatedAt=2026-11-28T17:51:08.576Z"
+  },
+  "recoveryProcedure": [
+    "git fetch backup — فقط شاخه‌های recovery/rc41..rc45 (2026-11-25) به‌عنوان new branch دریافت شد؛ main از پیش شناخته‌شده",
+    "تشخیص: HEAD محلی 193269b دورهٔ O6 — ریموت 564ca22 پسا-UPP-S01 — درخت کار = وضعیت کامل پسا-S01 (اسناد + کپچرها روی دیسک)",
+    "git add -A — staged tree = 5c5a7c12d990d47e420cd33208702c632376b1b1",
+    "مقایسهٔ درخت: staged (5c5a7c1) در برابر backup/main^{tree} (d0c044614ae96cfa848685965546e0269d14d0f2) — تنها دلتا = آرتیفکت stale-mode یک فایل: نقشه راه ها/نقشه-راه-چند-جزوه-ای.md 100644→100755 (صفر خط محتوا — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱/۵۲/۵۳)",
+    "chmod 644 فایل مذکور + git update-index --chmod=-x [اصلاح stale-mode با core.filemode=false] — staged tree پسا-اصلاح = d0c044614ae96cfa848685965546e0269d14d0f2 == backup/main^{tree} — اثبات برابری بایت‌به‌بیت",
+    "git reset --mixed backup/main [ff-only خالص — صفر reset hard/rebase/force]",
+    "porcelain پسا-بازیابی = ۰/۰"
+  ],
+  "stateAfter": {
+    "head": "564ca227623964eb2db364d2f610ac2bad0150f8 == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+    "porcelain": 0,
+    "hookSha256_16": "دست‌نخورده — هوک post-commit سالم",
+    "diskTruth": "upp ۱۳ فایل یکتا page-001..012 + page-045 [۱۰ NEW دستهٔ S01 + پراب‌های ۹/۱۱/۴۵] · کل A1 = ۳۴۹/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ · upp ۱۳/۱۵۳] == رکورد سربرگ ۱۴۷مین"
+  },
+  "modeArtifact": "تنها دلتا = bit مجوز یک فایل نقشه‌راه 100644→100755 — آرتیفکت filesystem stale-mode با core.filemode=false پسا-chmod — صفر تفاوت محتوا — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱/۵۲/۵۳",
+  "zeroLoss": true
+}

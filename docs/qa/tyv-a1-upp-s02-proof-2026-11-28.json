@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "step": "A1-UPP-S02",
+    "batch": "دستهٔ دوم از ۱۳ دستهٔ UPP — صفحات ۱۳–۲۴",
+    "pages": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "ownerCommandTrace": "1a22370ccbe21aad",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 13,14,15,16,17,18,19,20,21,22,23,24",
+    "preStepRecovery": "بازیابی ۵۴ — الگوی ۳۱..۵۳ — ریست پنهان سندباکس: HEAD محلی بازگشته به 193269b دورهٔ O6 (2026-11-08) و کامیت‌های پسا-PRI-S12/پسا-UPP-S01 (834d92f/017a640/564ca22) در مخزن محلی موجود نبودند درحالی‌که ریموت backup/main = 564ca22 پسا-UPP-S01 و دیسک حاوی وضعیت کامل پسا-S01 بود — بازیابی به روش استاندارد ۴۹..۵۳: git fetch backup + git add -A + مقایسهٔ درخت staged (5c5a7c1) با backup/main^{tree} (d0c04461) → تنها دلتا = آرتیفکت stale-mode یک فایل نقشه‌راه 100644→100755 (صفر خط محتوا — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱/۵۲/۵۳) + chmod 644 و update-index --chmod=-x → درخت staged پسا-اصلاح = d0c04461 == ریموت بایت‌به‌بیت + git reset --mixed backup/main (ff-only خالص — صفر reset hard/rebase/force) — porcelain پسا-بازیابی ۰/۰ — HEAD = 564ca22 == git ls-remote backup بایت‌به‌بیت — صفر اتلاف"
+  },
+  "execution": {
+    "captured": 12,
+    "skipped": 0,
+    "failed": 0,
+    "singleRunClean": true,
+    "skipExpectation": "بدون skip انتظاری — عین انتظار صریح مالک (captured=12 skipped=0 failed=0) — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در دستهٔ دوم نیستند",
+    "provenance": {
+      "renderSha256Unique": "12/12",
+      "dpi": 300,
+      "promptVersion": "tyv-a1-v1",
+      "attempts": "≤3",
+      "statusOk": "12/12",
+      "timestamps": "2026-11-28T18:38:37.352Z .. 2026-11-28T18:40:41.005Z"
+    },
+    "index": {
+      "capturedNow": 12,
+      "skippedExisting": 0,
+      "failedTotal": 0,
+      "updatedAt": "2026-11-28T18:40:41.005Z"
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ در ۱۲/۱۲ صفحهٔ NEW (p13..p24 → فوترهای ۱۰..۲۱) — صفر انحراف — تداوم کامل قرارداد ثبت‌شدهٔ S01 و پراب §۳ نقشهٔ UPP 06",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP ثبت‌شدهٔ S01 — Tests 5..16 پیوستهٔ تک‌صفحه‌ای روی p13..p24 — در این بازهٔ ثابت test = pdf−۸ (الگوی بازه‌ای، نه الگوی سراسری) — تداوم بدون انحراف",
+    "testHeadersObserved": "p13 Test 5 «Abstract nouns» · p14 Test 6 «Compound adjectives» · p15 Test 7 «Compound nouns (I) noun + noun» · p16 Test 8 «Compound nouns (2) verb + preposition» · p17 Test 9 «Words from other languages» · p18 Test 10 «Abbreviations and acronyms» · p19 Test 11 «New words in English» · p20 Test 12 «Words commonly mispronounced» · p21 Test 13 «Onomatopoeic words» · p22 Test 14 «Homonyms» · p23 Test 15 «Connecting and linking (1)» · p24 Test 16 «Connecting and linking (2)»"
+  },
+  "counts": {
+    "newPages": 12,
+    "exercises": 49,
+    "items": 350,
+    "boxes": 17,
+    "pictures": 9,
+    "unclassified": 54,
+    "questionMarks": 1,
+    "nA": 0,
+    "perPage": "p13: 4ex/11it/box=3/pic=2 · p14: 4ex/26it/box=4 · p15: 4ex/13it/box=1 · p16: 3ex/39it/pic=1 · p17: 4ex/21it/box=3/pic=2/qm=1 · p18: 5ex/33it · p19: 4ex/39it/pic=1 · p20: 4ex/36it/pic=1 · p21: 4ex/36it/pic=1 · p22: 4ex/31it/pic=1 · p23: 4ex/32it · p24: 5ex/33it",
+    "questionMarkDetail": "تنها مورد روی p17 (Test 9 — Words from other languages) آیتم ۹: «leg with duvet[?]» — نشان عدم‌قطعیت استاندارد خوانش VLM ثبت صادقانه در A1 — مادهٔ بازبینی آینده نه مانع A1 — صفر N/A",
+    "honestNote": "تراکم محتوایی بالای دستهٔ دوم (میانگین ~۲۹ آیتم/صفحه در برابر ۶٫۸ آیتم/صفحهٔ S01) منطبق ورود به بدنهٔ Tests واقعی پس از صفحات افتتاحیه — طبیعی و بدون ناهنجاری"
+  },
+  "diskTruthPostStep": {
+    "upp": "۲۵/۱۵۳ — ۲۵ فایل یکتا page-001..024 + page-045 (۱۲ NEW دستهٔ دوم + ۱۰ NEW دستهٔ اول + پراب‌های ۹/۱۱/۴۵)",
+    "totalA1": "۳۶۱/۴۸۹ — biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ · upp ۲۵/۱۵۳",
+    "note": "capturedPages ایندکس (۱۲) شمارندهٔ آخرین دسته است نه کل فایل‌های یکتا — شمارش مرجع = شمارش فایل‌های دیسک"
+  },
+  "artifacts": {
+    "capturedDir": "docs/qa/tyv-capture-upp/a1/",
+    "newJsons": "page-013..024 (۱۲ NEW)",
+    "indexUpdated": "docs/qa/tyv-capture-upp/a1-index.json"
+  },
+  "nextStep": "A1-UPP-S03 = bun scripts/tyv-a1-vlm-capture.mjs upp 25,26,27,28,29,30,31,32,33,34,35,36 (دستهٔ سوم از ۱۳ — بدون skip انتظاری — پراب ۴۵ در دستهٔ چهارم S04 تعلق دارد) — گیت‌های A2..A6/R3-e/FA-REVIEWED/G5 دست‌نخورده — توقف گیت‌دار"
+}
