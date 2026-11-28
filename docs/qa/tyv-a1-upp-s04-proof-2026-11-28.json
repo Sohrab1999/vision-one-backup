@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "step": "A1-UPP-S04",
+    "batch": "دستهٔ چهارم از ۱۳ دستهٔ UPP — صفحات ۳۷–۴۸",
+    "pages": [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "ownerCommandTrace": "1a223c99c1dda6ed",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 37,38,39,40,41,42,43,44,45,46,47,48",
+    "preStep": "نشست تمیز بدون ریست پنهان — HEAD پیشا-گام = 912690d (ثبت اثبات §۱۰-۷ پسا-UPP-S03) == ریموت backup/main بایت‌به‌بیت با git ls-remote — porcelain ۰/۰ — هوک post-commit سالم (sha256 ee679bc1b642db0f) — دیسک‌حقیقت آغاز ۳۷۳/۴۸۹ == رکورد سربرگ ۱۴۹مین (upp ۳۷ فایل یکتا · biz ۹۸ · elem ۹۶ · pri ۱۴۲) — وجودسنجی پیشا-گام: page-037..044 و page-046..048 همگی غایب (دقیق) · فقط page-045 (پراب) موجود — دقیقاً skip انتظاری مالک"
+  },
+  "execution": {
+    "firstRun": {
+      "captured": 10,
+      "skipped": 1,
+      "failed": 1,
+      "skipDetail": "پراب ۴۵ ازپیش‌کپچرشده checkpoint/resume — عین انتظار صریح مالک",
+      "deviation": "⚠ انحراف صادقانه از انتظار صریح مالک (انتظار: captured=11 skipped=1 failed=0) — page-038: parse-failed — ناهنجاری اجرایی ثبت‌شده و علت‌یابی‌شده در section anomaly"
+    },
+    "recovery": {
+      "procedure": "بازیابی استاندارد checkpoint/resume: پشتیبان‌گیری + حذف رکورد parse-failed (status=parse-failed · transcription=null — capture محسوب نمی‌شود) و اجرای مجدد تک‌صفحهٔ `bun scripts/tyv-a1-vlm-capture.mjs upp 38` ⇒ page 38: ok (render تازه + فراخوان VLM تازه · attempts=≤۳ · renderSha256 و timestamp جدید)",
+      "result": "captured=1 skipped=0 failed=0",
+      "evidenceFile": "docs/qa/tyv-a1-upp-s04-p38-parsefailed-evidence-2026-11-28.json"
+    },
+    "finalBatchTruth": {
+      "captured": 11,
+      "skipped": 1,
+      "failed": 0,
+      "coverage": "پوشش کامل ۳۷–۴۸ بدون شکاف — هر ۱۲ صفحه پوشیده (۱۱ ok + ۱ skip=پراب ۴۵) — وضعیت نهایی برابر انتظار صریح مالک با یک بازیابی تک‌صفحه‌ای مستند",
+      "provenance": {
+        "renderSha256Unique": "11/11",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "11/11",
+        "timestamps": "2026-11-28T20:13:03.065Z .. 2026-11-28T20:16:49.919Z (p38 پس از بازیابی = 20:16:49.919Z — بقیه از اجرای نخست 20:13:03..20:15:13)"
+      },
+      "index": {
+        "capturedNow": 1,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-11-28T20:16:49.920Z",
+        "note": "شمارندهٔ آخرین فراخوانی (بازیابی تک‌صفحهٔ p38) است نه کل دسته — مرجع شمارش = تعداد فایل‌های page-*.json روی دیسک (۴۸ یکتا)"
+      }
+    }
+  },
+  "anomaly": {
+    "page": 38,
+    "observed": "parse-failed در هر ۳ تلاش (backoffs 0/20s/45s) — رکورد ثبت‌شده: status=parse-failed · transcription=null · rawModelText محفوظ (len=2797) · attempts=≤۳ · ts 2026-11-28T20:13:14.408Z",
+    "rootCause": "خروجی مدل = JSON معتبر ۲۷۹۶ کاراکتری (footer=35 · test=27 «The weather» · رونویسی کامل) + یک کاراکتر سرگردان پس از بستن JSON (Extra data در کاراکتر ۲۷۹۶ از ۲۷۹۷ — validate با json.loads مرجع پایتون) — تابع extractJson اسکریپت از first '{' تا lastIndexOf '}' برش می‌زند ⇒ کاراکتر سرگردان داخل برش ماند ⇒ JSON.parse هر ۳ تلاش شکست خورد",
+    "contentVerification": "خوانش محتوایی تلاشِ ناموفق، صحیح بود: لنگر Contents کپچرشدهٔ p005 می‌گوید «Test 27 The weather drought, stifling, chilly 35» (عدد پایانی = صفحهٔ کتاب ۳۵ = pdf ۳۸ ✓) و p37 = Test 26 — تسلسل تابع صحیح",
+    "honesty": "این ناهنجاری پنهان نشد؛ در SNAPSHOT سربرگ ۱۵۰مین §۲/§۳/§۴/§۵ + worklog + دفتر 02 + شواهد همین فایل ثبت شد — شواهد خام رکورد ناموفق داخل ریپو ذخیره شد (پروتکل ⑧ — پشتیبان /tmp فانی است)"
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ در ۱۱/۱۱ صفحهٔ NEW (p37..p44/p46..p48 → فوترهای ۳۴..۴۱ و ۴۳..۴۵) — صفر mismatch · صفر footer=null — ششمین تأیید مستقل آفست −۳",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — آفست test→pdf = ۱۱ برای همهٔ ۱۱ صفحهٔ NEW (ادامهٔ بازهٔ پایدار آغازشده در p31 دستهٔ سوم) — تسلسل Tests 26..37 دقیق بسته شد: Test 33=p44 · **Test 34 «Education» = پراب p45 (footer=42=pdf−۳ ✓ — لنگر تأییدی تسلسل)** · Test 35=p46",
+    "testHeadersObserved": "p37 Test 26 «Countries, nationalities and languages» · p38 Test 27 «The weather» · p39 Test 28 «Describing people: appearance» · p40 Test 29 «Describing people: character» · p41 Test 30 «Relationships» · p42 Test 31 «At home» · p43 Test 32 «Everyday problems» · p44 Test 33 «Global problems» · [p45 Test 34 «Education» — پراب] · p46 Test 35 «Work» · p47 Test 36 «Sport» · p48 Test 37 «The arts»"
+  },
+  "batchStats": {
+    "exercises": 42,
+    "items": 322,
+    "boxesAndLists": 10,
+    "pictures": 9,
+    "unclassified": 48,
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 29.3,
+    "perPage": {
+      "p37": { "ex": 5, "items": 24, "box": 1, "pic": 0, "unc": 6 },
+      "p38": { "ex": 4, "items": 37, "box": 1, "pic": 1, "unc": 5 },
+      "p39": { "ex": 2, "items": 20, "box": 0, "pic": 1, "unc": 4 },
+      "p40": { "ex": 4, "items": 41, "box": 2, "pic": 1, "unc": 4 },
+      "p41": { "ex": 4, "items": 33, "box": 2, "pic": 0, "unc": 4 },
+      "p42": { "ex": 4, "items": 32, "box": 1, "pic": 2, "unc": 2 },
+      "p43": { "ex": 3, "items": 21, "box": 1, "pic": 1, "unc": 4 },
+      "p44": { "ex": 3, "items": 22, "box": 0, "pic": 0, "unc": 5 },
+      "p46": { "ex": 5, "items": 33, "box": 0, "pic": 1, "unc": 4 },
+      "p47": { "ex": 4, "items": 38, "box": 0, "pic": 1, "unc": 5 },
+      "p48": { "ex": 4, "items": 21, "box": 2, "pic": 1, "unc": 5 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 48,
+    "uppProgress": "۴۸/۱۵۳ (۴۸ فایل یکتا = ۴۵ NEW چهار دستهٔ S01..S04 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۳۸۴/۴۸۹",
+    "remaining": "upp ۱۰۵ صفحه ⇒ S05..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S05 = ۴۹–۶۰ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "parseFailedEvidenceInRepo": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
