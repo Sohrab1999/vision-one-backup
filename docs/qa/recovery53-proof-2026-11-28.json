@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "recoveryNumber": 53,
+    "hiddenResetNumber": 53,
+    "pattern": "الگوی ۳۱..۵۲ — ریست پنهان سندباکس؛ HEAD محلی بازگشته به 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 29d2e27 پسا-S11",
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "discoveredAt": "پیشا-گام A1-PRI-S12 — فرمان مالک trace 1a223313be66e411 با قطعهٔ «گام بعدی مجاز» = A1-PRI-S12 = pri 133..142",
+    "ownerCommandTrace": "1a223313be66e411"
+  },
+  "stateBefore": {
+    "localHead": "193269b (دورهٔ O6 — ثبت اثبات تصمیم مالک O6 — 2026-11-08)",
+    "remoteBackupMain": "29d2e278730b2c683ad7606f15d6d3638cf388d9 (ثبت-اثبات §۱۰-۷ گام A1-PRI-S11 — روی محتوایی 439a0be S11 — روی 5f6fc4e پسا-S10)",
+    "behind": 239,
+    "ahead": 0,
+    "porcelainBefore": 457,
+    "diskStateEvidence": "دیسک پسا-S11 بود: SNAPSHOT سربرگ ۱۴۵مین روی دیسک + ۳۲۹ JSON کپچر (biz ۹۸ · elem ۹۶ · pri ۱۳۲ page-001..132 · upp ۳) + PRI a1-index updatedAt=2026-11-28T14:15:08.997Z"
+  },
+  "recoveryProcedure": [
+    "git fetch backup — صفر سطر بازیابی فوق‌العاده؛ فقط شاخه‌های recovery/rc43..rc45 (2026-11-25) دریافت شد",
+    "تشخیص: تنها فایل tracked متفاوت با ریموت = نقشه راه ها/نقشه-راه-چند-جزوه-ای.md — diff صفر خط محتوا [فقط bit مجوز 100644→100755]",
+    "chmod 644 فایل مذکور + git add -A — staged tree = 26e759a096f784c95267a534e679b5146259c74d [با mode stale]",
+    "git update-index --chmod=-x [اصلاح stale-mode با core.filemode=false] — staged tree پسا-اصلاح = 3396f2e41f89e4bf7faa552d2e8405bbad2541aa == backup/main^{tree} 3396f2e41f89e4bf7faa552d2e8405bbad2541aa — اثبات برابری بایت‌به‌بیت",
+    "git reset --mixed backup/main [ff-only خالص — صفر reset hard/rebase/force]",
+    "porcelain پسا-بازیابی = ۰/۰"
+  ],
+  "stateAfter": {
+    "head": "29d2e278730b2c683ad7606f15d6d3638cf388d9 == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+    "porcelain": 0,
+    "hookSha256_16": "ee679bc1b642db0f",
+    "db": "blob 9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606 — ۲,۵۸۸,۶۷۲B — == ریموت بایت‌به‌بیت",
+    "diskTruth": "pri ۱–۱۳۲ [۱۳۲ فایل page] · کل A1 = ۳۲۹/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۳۲/۱۴۲ · upp ۳/۱۵۳] == رکورد سربرگ ۱۴۵مین"
+  },
+  "modeArtifact": "تنها دلتا = bit مجوز یک فایل نقشه‌راه 100644→100755 — آرتیفکت filesystem stale-mode با core.filemode=false پسا-chmod — صفر تفاوت محتوا — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱/۵۲",
+  "zeroLoss": true
+}

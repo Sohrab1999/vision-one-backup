@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "step": "A1-PRI-S12",
+    "batch": "دستهٔ دوازدهم/آخر از ۱۲ دستهٔ PRI — ۱۰ صفحهٔ پایانی",
+    "pages": [133, 134, 135, 136, 137, 138, 139, 140, 141, 142],
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "ownerCommandTrace": "1a223313be66e411",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs pri 133,134,135,136,137,138,139,140,141,142",
+    "preStepRecovery": "بازیابی ۵۳م صفرتلفاتی — شواهد docs/qa/recovery53-proof-2026-11-28.json"
+  },
+  "execution": {
+    "captured": 10,
+    "skipped": 0,
+    "failed": 0,
+    "singleRunClean": true,
+    "skipExpectation": "بدون skip انتظاری مالک — صفر skip عین انتظار",
+    "provenance": {
+      "renderSha256Unique": "10/10",
+      "dpi": 300,
+      "promptVersion": "tyv-a1-v1",
+      "attempts": "≤3",
+      "statusOk": "10/10",
+      "timestamps": "2026-11-28T17:29:19.033Z .. 2026-11-28T17:31:06.232Z"
+    },
+    "index": {
+      "capturedNow": 10,
+      "skippedExisting": 0,
+      "failedTotal": 0,
+      "updatedAt": "2026-11-28T17:31:06.232Z"
+    }
+  },
+  "answerKeyContract": {
+    "expectation": "تداوم کلید پس از Tests 48..83 در p132 — بدون الگوی test=pdf−۵",
+    "chainContinuation": "p132 انتهای 83.6 → p133 آغاز Test 84 (testNumber=84 · testTitle «Test 84») — پیوستگی صفر شکاف",
+    "coverageS12": "Tests 84..100 — ۱۷ تست در ۷ صفحهٔ کلید (p133..p139) — چگالی ≈ ۲٫۴ تست/صفحه (کاهش طبیعی در بادِینگ کلید)",
+    "keyChainNow": "کلید کامل Tests 1..100 — از p106 (S09) تا p139 (S12) — پایان کلید = 100.4 روی p139 == آخرین تست کتاب (Test 100 «Abbreviations and abbreviated words» عین Contents p4)",
+    "boundaryJoints": "۷/۷ دقیق: 83.6→84.1 · 86.2→86.3 · 89.2→89.3 · 91.3→91.4 · 94.3→94.4 · 97.4→97.5 · 99.4→100.1",
+    "testNumberPdfMinus5Check": "pdf−۵ برای 133..139 = 128..134 — testNumbers واقعی = 84 · 87-89 · 90-91 · 92 · null · 99 · 100 — صفر تطابق — عین انتظار «بدون الگوی test=pdf−۵»",
+    "testNumberHeadersS12": "p133 «84»+testTitle Test 84 · p134 «87-89» · p135 «90-91» · p136 «92» · p137 null (فقط سرصفحهٔ جاری در unc — پوشش مرجع = id-پیشوندها عین الگوی ثبت‌شدهٔ S10) · p138 «99» · p139 «100»"
+  },
+  "footerContract": {
+    "expectation": "فوتر=pdf−۲ با احتمال گذار ساختاری در صفحات پایانی و ثبت صادقانهٔ به‌هنگام (عین هشدار مالک)",
+    "result": "pdf−۲ دقیق در ۸/۱۰ صفحه (p133..p140 = فوترهای 131..138 — صفر mismatch) · p141 = 142 [گذار ساختاری] · p142 = null [جلد پشت — طبیعتاً بدون فوتر]",
+    "structuralTransitionHonestRecord": {
+      "p141": "صفحهٔ مرجع «Phonetic symbols» (دو باکس جدول واکه‌ها/همخوان‌ها با نمادهای IPA) — فوتر خوانده‌شده 142 ≠ pdf−۲ (139) — مقدار خام بدون داوری ثبت شد؛ نه الگوی pdf−2 و نه pdf−1 و نه برابر pdfPage (141) — تنها انحراف فوتر در کل دسته",
+      "p142": "جلد پشت کتاب (معرفی ناشر CUP · ISBN 0-521-77980-4 · بارکد · دو تصویر جلد ترویجی · نشان www.irlanguage.com) — فوتر=null طبیعی — ۱۹ unc + ۴ تصویر — صفر تمرین",
+      "p140": "صفحهٔ «Personal diary» (جدول خالی خود-مطالعه با ستون‌های Test/Word/Translation/Points to remember/Related words) — فوتر=138=pdf−۲ دقیق — ۱ تصویر (جدول خالی) — تداوم قرارداد در همین صفحه"
+    }
+  },
+  "counts": {
+    "exercises": 71,
+    "items": 305,
+    "unclassified": 41,
+    "pictures": 5,
+    "boxes": 2,
+    "questionMarks": 1,
+    "notApplicable": 0,
+    "questionMarkDetail": "p137: /ˈvəɪkənsɪz/ [?] در کلید 93.x («No vacancies» — آوانگاری) — عین خانوادهٔ [؟] دسته‌های پیشین — صفر اتلاف"
+  },
+  "gates": {
+    "a2a6": "دست‌نخورده",
+    "r3eFaReviewedG5": "ایستنده — دست‌نخورده",
+    "nextAllowedStep": "A1-UPP-S01 = دستهٔ اول UPP (صفحات ۴..۱۵ از ۱۵۳ — عین نقشهٔ UPP 06) — پس از PRI COMPLETE تنها کتاب ناتمام UPP است",
+    "g1Gate": "پس از UPP S01..S13 تا ۴۸۹/۴۸۹ ⇒ سند دروازهٔ G1"
+  },
+  "diskTruthAfterStep": "A1 = ۳۳۹/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ COMPLETE · upp ۳/۱۵۳] — ۱۴۲ فایل page در docs/qa/tyv-capture-pri/a1/",
+  "zeroLoss": true
+}
