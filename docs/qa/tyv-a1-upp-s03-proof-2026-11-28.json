@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "step": "A1-UPP-S03",
+    "batch": "دستهٔ سوم از ۱۳ دستهٔ UPP — صفحات ۲۵–۳۶",
+    "pages": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
+    "date": "2026-11-28",
+    "jalali": "۱۴۰۵/۹/۷",
+    "ownerCommandTrace": "1a2239da24283d61",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 25,26,27,28,29,30,31,32,33,34,35,36",
+    "preStep": "نشست تمیز بدون ریست پنهان — HEAD پیشا-گام = e9ee6cf (ثبت اثبات §۱۰-۷ پسا-UPP-S02) == ریموت backup/main بایت‌به‌بیت با git ls-remote — porcelain ۰/۰ — هوک post-commit سالم (sha256 ee679bc1b642db0f) — دیسک‌حقیقت آغاز ۳۶۱/۴۸۹ == رکورد سربرگ ۱۴۸مین (upp ۲۵ فایل یکتا · biz ۹۸ · elem ۹۶ · pri ۱۴۲) — وجودسنجی پیشا-گام: page-025..036 همگی غایب (دقیق)"
+  },
+  "execution": {
+    "captured": 12,
+    "skipped": 0,
+    "failed": 0,
+    "singleRunClean": true,
+    "skipExpectation": "بدون skip انتظاری — عین انتظار صریح مالک (captured=12 skipped=0 failed=0) — پراب ۴۵ به S04 تعلق دارد و در این دسته نیست — پراب‌های ۹/۱۱ هم در این دسته نیستند",
+    "coverage": "پوشش کامل ۲۵–۳۶ بدون شکاف — هر ۱۲ صفحه status=ok",
+    "provenance": {
+      "renderSha256Unique": "12/12",
+      "dpi": 300,
+      "promptVersion": "tyv-a1-v1",
+      "attempts": "≤3",
+      "statusOk": "12/12",
+      "timestamps": "2026-11-28T19:25:32.724Z .. 2026-11-28T19:27:34.837Z"
+    },
+    "index": {
+      "capturedNow": 12,
+      "skippedExisting": 0,
+      "failedTotal": 0,
+      "updatedAt": "2026-11-28T19:27:34.837Z"
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ در ۱۲/۱۲ صفحهٔ NEW (p25..p36 → فوترهای ۲۲..۳۳) — صفر mismatch · صفر footer=null — پنجمین تأیید مستقل آفست −۳ پس از پراب/S01/S02/Contents-lنگر",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP ثبت‌شدهٔ S01 — آفست test→pdf در این دسته متغیر ۸..۱۱ (p25=۸ · p26..p27=۹ · p28..p29=۱۰ · p30..p36=۱۱) → تأیید مجدد برقرار نبودن الگوی ثابت test=pdf−N در UPP — صفر mismatch با هدر",
+    "testHeadersObserved": "p25 Test 17 «Text-referring words» (دوصفحه‌ای — p26 ادامه با testTitle خالی) · p27 Test 18 «Discourse markers in speech» (دوصفحه‌ای — p28 ادامه) · p29 Test 19 «Discourse markers in writing» (دوصفحه‌ای — p30 ادامه) · p31 Test 20 «Uncountable words» · p32 Test 21 «Words that occur only in the plural» · p33 Test 22 «Countable and uncountable nouns with different meanings» · p34 Test 23 «Collective nouns» · p35 Test 24 «Making uncountable nouns countable» · p36 Test 25 «Containers and contents»",
+    "multipagePattern": "سه تست دوصفحه‌ای (17/18/19) + شش تست تک‌صفحه‌ای (20..25) — در صفحات ادامهٔ تست، testNumber صحیح از هدر خوانده شد ولی testTitle خالی است (عنوان فقط در صفحهٔ نخست تست) — عین الگوی چندصفحه‌ای ثبت‌شدهٔ S01"
+  },
+  "batchStats": {
+    "exercises": 36,
+    "items": 289,
+    "boxesAndLists": 10,
+    "pictures": 12,
+    "unclassified": 49,
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 24.1,
+    "perPage": {
+      "p25": { "ex": 2, "items": 22, "box": 1, "pic": 0, "unc": 2 },
+      "p26": { "ex": 3, "items": 21, "box": 0, "pic": 1, "unc": 7 },
+      "p27": { "ex": 2, "items": 36, "box": 1, "pic": 0, "unc": 3 },
+      "p28": { "ex": 3, "items": 25, "box": 0, "pic": 0, "unc": 3 },
+      "p29": { "ex": 2, "items": 21, "box": 0, "pic": 0, "unc": 3 },
+      "p30": { "ex": 1, "items": 18, "box": 0, "pic": 1, "unc": 4 },
+      "p31": { "ex": 4, "items": 18, "box": 3, "pic": 1, "unc": 5 },
+      "p32": { "ex": 4, "items": 27, "box": 0, "pic": 1, "unc": 4 },
+      "p33": { "ex": 4, "items": 28, "box": 0, "pic": 0, "unc": 5 },
+      "p34": { "ex": 4, "items": 24, "box": 2, "pic": 5, "unc": 4 },
+      "p35": { "ex": 4, "items": 25, "box": 2, "pic": 1, "unc": 5 },
+      "p36": { "ex": 3, "items": 24, "box": 1, "pic": 2, "unc": 4 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 37,
+    "uppProgress": "۳۷/۱۵۳ (۳۷ فایل یکتا = ۳۴ NEW سه دستهٔ S01..S03 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۳۷۳/۴۸۹",
+    "remaining": "upp ۱۱۶ صفحه ⇒ S04..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S04 شامل پراب ۴۵ با skip انتظاری تک‌موردی — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
