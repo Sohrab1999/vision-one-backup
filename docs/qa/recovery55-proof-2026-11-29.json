@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "recoveryNumber": 55,
+    "hiddenResetNumber": 55,
+    "pattern": "الگوی ۳۱..۵۴ — ریست پنهان سندباکس؛ HEAD محلی بازگشته به 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 1675178 پسا-UPP-S04",
+    "date": "2026-11-29",
+    "jalali": "۱۴۰۵/۹/۸",
+    "discoveredAt": "پیشا-گام A1-UPP-S05 — فرمان مالک trace 1a225bc49d203521 با قطعهٔ «گام بعدی مجاز» = A1-UPP-S05 = upp 49..60",
+    "ownerCommandTrace": "1a225bc49d203521"
+  },
+  "stateBefore": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f (دورهٔ O6 — ثبت اثبات تصمیم مالک O6 — 2026-11-08)",
+    "remoteBackupMain": "16751787e88721d5ad61ef55e43b770735252a3c (ثبت-اثبات §۱۰-۷ گام A1-UPP-S04 — روی محتوایی 028ecc1 S04 — روی 912690d ثبت-اثبات S03 — روی 6f77a4c محتوایی S03)",
+    "behind": 249,
+    "ahead": 0,
+    "porcelainBefore": "۴۶۵ modified/untracked ظاهری (وضعیت پسا-S04 روی دیسک بدون پوشش git — ۳۲ M + ۴۳۳ ??)",
+    "diskStateEvidence": "دیسک پسا-UPP-S04 بود: SNAPSHOT سربرگ ۱۵۰مین روی دیسک + ۴۸ JSON کپچر upp یکتا (page-001..048 شامل پراب‌های ۹/۱۱/۴۵) + ۳۳۶ JSON کتاب‌های دیگر (biz ۹۸ · elem ۹۶ · pri ۱۴۲) + SNAPSHOT خط ۷ حاوی سربرگ ۱۵۰مین با ناهنجاری p38 و بازیابی checkpoint/resume آن"
+  },
+  "recoveryProcedure": [
+    "git fetch backup — شاخه‌های recovery/rc41..rc45 (2026-11-25) به‌عنوان new branch دریافت شد؛ main به 16751787e88721d5ad61ef55e43b770735252a3c به‌روزرسانی شد",
+    "تشخیص: HEAD محلی 193269b دورهٔ O6 — ریموت 1675178 پسا-UPP-S04 — درخت کار = وضعیت کامل پسا-S04 (اسناد + کپچرها روی دیسک) — rev-list HEAD...backup/main = ۰/۲۴۹ (behind صفر ahead)",
+    "git add -A — staged tree = 8085d32a220d4996c6ff934017cea16a8425c73c",
+    "مقایسهٔ درخت: staged (8085d32a) در برابر backup/main^{tree} (65c8da597e45098895e7b3095a66f9f23f7e6dc1) — تنها دلتا = آرتیفکت stale-mode یک فایل: نقشه راه ها/نقشه-راه-چند-جزوه-ای.md 100644→100755 (صفر خط محتوا — عین آرتیفکت بازیابی ۴۹/۵۰/۵۱/۵۲/۵۳/۵۴)",
+    "chmod 644 فایل مذکور + git update-index --chmod=-x [اصلاح stale-mode با core.filemode=false] — staged tree پسا-اصلاح = 65c8da597e45098895e7b3095a66f9f23f7e6dc1 == backup/main^{tree} — اثبات برابری بایت‌به‌بیت",
+    "اثبات db بایت‌به‌بیت == ریموت: blob محلی 9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606 == blob ریموت 9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606 — ۲,۵۸۸,۶۷۲B",
+    "git reset --mixed backup/main [ff-only خالص — صفر reset hard/rebase/force]",
+    "porcelain پسا-بازیابی = ۰ — HEAD = 16751787e88721d5ad61ef55e43b770735252a3c == git ls-remote backup refs/heads/main بایت‌به‌بیت"
+  ],
+  "stateAfter": {
+    "head": "16751787e88721d5ad61ef55e43b770735252a3c == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+    "porcelain": 0,
+    "hookSha256_16": "ee679bc1b642db0f — هوک post-commit سالم دست‌نخورده",
+    "diskTruth": "upp ۴۸ فایل یکتا page-001..048 [۴۵ NEW چهار دستهٔ S01..S04 + پراب‌های ۹/۱۱/۴۵] · کل A1 = ۳۸۴/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ · upp ۴۸/۱۵۳] == رکورد سربرگ ۱۵۰مین"
+  },
+  "modeArtifact": "تنها دلتا = bit مجوز یک فایل نقشه‌راه 100644→100755 — آرتیفکت filesystem stale-mode با core.filemode=false پسا-chmod — صفر تفاوت محتوا — عین آرتیفکت بازیابی ۴۹..۵۴",
+  "zeroLoss": true
+}

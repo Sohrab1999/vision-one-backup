@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "step": "A1-UPP-S05",
+    "batch": "دستهٔ پنجم از ۱۳ دستهٔ UPP — صفحات ۴۹–۶۰",
+    "pages": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    "date": "2026-11-29",
+    "jalali": "۱۴۰۵/۹/۸",
+    "ownerCommandTrace": "1a225bc49d203521",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 49,50,51,52,53,54,55,56,57,58,59,60",
+    "preStep": "نشست با یک ریست پنهان کشف‌شده و بازیابی‌شدهٔ صفرتلفاتی پیش از اجرا — بازیابی ۵۵ (ریست پنهان ۵۵م — الگوی ۳۱..۵۴ — شواهد docs/qa/recovery55-proof-2026-11-29.json): HEAD محلی بازگشته 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 1675178 پسا-UPP-S04 و دیسک حاوی وضعیت کامل پسا-S04 — behind ۲۴۹/ahead ۰ — git add -A: درخت stage شده 8085d32a پسا-اصلاح stale-mode == ریموت 65c8da59 بایت‌به‌بیت (تنها دلتا bit مجوز یک فایل نقشه‌راه 100644→100755 — صفر خط محتوا — عین آرتیفکت بازیابی ۴۹..۵۴) — db بایت‌به‌بیت == ریموت (blob 9d1ce7b4 — ۲,۵۸۸,۶۷۲B) — reset mixed به ریموت 1675178 [ff-only خالص — صفر reset hard/rebase/force] — porcelain ۰/۰ — HEAD == git ls-remote بایت‌به‌بیت — هوک سالم sha256 ee679bc1b642db0f — دیسک‌حقیقت آغاز ۳۸۴/۴۸۹ == رکورد سربرگ ۱۵۰مین — وجودسنجی پیشا-گام: page-049..060 همگی غایب (دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک (captured=12 skipped=0 failed=0) — پوشش کامل ۴۹–۶۰ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-11-29T05:22:11.141Z .. 2026-11-29T05:24:17.130Z (۱۲ صفحهٔ پیوستهٔ ~۲مین — تهران ۱۴۰۵/۹/۸)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-11-29T05:24:17.130Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ (p49..p60 → فوترهای ۴۶..۵۷) — صفر mismatch · صفر footer=null — هفتمین تأیید مستقل آفست −۳ (پس از Contents/S01/S02/S03/S04/پراب)",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — آفست test→pdf = ۱۱ برای همهٔ ۱۲ صفحهٔ NEW (ادامهٔ بازهٔ پایدار آغازشده در p31 دستهٔ سوم) — تسلسل Tests 38..48 دقیق — تداوم بی‌شکاف از Test 37 انتهای S04 (p48) به Test 38 آغاز این دسته (p49) — **دومین تست دوصفحه‌ای پس از S03: Test 46 «Holidays» روی p57/p58** (عنوان فقط در صفحهٔ نخست — testTitle خالی در p58 عین الگوی قرارداد چندصفحه‌ای ثبت‌شدهٔ S03 روی Tests 17/18/19) + Tests 38..45 و 47/48 تک‌صفحه‌ای",
+    "testHeadersObserved": "p49 Test 38 «Music» · p50 Test 39 «Food» · p51 Test 40 «The environment» · p52 Test 41 «Towns» · p53 Test 42 «The natural world» · p54 Test 43 «Clothes» · p55 Test 44 «Health and medicine» · p56 Test 45 «Travel» · p57 Test 46 «Holidays» · p58 [ادامهٔ Test 46 — testTitle خالی عین قرارداد] · p59 Test 47 «Numbers and shapes» · p60 Test 48 «Science and technology»"
+  },
+  "batchStats": {
+    "exercises": 44,
+    "items": 339,
+    "boxesAndLists": 0,
+    "pictures": 0,
+    "unclassified": 52,
+    "uncProfile": "سربرگ/پانوشت ساختاری TEST · Unit N · Your score /40 · خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)» + واترمارک irLanguage روی p56 (www.irlanguage.com / IR Language / مؤسسه آموزش زبان ایرانیان — خانوادهٔ واترمارک ثبت‌شدهٔ S01) + «TEST 46» سربرگ صفحهٔ ادامهٔ Test 46 روی p58",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 28.25,
+    "perPage": {
+      "p49": { "ex": 4, "items": 41, "box": 0, "pic": 0, "unc": 5 },
+      "p50": { "ex": 4, "items": 48, "box": 0, "pic": 0, "unc": 4 },
+      "p51": { "ex": 5, "items": 29, "box": 0, "pic": 0, "unc": 4 },
+      "p52": { "ex": 4, "items": 40, "box": 0, "pic": 0, "unc": 5 },
+      "p53": { "ex": 4, "items": 27, "box": 0, "pic": 0, "unc": 4 },
+      "p54": { "ex": 4, "items": 9,  "box": 0, "pic": 0, "unc": 5 },
+      "p55": { "ex": 4, "items": 24, "box": 0, "pic": 0, "unc": 4 },
+      "p56": { "ex": 4, "items": 19, "box": 0, "pic": 0, "unc": 7 },
+      "p57": { "ex": 3, "items": 31, "box": 0, "pic": 0, "unc": 3 },
+      "p58": { "ex": 1, "items": 12, "box": 0, "pic": 0, "unc": 2 },
+      "p59": { "ex": 4, "items": 24, "box": 0, "pic": 0, "unc": 5 },
+      "p60": { "ex": 3, "items": 35, "box": 0, "pic": 0, "unc": 4 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 60,
+    "uppProgress": "۶۰/۱۵۳ (۶۰ فایل یکتا = ۵۷ NEW پنج دستهٔ S01..S05 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۳۹۶/۴۸۹",
+    "remaining": "upp ۹۳ صفحه ⇒ S06..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S06 = ۶۱–۷۲ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "recovery55ProofInRepo": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
