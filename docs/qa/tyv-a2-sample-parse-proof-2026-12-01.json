@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "phase": "A2-S46",
+  "date": "2026-12-01",
+  "ownerCommandTrace": "1a23278108f3ecb1",
+  "script": "scripts/tyv-a2-sample-parse.mjs",
+  "acceptence": "نمونه کنار رندر PDF برای مالک — رندرها: docs/qa/tyv-a2-sample-render/",
+  "captureReadonly": "صفر نوشتن در docs/qa/tyv-capture-* (فقط‌خواندنی عین census)"
+ },
+ "samples": {
+  "biz": {
+   "book": "tyv-biz",
+   "page": 4,
+   "identity": {
+    "kind": "test",
+    "numberLabel": "1",
+    "title": "Work and jobs",
+    "banner": null,
+    "unitsRef": null,
+    "unitCrossref": null,
+    "footerBand": null
+   },
+   "exercises": 4,
+   "items": 20,
+   "boxes": 2,
+   "pictures": 1,
+   "unclassified": 4,
+   "score": {
+    "total": 22,
+    "target": "16+",
+    "scoredTotal": 22,
+    "marksArithmetic": {
+     "sumOfExerciseMarks": 22,
+     "baseline": 22,
+     "baselineSource": "printed «Total N»",
+     "pass": true
+    }
+   },
+   "footerDeviation": null,
+   "uncertaintyFound": 0,
+   "renderSha256_110": "915f41d6a08e9e868f914ad59412f93893237e95a103ab698826542f5b2c4689",
+   "reclassifications": 0
+  },
+  "elem": {
+   "book": "tyv-elem",
+   "page": 8,
+   "identity": {
+    "kind": "test",
+    "numberLabel": "1",
+    "title": "The family",
+    "banner": null,
+    "unitsRef": null,
+    "unitCrossref": null,
+    "footerBand": "Test Your English Vocabulary in Use Elementary"
+   },
+   "exercises": 3,
+   "items": 28,
+   "boxes": 0,
+   "pictures": 1,
+   "unclassified": 2,
+   "score": {
+    "total": null,
+    "target": null,
+    "scoredTotal": 30,
+    "marksArithmetic": {
+     "sumOfExerciseMarks": 30,
+     "baseline": 30,
+     "baselineSource": "printed «Your score /N»",
+     "pass": true
+    }
+   },
+   "footerDeviation": null,
+   "uncertaintyFound": 0,
+   "renderSha256_110": "6e738f6a0ed06d79a718267e87d937def67781670f42cf55f49bd0b1ca3f63aa",
+   "reclassifications": 0
+  },
+  "pri": {
+   "book": "tyv-pri",
+   "page": 7,
+   "identity": {
+    "kind": "test-group",
+    "numberLabel": "1–3",
+    "title": "Learning and recording vocabulary",
+    "banner": "TESTS",
+    "unitsRef": "1–3",
+    "unitCrossref": null,
+    "footerBand": "Test your English Vocabulary in Use (pre-intermediate and intermediate)"
+   },
+   "exercises": 6,
+   "items": 46,
+   "boxes": 0,
+   "pictures": 1,
+   "unclassified": 3,
+   "score": {
+    "total": null,
+    "target": null,
+    "scoredTotal": 30,
+    "marksArithmetic": {
+     "sumOfExerciseMarks": 30,
+     "baseline": 30,
+     "baselineSource": "printed «Your score /N»",
+     "pass": true
+    }
+   },
+   "footerDeviation": {
+    "expected": 5,
+    "actual": 6
+   },
+   "uncertaintyFound": 0,
+   "renderSha256_110": "8162d6e7cc0aba9d58d73141ba2eb6e6ff1ea02ae2e14ca97d8041e4bb18f9ca",
+   "reclassifications": 1
+  },
+  "upp": {
+   "book": "tyv-upp",
+   "page": 9,
+   "identity": {
+    "kind": "test",
+    "numberLabel": "1",
+    "title": "Names of English language words",
+    "banner": "TEST",
+    "unitsRef": null,
+    "unitCrossref": 4,
+    "footerBand": "Test Your English Vocabulary in Use (upper-intermediate)"
+   },
+   "exercises": 4,
+   "items": 31,
+   "boxes": 2,
+   "pictures": 0,
+   "unclassified": 4,
+   "score": {
+    "total": null,
+    "target": null,
+    "scoredTotal": 40,
+    "marksArithmetic": {
+     "sumOfExerciseMarks": 40,
+     "baseline": 40,
+     "baselineSource": "printed «Your score /N»",
+     "pass": true
+    }
+   },
+   "footerDeviation": null,
+   "uncertaintyFound": 0,
+   "renderSha256_110": "67c6e825a5a62d6e2489ec4962e0f0a5aee54228d83a1f0cba91f618824dbcaa",
+   "reclassifications": 0
+  }
+ },
+ "checks": {
+  "marksArithmeticAllPass": true,
+  "uncertaintyAllZero": true,
+  "footerDeviationsRegisteredNotCorrected": [
+   "tyv-pri"
+  ]
+ }
+}

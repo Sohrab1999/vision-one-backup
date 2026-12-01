@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "recoveryNumber": 57,
+    "hiddenResetNumber": 57,
+    "pattern": "الگوی ۳۱..۵۶ — ریست پنهان سندباکس؛ HEAD محلی بازگشته به 193269b دورهٔ O6 درحالی‌که ریموت backup/main = a940322 پسا-بستهٔ دروازهٔ G1",
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "discoveredAt": "پیشا-گام A2-S46 — فرمان مالک trace 1a23278108f3ecb1 با قطعهٔ «گام بعدی مجاز A2-S46 خواهد بود (عین دفتر 02 §۳)»",
+    "ownerCommandTrace": "1a23278108f3ecb1"
+  },
+  "stateBefore": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f (دورهٔ O6 — ثبت اثبات تصمیم مالک O6 — 2026-11-08)",
+    "remoteBackupMain": "a94032263a574643862153f17ca23966b36607ec (ثبت اثبات §۱۰-۷ بستهٔ دروازهٔ G1 — روی محتوایی 8a1d1fc G1-S43+S44+S45 — پس از پایان کامل فاز A1 ۴۸۹/۴۸۹)",
+    "behind": 269,
+    "ahead": 0,
+    "porcelainBefore": "~۳۱ M ظاهری + ۴۵۲ untracked — وضعیت پسا-G1 روی دیسک بدون پوشش git کامل",
+    "diskStateEvidence": "دیسک پسا-بستهٔ G1 بود: SNAPSHOT سربرگ ۱۶۰مین روی دیسک + ۴۸۹ JSON کپچر یکتا (biz ۹۸ · elem ۹۶ · pri ۱۴۲ · upp ۱۵۳) + کل شواهد recovery32..56 + خروجی census + سند گزارش G1 — بازیابی دیسک سندباکس این بار کامل‌تر از بازیابی ۵۶ بود: git diff backup/main --name-status پیشا-add = ۲۳۴۸ D + ۱ M و پس از add -A = صفر D و صفر A — یعنی تمام ۲۳۴۸ مسیرِ tracked-ریموتِ غایب-از-index، روی دیسک به‌صورت untracked موجود و بایت‌به‌بیت == ریموت بودند؛ تنها واریانس = artifact mode یک فایل (نقشه-راه-چند-جزوه-ای.md — 100644⇒100755 — صفر دلتای محتوا)"
+  },
+  "recoveryProcedure": [
+    "git fetch backup — ایمن (فقط شیء) — ریموت backup/main = a94032263a574643862153f17ca23966b36607ec پسا-بستهٔ G1",
+    "تشخیص: HEAD محلی 193269b دورهٔ O6 — rev-list 193269b..a940322 = ۲۶۹ behind / ۰ ahead — درخت کار = وضعیت پسا-G1 روی دیسک با پوشش گیت ناقص (ریست پنهان ۵۷م — واریانت NEW نسبت به بازیابی ۵۶: بازیابی دیسک کامل، بدون فایل غایب و بدون stale-variant محتوایی)",
+    "مقایسهٔ pre-add: git diff backup/main --name-status = ۲۳۴۸ D + ۱ M (D = tracked ریموت خارج از index کهن — اکثراً روی دیسک به‌صورت untracked؛ M = artifact mode تک‌فایل نقشه-راه-چند-جزوه-ای.md بدون دلتای محتوا)",
+    "git add -A (فقط index) — diff --cached backup/main --name-status = ۱ M (فقط mode) + صفر D + صفر A — اثبات: صفر محتوای محلی-یگانه (هیچ افزودنی محلی وجود ندارد؛ درخت دیسک زیرمجموعهٔ بایت‌به‌بیت درخت ریموت است)",
+    "git restore --source=backup/main --staged --worktree -- . — بازگرداندن همهٔ مسیرها از ریموت به index+worktree (ریموت = منبع حقیقت — عین اصل بازیابی ۴۶..۵۶) — بدون reset hard / rebase / force-push",
+    "اثبات برابری: git diff --cached backup/main --name-status ⇒ خالی (صفر دلتای mode یا محتوا)",
+    "git reset --mixed backup/main (ff-only خالص — HEAD+index؛ working tree دست‌خوردهٔ صفر پسا-restore)",
+    "اثبات db پسا-بازیابی == ریموت: 2,588,672B — sha256 67bd7e9327f35f3e8f1643c501a0da7fda9cdd496bf54cd7008639d18ed1842b — git cat-file -s blob ریموت = 2,588,672B بایت‌به‌بیت (عین رکورد بازیابی ۵۶)",
+    "porcelain پسا-بازیابی = ۰ — HEAD = a94032263a574643862153f17ca23966b36607ec == git ls-remote backup refs/heads/main بایت‌به‌بیت"
+  ],
+  "stateAfter": {
+    "head": "a94032263a574643862153f17ca23966b36607ec == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+    "porcelain": 0,
+    "hookSha256": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71 — هوک post-commit سالم دست‌خوردهٔ صفر (.git/hooks/post-commit == scripts/git-hooks/post-commit == رکورد)",
+    "dbTruth": "db/custom.db = 2,588,672B — sha256 67bd7e9327f35f3e8f1643c501a0da7fda9cdd496bf54cd7008639d18ed1842b — بایت‌به‌بیت == blob ریموت (== رکورد بازیابی ۵۶)",
+    "sourcePdfsTruth": "۴ PDF TYV سالم — SHA256 == ثابت‌های intake اسکریپت بایت‌به‌بیت (biz 296197b7… · elem bbe34425… · pri 89a8cd2c… · upp e4014bdf…)",
+    "diskTruth": "کل A1 = ۴۸۹/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ · upp ۱۵۳/۱۵۳] == رکورد سربرگ ۱۵۹مین/۱۶۰مین — دقیق + census `docs/qa/tyv-a1-census-2026-12-01.json` و سند گزارش G1 `docs/qa/tyv-a1-g1-gate-report-2026-12-01.md` روی دیسک"
+  },
+  "variantNote": "واریانت NEW نسبت به بازیابی ۵۶: بازیابی دیسک سندباکس این بار کامل بود (پس از add -A صفر D و صفر A — تنها artifact mode تک‌فایل بدون دلتای محتوا) — برخلاف بازیابی ۵۶ که ۱۷۳۱ فایل غایب از دیسک + ۱۱ stale-variant محتوایی داشت. شیوهٔ رسیدگی همان اصل «ریموت = منبع حقیقت»: git restore --source=backup/main --staged --worktree -- . + reset --mixed ff-only — صفر محتوای محلی-یگانه اثبات شد پیشا-restore.",
+  "zeroLoss": true
+}

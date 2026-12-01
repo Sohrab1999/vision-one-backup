@@ -1,0 +1,466 @@
+{
+ "meta": {
+  "contractVersion": "tyv-a2-v1",
+  "phase": "A2-S46 — نمونهٔ پارس ساختاری یک تست per book (عین دفتر گام‌های کوچک 02 §۳)",
+  "book": "tyv-pri",
+  "ownerCommand": "«گام بعدی مجاز A2-S46 خواهد بود (عین دفتر 02 §۳). گام بعدی رو شروع کن و نقشه راه رو آپدیت کن» — trace 1a23278108f3ecb1",
+  "ownerCommandTrace": "1a23278108f3ecb1",
+  "date": "2026-12-01",
+  "script": "scripts/tyv-a2-sample-parse.mjs (tracked)",
+  "reproduce": "bun scripts/tyv-a2-sample-parse.mjs pri",
+  "captureSource": {
+   "file": "docs/qa/tyv-capture-pri/a1/page-007.json",
+   "pdfPage": 7,
+   "renderSha256_DPI300_A1": "9b3ccc9d44f3e4a6a3e8271c501b07f5b44f4221887e34d895844519c3c9c801",
+   "dpi": 300,
+   "model": "z-ai vision CLI",
+   "promptVersion": "tyv-a1-v1"
+  },
+  "viewRender": {
+   "file": "docs/qa/tyv-a2-sample-render/pri-tests1-3-007.png",
+   "dpi": 110,
+   "sha256": "8162d6e7cc0aba9d58d73141ba2eb6e6ff1ea02ae2e14ca97d8041e4bb18f9ca",
+   "purpose": "نمایش کنارِ نمونهٔ پارس برای مالک (پذیرش A2-S46) — رندر نمایشی جدید است و جایگزین پروونانس A1 نیست"
+  },
+  "designDoc": "docs/qa/tyv-a2-s46-mapping-runtime-contract-2026-12-01.md"
+ },
+ "identity": {
+  "kind": "test-group",
+  "numberLabel": "1–3",
+  "title": "Learning and recording vocabulary",
+  "banner": "TESTS",
+  "unitsRef": "1–3",
+  "unitCrossref": null,
+  "footerBand": "Test your English Vocabulary in Use (pre-intermediate and intermediate)"
+ },
+ "pages": [
+  {
+   "pdfPage": 7,
+   "footer": 6,
+   "footerContract": "pdf−2",
+   "footerExpected": 5,
+   "footerDeviation": {
+    "expectedByContract": 5,
+    "actualCaptured": 6,
+    "policy": "فقط ثبت — صفر تصحیح — تصحیح صفحات افتتاحیهٔ PRI منوط به رأی ② مالک (گزارش G1 §D-۲ — در انتظار)",
+    "source": "census G1-S43 — قرارداد مکشوف ملاک حاکم"
+   },
+   "captureFile": "docs/qa/tyv-capture-pri/a1/page-007.json",
+   "status": "ok"
+  }
+ ],
+ "score": {
+  "total": null,
+  "target": null,
+  "scoredTotal": 30,
+  "marksArithmetic": {
+   "sumOfExerciseMarks": 30,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "pass": true
+  }
+ },
+ "exercises": [
+  {
+   "printedId": "1-3.1",
+   "marks": "5 marks",
+   "marksValue": 5,
+   "instruction": "Pictures are a good way to record and remember the meaning of certain words. Draw pictures of the following:",
+   "items": [
+    {
+     "n": null,
+     "text": "saucepan",
+     "kind": "word-list",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "knife",
+     "kind": "word-list",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "finger",
+     "kind": "word-list",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "thumb",
+     "kind": "word-list",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "smile",
+     "kind": "word-list",
+     "gaps": 0
+    }
+   ],
+   "boxes": [],
+   "pictures": []
+  },
+  {
+   "printedId": "1-3.2",
+   "marks": "5 marks",
+   "marksValue": 5,
+   "instruction": "You can increase your vocabulary by learning words and their opposites together. Complete the conversations with opposites of the underlined words. Look at the example.",
+   "items": [
+    {
+     "n": "E",
+     "text": "Example: Did you like the film?",
+     "kind": "example",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "No, I hated it.",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": "1",
+     "text": "1 A: Did they win the match?",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "B: No, they ...........................",
+     "kind": "dialogue-gap-fill",
+     "gaps": 1
+    },
+    {
+     "n": "2",
+     "text": "2 A: Was the room clean when you arrived?",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "B: No, it was very ...........................",
+     "kind": "dialogue-gap-fill",
+     "gaps": 1
+    },
+    {
+     "n": "3",
+     "text": "3 A: Do they think inflation will rise?",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "B: No, they say it is going to ...........................",
+     "kind": "dialogue-gap-fill",
+     "gaps": 1
+    },
+    {
+     "n": "4",
+     "text": "4 A: Were all the staff polite?",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "B: No, one of the waiters was very ...........................",
+     "kind": "dialogue-gap-fill",
+     "gaps": 1
+    },
+    {
+     "n": "5",
+     "text": "5 A: Did you think the town was beautiful?",
+     "kind": "dialogue-gap-fill",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "B: No, I thought it was really ...........................",
+     "kind": "dialogue-gap-fill",
+     "gaps": 1
+    }
+   ],
+   "boxes": [],
+   "pictures": []
+  },
+  {
+   "printedId": "1-3.3",
+   "marks": "4 marks",
+   "marksValue": 4,
+   "instruction": "Match each verb on the left with two of the nouns on the right.",
+   "items": [
+    {
+     "n": "1",
+     "text": "1 put on",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": "2",
+     "text": "2 take",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": "3",
+     "text": "3 do",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": "4",
+     "text": "4 make",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "a mistake",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "weight",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "a photo",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "an exercise",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "homework",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "half an hour",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "your gloves",
+     "kind": "match",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "a mess",
+     "kind": "match",
+     "gaps": 0
+    }
+   ],
+   "boxes": [],
+   "pictures": [],
+   "match": {
+    "leftCount": 4,
+    "note": "ستون چپ: فعل‌های شماره‌دار 1..4 — ستون راست: ۸ اسم بی‌شماره — عین رندر PDF pdf7"
+   }
+  },
+  {
+   "printedId": "1-3.4",
+   "marks": "5 marks",
+   "marksValue": 5,
+   "instruction": "Circle the correct underlined word or phrase.",
+   "items": [
+    {
+     "n": "1",
+     "text": "1 If you do something silently, it means you do it noisily / without a noise.",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "2",
+     "text": "2 If the price of something rises sharply, it means it rises a lot / a little.",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "3",
+     "text": "3 If you revise something, it means you study it / study it again.",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "4",
+     "text": "4 If something (e.g. a time or place) suits you, it means that time or place is / isn't convenient for you and acceptable to you.",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "5",
+     "text": "5 If you are homesick, it means you are ill / unhappy because you are away from home.",
+     "kind": "slash-choice",
+     "gaps": 0
+    }
+   ],
+   "boxes": [],
+   "pictures": []
+  },
+  {
+   "printedId": "1-3.5",
+   "marks": "5 marks",
+   "marksValue": 5,
+   "instruction": "Complete this table.",
+   "items": [
+    {
+     "n": null,
+     "text": "Verb | Noun",
+     "kind": "table",
+     "gaps": 0
+    },
+    {
+     "n": null,
+     "text": "explain | ...........................",
+     "kind": "table",
+     "gaps": 1
+    },
+    {
+     "n": null,
+     "text": "........................... | choice",
+     "kind": "table",
+     "gaps": 1
+    },
+    {
+     "n": null,
+     "text": "define | ...........................",
+     "kind": "table",
+     "gaps": 1
+    },
+    {
+     "n": null,
+     "text": "translate | ...........................",
+     "kind": "table",
+     "gaps": 1
+    },
+    {
+     "n": null,
+     "text": "........................... | pronunciation",
+     "kind": "table",
+     "gaps": 1
+    }
+   ],
+   "boxes": [],
+   "pictures": [
+    "pri-p7-pic1"
+   ]
+  },
+  {
+   "printedId": "1-3.6",
+   "marks": "6 marks",
+   "marksValue": 6,
+   "instruction": "The pronunciation of new words can be difficult. Is the pronunciation of the underlined letters in each pair of words the same or different?",
+   "items": [
+    {
+     "n": "1",
+     "text": "1 homework / lose",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "2",
+     "text": "2 loud / doubt",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "3",
+     "text": "3 silent / island",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "4",
+     "text": "4 ache / choose",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "5",
+     "text": "5 weight / receipt",
+     "kind": "slash-choice",
+     "gaps": 0
+    },
+    {
+     "n": "6",
+     "text": "6 dream / least",
+     "kind": "slash-choice",
+     "gaps": 0
+    }
+   ],
+   "boxes": [],
+   "pictures": []
+  }
+ ],
+ "boxes": [],
+ "pictures": [
+  {
+   "id": "pri-p7-pic1",
+   "role": "table",
+   "description": "table for exercise 1-3.5 with Verb and Noun columns",
+   "bindTo": [
+    "1-3.5"
+   ],
+   "curated": true,
+   "note": "جدول Verb|Noun تمرین 1-3.5 — عین رندر PDF pdf7"
+  }
+ ],
+ "unclassified": [
+  {
+   "raw": "TESTS",
+   "classifiedTo": "banner"
+  },
+  {
+   "raw": "This first page tests vocabulary from Units 1-3 of English Vocabulary in Use.",
+   "classifiedTo": "units-ref"
+  },
+  {
+   "raw": "Test your English Vocabulary in Use (pre-intermediate and intermediate)",
+   "classifiedTo": "footer-band"
+  }
+ ],
+ "reclassifications": [
+  {
+   "from": "boxesAndLists",
+   "index": 0,
+   "text": "Your score / 30",
+   "to": "score.scoredTotal",
+   "rule": "regex «Your score /N» — مکانیکی"
+  }
+ ],
+ "roadmapDeviations": [
+  {
+   "ref": "مادر 01 §۵ بند ۸ — «صفحات Tests 1–3 تک‌صفحه‌ای TYV-PRI — banner «Tests 1–3» در A2 باید به سه تست تجزیه شود»",
+   "printedReality": "صفحهٔ چاپی یک واحد مرکب است: بنر «TESTS 1–3» + عنوان بخش + تمرین‌ها با شناسهٔ چاپی 1–3.1..1–3.6 (یک فضای شماره‌گذاری واحد، جمعاً ۳۰ نمره با یک نوار امتیاز «Your score /30») — کلید چاپی نیز همین قالب ترکیبی را دارد (pri p106: ids «1–3.1»..«1–3.6» در یک بلوک واحد پیش از Test 4) — هیچ هدر چاپی «Test 1/2/3» یا مرز چاپی برای تفکیک سه تست وجود ندارد",
+   "action": "پارس canonical = واحد مرکب (kind: test-group) — تجزیهٔ سه‌تایی بدون شواهد چاپی = القای ساختار (خلاف اصل صفر ساختارِ ساخته‌شده) — این انحراف برآورد نقشه‌راه از واقعیت چاپی است و برای رأی مالک در G2 ثبت می‌شود؛ مالک می‌تواند در G2 تجزیهٔ سه‌تایی با قاعدهٔ تعیین مرز را فرمان دهد",
+   "evidence": [
+    "docs/qa/tyv-a2-sample-render/pri-tests1-3-007.png (رندر pdf7)",
+    "docs/qa/tyv-capture-pri/a1/page-106.json (ids کلید «1–3.1»..«1–3.6»)",
+    "docs/qa/tyv-capture-pri/a1/page-007.json (ids تمرین «1-3.1»..«1-3.6»)"
+   ]
+  }
+ ],
+ "uncertainty": {
+  "policy": "برچسب بازبینی حفظ می‌شود — رأی ④ مالک (NBA پسا-۱۶۰مین) در انتظار — صفر ادغام خاموش",
+  "foundInSample": 0
+ },
+ "pendingVotes": {
+  "① G1 کلی": "پذیرش A1 + مجوز آغاز A2 — با فرمان مالک trace 1a23278108f3ecb1 اعطا شد",
+  "② تصحیح فوتر PRI §D-۲": "در انتظار — در این نمونه اعمال نشد (فقط ثبت انحراف)",
+  "③ upp p125 footer-absent-on-scan": "در انتظار — خارج از این نمونه",
+  "④ سرنوشت [؟]×۸۰": "در انتظار — سیاست فعلی: حفظ برچسب",
+  "⑤ دوگذر pass-1 کانونی": "در انتظار"
+ }
+}
