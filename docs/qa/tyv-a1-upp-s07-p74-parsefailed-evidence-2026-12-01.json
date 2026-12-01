@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "page": 74,
+    "batch": "A1-UPP-S07",
+    "date": "2026-12-01",
+    "anomaly": "parse-failed — ⚠ انحراف صادقانه از انتظار صریح مالک (انتظار captured=12 skipped=0 failed=0)",
+    "parseError": "Property name must be a string literal (کلید بدون گیومه)",
+    "attempts": "۳ تلاش با backoff 0/20/45 ثانیه — هر ۳ شکست در extractJson (rawModelText دریافتی بود؛ extractJson null برگرداند)"
+  },
+  "diagnosis": "واریانس NEW خانوادهٔ parse-failed (تفاوت با p38 دستهٔ S04 که کاراکتر سرگردان پس از بستن JSON بود): خروجی مدل در هر ۳ تلاش خطای قالب JSON داشت — p74: کلید بدون گیومه در سطح شیء (Property name must be a string literal) · p80: ویرگول انتهای آرایه (trailing comma) — صفر کنترل‌کاراکتر خارج از \\n/\\t — رونویسی محتوایی کامل داخل rawModelText موجود و قابل‌استفاده برای صحت‌سنجی پسا-بازیابی",
+  "failedRecordByteExact": {
+    "provenance": {
+      "phase": "A1 — لایهٔ استخراج خام (رونویسی VLM صفحه‌محور)",
+      "book": "tyv-upp",
+      "title": "Test Your English Vocabulary in Use — upper-intermediate (McCarthy & O'Dell — CUP 2001)",
+      "pdf": "upload/Test Your English Vocabulary in Use-Upper Intermediate.pdf",
+      "pdfSha256": "e4014bdfb072d27b154d03f6bf3bb148ed2749b1ddca6bd12810a74c22105010",
+      "pdfPage": 74,
+      "dpi": 300,
+      "renderSha256": "a00388f3dcf306702bd548262cf39e073ae55ffa5f91275b54225f426e916f30",
+      "model": "z-ai vision CLI",
+      "promptVersion": "tyv-a1-v1",
+      "ownerCommand": "«این کتاب ها رو بررسی کن برای هر کدوم یک نقشه راه بنویس و یک استخراج با کیفیت رو باید شروع کنیم» — trace 1a20458b14c63e71",
+      "attempts": "≤3",
+      "timestamp": "2026-12-01T05:22:52.035Z"
+    },
+    "status": "parse-failed",
+    "transcription": null,
+    "rawModelText": "{\"footer\": 71, \"testNumber\": \"62\", \"testTitle\": \"Distances and dimensions\", \"exercises\": [{\"id\": \"62.1\", \"marks\": \"12 marks\", \"instruction\": \"Put a tick (✓) in the box if the statement is correct. Put a cross (✗) if it is wrong.\", \"items\": [\"1 A wide road is a more commonly used phrase than a broad road.\", \"2 We can say a tall building and a tall person.\", \"3 We can say a high person.\", \"4 Broad is often used with abstract words such as range, subject.\", \"5 Long comes before a measurement, e.g. The room is long 4.5 metres.\", \"6 Shallow means 'not very long'.\"]}, {\"id\": \"62.2\", \"marks\": \"8 marks\", \"instruction\": \"Fill in the missing words.\", \"items\": []}, {\"id\": \"62.3\", \"marks\": \"10 marks\", \"instruction\": \"Use forms of the words long, short, wide, high, broad, low, far and deep to fill the gaps.\", \"items\": [\"Example: The length of the new swimming pool is 25 metres.\", \"1 The authorities have decided to .............. the road to allow more traffic to use it.\", \"2 Is there a ..............-.............. to the town centre? I'm in a hurry.\", \"3 She .............. her trousers because she thought they were too short.\", \"4 The darkness .............. our feeling of loneliness out there on the sea.\", \"5 He always loves to go to .............. places for his holidays.\", \"6 Could you .............. the sleeves for me? They are much too long.\", \"7 The decision of the government .............. the crisis and war was inevitable.\", \"8 Travel is good for you; it .............. your mind.\", \"9 Getting a visa is a .............. process; it can take up to two months.\", \"10 Could you .............. the mirror please; it's too high for me.\"]}, {\"id\": \"62.4\", \"marks\": \"10 marks\", \"instruction\": \"Rewrite the sentences using the correct form of the words given.\", \"items\": [\"Example: The company's activities have become smaller in recent years. (contract) The company's activities have contracted in recent years.\", \"1 There was very rapid growth in the economy last year. (expand)\", \"2 We are going to build onto our house. (extend)\", \"3 This shirt got smaller when I washed it. (shrink)\", \"4 The city has got bigger in the last ten years. (grow)\", \"5 New houses have been built in the countryside. (spread)\"]}], \"boxesAndLists\": [], \"pictures\": [\"62.2 table with columns 'noun', 'verb', 'adjective'; rows: depth / [blacked out] / deep; [blank] / [blank] / long; width / [blank] / [blank]; [blacked out] / [blank] / short; breadth / [blank] / broad; height / [blank] / [blank]\"], [\"checkboxes (tick/cross boxes) next to items 1–6 of exercise 62.1\"], [\"'Your score' box with '___/40' at bottom left\"], [\"'TEST' banner top left and '→ Unit 71' box top right\"], [\"black triangle graphic at top left corner of page\"]], \"unclassified\": [\"Test Your English Vocabulary in Use (upper-intermediate)\"]}"
+  },
+  "recovery": "الگوی استاندارد ثبت‌شدهٔ ELEM-S03/p34 و BIZ-S05/p60 و ELEM-S05/p59 و UPP-S04/p38: بایگانی بایت‌به‌بیت رکورد ناموفق داخل ریپو (این فایل) + حذف رکورد parse-failed + اجرای مجدد تک‌صفحه‌ای `upp 74` و `upp 80` با همان پروونانس (checkpoint/resume)"
+}

@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "step": "A1-UPP-S07",
+    "batch": "دستهٔ هفتم از ۱۳ دستهٔ UPP — صفحات ۷۳–۸۴",
+    "pages": [73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 73,74,75,76,77,78,79,80,81,82,83,84",
+    "preStep": "نشست تمیز بدون ریست پنهان — دومین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `4608ac2` ثبت اثبات §۱۰-۷ پسا-UPP-S06 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۰۸/۴۸۹ == رکورد سربرگ ۱۵۲مین — وجودسنجی: page-073..084 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "run1WithAnomaly": {
+      "captured": 10,
+      "skipped": 0,
+      "failed": 2,
+      "deviation": "⚠ انحراف صادقانه از انتظار صریح مالک (انتظار captured=12 skipped=0 failed=0) — دو parse-failed: p74 و p80"
+    },
+    "diagnosis": "واریانس NEW خانوادهٔ parse-failed (تفاوت با p38 دستهٔ S04 که کاراکتر سرگردان پس از بستن JSON بود): خروجی مدل در هر ۳ تلاش خطای قالب JSON داشت — p74: کلید بدون گیومه در سطح شیء (JSON Parse error: Property name must be a string literal) · p80: ویرگول انتهای آرایه (JSON Parse error: Unexpected comma at the end of array expression) — صفر کنترل‌کاراکتر خارج از \\n/\\t — رونویسی محتوایی کامل داخل rawModelText موجود (footer/testNumber/testTitle صحیح: p74 footer=71 test=62 «Distances and dimensions» · p80 footer=77 test=68 «Success, failure and difficulty») و برای صحت‌سنجی پسا-بازیابی استفاده شد",
+    "recovery": "الگوی استاندارد ثبت‌شدهٔ ELEM-S03/p34 و BIZ-S05/p60 و ELEM-S05/p59 و UPP-S04/p38: بایگانی بایت‌به‌بیت رکورد ناموفق داخل ریپو (`docs/qa/tyv-a1-upp-s07-p74-parsefailed-evidence-2026-12-01.json` + `docs/qa/tyv-a1-upp-s07-p80-parsefailed-evidence-2026-12-01.json`) + حذف رکورد parse-failed + اجرای مجدد تک‌صفحه‌ای `upp 74` و `upp 80` با همان پروونانس (checkpoint/resume) ⇒ page 74: ok (ts 05:25:56.286Z) · page 80: ok (ts 05:26:07.795Z)"
+    ,
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviationResolved": "وضعیت نهایی دسته = ۱۲ captured + صفر failed == برابر انتظار صریح مالک — پوشش کامل ۷۳–۸۴ بدون شکاف",
+      "provenance": {
+        "renderSha256Unique": "12/12 (رندر تازهٔ صفحات بازیابی‌شده شامل)",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "اجرای اصلی 2026-12-01T05:22:37.481Z..05:25:01.181Z + دو بازیابی تک‌صفحه‌ای 05:25:56.286Z/05:26:07.795Z (تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 1,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T05:26:07.795Z",
+        "note": "شمارندهٔ آخرین فراخوانی=1 — بازشماری مرجع = ۱۲ فایل یکتای این دسته روی دیسک"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ (p73..p84 → فوترهای ۷۰..۸۱) — صفر mismatch · صفر footer=null — نهمین تأیید مستقل آفست −۳ — لنگر مضاعف Contents: شمارهٔ صفحهٔ چاپی Contents p5/p6 برای Tests 61..72 (Units 70..81 — کتاب ۷۰..۸۱) == فوترهای خوانده‌شده بایت‌به‌بیت",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — آفست test→pdf = ۱۲ برای همهٔ ۱۲ صفحهٔ NEW (ادامهٔ بازهٔ پایدار S06 — p61..p84 هم‌آفست) — تسلسل Tests 61..72 دقیق تک‌صفحه‌ای — تداوم بی‌شکاف از Test 60 انتهای S06 (p72) به Test 61 آغاز این دسته (p73) — صفر تست دوصفحه‌ای در این دسته (سومین دستهٔ پیوستهٔ تک‌صفحه‌ای)",
+    "testHeadersObserved": "p73 Test 61 «Time» · p74 Test 62 «Distances and dimensions» · p75 Test 63 «Obligation, need, possibility and probability» · p76 Test 64 «Sound and light» · p77 Test 65 «Possession, giving and lending» · p78 Test 66 «Movement and speed» · p79 Test 67 «Texture, brightness, weight and density» · p80 Test 68 «Success, failure and difficulty» · p81 Test 69 «Idioms and fixed expressions – general» · p82 Test 70 «Everyday expressions» · p83 Test 71 «Similes» · p84 Test 72 «Binomials»",
+    "contentsAnchor": "تطبیق بیت‌به‌بیت عناوین ۱۲/۱۲ با Contents چاپی p5/p6 (Unit 70..81) — صفر واریانس OCR — گذار زیربخشی عین Contents: پایان بخش «Basic concepts» در Test 68 روی p80 (Unit 77 — کتاب ۷۷) و آغاز بخش «Idiomatic expressions» از Test 69 روی p81 (Unit 78 — کتاب ۷۸)",
+    "heavyPages": "p76 (Test 64 «Sound and light») ۱۱ باکس — ستون‌های noun/verb/adjective/adverb با واژهٔ «accomplished» · p81 (Test 69 «Idioms and fixed expressions – general») ۱۳ باکس — سنگین‌ترین باکس‌محور UPP تاکنون در سطح صفحه · p82 (Test 70 «Everyday expressions») unc=۱۵ — آیتم‌های تمرین 70.2 تکمیل جدول دیاگرام به‌صورت خط خام رونویسی شد — صفر اتلاف"
+  },
+  "batchStats": {
+    "exercises": 45,
+    "items": 318,
+    "boxesAndLists": 39,
+    "pictures": 8,
+    "unclassified": 65,
+    "uncProfile": "سربرگ/پانوشت ساختاری TEST · Unit N (61..72) · Your score /40 · خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)» + آیتم‌های تمرین 70.2 روی p82 (۱۵ unc — جدول دیاگرام)",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 26.5,
+    "perPage": {
+      "p73": { "ex": 4, "items": 28, "box": 2, "pic": 1, "unc": 4 },
+      "p74": { "ex": 4, "items": 24, "box": 1, "pic": 1, "unc": 5 },
+      "p75": { "ex": 5, "items": 21, "box": 2, "pic": 1, "unc": 5 },
+      "p76": { "ex": 3, "items": 29, "box": 11, "pic": 1, "unc": 5 },
+      "p77": { "ex": 5, "items": 27, "box": 2, "pic": 0, "unc": 5 },
+      "p78": { "ex": 4, "items": 24, "box": 1, "pic": 0, "unc": 4 },
+      "p79": { "ex": 4, "items": 41, "box": 1, "pic": 1, "unc": 4 },
+      "p80": { "ex": 4, "items": 16, "box": 2, "pic": 2, "unc": 4 },
+      "p81": { "ex": 3, "items": 28, "box": 13, "pic": 0, "unc": 5 },
+      "p82": { "ex": 1, "items": 22, "box": 1, "pic": 1, "unc": 15 },
+      "p83": { "ex": 4, "items": 31, "box": 1, "pic": 0, "unc": 4 },
+      "p84": { "ex": 4, "items": 27, "box": 2, "pic": 0, "unc": 5 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 84,
+    "uppProgress": "۸۴/۱۵۳ (۸۴ فایل یکتا = ۸۱ NEW هفت دستهٔ S01..S07 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۲۰/۴۸۹",
+    "remaining": "upp ۶۹ صفحه ⇒ S08..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S08 = ۸۵–۹۶ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "parseFailedEvidenceInRepo": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}

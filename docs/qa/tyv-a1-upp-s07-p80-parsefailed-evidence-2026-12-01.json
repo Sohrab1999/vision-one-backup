@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "page": 80,
+    "batch": "A1-UPP-S07",
+    "date": "2026-12-01",
+    "anomaly": "parse-failed — ⚠ انحراف صادقانه از انتظار صریح مالک (انتظار captured=12 skipped=0 failed=0)",
+    "parseError": "Unexpected comma at the end of array expression (ویرگول انتهای آرایه)",
+    "attempts": "۳ تلاش با backoff 0/20/45 ثانیه — هر ۳ شکست در extractJson (rawModelText دریافتی بود؛ extractJson null برگرداند)"
+  },
+  "diagnosis": "واریانس NEW خانوادهٔ parse-failed (تفاوت با p38 دستهٔ S04 که کاراکتر سرگردان پس از بستن JSON بود): خروجی مدل در هر ۳ تلاش خطای قالب JSON داشت — p74: کلید بدون گیومه در سطح شیء (Property name must be a string literal) · p80: ویرگول انتهای آرایه (trailing comma) — صفر کنترل‌کاراکتر خارج از \\n/\\t — رونویسی محتوایی کامل داخل rawModelText موجود و قابل‌استفاده برای صحت‌سنجی پسا-بازیابی",
+  "failedRecordByteExact": {
+    "provenance": {
+      "phase": "A1 — لایهٔ استخراج خام (رونویسی VLM صفحه‌محور)",
+      "book": "tyv-upp",
+      "title": "Test Your English Vocabulary in Use — upper-intermediate (McCarthy & O'Dell — CUP 2001)",
+      "pdf": "upload/Test Your English Vocabulary in Use-Upper Intermediate.pdf",
+      "pdfSha256": "e4014bdfb072d27b154d03f6bf3bb148ed2749b1ddca6bd12810a74c22105010",
+      "pdfPage": 80,
+      "dpi": 300,
+      "renderSha256": "646893971d78bf7a70c9808615c057578a5a8e9665527452f9c0a4b510219fb9",
+      "model": "z-ai vision CLI",
+      "promptVersion": "tyv-a1-v1",
+      "ownerCommand": "«این کتاب ها رو بررسی کن برای هر کدوم یک نقشه راه بنویس و یک استخراج با کیفیت رو باید شروع کنیم» — trace 1a20458b14c63e71",
+      "attempts": "≤3",
+      "timestamp": "2026-12-01T05:24:05.964Z"
+    },
+    "status": "parse-failed",
+    "transcription": null,
+    "rawModelText": "{\"footer\": 77,\n \"testNumber\": \"68\",\n \"testTitle\": \"Success, failure and difficulty\",\n \"exercises\": [\n  {\"id\": \"68.1\",\n   \"marks\": \"10 marks\",\n   \"instruction\": \"Correct the mistakes in these sentences. The part to correct is in bold.\",\n   \"items\": [\"Example: We managed finishing the project a week in advance. .......managed to finish....\",\n    \"1 I succeeded to persuade him to come with us.\",\n    \"2 I'll jog with you, but I don't think I can succeed ten kilometres. Can we do five instead?\",\n    \"3 We have accomplished to do a great deal this year.\",\n    \"4 I'm not sure her plan will come away, but I hope it does, for her sake.\",\n    \"5 The company has not achieved to reach its targets for this year.\"]},\n  {\"id\": \"68.2\",\n   \"marks\": \"10 marks\",\n   \"instruction\": \"Put a tick (✓) if the word in the vertical column normally collocates with the word in the horizontal column. For example, one possible collocation for 'dream' is 'fulfil a dream'. You should end up with 10 ticks of your own.\",\n   \"items\": []},\n  {\"id\": \"68.3\",\n   \"marks\": \"10 marks\",\n   \"instruction\": \"Fill the gaps.\",\n   \"items\": [\"1 Our plans went w............ and we had to think again.\",\n    \"2 Their plans back............ and disaster resulted.\",\n    \"3 The local nature society f............ after only six months through lack of members.\",\n    \"4 The project has f............ a couple of times, but I think it will succed in the long term.\",\n    \"5 The proposal to build a new town hall came to n............ in the end; most people were quite happy with the old one.\",\n    \"6 I f............ it difficult to read very small print. I need glasses.\",\n    \"7 I've had a lot of t............ with this camera; I'm very disappointed with it.\",\n    \"8 Can you c............ with my three sisters coming to stay? I hope it won't be too much work.\",\n    \"9 We've experienced some d............ in contacting her, but we'll keep trying.\",\n    \"10 The new exam system has caused a lot of b............ for everyone; I think we should have stuck with the old one.\"]},\n  {\"id\": \"68.4\",\n   \"marks\": \"10 marks\",\n   \"instruction\": \"Complete the table. Do not put anything in the shaded boxes.\",\n   \"items\": [\"noun | verb | adjective | adverb\",\n    \"| succeed | |\",\n    \"| accomplish | accomplished |\",\n    \"attainment | | |\",\n    \"| achieve | |\",\n    \"| fulfil | |\"]},\n ],\n \"boxesAndLists\": [\"reach | attain | secure | realise | fulfil | achieve | an ambition | a dream | an agreement | an obligation | a compromise\"],\n \"pictures\": [\"collocation grid 68.2 (5 rows × 6 columns, one pre-printed tick at 'a dream' / 'fulfil')\", \"word table 68.4 with columns noun/verb/adjective/adverb, handwritten 'accomplished' printed\"],\n \"unclassified\": [\"TEST\", \"→ Unit 77\", \"Your score /40\", \"Test Your English Vocabulary in Use (upper-intermediate)\"]\n}"
+  },
+  "recovery": "الگوی استاندارد ثبت‌شدهٔ ELEM-S03/p34 و BIZ-S05/p60 و ELEM-S05/p59 و UPP-S04/p38: بایگانی بایت‌به‌بیت رکورد ناموفق داخل ریپو (این فایل) + حذف رکورد parse-failed + اجرای مجدد تک‌صفحه‌ای `upp 74` و `upp 80` با همان پروونانس (checkpoint/resume)"
+}
