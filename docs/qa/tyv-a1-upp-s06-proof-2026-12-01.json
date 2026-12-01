@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "step": "A1-UPP-S06",
+    "batch": "دستهٔ ششم از ۱۳ دستهٔ UPP — صفحات ۶۱–۷۲",
+    "pages": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 61,62,63,64,65,66,67,68,69,70,71,72",
+    "preStep": "نشست با یک ریست پنهان کشف‌شده و بازیابی‌شدهٔ صفرتلفاتی پیش از اجرا — بازیابی ۵۶ (ریست پنهان ۵۶م — واریانت NEW نسبت به ۴۶..۵۵ — شواهد docs/qa/recovery56-proof-2026-12-01.json): HEAD محلی بازگشته 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 8572520 پسا-UPP-S05 — behind ۲۵۱/ahead ۰ — بازیابی دیسک سندباکس ناقص بود: ۱۷۳۱ فایل tracked ریموت غایب از دیسک + ۱۱ فایل stale-variant دورهٔ 193269b (شامل db/custom.db = نسخهٔ کهن 2026-11-08 با 1,236,992B) — اثبات صفر محتوای محلی-یگانه پسا-add -A — git restore --source=backup/main --staged --worktree -- . (ریموت = منبع حقیقت) ⇒ staged tree == backup/main^{tree} = 3ec51cba بایت‌به‌بیت — reset mixed ff-only خالص — porcelain ۰/۰ — HEAD == git ls-remote بایت‌به‌بیت — هوک سالم sha256 ee679bc1b642db0f — db پسا-بازیابی 2,588,672B == blob ریموت — ۴ PDF منبع سالم (SHA256 == ثابت‌های intake) — دیسک‌حقیقت آغاز ۳۹۶/۴۸۹ == رکورد سربرگ ۱۵۱مین — وجودسنجی پیشا-گام: page-061..073 همگی غایب (دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک (captured=12 skipped=0 failed=0) — پوشش کامل ۶۱–۷۲ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T05:07:18.526Z .. 2026-12-01T05:09:46.576Z (۱۲ صفحهٔ پیوستهٔ ~۲٫۵دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰ ۰۸:۳۷..۰۸:۳۹)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T05:09:46.576Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ (p61..p72 → فوترهای ۵۸..۶۹) — صفر mismatch · صفر footer=null — هشتمین تأیید مستقل آفست −۳ — لنگر مضاعف Contents: شمارهٔ صفحهٔ چاپی Contents p5/p6 برای Tests 49..60 (کتاب ۵۸..۶۹) == فوترهای خوانده‌شده بایت‌به‌بیت (فوتر == شمارهٔ کتاب == pdf−۳)",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — آفست test→pdf = ۱۲ برای همهٔ ۱۲ صفحهٔ NEW (گذار بازهٔ پایدار از ۱۱ به ۱۲ پس از Test 48 روی p60 — بازهٔ ثابت جدید p61..p72) — تسلسل Tests 49..60 دقیق تک‌صفحه‌ای — تداوم بی‌شکاف از Test 48 انتهای S05 (p60) به Test 49 آغاز این دسته (p61) — صفر تست دوصفحه‌ای در این دسته (دومین دستهٔ پیوستهٔ تک‌صفحه‌ای پس از S02)",
+    "testHeadersObserved": "p61 Test 49 «Computers and the Internet» · p62 Test 50 «The press and the media» · p63 Test 51 «Politics and public institutions» · p64 Test 52 «Crime» · p65 Test 53 «Money – buying, selling and paying» · p66 Test 54 «Belief and opinion» · p67 Test 55 «Pleasant and unpleasant feelings» · p68 Test 56 «Like, dislike and desire» · p69 Test 57 «Speaking» · p70 Test 58 «The six senses» · p71 Test 59 «What your body does» · p72 Test 60 «Number, quantity, degree and intensity»",
+    "contentsAnchor": "تطبیق بیت‌به‌بیت عناوین ۱۲/۱۲ با Contents چاپی p5 (Unit 58..69) — صفر واریانس OCR — گذار زیربخشی عین Contents: آغاز بخش «Basic concepts» از Test 60 روی p72 (Unit 69 — کتاب ۶۹) — Tests 49..59 انتهای بخش پیشین",
+    "note71": "p71 (Test 59 «What your body does») سنگین‌ترین صفحهٔ unc دسته (۳۲ unc) — طبیعی ساختاری: تمرین 59.2 «mixed-up words» (جملات جابجاشدهٔ K E H A S وینک‌سبک) در unclassified + تمرین 59.1 تطبیق دوستونه با خط مثال دست‌کشیده در pictures — رونویسی خام صفر اتلاف"
+  },
+  "batchStats": {
+    "exercises": 47,
+    "items": 361,
+    "boxesAndLists": 19,
+    "pictures": 7,
+    "unclassified": 81,
+    "uncProfile": "سربرگ/پانوشت ساختاری TEST · Unit N · Your score /40 · خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)» + شبکهٔ جملات جابجاشدهٔ 59.2 روی p71 (۳۲ unc — رونویسی کامل صفر اتلاف)",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 30.08,
+    "perPage": {
+      "p61": { "ex": 4, "items": 45, "box": 0, "pic": 1, "unc": 5 },
+      "p62": { "ex": 4, "items": 27, "box": 2, "pic": 1, "unc": 5 },
+      "p63": { "ex": 4, "items": 27, "box": 2, "pic": 0, "unc": 4 },
+      "p64": { "ex": 4, "items": 26, "box": 1, "pic": 1, "unc": 4 },
+      "p65": { "ex": 4, "items": 34, "box": 2, "pic": 0, "unc": 5 },
+      "p66": { "ex": 5, "items": 40, "box": 1, "pic": 0, "unc": 5 },
+      "p67": { "ex": 4, "items": 34, "box": 2, "pic": 0, "unc": 5 },
+      "p68": { "ex": 4, "items": 30, "box": 2, "pic": 0, "unc": 1 },
+      "p69": { "ex": 4, "items": 37, "box": 2, "pic": 1, "unc": 5 },
+      "p70": { "ex": 4, "items": 34, "box": 3, "pic": 0, "unc": 5 },
+      "p71": { "ex": 1, "items": 11, "box": 0, "pic": 1, "unc": 32 },
+      "p72": { "ex": 5, "items": 16, "box": 2, "pic": 2, "unc": 5 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 72,
+    "uppProgress": "۷۲/۱۵۳ (۷۲ فایل یکتا = ۶۹ NEW شش دستهٔ S01..S06 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۰۸/۴۸۹",
+    "remaining": "upp ۸۱ صفحه ⇒ S07..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S07 = ۷۳–۸۴ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "recovery56ProofInRepo": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}

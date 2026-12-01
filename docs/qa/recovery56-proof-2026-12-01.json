@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "recoveryNumber": 56,
+    "hiddenResetNumber": 56,
+    "pattern": "الگوی ۳۱..۵۵ — ریست پنهان سندباکس؛ HEAD محلی بازگشته به 193269b دورهٔ O6 درحالی‌که ریموت backup/main = 8572520 پسا-UPP-S05",
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "discoveredAt": "پیشا-گام A1-UPP-S06 — فرمان مالک trace 1a22ff4ca48f3625 با قطعهٔ «گام بعدی مجاز» = A1-UPP-S06 = upp 61..72",
+    "ownerCommandTrace": "1a22ff4ca48f3625"
+  },
+  "stateBefore": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f (دورهٔ O6 — ثبت اثبات تصمیم مالک O6 — 2026-11-08)",
+    "remoteBackupMain": "85725204fadd777556e731f0430be9e4517addb6 (ثبت-اثبات §۱۰-۷ گام A1-UPP-S05 — روی محتوایی 3459146 S05 — روی 1675178 ثبت-اثبات S04 — روی 028ecc1 محتوایی S04)",
+    "behind": 251,
+    "ahead": 0,
+    "porcelainBefore": "۱۴۸ modified/untracked ظاهری (~۲۲ M + ~۱۲۶ ?? — وضعیت پسا-S05 روی دیسک بدون پوشش git کامل)",
+    "diskStateEvidence": "دیسک پسا-UPP-S05 بود: SNAPSHOT سربرگ ۱۵۱مین روی دیسک + ۶۰ JSON کپچر upp یکتا (page-001..060 شامل پراب‌های ۹/۱۱/۴۵) + ۳۳۶ JSON کتاب‌های دیگر (biz ۹۸ · elem ۹۶ · pri ۱۴۲) + شواهد NEW اخیر (recovery46..55 + tyv-a1-upp-s01..s05) — اما بازیابی دیسک سندباکس ناقص بود (واریانت NEW نسبت به بازیابی ۴۶..۵۵): ۱۷۳۱ فایل tracked ریموت اصلاً روی دیسک نبودند (بیشتر شواهد قدیمی‌تر biz/pri/recovery32..45 + اسناد viu + اجزای نقشه-راه-ها) و ۱۱ فایل stale-variant روی دیسک نسخهٔ کهن‌ترِ دورهٔ 193269b را داشتند (db/custom.db = نسخهٔ 2026-11-08 با 1,236,992B به‌جای 2,588,672B ریموت · package.json بدون دو اسکریپت audit:viu · scripts/revive-server.sh پیشا-الگوی دیمن · ۴ مسیر API با کامنت کهن · ۲ سند word-in-context · docs/owner-persistence-mandate) — ۴ PDF منبع TYV روی دیسک سالم و بایت‌به‌بیت == ریموت (SHA256 هر چهار == ثابت‌های intake اسکریپت: biz 296197b7… · elem bbe34425… · pri 89a8cd2c… · upp e4014bdf…)"
+  },
+  "recoveryProcedure": [
+    "git fetch backup — ایمن (فقط شیء) — ریموت backup/main = 85725204fadd777556e731f0430be9e4517addb6 پسا-UPP-S05",
+    "تشخیص: HEAD محلی 193269b دورهٔ O6 — rev-list 193269b..8572520 = ۲۵۱ behind / ۰ ahead — درخت کار = وضعیت پسا-S05 روی دیسک با پوشش گیت ناقص (ریست پنهان ۵۶م — واریانت NEW: بازیابی دیسک ناقص + ۱۱ stale-variant)",
+    "مقایسهٔ pre-add: git diff backup/main --name-status = ۲۱۸۴ D + ۱۱ M (D = tracked ریموت غایب از دیسک یا خارج از index کهن) — اثبات stale-بودن ۱۱ فایل M با مطالعهٔ دلتاها (همگی نسخه‌های کهن‌تر؛ ریموت نسخهٔ تکامل‌یافتهٔ جدیدتر دارد)",
+    "git add -A (فقط index) — diff --cached backup/main = ۱۷۳۱ D + ۱۱ M — اثبات: صفر محتوای محلی-یگانه (۱۷۳۱ فایل همگی tracked ریموتِ غایب از دیسک؛ ۱۱ فایل stale نسخه‌های کهن‌ترِ بازیافت‌پذیر از تاریخچهٔ git)",
+    "git restore --source=backup/main --staged --worktree -- . — بازگرداندن همهٔ مسیرها از ریموت به index+worktree (ریموت = منبع حقیقت — عین اصل بازیابی ۴۶..۵۵) — بدون reset hard / rebase / force-push",
+    "اثبات برابری: git diff --cached backup/main ⇒ خالی (staged tree == backup/main^{tree} = 3ec51cba5c552fefba4138a079ab86672a536246 بایت‌به‌بیت — صفر دلتای mode یا محتوا — برخلاف بازیابی ۴۹..۵۵ این بار stale-mode آرتیفکتی نداشتیم)",
+    "git reset --mixed backup/main (ff-only خالص — HEAD+index؛ working tree دست‌نخورده پسا-restore)",
+    "اثبات db پسا-بازیابی == ریموت: 2,588,672B — sha256 67bd7e9327f35f3e… — git cat-file -s blob ریموت = 2,588,672B بایت‌به‌بیت",
+    "porcelain پسا-بازیابی = ۰ — HEAD = 85725204fadd777556e731f0430be9e4517addb6 == git ls-remote backup refs/heads/main بایت‌به‌بیت"
+  ],
+  "stateAfter": {
+    "head": "85725204fadd777556e731f0430be9e4517addb6 == git ls-remote backup refs/heads/main بایت‌به‌بیت",
+    "porcelain": 0,
+    "hookSha256_16": "ee679bc1b642db0f — هوک post-commit سالم دست‌خوردهٔ صفر (sha256 .git/hooks/post-commit == scripts/git-hooks/post-commit == رکورد)",
+    "dbTruth": "db/custom.db = 2,588,672B — sha256 67bd7e9327f35f3e… — بایت‌به‌بیت == blob ریموت (بازسازی از نسخهٔ کهن 2026-11-08 با 1,236,992B)",
+    "sourcePdfsTruth": "۴ PDF TYV سالم — SHA256 == ثابت‌های intake اسکریپت (biz/elem/pri/upp) — بایت‌به‌بیت == ریموت",
+    "diskTruth": "upp ۶۰ فایل یکتا page-001..060 [۵۷ NEW پنج دستهٔ S01..S05 + پراب‌های ۹/۱۱/۴۵] · کل A1 = ۳۹۶/۴۸۹ [biz ۹۸/۹۸ · elem ۹۶/۹۶ · pri ۱۴۲/۱۴۲ · upp ۶۰/۱۵۳] == رکورد سربرگ ۱۵۱مین — دقیق؛ وجودسنجی پیشا-گام: page-061..073 upp همگی غایب (دقیق پیشا-اجرای S06)"
+  },
+  "variantNote": "واریانت NEW نسبت به بازیابی ۴۶..۵۵: این بار تنها stale-mode یک فایل نبود — بازیابی دیسک سندباکس ناقص بود (۱۷۳۱ فایل tracked ریموت غایب از دیسک) + ۱۱ فایل stale-variant دورهٔ 193269b (شامل db کهن‌تر). شیوهٔ رسیدگی = git restore --source=backup/main --staged --worktree -- . (ریموت = منبع حقیقت) + reset mixed ff-only — صفر محتوای محلی-یگانه اثبات شد پیشا-restore.",
+  "zeroLoss": true
+}
