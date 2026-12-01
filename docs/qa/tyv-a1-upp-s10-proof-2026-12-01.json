@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "step": "A1-UPP-S10",
+    "batch": "دستهٔ دهم از ۱۳ دستهٔ UPP — صفحات ۱۰۹–۱۲۰ (ناحیهٔ Answer key)",
+    "pages": [109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 109,110,111,112,113,114,115,116,117,118,119,120",
+    "preStep": "نشست تمیز بدون ریست پنهان — پنجمین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `65b1153` ثبت اثبات §۱۰-۷ پسا-UPP-S09 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۴۴/۴۸۹ == رکورد سربرگ ۱۵۵مین — وجودسنجی: page-109..120 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک — پوشش کامل ۱۰۹–۱۲۰ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T05:54:02.079Z .. 2026-12-01T05:56:47.357Z (۱۲ صفحهٔ پیوستهٔ ~۲٫۷دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T05:56:47.357Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ در ناحیهٔ کلید (p109..p120 → فوترهای ۱۰۶..۱۱۷) — صفر mismatch · صفر footer=null — دوازدهمین تأیید مستقل آفست −۳ — تداوم یافتهٔ NEW سربرگ ۱۵۵مین (آفست −۳ در ناحیهٔ کلید — برخلاف PRI کلید pdf−۲)",
+    "testNumberContract": "ناحیهٔ کلید عین الگوی قرارداد ثبت‌شدهٔ PRI key zone: testNumber فقط هدرِ صریح صفحه را بازتاب می‌دهد — p109 «12-13» · p110 null · p111 «15» · p112 «17» · p113 «20» · p114 «22» · p115 «24» · p116 «26» · p117 null · p118 null · p119 «32» · p120 null — پوشش کامل با id-پیشوندها — صفر تطابق الگوی test=pdf−N عین انتظار «بدون الگوی ثابت در کلید»",
+    "keyChain": "زنجیرهٔ کلید Tests 12..34 پیوسته بدون شکاف با id-پیشوندها: p109 کلید Tests 11..13 (11.4..13.1 — اتصال مرزی دقیق 11.3→11.4 از انتهای p108 سربرگ ۱۵۵مین) · p110 کلید Tests 13..14 (13.2..14.4) · p111 کلید Tests 15..16 (15.1..16.5) · p112 کلید Test 17 (17.1..17.5) · p113 کلید Tests 20..21 (20.1..21.4) · p114 کلید Tests 22..23 (22.1..23.4) · p115 کلید Tests 24..25 (24.1..25.2) · p116 کلید Test 26 (26.1..26.4) · p117 کلید Tests 26..29 (26.5..29.2) · p118 کلید Tests 29..31 (29.3..31.1) · p119 کلید Tests 31..32 (31.2..32.2) · p120 کلید Tests 32..34 (32.3..34.3) — اتصال مرزی ۱۱/۱۱ دقیق — جمع کلید تا Test 34 روی p120",
+    "testHeadersObserved": "p109 کلید Tests 12-13 · p110..p120 کلیدهای Tests 13..34 (هدرهای صریح: «15»/«17»/«20»/«22»/«24»/«26»/«32» در p111/p112/p113/p114/p115/p116/p119 — بقیه null عین قرارداد key zone)",
+    "heavyPages": "p113 سنگین‌ترین آیتم‌محور دسته (۵۴ آیتم — کلید Tests 20..21) · p118 دومین (۵۵ آیتم — کلید Tests 29..31) · p112 سنگین‌ترین unc دسته (۱۱ — کلیدهای کامل Tests 18/19 خارج از هدر — واریانس طبقه‌بندی خام صفر اتلاف عین الگوی ثبت‌شدهٔ PRI-S10/S12/S09)"
+  },
+  "batchStats": {
+    "exercises": 81,
+    "items": 475,
+    "boxesAndLists": 6,
+    "pictures": 5,
+    "unclassified": 45,
+    "uncProfile": "سرصفحه‌های بلوک کلید «Test N» + کلیدهای کامل Tests 18/19 روی p112 (خارج از هدر — عین الگوی واریانس طبقه‌بندی خام ثبت‌شدهٔ key zone) + خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)»",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 39.6,
+    "perPage": {
+      "p109": { "ex": 6, "items": 33, "box": 0, "pic": 0, "unc": 8 },
+      "p110": { "ex": 7, "items": 53, "box": 0, "pic": 0, "unc": 2 },
+      "p111": { "ex": 9, "items": 44, "box": 0, "pic": 0, "unc": 2 },
+      "p112": { "ex": 5, "items": 18, "box": 0, "pic": 0, "unc": 11 },
+      "p113": { "ex": 8, "items": 54, "box": 1, "pic": 0, "unc": 1 },
+      "p114": { "ex": 8, "items": 51, "box": 0, "pic": 0, "unc": 3 },
+      "p115": { "ex": 6, "items": 39, "box": 0, "pic": 0, "unc": 3 },
+      "p116": { "ex": 4, "items": 15, "box": 2, "pic": 2, "unc": 5 },
+      "p117": { "ex": 9, "items": 43, "box": 1, "pic": 1, "unc": 4 },
+      "p118": { "ex": 7, "items": 55, "box": 0, "pic": 0, "unc": 3 },
+      "p119": { "ex": 5, "items": 25, "box": 0, "pic": 1, "unc": 2 },
+      "p120": { "ex": 7, "items": 45, "box": 2, "pic": 1, "unc": 1 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 120,
+    "uppProgress": "۱۲۰/۱۵۳ (۱۲۰ فایل یکتا = ۱۱۷ NEW ده دستهٔ S01..S10 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۵۶/۴۸۹",
+    "remaining": "upp ۳۳ صفحه ⇒ S11..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S11 = ۱۲۱–۱۳۲ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
