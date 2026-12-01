@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "step": "A1-UPP-S09",
+    "batch": "دستهٔ نهم از ۱۳ دستهٔ UPP — صفحات ۹۷–۱۰۸",
+    "pages": [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 97,98,99,100,101,102,103,104,105,106,107,108",
+    "preStep": "نشست تمیز بدون ریست پنهان — چهارمین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `71a17d1` ثبت اثبات §۱۰-۷ پسا-UPP-S08 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۳۲/۴۸۹ == رکورد سربرگ ۱۵۴مین — وجودسنجی: page-097..108 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک — پوشش کامل ۹۷–۱۰۸ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T05:43:34.244Z .. 2026-12-01T05:46:34.751Z (۱۲ صفحهٔ پیوستهٔ ~۳دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T05:46:34.751Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ (p97..p108 → فوترهای ۹۴..۱۰۵) — صفر mismatch · صفر footer=null — یازدهمین تأیید مستقل آفست −۳ — **تداوم آفست −۳ در ناحیهٔ کلید نیز (فوترهای ۱۰۰..۱۰۵ == کتاب ۱۰۰..۱۰۵ — برخلاف PRI که کلیدش pdf−۲ بود — یافتهٔ ساختاری UPP: آفست فوتر کلید = همان pdf−۳ بدنه)** — لنگر مضاعف Contents: Tests 85..90 (Units 95..100 — کتاب ۹۴..۹۹) == فوترها بایت‌به‌بیت + لنگر گذار کلید: «Answer key — 100» عین Contents p6 == p103 فوتر ۱۰۰",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — بدنهٔ تست: آفست test→pdf = ۱۲ برای Tests 85..90 روی p97..p102 (ادامهٔ بازهٔ پایدار S06 — p61..p102 هم‌آفست) — تسلسل Tests 85..90 دقیق تک‌صفحه‌ای با تداوم بی‌شکاف از Test 84 انتهای S08 — صفر تست دوصفحه‌ای — **گذار ساختاری عین انتظار مالک: پایان ۹۰ تست در p102 (Test 90 «The language of signs and notices» عین Contents p6 — آخرین تست کتاب) و آغاز Answer key از p103 (فوتر ۱۰۰ == کتاب ۱۰۰)** — ناحیهٔ کلید عین الگوی قرارداد ثبت‌شدهٔ PRI key zone: testNumber فقط هدرِ صریح صفحه را بازتاب می‌دهد — p103 «1»+testTitle «Test 1» · p104/p105 null (پوشش با id-پیشوندها) · p106 «7» · p107 «8» · p108 «10-11» (هدرِ محدوده)",
+    "keyChain": "زنجیرهٔ کلید Tests 1..11 پیوسته بدون شکاف با id-پیشوندها: p103 کلید Test 1 (1.1..1.4) · p104 کلید Tests 2..4 (2.1..4.1) · p105 کلید Tests 4..6 (4.2..6.1) · p106 کلید Tests 6..7 (6.2..7.4) · p107 کلید Test 8 (8.1..8.3) + **کلید کامل Test 9 در unclassified (واریانس طبقه‌بندی خام — «Test 9» + 9.1..9.4 با پاسخ‌های کامل — صفر اتلاف — عین الگوی ثبت‌شدهٔ PRI-S10/S12)** · p108 کلید Tests 10..11 (10.1..11.3) — اتصال مرزی ۵/۵ دقیق: 1.4→2.1 · 4.1→4.2 · 6.1→6.2 · 7.4→8.1 · 8.3→[9 در unc]→10.1",
+    "testHeadersObserved": "p97 Test 85 «Formal and informal words (1)» · p98 Test 86 «Formal and informal words (2)» · p99 Test 87 «US English» · p100 Test 88 «Other Englishes» · p101 Test 89 «Headline English» · p102 Test 90 «The language of signs and notices» · p103 کلید Test 1 · p104..p108 کلید Tests 2..11",
+    "contentsAnchor": "تطبیق بیت‌به‌بیت عناوین ۶/۶ تست با Contents چاپی p6 (Unit 95..100) — صفر واریانس OCR — گذار زیربخشی عین Contents: آغاز بخش «Varieties of English» از Test 85 روی p97 (Unit 95 — کتاب ۹۴) + پایان کامل بدنهٔ ۹۰ تست در p102 + آغاز Answer key از p103 (فوتر ۱۰۰ == کتاب ۱۰۰ == لنگر Contents «Answer key — 100»)",
+    "heavyPages": "p99 (Test 87 «US English») سنگین‌ترین صفحهٔ تصویرمحور دسته (۷ تصویر — دیاگرام‌های تمرین 87.x — رونویسی خام — کاندید رأی G3 ریسک ۲ عین الگوی p75 PRI-S07) · p107 سنگین‌ترین unc دسته (۱۱ — کلید کامل Test 9)"
+  },
+  "batchStats": {
+    "exercises": 62,
+    "items": 425,
+    "boxesAndLists": 13,
+    "pictures": 11,
+    "unclassified": 50,
+    "uncProfile": "سربرگ/پانوشت ساختاری TEST · Unit N (85..90) · Your score /40 · خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)» + کلید کامل Test 9 روی p107 (۱۰ unc) + دیاگرام‌های US English روی p99",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 35.4,
+    "perPage": {
+      "p97": { "ex": 4, "items": 22, "box": 2, "pic": 1, "unc": 4 },
+      "p98": { "ex": 4, "items": 20, "box": 3, "pic": 1, "unc": 4 },
+      "p99": { "ex": 4, "items": 29, "box": 3, "pic": 7, "unc": 2 },
+      "p100": { "ex": 4, "items": 36, "box": 1, "pic": 1, "unc": 5 },
+      "p101": { "ex": 4, "items": 34, "box": 1, "pic": 0, "unc": 4 },
+      "p102": { "ex": 3, "items": 27, "box": 0, "pic": 1, "unc": 4 },
+      "p103": { "ex": 4, "items": 35, "box": 0, "pic": 0, "unc": 2 },
+      "p104": { "ex": 10, "items": 66, "box": 0, "pic": 0, "unc": 4 },
+      "p105": { "ex": 8, "items": 52, "box": 0, "pic": 0, "unc": 3 },
+      "p106": { "ex": 7, "items": 37, "box": 0, "pic": 0, "unc": 4 },
+      "p107": { "ex": 3, "items": 16, "box": 3, "pic": 0, "unc": 11 },
+      "p108": { "ex": 7, "items": 51, "box": 0, "pic": 0, "unc": 3 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 108,
+    "uppProgress": "۱۰۸/۱۵۳ (۱۰۸ فایل یکتا = ۱۰۵ NEW نُه دستهٔ S01..S09 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۴۴/۴۸۹",
+    "remaining": "upp ۴۵ صفحه ⇒ S10..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S10 = ۱۰۹–۱۲۰ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
