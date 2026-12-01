@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "step": "A1-UPP-S12",
+    "batch": "دستهٔ دوازدهم از ۱۳ دستهٔ UPP — صفحات ۱۳۳–۱۴۴ (ناحیهٔ Answer key)",
+    "pages": [133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 133,134,135,136,137,138,139,140,141,142,143,144",
+    "preStep": "نشست تمیز بدون ریست پنهان — هفتمین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `1915a13` ثبت اثبات §۱۰-۷ پسا-UPP-S11 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۶۸/۴۸۹ == رکورد سربرگ ۱۵۷مین — وجودسنجی: page-133..144 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک — پوشش کامل ۱۳۳–۱۴۴ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T06:13:20.429Z .. 2026-12-01T06:16:14.582Z (۱۲ صفحهٔ پیوستهٔ ~۲٫۹دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T06:16:14.582Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ در ناحیهٔ کلید (p133..p144 → فوترهای ۱۳۰..۱۴۱) — صفر mismatch · صفر footer=null — چهاردهمین تأیید مستقل آفست −۳ — تداوم یافتهٔ NEW سربرگ ۱۵۵مین (−۳ در کلید برخلاف PRI)",
+    "testNumberContract": "ناحیهٔ کلید عین الگوی قرارداد ثبت‌شدهٔ PRI key zone: testNumber فقط هدرِ صریح صفحه — p133 «57» · p134/p136..p139/p141 null · p135 «60» · p140 «69» · p142 «74-76» · p143 «79» · p144 «80» — پوشش کامل با id-پیشوندها — صفر تطابق الگوی test=pdf−N عین انتظار",
+    "keyChain": "زنجیرهٔ کلید Tests 56..81 پیوسته بدون شکاف با id-پیشوندها: p133 کلید Tests 56..57 (56.2..57.4 — اتصال مرزی دقیق 56.1→56.2 از انتهای p132 سربرگ ۱۵۷مین) · p134 کلید Tests 58..59 (58.1..59.2) · p135 کلید Tests 59..60 (59.3..60.4) · p136 کلید Tests 60..62 (60.5..62.3) · p137 کلید Tests 62..64 (62.4..64.2) · p138 کلید Tests 64..66 (64.3..66.4) · p139 کلید Tests 67..68 (67.1..68.3 — با یک رکورد id خام «4» واریانس طبقه‌بندی خام) · p140 کلید Tests 68..71 (68.4..71.3) · p141 کلید Tests 71..73 (71.4..73.4) · p142 کلید Tests 74..76 (74.1..76.2) · p143 کلید Tests 76..79 (76.3..79.4) · p144 کلید Tests 80..81 (80.1..81.1) — اتصال مرزی ۱۱/۱۱ دقیق — کلید تا Test 81 روی p144",
+    "testHeadersObserved": "p133..p144 کلیدهای Tests 56..81 (هدرهای صریح: «57»/«60»/«69»/«74-76»/«79»/«80» در p133/p135/p140/p142/p143/p144 — بقیه null عین قرارداد key zone)",
+    "rawVariance": "p139 — یک رکورد تمرین با id خام «4» (ادامهٔ آیتم‌های شماره‌چاپی 4..7 کلید 66.x که VLM به‌صورت رکورد جدا با id «4» طبقه‌بندی کرده — آیتم‌ها عیناً رونویسی شدند — واریانس طبقه‌بندی خام صفر اتلاف — عین الگوی ثبت‌شدهٔ key zone — بدون داوری)",
+    "heavyPages": "p140 سنگین‌ترین آیتم‌محور دسته (۷۰ آیتم — کلید Tests 68..71) · p138 دومین (۶۱ آیتم — کلید Tests 64..66) · p143 سنگین‌ترین تمرین‌محور دسته (۱۲ تمرین — کلید Tests 76..79)"
+  },
+  "batchStats": {
+    "exercises": 98,
+    "items": 520,
+    "boxesAndLists": 1,
+    "pictures": 5,
+    "unclassified": 38,
+    "uncProfile": "سرصفحه‌های بلوک کلید «Test N» + خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)»",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1 (مجموع کاندیدها همچنان: p123 [؟] + p125 footer=null از S11 · p17 [؟] از S02 · p89 PRI واریانس OCR)",
+    "avgItemsPerPage": 43.3,
+    "perPage": {
+      "p133": { "ex": 7, "items": 52, "box": 0, "pic": 0, "unc": 1 },
+      "p134": { "ex": 6, "items": 38, "box": 0, "pic": 0, "unc": 5 },
+      "p135": { "ex": 6, "items": 18, "box": 1, "pic": 1, "unc": 2 },
+      "p136": { "ex": 8, "items": 47, "box": 0, "pic": 1, "unc": 3 },
+      "p137": { "ex": 8, "items": 55, "box": 0, "pic": 0, "unc": 3 },
+      "p138": { "ex": 10, "items": 61, "box": 0, "pic": 0, "unc": 3 },
+      "p139": { "ex": 8, "items": 36, "box": 0, "pic": 1, "unc": 4 },
+      "p140": { "ex": 10, "items": 70, "box": 0, "pic": 1, "unc": 4 },
+      "p141": { "ex": 9, "items": 34, "box": 0, "pic": 1, "unc": 3 },
+      "p142": { "ex": 9, "items": 34, "box": 0, "pic": 0, "unc": 4 },
+      "p143": { "ex": 12, "items": 23, "box": 0, "pic": 0, "unc": 3 },
+      "p144": { "ex": 5, "items": 52, "box": 0, "pic": 0, "unc": 3 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 144,
+    "uppProgress": "۱۴۴/۱۵۳ (۱۴۴ فایل یکتا = ۱۴۱ NEW دوازده دستهٔ S01..S12 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۸۰/۴۸۹",
+    "remaining": "upp ۹ صفحه ⇒ S13 = دستهٔ پایانی ۱۴۵–۱۵۳ (۹ صفحهٔ پایانی) طبق دفتر 02 §۱-۴ — پس از آن ۴۸۹/۴۸۹ کامل"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
