@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "step": "A1-UPP-S08",
+    "batch": "دستهٔ هشتم از ۱۳ دستهٔ UPP — صفحات ۸۵–۹۶",
+    "pages": [85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 85,86,87,88,89,90,91,92,93,94,95,96",
+    "preStep": "نشست تمیز بدون ریست پنهان — سومین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `09d1e9c` ثبت اثبات §۱۰-۷ پسا-UPP-S07 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۲۰/۴۸۹ == رکورد سربرگ ۱۵۳مین — وجودسنجی: page-085..096 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک (captured=12 skipped=0 failed=0) — پوشش کامل ۸۵–۹۶ بدون شکاف"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T05:34:26.498Z .. 2026-12-01T05:37:10.643Z (۱۲ صفحهٔ پیوستهٔ ~۲٫۷دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T05:37:10.643Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۲/۱۲ (p85..p96 → فوترهای ۸۲..۹۳) — صفر mismatch · صفر footer=null — دهمین تأیید مستقل آفست −۳ — لنگر مضاعف Contents: شمارهٔ صفحهٔ چاپی Contents p6 برای Tests 73..81 و ادامهٔ آن برای Tests 82..84 (Units 82..93 — کتاب ۸۲..۹۳) == فوترهای خوانده‌شده بایت‌به‌بیت",
+    "testNumberContract": "خوانش testNumber از هدر صریح صفحه عین قرارداد چندصفحه‌ای UPP — آفست test→pdf = ۱۲ برای همهٔ ۱۲ صفحهٔ NEW (ادامهٔ بازهٔ پایدار S06 — p61..p96 هم‌آفست) — تسلسل Tests 73..84 دقیق تک‌صفحه‌ای — تداوم بی‌شکاف از Test 72 انتهای S07 (p84) به Test 73 آغاز این دسته (p85) — صفر تست دوصفحه‌ای در این دسته (چهارمین دستهٔ پیوستهٔ تک‌صفحه‌ای)",
+    "testHeadersObserved": "p85 Test 73 «Idioms describing people» · p86 Test 74 «Idioms describing feelings or mood» · p87 Test 75 «Idioms describing problematic situations» · p88 Test 76 «Idioms connected with praise and criticism» · p89 Test 77 «Idioms connected with using language» · p90 Test 78 «Miscellaneous idioms» · p91 Test 79 «Proverbs» · p92 Test 80 «Expressions with do and make» · p93 Test 81 «Expressions with bring and take» · p94 Test 82 «Expressions with get, set and put» · p95 Test 83 «Expressions with come and go» · p96 Test 84 «Miscellaneous expressions»",
+    "contentsAnchor": "تطبیق بیت‌به‌بیت عناوین ۱۲/۱۲ با Contents چاپی p6 (Unit 82..93) — صفر واریانس OCR — گذار زیربخشی عین Contents: تداوم بخش «Idiomatic expressions» در Tests 73..79 (p85..p91) و آغاز بخش «Phrasal verbs and verb-based expressions» از Test 80 روی p92 (Unit 89 — کتاب ۸۹)",
+    "latch": "لنگر Contents p6 «Unit 88 Test 79 Proverbs — … — 88» == p91 فوتر ۸۸ بایت‌به‌بیت"
+  },
+  "batchStats": {
+    "exercises": 46,
+    "items": 318,
+    "boxesAndLists": 18,
+    "pictures": 6,
+    "unclassified": 54,
+    "uncProfile": "سربرگ/پانوشت ساختاری TEST · Unit N (73..84) · Your score /40 · خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)»",
+    "uncertaintyMarkers": "«[؟]»=صفر · «[N/A]»=صفر — صفر کاندید جدید دوگذر G1",
+    "avgItemsPerPage": 26.5,
+    "perPage": {
+      "p85": { "ex": 4, "items": 26, "box": 2, "pic": 1, "unc": 4 },
+      "p86": { "ex": 3, "items": 31, "box": 3, "pic": 3, "unc": 5 },
+      "p87": { "ex": 6, "items": 27, "box": 1, "pic": 0, "unc": 4 },
+      "p88": { "ex": 4, "items": 30, "box": 1, "pic": 0, "unc": 5 },
+      "p89": { "ex": 2, "items": 34, "box": 1, "pic": 0, "unc": 4 },
+      "p90": { "ex": 4, "items": 24, "box": 2, "pic": 0, "unc": 5 },
+      "p91": { "ex": 4, "items": 19, "box": 1, "pic": 1, "unc": 4 },
+      "p92": { "ex": 4, "items": 19, "box": 2, "pic": 1, "unc": 4 },
+      "p93": { "ex": 3, "items": 24, "box": 0, "pic": 0, "unc": 4 },
+      "p94": { "ex": 4, "items": 37, "box": 1, "pic": 0, "unc": 5 },
+      "p95": { "ex": 4, "items": 19, "box": 2, "pic": 0, "unc": 5 },
+      "p96": { "ex": 4, "items": 28, "box": 2, "pic": 0, "unc": 5 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 96,
+    "uppProgress": "۹۶/۱۵۳ (۹۶ فایل یکتا = ۹۳ NEW هشت دستهٔ S01..S08 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۳۲/۴۸۹",
+    "remaining": "upp ۵۷ صفحه ⇒ S09..S13 طبق دفتر 02 §۱-۴ (الگوی ۱۲تایی — S09 = ۹۷–۱۰۸ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
