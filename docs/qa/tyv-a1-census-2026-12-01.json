@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "gate": "G1-S43 — census سراسری مکانیکی فاز A1 (فقط خواندنی — صفر دست‌کاری کپچرها)",
+    "sourceProtocol": "دفتر گام‌های کوچک 02 §۲ G1-S43",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "script": "scripts/tyv-a1-census.mjs (tracked)",
+    "reproduce": "bun scripts/tyv-a1-census.mjs 2026-12-01",
+    "captureDirs": [
+      "docs/qa/tyv-capture-biz/a1",
+      "docs/qa/tyv-capture-elem/a1",
+      "docs/qa/tyv-capture-pri/a1",
+      "docs/qa/tyv-capture-upp/a1"
+    ],
+    "note": "صفر نوشتن در پوشه‌های کپچر — صفر ادغام خاموش — پرچم‌دارها فقط فهرست می‌شوند؛ رأی دوگذر و رأی مالک در G1-S44/S45"
+  },
+  "totalA1": {
+    "pagesTotal": 489,
+    "filesUnique": 489,
+    "coverageComplete": true,
+    "exercises": 2290,
+    "items": 14051,
+    "boxesAndLists": 660,
+    "pictures": 533,
+    "unclassified": 2367,
+    "uncertainty": {
+      "؟": 80,
+      "N/A": 0
+    },
+    "allStatusOk": true
+  },
+  "books": [
+    {
+      "book": "biz",
+      "bookId": "tyv-biz",
+      "pagesTotal": 98,
+      "filesUnique": 98,
+      "missingPages": [],
+      "coverageComplete": true,
+      "exercises": 424,
+      "items": 2097,
+      "boxesAndLists": 232,
+      "pictures": 95,
+      "unclassified": 512,
+      "uncertainty": {
+        "؟": 11,
+        "N/A": 0,
+        "ratePercent": 0.525
+      },
+      "footer": {
+        "footerOffset": 3,
+        "okAgainstContract": 95,
+        "nullCount": 3,
+        "mismatchCount": 0,
+        "nullPages": [
+          1,
+          2,
+          3
+        ],
+        "mismatchPages": []
+      },
+      "flaggedPages": [
+        {
+          "page": 2,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 9,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 13,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 17,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 24,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 35,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 64,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 75,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        }
+      ],
+      "statusCounts": {
+        "ok": 98
+      },
+      "attemptsCounts": {
+        "≤3": 98
+      },
+      "allStatusOk": true
+    },
+    {
+      "book": "elem",
+      "bookId": "tyv-elem",
+      "pagesTotal": 96,
+      "filesUnique": 96,
+      "missingPages": [],
+      "coverageComplete": true,
+      "exercises": 387,
+      "items": 2773,
+      "boxesAndLists": 151,
+      "pictures": 192,
+      "unclassified": 370,
+      "uncertainty": {
+        "؟": 19,
+        "N/A": 0,
+        "ratePercent": 0.685
+      },
+      "footer": {
+        "footerOffset": -1,
+        "okAgainstContract": 92,
+        "nullCount": 4,
+        "mismatchCount": 0,
+        "nullPages": [
+          1,
+          2,
+          3,
+          96
+        ],
+        "mismatchPages": []
+      },
+      "flaggedPages": [
+        {
+          "page": 2,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 17,
+          "flags": {
+            "؟": 14,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 22,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 35,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 54,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        }
+      ],
+      "statusCounts": {
+        "ok": 96
+      },
+      "attemptsCounts": {
+        "≤3": 96
+      },
+      "allStatusOk": true
+    },
+    {
+      "book": "tyv-pri",
+      "bookId": "tyv-pri",
+      "pagesTotal": 142,
+      "filesUnique": 142,
+      "missingPages": [],
+      "coverageComplete": true,
+      "exercises": 782,
+      "items": 4501,
+      "boxesAndLists": 106,
+      "pictures": 133,
+      "unclassified": 671,
+      "uncertainty": {
+        "؟": 47,
+        "N/A": 0,
+        "ratePercent": 1.044
+      },
+      "footer": {
+        "footerOffset": -2,
+        "okAgainstContract": 125,
+        "nullCount": 9,
+        "mismatchCount": 8,
+        "nullPages": [
+          1,
+          2,
+          4,
+          6,
+          10,
+          12,
+          15,
+          16,
+          142
+        ],
+        "mismatchPages": [
+          {
+            "page": 3,
+            "footer": 2,
+            "expected": 1
+          },
+          {
+            "page": 5,
+            "footer": 4,
+            "expected": 3
+          },
+          {
+            "page": 7,
+            "footer": 6,
+            "expected": 5
+          },
+          {
+            "page": 8,
+            "footer": 7,
+            "expected": 6
+          },
+          {
+            "page": 9,
+            "footer": 8,
+            "expected": 7
+          },
+          {
+            "page": 11,
+            "footer": 10,
+            "expected": 9
+          },
+          {
+            "page": 13,
+            "footer": 17,
+            "expected": 11
+          },
+          {
+            "page": 141,
+            "footer": 142,
+            "expected": 139
+          }
+        ]
+      },
+      "flaggedPages": [
+        {
+          "page": 6,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 10,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 12,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 13,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 16,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 23,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 37,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 41,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 45,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 49,
+          "flags": {
+            "؟": 5,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 53,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 55,
+          "flags": {
+            "؟": 3,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 57,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 59,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 64,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 68,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 70,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 72,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 74,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 75,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 76,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 80,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 81,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 82,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 86,
+          "flags": {
+            "؟": 2,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 93,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 108,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 111,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 114,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 137,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        }
+      ],
+      "statusCounts": {
+        "ok": 142
+      },
+      "attemptsCounts": {
+        "≤3": 142
+      },
+      "allStatusOk": true
+    },
+    {
+      "book": "tyv-upp",
+      "bookId": "tyv-upp",
+      "pagesTotal": 153,
+      "filesUnique": 153,
+      "missingPages": [],
+      "coverageComplete": true,
+      "exercises": 697,
+      "items": 4680,
+      "boxesAndLists": 171,
+      "pictures": 113,
+      "unclassified": 814,
+      "uncertainty": {
+        "؟": 3,
+        "N/A": 0,
+        "ratePercent": 0.064
+      },
+      "footer": {
+        "footerOffset": -3,
+        "okAgainstContract": 148,
+        "nullCount": 5,
+        "mismatchCount": 0,
+        "nullPages": [
+          1,
+          2,
+          3,
+          125,
+          153
+        ],
+        "mismatchPages": []
+      },
+      "flaggedPages": [
+        {
+          "page": 17,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 123,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        },
+        {
+          "page": 153,
+          "flags": {
+            "؟": 1,
+            "N/A": 0
+          }
+        }
+      ],
+      "statusCounts": {
+        "ok": 153
+      },
+      "attemptsCounts": {
+        "≤3": 153
+      },
+      "allStatusOk": true
+    }
+  ]
+}
