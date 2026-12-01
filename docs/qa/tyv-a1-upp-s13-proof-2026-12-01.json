@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "step": "A1-UPP-S13",
+    "batch": "دستهٔ سیزدهم/آخر از ۱۳ دستهٔ UPP — صفحات ۱۴۵–۱۵۳ (۹ صفحهٔ پایانی — ناحیهٔ کلید + صفحات پایانی)",
+    "pages": [145, 146, 147, 148, 149, 150, 151, 152, 153],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 145,146,147,148,149,150,151,152,153",
+    "preStep": "نشست تمیز بدون ریست پنهان — هشتمین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `90350b7` ثبت اثبات §۱۰-۷ پسا-UPP-S12 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۸۰/۴۸۹ == رکورد سربرگ ۱۵۸مین — وجودسنجی: page-145..153 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 9,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ — تک‌اجرایی هم‌گام تمیز دقیقاً برابر انتظار صریح مالک (captured=9 skipped=0 failed=0 — دستهٔ ۹ صفحه‌ای پایانی) — پوشش کامل ۱۴۵–۱۵۳ بدون شکاف ⇒ **upp ۱۵۳/۱۵۳ COMPLETE — پایان کامل کتاب چهارم و کل مجموعهٔ ۴۸۹/۴۸۹ در سطح A1**"
+    },
+    "finalBatchTruth": {
+      "captured": 9,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "9/9",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "9/9",
+        "timestamps": "2026-12-01T06:24:29.227Z .. 2026-12-01T06:26:20.910Z (۹ صفحهٔ پیوستهٔ ~۱٫۸دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 9,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T06:26:20.910Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۸/۹ در ناحیهٔ کلید (p145..p152 → فوترهای ۱۴۲..۱۴۹ — صفر mismatch) + **p153 footer=null طبیعی ساختاری (جلد پشت کتاب — عین الگوی S01 p1/p2/p3 و PRI-S12 p142)** — پانزدهمین تأیید مستقل آفست −۳ — **لنگر دقیق Contents: p152 «Phonetic symbols» با فوتر ۱۴۹ == عین ردیف Contents p6 «Phonetic symbols — 149»** — تداوم یافتهٔ NEW سربرگ ۱۵۵مین (−۳ در کلید برخلاف PRI)",
+    "testNumberContract": "ناحیهٔ کلید عین الگوی قرارداد ثبت‌شدهٔ PRI key zone: testNumber فقط هدرِ صریح صفحه — p145 «82» · p146 «83»+testTitle «Test 83» · p147 «85-86» · p148 «87» · p149 null · p150 «90» · p151 null · p152 testTitle صریح «Phonetic symbols» (بخش مرجع غیر تست) · p153 null (جلد پشت) — پوشش کامل با id-پیشوندها — صفر تطابق الگوی test=pdf−N عین انتظار",
+    "keyChainComplete": "**بستن کامل زنجیرهٔ کلید کتاب: Tests 81..90 در ۷ صفحهٔ کلید p145..p151 — اتصال مرزی ۸/۸ دقیق: 81.1→81.2 (از انتهای p144 سربرگ ۱۵۸مین) · 82.4→83.1 · 84.4→85.1 · 87.3→87.4 · 89.1→89.2 · 90.1→90.2 — پایان کلید = 90.3 روی p151 == آخرین تست کتاب (Test 90 «The language of signs and notices») عین Contents p6 — کلید کامل کتاب Tests 1..90 بدون شکاف از p103 (S09) تا p151 — unc پایانی p151 = نکتهٔ نمره‌دهی «20 marks: 1 mark for each correct order…» + خط ناشر**",
+    "finalPages": "گذار ساختاری پایانی عین هشدار صادقانهٔ مالک با ثبت به‌هنگام: p152 «Phonetic symbols» مرجع IPA دو باکس (Vowel sounds/Consonant sounds با نماد/مثال — testTitle صریح — فوتر ۱۴۹=pdf−۳ دقیق — لنگر Contents) · p153 جلد پشت کتاب (footer=null طبیعی — ۴ تصویر ترویجی — ۱۸ unc شامل معرفی ناشر CUP/ISBN 0-521-66568-X/واترمارک irLanguage «www.irlanguage.com [?]» — عدم‌قطعیت استاندارد روی واترمارک — کاندید دوگذر G1 — صفر تمرین — عین الگوی PRI-S12 p142)",
+    "keyChainWholeBook": "زنجیرهٔ کلید Tests 81..90 پیوسته با id-پیشوندها: p145 کلید Tests 81..82 (81.2..82.4 — اتصال مرزی دقیق 81.1→81.2 از انتهای p144) · p146 کلید Tests 83..84 (83.1..84.4 — هدر «83»+Test 83) · p147 کلید Tests 85..86 (85.1..86.2 — هدر «85-86») · p148 کلید Tests 86..87 (86.3..87.3 — هدر «87») · p149 کلید Tests 87..89 (87.4..89.1) · p150 کلید Tests 89..90 (89.2..90.1 — هدر «90») · p151 کلید Test 90 (90.2..90.3 — پایان) — ۳۸ تمرین/۲۲۹ آیتم"
+  },
+  "batchStats": {
+    "exercises": 38,
+    "items": 229,
+    "boxesAndLists": 4,
+    "pictures": 4,
+    "unclassified": 37,
+    "uncProfile": "سرصفحه‌های بلوک کلید «Test N» + نکتهٔ نمره‌دهی p151 + متن ترویجی جلد پشت p153 (معرفی ناشر CUP/ISBN 0-521-66568-X/واترمارک irLanguage) + خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)»",
+    "uncertaintyMarkers": "«[؟]»=۱ (p153 واترمارک «www.irlanguage.com [?]» — عدم‌قطعیت استاندارد خوانش VLM — کاندید دوگذر G1) · «[N/A]»=صفر — مجموع کاندیدهای دوگذر G1 برای کل سری: p17 [؟] (S02) · p123 [؟] و p125 footer=null (S11) · p153 [؟] (S13) از UPP + p89 واریانس OCR از PRI",
+    "avgItemsPerPage": 25.4,
+    "perPage": {
+      "p145": { "ex": 7, "items": 48, "box": 0, "pic": 0, "unc": 1 },
+      "p146": { "ex": 8, "items": 44, "box": 0, "pic": 0, "unc": 1 },
+      "p147": { "ex": 6, "items": 32, "box": 2, "pic": 0, "unc": 1 },
+      "p148": { "ex": 5, "items": 23, "box": 0, "pic": 0, "unc": 1 },
+      "p149": { "ex": 6, "items": 33, "box": 0, "pic": 0, "unc": 10 },
+      "p150": { "ex": 4, "items": 29, "box": 0, "pic": 0, "unc": 2 },
+      "p151": { "ex": 2, "items": 20, "box": 0, "pic": 0, "unc": 2 },
+      "p152": { "ex": 0, "items": 0, "box": 2, "pic": 0, "unc": 1 },
+      "p153": { "ex": 0, "items": 0, "box": 0, "pic": 4, "unc": 18 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 153,
+    "uppProgress": "**۱۵۳/۱۵۳ COMPLETE — پایان کامل کتاب چهارم UPP در سطح A1 (۱۳/۱۳ دسته — ۱۵۰ NEW سیزده دسته + پراب‌های ۹/۱۱/۴۵)**",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "**۴۸۹/۴۸۹ COMPLETE — پوشش کامل هر چهار کتاب TYV در سطح A1**",
+    "next": "پایان کامل فاز A1 ⇒ سند دروازهٔ G1 (G1-S43 census · G1-S44 verify دوگذر · G1-S45 ارائه به مالک — عین دفتر 02 §۲) — گیت‌های A2..A6 گیت‌دار مالک"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractNoDrift": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "keyChainComplete1to90": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
