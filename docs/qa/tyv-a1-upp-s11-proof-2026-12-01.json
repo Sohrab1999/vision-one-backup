@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "step": "A1-UPP-S11",
+    "batch": "دستهٔ یازدهم از ۱۳ دستهٔ UPP — صفحات ۱۲۱–۱۳۲ (ناحیهٔ Answer key)",
+    "pages": [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132],
+    "date": "2026-12-01",
+    "jalali": "۱۴۰۵/۹/۱۰",
+    "ownerCommandTrace": "1a22ff4ca48f3625",
+    "command": "bun scripts/tyv-a1-vlm-capture.mjs upp 121,122,123,124,125,126,127,128,129,130,131,132",
+    "preStep": "نشست تمیز بدون ریست پنهان — ششمین نشست پیوسته پس از بازیابی ۵۶ (HEAD پیشا-گام = `6614df2` ثبت اثبات §۱۰-۷ پسا-UPP-S10 = ریموت backup/main بایت‌به‌بیت — porcelain ۰/۰ — دیسک‌حقیقت آغاز ۴۵۶/۴۸۹ == رکورد سربرگ ۱۵۶مین — وجودسنجی: page-121..132 همگی غایب — دقیق — بدون skip انتظاری — پراب‌های ۹/۱۱/۴۵ و هیچ‌کدام در این دسته نیستند)"
+  },
+  "execution": {
+    "singleRun": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "deviation": "هیچ ناهنجاری اجرایی — تک‌اجرایی هم‌گام تمیز — پوشش کامل ۱۲۱–۱۳۲ بدون شکاف — اما دو یافتهٔ ثبت‌شدنی در محتوای رونویسی (بخش ۳)"
+    },
+    "finalBatchTruth": {
+      "captured": 12,
+      "skipped": 0,
+      "failed": 0,
+      "provenance": {
+        "renderSha256Unique": "12/12",
+        "dpi": 300,
+        "promptVersion": "tyv-a1-v1",
+        "attempts": "≤3",
+        "statusOk": "12/12",
+        "timestamps": "2026-12-01T06:03:18.475Z .. 2026-12-01T06:06:00.697Z (۱۲ صفحهٔ پیوستهٔ ~۲٫۷دقیقه‌ای — تهران ۱۴۰۵/۹/۱۰)"
+      },
+      "index": {
+        "capturedNow": 12,
+        "skippedExisting": 0,
+        "failedTotal": 0,
+        "updatedAt": "2026-12-01T06:06:00.697Z"
+      }
+    }
+  },
+  "contractsContinuity": {
+    "footerContract": "فوتر=pdf−۳ دقیق ۱۱/۱۲ در ناحیهٔ کلید (p121..p124 → فوترهای ۱۱۸..۱۲۱ · p126..p132 → فوترهای ۱۲۳..۱۲۹ — صفر mismatch در ۱۱ صفحه) + **۱ انحراف ثبت‌شدهٔ صادقانه: p125 footer=null در برابر انتظار ۱۲۲ — مقدار خام بدون داوری ثبت شد (نه pdf−۳ و نه null-ساختاری — محتوای صفحه کامل: ۸ تمرین/۵۷ آیتم ids 42.4..44.3 + سرصفحه‌های «Test 43»/«Test 44» در unc) — کاندید دوگذر G1-S44 — سیزدهمین تأیید مستقل آفست −۳ با یک استثنای ثبت‌شده**",
+    "testNumberContract": "ناحیهٔ کلید عین الگوی قرارداد ثبت‌شدهٔ PRI key zone: testNumber فقط هدرِ صریح صفحه — p121 null · p122 «37-38» · p123 «38-40» · p124 null · p125 null · p126 «45-46» · p127 «47» · p128 «48»+testTitle «Test 48» · p129 «50» · p130 null · p131 «53» · p132 null — پوشش کامل با id-پیشوندها — صفر تطابق الگوی test=pdf−N عین انتظار",
+    "keyChain": "زنجیرهٔ کلید Tests 34..56 پیوسته بدون شکاف با id-پیشوندها: p121 کلید Tests 34..36 (34.4..36.2 — اتصال مرزی دقیق 34.3→34.4 از انتهای p120 سربرگ ۱۵۶مین) · p122 کلید Tests 36..38 (36.3..38.3) · p123 کلید Tests 38..40 (38.3[?]..40.2) · p124 کلید Tests 40..42 (40.3..42.3) · p125 کلید Tests 42..44 (42.4..44.3) · p126 کلید Tests 44..46 (44.4..46.3) · p127 کلید Tests 46..47 (46.4..47.4) · p128 کلید Tests 48..49 (48.1..49.4 — هدر صریح «Test 48») · p129 کلید Test 50 (50.1..50.4) · p130 کلید Tests 51..52 (51.1..52.4) · p131 کلید Test 53 (53.1..53.4) · p132 کلید Tests 54..56 (54.1..56.1) — اتصال مرزی ۱۱/۱۱ دقیق — کلید تا Test 56 روی p132",
+    "testHeadersObserved": "p121..p132 کلیدهای Tests 34..56 (هدرهای صریح: «37-38»/«38-40»/«45-46»/«47»/«48»+Test 48/«50»/«53» در p122/p123/p126/p127/p128/p129/p131 — بقیه null عین قرارداد key zone)",
+    "g1TwoPassCandidates": "**دو کاندید NEW دوگذر G1**: ① p123 — id تمرین «38.3 [?]» (عدم‌قطعیت خوانش VLM روی شناسهٔ تمرین — عین خانوادهٔ [؟] ثبت‌شدهٔ PRI-S08 p86×۲ و PRI-S10 p111/p114) ② p125 — footer=null در برابر انتظار pdf−۳=۱۲۲ (اولین انحراف فوتر ناحیهٔ کلید UPP — مقدار خام بدون داوری — محتوای صفحه کامل) — هر دو در census G1-S43 پرچم‌دار می‌شوند و در G1-S44 دوگذر می‌گیرند",
+    "heavyPages": "p130 سنگین‌ترین آیتم‌محور دسته (۶۹ آیتم — کلید Tests 51..52) · p121 دومین (۶۵ آیتم — کلید Tests 34..36) · p122 (۶۵ آیتم)"
+  },
+  "batchStats": {
+    "exercises": 88,
+    "items": 583,
+    "boxesAndLists": 11,
+    "pictures": 7,
+    "unclassified": 29,
+    "uncProfile": "سرصفحه‌های بلوک کلید «Test N» (Test 43/Test 44 روی p125 · Test 49 و امثال آن) + جدول دوستونهٔ Infectious/Non-infectious روی p125 + خط ناشر «Test Your English Vocabulary in Use (upper-intermediate)»",
+    "uncertaintyMarkers": "«[؟]»=۱ (p123 id «38.3 [?]») · «[N/A]»=صفر — دو کاندید دوگذر G1 (p123 [؟] + p125 footer=null)",
+    "avgItemsPerPage": 48.6,
+    "perPage": {
+      "p121": { "ex": 8, "items": 65, "box": 0, "pic": 0, "unc": 3 },
+      "p122": { "ex": 9, "items": 65, "box": 1, "pic": 1, "unc": 3 },
+      "p123": { "ex": 8, "items": 34, "box": 2, "pic": 1, "unc": 3 },
+      "p124": { "ex": 10, "items": 32, "box": 0, "pic": 0, "unc": 3 },
+      "p125": { "ex": 8, "items": 57, "box": 0, "pic": 0, "unc": 4 },
+      "p126": { "ex": 8, "items": 49, "box": 0, "pic": 0, "unc": 3 },
+      "p127": { "ex": 5, "items": 35, "box": 0, "pic": 1, "unc": 1 },
+      "p128": { "ex": 7, "items": 47, "box": 1, "pic": 1, "unc": 2 },
+      "p129": { "ex": 4, "items": 28, "box": 5, "pic": 2, "unc": 1 },
+      "p130": { "ex": 8, "items": 69, "box": 2, "pic": 1, "unc": 1 },
+      "p131": { "ex": 4, "items": 35, "box": 0, "pic": 0, "unc": 1 },
+      "p132": { "ex": 9, "items": 67, "box": 0, "pic": 0, "unc": 4 }
+    }
+  },
+  "postStepDiskTruth": {
+    "uppUniqueFiles": 132,
+    "uppProgress": "۱۳۲/۱۵۳ (۱۳۲ فایل یکتا = ۱۲۹ NEW یازده دستهٔ S01..S11 + پراب‌های ۹/۱۱/۴۵)",
+    "biz": "۹۸/۹۸ COMPLETE",
+    "elem": "۹۶/۹۶ COMPLETE",
+    "pri": "۱۴۲/۱۴۲ COMPLETE",
+    "totalA1": "۴۶۸/۴۸۹",
+    "remaining": "upp ۲۱ صفحه ⇒ S12..S13 طبق دفتر 02 §۱-۴ (S12 = ۱۳۳–۱۴۴ بدون skip انتظاری — S13 = ۱۴۵–۱۵۳ ۹ صفحهٔ پایانی)"
+  },
+  "acceptanceChecklist": {
+    "coverageCompleteNoGap": true,
+    "skipOnlyAsOwnerOrdered": true,
+    "provenanceComplete": true,
+    "footerContractWithRegisteredDeviation": true,
+    "testNumberFromExplicitHeader": true,
+    "anomalyHonestlyRecorded": true,
+    "noImageOrExecutableNewFiles": true,
+    "dbHookWave2Untouched": true,
+    "tokenNeverPrinted": true
+  }
+}
