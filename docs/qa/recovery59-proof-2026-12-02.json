@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "event": "بازیابی صفرتلفاتی ۵۹ — ریست پنهان ۵۹م (الگوی ۳۱..۵۸)",
+    "date": "2026-12-02",
+    "jalali": "۱۴۰۵/۹/۱۱",
+    "step": "بازارائهٔ مواد دروازهٔ G2 به مالک (گام غیر-داده‌ای — صفر تغییر داده/کد — تفسیر فرمان عین الگوی سربرگ‌های تأیید-قفل)",
+    "ownerCommandTrace": "1a237a92b7e6525d",
+    "channel": "zai-web",
+    "note": "کشف در آغاز نشست پس از توقف گیت‌دار بستهٔ G2 — پیشا-گام اجباری طبق الزام پایداری مالک — صفرتلفاتی با اثبات این فایل"
+  },
+  "detection": {
+    "localHead_pre": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remote_backup_main": "31a5aa743cd3aa54072f69a80115613f5549ecb5",
+    "relationship": "275 behind / 0 ahead (git rev-list --count 193269b..31a5aa7 = 275 · merge-base = 193269b = ancestor ⇒ fast-forward خالص)",
+    "diagnosis": "HEAD محلی بازگشته به دورهٔ O6 (۲۰۲۶-۱۱-۰۸) درحالی‌که ریموت backup/main وضعیت واقعی پسا-بستهٔ G1 و پسا-A2-S46..S50 و پسا-بستهٔ ارائهٔ G2 را نگه داشته بود — ریست پنهان ۵۹م سندباکس (سندباکس بازسازی شد)",
+    "reflogPreResetLastEntry": "HEAD@{1} = 193269b — commit: ثبت اثبات Dictionary Upgrade / ثبت تصمیم مالک O6 — 2026-11-08 18:41:53 +0000 (آخرین مدخل reflog پیشا-ریست — صفر کامیت محلی پس از آن ⇒ صفر محتوای محلی-یگانه در خط تاریخچه)",
+    "discoveryCommands": [
+      "git status (modified/untracked واریانس stale-index)",
+      "git reflog -15 --date=iso",
+      "git ls-remote backup",
+      "git fetch backup main  →  193269b..31a5aa7 main -> backup/main",
+      "git merge-base main FETCH_HEAD  →  193269b… (نسل مستقیم)"
+    ]
+  },
+  "zeroUniqueLocalContentProof": {
+    "method": "واریانت mixed-reset بدون --hard: git fetch backup main + git reset --mixed 31a5aa7 (درخت کاری دست‌نخورده — فقط refs/index همگام شد) ⇒ git status --porcelain پسا-بازیابی",
+    "porcelainAfterRecovery": 0,
+    "interpretation": "porcelain ۰/۰ پسا-همگام‌سازی index یعنی: هر مسیرِ درخت 31a5aa7 در درخت کاری با محتوای بایت‌به‌بیت یکسان حاضر بود و صفر فایل untracked وجود داشت ⇒ درخت کاری بازسازی‌شدهٔ سندباکس == درخت ریموت بایت‌به‌بیت — صفر محتوای محلی-یگانه، صفر حذف، صفر overwrite (mixed-reset هیچ فایلی را بازنویسی نکرد)",
+    "staleIndexVarianceExplained": "۲,۳۷۹ مدخل واریانس پیشا-ریست (modified/untracked برابر stale-index دورهٔ O6) همگی محصول عدم‌همگامی index بودند نه محتوای تازه — پسا-ریست صفر شدند",
+    "conclusion": "بازیابی صفرتلفاتی — هیچ پیشرفت تأییدشده‌ای در خطر نبود — بستهٔ G2 و تمام داده‌های A1/A2 بایت‌به‌بیت دست‌نخورده ماندند"
+  },
+  "commandsExecuted": [
+    "git fetch backup main  →  193269b..31a5aa7 main -> backup/main",
+    "git merge-base main FETCH_HEAD  →  193269b… (ancestor — ff-only ممکن)",
+    "git reset --mixed 31a5aa7  (بدون --hard — درخت کاری دست‌نخورده)",
+    "git status --porcelain | wc -l  →  0",
+    "git rev-parse main backup/main  →  هر دو 31a5aa7…"
+  ],
+  "variant": "بازیابی مرجع — واریانت mixed-reset (بدون --hard): درخت کاریِ بازسازی‌شدهٔ سندباکس از پیش == درخت ریموت بود؛ ریست فقط Branch pointer و index را به 31a5aa7 fast-forward کرد — صفر reset --hard، صفر rebase، صفر force-push، صفر checkout اجباری فایل",
+  "postState": {
+    "head": "31a5aa743cd3aa54072f69a80115613f5549ecb5",
+    "headEqualsRemote": true,
+    "porcelainCount": 0,
+    "dbBlobSha": "9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606",
+    "dbBlobEqualsRemote": true,
+    "dbSizeBytes": 2588672,
+    "hookFileMatchesHead": true,
+    "hookBlobSha": "d53307a0a8adaf163e1d3255306f8d5a71fba81b",
+    "hookTrackedPath": "scripts/git-hooks/post-commit",
+    "tyvPdfShasMatchIntake": {
+      "biz": "296197b718cf37ff8633ee54754a0d1afc64c8779385fb3e3ca1663b4961e837",
+      "elem": "bbe34425b4b2947d510444f0cb9483b5276c62a35f36cc57598389b98baffdad",
+      "pri": "89a8cd2c8dba7c58c994c91877a9fc07e3b656d0412ded3c900440071b2f9071",
+      "upp": "e4014bdfb072d27b154d03f6bf3bb148ed2749b1ddca6bd12810a74c22105010"
+    },
+    "interDupNote": "«…-Intermediate.pdf» روی دیسک = 7410acee9ddca86cdf1d8aaf346fb89b285d30a8e60fdc0950dc922bf638af1d — عین رکورد A0 «۵/۵» و منبع هیچ کپچری نیست",
+    "a1DiskTruth": { "biz": 98, "elem": 96, "pri": 142, "upp": 153, "total": 489 },
+    "g2PackageUntouched": "سند docs/qa/tyv-a2-g2-gate-package-2026-12-02.md §A..§H + docs/qa/tyv-a2-g2-render/ ده رندر — بایت‌به‌بیت == کامیت محتوایی 84bb904c68ac9427e9b6361d4aa24e02c3fe7646",
+    "pendingVotes": "رأی‌های ②③④⑤ گزارش G1 و چهار رأی ①..④ بستهٔ G2 — همگی معلق و اعمال‌نشده",
+    "latestRemoteCommitsRestored": [
+      "31a5aa7 ثبت اثبات §۱۰-۷ بستهٔ ارائهٔ دروازهٔ G2 (صفر تغییر دیگر)",
+      "84bb904 TYV بستهٔ ارائهٔ دروازهٔ G2 (سند §A..§H + ده رندر مقایسه‌ای)",
+      "bd1963d ثبت اثبات §۱۰-۷ گام A2-S47..S50 (پارس کامل چهار کتاب)",
+      "415bf81 ثبت اثبات §۱۰-۷ گام A2-S46"
+    ]
+  },
+  "policy": "الزام پایداری مالک بند ۷ — محیط تازه با Clone صرف ریموت بازیابی می‌شود — این رویداد دوباره اثبات کرد که Remote = منبع حقیقت و بازیابی از آن کامل است — سندباکس بازسازی‌شده بدون هیچ اتکایی به تاریخچهٔ نشست قبلی به آخرین نقطهٔ تأییدشدهٔ ریموت برگشت"
+}
