@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "event": "بازیابی صفرتلفاتی ۵۸ — ریست پنهان ۵۸م (الگوی ۳۱..۵۷)",
+    "date": "2026-12-02",
+    "jalali": "۱۴۰۵/۹/۱۱",
+    "step": "A2-S47..S50 (پارس کامل هر کتاب — عین دفتر گام‌های کوچک 02 §۳)",
+    "ownerCommandTrace": "1a23737c18bb3b65",
+    "channel": "zai-web",
+    "note": "کشف در آغاز گام A2-S47..S50 — پیشا-گام اجباری طبق الزام پایداری مالک — صفرتلفاتی با اثبات این فایل"
+  },
+  "detection": {
+    "localHead_pre": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remote_backup_main": "415bf8119b1d74623350cb923472b4eed4e4917f",
+    "relationship": "271 behind / 0 ahead (git rev-list --left-right --count main...backup/main)",
+    "diagnosis": "HEAD محلی بازگشته به دورهٔ O6 (۲۰۲۶-۱۱-۰۸) درحالی‌که ریموت backup/main وضعیت واقعی پسا-بستهٔ G1 و پسا-A2-S46 را نگه داشته بود — ریست پنهان ۵۸م سندباکس",
+    "discoveryCommands": [
+      "git ls-remote backup main",
+      "git rev-list --left-right --count main...backup/main"
+    ]
+  },
+  "zeroUniqueLocalContentProof": {
+    "method": "پیش از هر تغییر: git add -A و سپس git diff backup/main --numstat",
+    "insertions_vs_remote": 0,
+    "deletions_vs_remote": 2361_files_749763_lines_missing_locally_present_remotely,
+    "interpretation": "صفر خط محتوای محلی-یگانه — تمام فایل‌های dirty و untracked محلی یا بایت‌به‌بیت با ریموت برابر بودند یا از پیش در ریموت کامیت شده بودند (نمونه: docs/architecture/viu-books-data-model-design-2026-11-09.md · docs/decisions/owner-decision-viu-fullpage-images-rejected-2026-11-14.md · docs/qa/recovery32-postverify-2026-11-22.json · _⚠️-STALE-COPY-DO-NOT-USE.txt — همه IN-REMOTE با git cat-file -e)",
+    "conclusion": "ریست سخت به ریموت صفر تلفات دارد — هیچ پیشرفت تأییدشده‌ای در خطر نبود"
+  },
+  "commandsExecuted": [
+    "git fetch backup --quiet",
+    "git diff backup/main --numstat  (proof: insertions=0)",
+    "git reset --hard backup/main",
+    "git status --porcelain | wc -l  → 0"
+  ],
+  "variant": "بازیابی دیسک کامل — واریانت reset --hard با اثبات صفر-محتوای-محلی-یگانه (insertions=0 پیشا-ریست) — صفر reset hard روی محتوای تأییدشده چون درخت کاری زیرمجموعهٔ اکید ریموت بود — بعد از ریست: fast-forward خالص 193269b ⇒ 415bf81",
+  "postState": {
+    "head": "415bf8119b1d74623350cb923472b4eed4e4917f",
+    "headEqualsRemote": true,
+    "porcelainCount": 0,
+    "dbBlobSha": "9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606",
+    "dbBlobEqualsRemote": true,
+    "dbSizeBytes": 2588672,
+    "hookFileMatchesHead": true,
+    "hookBlobSha": "d53307a0a8adaf163e1d3255306f8d5a71fba81b",
+    "tyvPdfShasMatchIntake": {
+      "biz": "296197b718cf37ff8633ee54754a0d1afc64c8779385fb3e3ca1663b4961e837",
+      "elem": "bbe34425b4b2947d510444f0cb9483b5276c62a35f36cc57598389b98baffdad",
+      "pri": "89a8cd2c8dba7c58c994c91877a9fc07e3b656d0412ded3c900440071b2f9071",
+      "upp": "e4014bdfb072d27b154d03f6bf3bb148ed2749b1ddca6bd12810a74c22105010"
+    },
+    "a1DiskTruth": { "biz": 98, "elem": 96, "pri": 142, "upp": 153, "total": 489 },
+    "latestRemoteCommitsRestored": [
+      "415bf81 ثبت اثبات §۱۰-۷ گام A2-S46",
+      "f41857d TYV A2-S46 طرح نگاشت کپچر⇒قرارداد runtime (tyv-a2-v1) + نمونهٔ پارس‌شدهٔ یک تست per book",
+      "a940322 ثبت اثبات §۱۰-۷ بستهٔ دروازهٔ G1",
+      "8a1d1fc TYV بستهٔ دروازهٔ G1 (G1-S43 census + G1-S44 verify دوگذر + G1-S45 گزارش)"
+    ]
+  },
+  "policy": "الزام پایداری مالک بند ۷ — محیط تازه با Clone صرف ریموت بازیابی می‌شود — این رویداد دوباره اثبات کرد که Remote = منبع حقیقت و بازیابی از آن کامل است"
+}

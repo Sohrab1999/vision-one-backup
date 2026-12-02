@@ -1,0 +1,806 @@
+{
+ "meta": {
+  "phase": "A2-S47..S50",
+  "date": "2026-12-02",
+  "jalali": "۱۴۰۵/۹/۱۱",
+  "ownerCommandTrace": "1a23737c18bb3b65",
+  "script": "scripts/tyv-a2-parse.mjs",
+  "acceptance": "خروجی docs/qa/tyv-a2-parse-<book>-<date>.json + آمار تقاطع با census (دفتر گام‌های کوچک 02 §۳)",
+  "preStep": "بازیابی صفرتلفاتی ۵۸ — docs/qa/recovery58-proof-2026-12-02.json",
+  "reproduce": "bun scripts/tyv-a2-parse.mjs"
+ },
+ "marksArithmeticFailures": [
+  {
+   "book": "tyv-biz",
+   "unitId": "biz-u011",
+   "kind": "test",
+   "numberLabel": "11",
+   "pages": [
+    14
+   ],
+   "sumOfExerciseMarks": 19,
+   "baseline": 20,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    5,
+    6,
+    8
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-biz",
+   "unitId": "biz-u022",
+   "kind": "test",
+   "numberLabel": "21",
+   "pages": [
+    28
+   ],
+   "sumOfExerciseMarks": 6,
+   "baseline": 18,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-biz",
+   "unitId": "biz-u043",
+   "kind": "test",
+   "numberLabel": "41",
+   "pages": [
+    52
+   ],
+   "sumOfExerciseMarks": 0,
+   "baseline": 15,
+   "baselineSource": "printed «Total N»",
+   "exerciseMarks": [
+    null,
+    null
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-biz",
+   "unitId": "biz-u047",
+   "kind": "test",
+   "numberLabel": "45",
+   "pages": [
+    56
+   ],
+   "sumOfExerciseMarks": 8,
+   "baseline": 18,
+   "baselineSource": "printed «Total N»",
+   "exerciseMarks": [
+    8,
+    null,
+    null
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-biz",
+   "unitId": "biz-u048",
+   "kind": "test",
+   "numberLabel": "46",
+   "pages": [
+    57
+   ],
+   "sumOfExerciseMarks": 6,
+   "baseline": 16,
+   "baselineSource": "printed «Total N»",
+   "exerciseMarks": [
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-elem",
+   "unitId": "elem-u024",
+   "kind": "test",
+   "numberLabel": "24",
+   "pages": [
+    31
+   ],
+   "sumOfExerciseMarks": 8,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    8
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-elem",
+   "unitId": "elem-u051",
+   "kind": "test",
+   "numberLabel": "51",
+   "pages": [
+    58
+   ],
+   "sumOfExerciseMarks": 5,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    5
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u004",
+   "kind": "test",
+   "numberLabel": "6",
+   "pages": [
+    10
+   ],
+   "sumOfExerciseMarks": 24,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    null,
+    6,
+    8,
+    4,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u006",
+   "kind": "test",
+   "numberLabel": "8",
+   "pages": [
+    12,
+    13
+   ],
+   "sumOfExerciseMarks": 60,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    10,
+    8,
+    6,
+    6,
+    10,
+    8,
+    6,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u010",
+   "kind": "test",
+   "numberLabel": "12",
+   "pages": [
+    17
+   ],
+   "sumOfExerciseMarks": 22,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    null,
+    5,
+    10,
+    7
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u016",
+   "kind": "test",
+   "numberLabel": "18",
+   "pages": [
+    23
+   ],
+   "sumOfExerciseMarks": 25,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    8,
+    7,
+    5,
+    5
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u033",
+   "kind": "test",
+   "numberLabel": "35",
+   "pages": [
+    40
+   ],
+   "sumOfExerciseMarks": 23,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    null,
+    10,
+    8,
+    5
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u041",
+   "kind": "test",
+   "numberLabel": "43",
+   "pages": [
+    48
+   ],
+   "sumOfExerciseMarks": 26,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    4,
+    6,
+    6,
+    4,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u046",
+   "kind": "test",
+   "numberLabel": "48",
+   "pages": [
+    53
+   ],
+   "sumOfExerciseMarks": 21,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    null,
+    8,
+    6,
+    7
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u048",
+   "kind": "test",
+   "numberLabel": "50",
+   "pages": [
+    55
+   ],
+   "sumOfExerciseMarks": 29,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    5,
+    8,
+    4,
+    5,
+    7
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u054",
+   "kind": "test",
+   "numberLabel": "56",
+   "pages": [
+    61
+   ],
+   "sumOfExerciseMarks": 22,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    8,
+    6,
+    8
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u060",
+   "kind": "test",
+   "numberLabel": "62",
+   "pages": [
+    67
+   ],
+   "sumOfExerciseMarks": 20,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    6,
+    8,
+    1,
+    5
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u063",
+   "kind": "test",
+   "numberLabel": "65",
+   "pages": [
+    70
+   ],
+   "sumOfExerciseMarks": 26,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    8,
+    6,
+    6,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u068",
+   "kind": "test",
+   "numberLabel": "70",
+   "pages": [
+    75
+   ],
+   "sumOfExerciseMarks": 15,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    null,
+    5,
+    6,
+    4
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u070",
+   "kind": "test",
+   "numberLabel": "72",
+   "pages": [
+    77
+   ],
+   "sumOfExerciseMarks": 20,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    6,
+    2,
+    6,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u078",
+   "kind": "test",
+   "numberLabel": "80",
+   "pages": [
+    85
+   ],
+   "sumOfExerciseMarks": 25,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    7,
+    7,
+    5,
+    6
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-pri",
+   "unitId": "pri-u090",
+   "kind": "test",
+   "numberLabel": "92",
+   "pages": [
+    97
+   ],
+   "sumOfExerciseMarks": 24,
+   "baseline": 30,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    5,
+    4,
+    5,
+    6,
+    4
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-upp",
+   "unitId": "upp-u027",
+   "kind": "test",
+   "numberLabel": "27",
+   "pages": [
+    38
+   ],
+   "sumOfExerciseMarks": 41,
+   "baseline": 40,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    10,
+    10,
+    16,
+    5
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-upp",
+   "unitId": "upp-u059",
+   "kind": "test",
+   "numberLabel": "59",
+   "pages": [
+    71
+   ],
+   "sumOfExerciseMarks": 10,
+   "baseline": 40,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    10
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  },
+  {
+   "book": "tyv-upp",
+   "unitId": "upp-u070",
+   "kind": "test",
+   "numberLabel": "70",
+   "pages": [
+    82
+   ],
+   "sumOfExerciseMarks": 10,
+   "baseline": 40,
+   "baselineSource": "printed «Your score /N»",
+   "exerciseMarks": [
+    10
+   ],
+   "policy": "ثبت بدون تصحیح — واریانس کپچر A1 (نمونهٔ شناخته‌شده: pri p12/p13 double-feed — گزارش G1-S44) — برای اطلاع مالک در G2/A3"
+  }
+ ],
+ "books": [
+  {
+   "book": "tyv-biz",
+   "file": "docs/qa/tyv-a2-parse-biz-2026-12-02.json",
+   "stats": {
+    "units": 70,
+    "kinds": {
+     "test": 66,
+     "test-group": 0,
+     "summary-test": 4
+    },
+    "exercises": 424,
+    "items": 2097,
+    "boxes": 232,
+    "pictures": 95,
+    "unclassified": 512,
+    "uncertainty": 11,
+    "censusParity": {
+     "exercises": {
+      "parse": 424,
+      "census": 424,
+      "equal": true
+     },
+     "items": {
+      "parse": 2097,
+      "census": 2097,
+      "equal": true
+     },
+     "boxesAndLists": {
+      "parse": 232,
+      "census": 232,
+      "equal": true
+     },
+     "pictures": {
+      "parse": 95,
+      "census": 95,
+      "equal": true
+     },
+     "unclassified": {
+      "parse": 512,
+      "census": 512,
+      "equal": true
+     },
+     "uncertainty": {
+      "parse": 11,
+      "census": 11,
+      "equal": true
+     },
+     "footer": {
+      "ok": {
+       "parse": 95,
+       "census": 95,
+       "equal": true
+      },
+      "nullFooter": {
+       "parse": 3,
+       "census": 3,
+       "equal": true
+      },
+      "mismatch": {
+       "parse": 0,
+       "census": 0,
+       "equal": true
+      }
+     }
+    },
+    "pendingCuration": {
+     "boxes": 202,
+     "pictures": 91,
+     "policy": "صفر حدس خاموش — فقط اتصال‌های CURATED سند S46 §E اعمال شده؛ بقیه در انتظار کوریشن/رأی مالک"
+    },
+    "idCollisions": 4,
+    "segmentationNotes": 1,
+    "marksArithmetic": {
+     "unitsTotal": 70,
+     "checked": 63,
+     "pass": 58,
+     "fail": 5,
+     "nullBaseline": 7
+    }
+   }
+  },
+  {
+   "book": "tyv-elem",
+   "file": "docs/qa/tyv-a2-parse-elem-2026-12-02.json",
+   "stats": {
+    "units": 60,
+    "kinds": {
+     "test": 60,
+     "test-group": 0,
+     "summary-test": 0
+    },
+    "exercises": 387,
+    "items": 2773,
+    "boxes": 151,
+    "pictures": 192,
+    "unclassified": 370,
+    "uncertainty": 19,
+    "censusParity": {
+     "exercises": {
+      "parse": 387,
+      "census": 387,
+      "equal": true
+     },
+     "items": {
+      "parse": 2773,
+      "census": 2773,
+      "equal": true
+     },
+     "boxesAndLists": {
+      "parse": 151,
+      "census": 151,
+      "equal": true
+     },
+     "pictures": {
+      "parse": 192,
+      "census": 192,
+      "equal": true
+     },
+     "unclassified": {
+      "parse": 370,
+      "census": 370,
+      "equal": true
+     },
+     "uncertainty": {
+      "parse": 19,
+      "census": 19,
+      "equal": true
+     },
+     "footer": {
+      "ok": {
+       "parse": 92,
+       "census": 92,
+       "equal": true
+      },
+      "nullFooter": {
+       "parse": 4,
+       "census": 4,
+       "equal": true
+      },
+      "mismatch": {
+       "parse": 0,
+       "census": 0,
+       "equal": true
+      }
+     }
+    },
+    "pendingCuration": {
+     "boxes": 75,
+     "pictures": 172,
+     "policy": "صفر حدس خاموش — فقط اتصال‌های CURATED سند S46 §E اعمال شده؛ بقیه در انتظار کوریشن/رأی مالک"
+    },
+    "idCollisions": 0,
+    "segmentationNotes": 0,
+    "marksArithmetic": {
+     "unitsTotal": 60,
+     "checked": 58,
+     "pass": 56,
+     "fail": 2,
+     "nullBaseline": 2
+    }
+   }
+  },
+  {
+   "book": "tyv-pri",
+   "file": "docs/qa/tyv-a2-parse-pri-2026-12-02.json",
+   "stats": {
+    "units": 98,
+    "kinds": {
+     "test": 97,
+     "test-group": 1,
+     "summary-test": 0
+    },
+    "exercises": 782,
+    "items": 4501,
+    "boxes": 106,
+    "pictures": 133,
+    "unclassified": 671,
+    "uncertainty": 47,
+    "censusParity": {
+     "exercises": {
+      "parse": 782,
+      "census": 782,
+      "equal": true
+     },
+     "items": {
+      "parse": 4501,
+      "census": 4501,
+      "equal": true
+     },
+     "boxesAndLists": {
+      "parse": 106,
+      "census": 106,
+      "equal": true
+     },
+     "pictures": {
+      "parse": 133,
+      "census": 133,
+      "equal": true
+     },
+     "unclassified": {
+      "parse": 671,
+      "census": 671,
+      "equal": true
+     },
+     "uncertainty": {
+      "parse": 47,
+      "census": 47,
+      "equal": true
+     },
+     "footer": {
+      "ok": {
+       "parse": 125,
+       "census": 125,
+       "equal": true
+      },
+      "nullFooter": {
+       "parse": 9,
+       "census": 9,
+       "equal": true
+      },
+      "mismatch": {
+       "parse": 8,
+       "census": 8,
+       "equal": true
+      }
+     }
+    },
+    "pendingCuration": {
+     "boxes": 104,
+     "pictures": 124,
+     "policy": "صفر حدس خاموش — فقط اتصال‌های CURATED سند S46 §E اعمال شده؛ بقیه در انتظار کوریشن/رأی مالک"
+    },
+    "idCollisions": 1,
+    "segmentationNotes": 0,
+    "marksArithmetic": {
+     "unitsTotal": 98,
+     "checked": 83,
+     "pass": 68,
+     "fail": 15,
+     "nullBaseline": 15
+    }
+   }
+  },
+  {
+   "book": "tyv-upp",
+   "file": "docs/qa/tyv-a2-parse-upp-2026-12-02.json",
+   "stats": {
+    "units": 90,
+    "kinds": {
+     "test": 90,
+     "test-group": 0,
+     "summary-test": 0
+    },
+    "exercises": 697,
+    "items": 4680,
+    "boxes": 171,
+    "pictures": 113,
+    "unclassified": 814,
+    "uncertainty": 3,
+    "censusParity": {
+     "exercises": {
+      "parse": 697,
+      "census": 697,
+      "equal": true
+     },
+     "items": {
+      "parse": 4680,
+      "census": 4680,
+      "equal": true
+     },
+     "boxesAndLists": {
+      "parse": 171,
+      "census": 171,
+      "equal": true
+     },
+     "pictures": {
+      "parse": 113,
+      "census": 113,
+      "equal": true
+     },
+     "unclassified": {
+      "parse": 814,
+      "census": 814,
+      "equal": true
+     },
+     "uncertainty": {
+      "parse": 3,
+      "census": 3,
+      "equal": true
+     },
+     "footer": {
+      "ok": {
+       "parse": 148,
+       "census": 148,
+       "equal": true
+      },
+      "nullFooter": {
+       "parse": 5,
+       "census": 5,
+       "equal": true
+      },
+      "mismatch": {
+       "parse": 0,
+       "census": 0,
+       "equal": true
+      }
+     }
+    },
+    "pendingCuration": {
+     "boxes": 144,
+     "pictures": 90,
+     "policy": "صفر حدس خاموش — فقط اتصال‌های CURATED سند S46 §E اعمال شده؛ بقیه در انتظار کوریشن/رأی مالک"
+    },
+    "idCollisions": 0,
+    "segmentationNotes": 0,
+    "marksArithmetic": {
+     "unitsTotal": 90,
+     "checked": 86,
+     "pass": 83,
+     "fail": 3,
+     "nullBaseline": 4
+    }
+   }
+  }
+ ],
+ "checks": {
+  "censusParityAllBooks": true,
+  "unitsCountExpected": true,
+  "captureReadonly": "صفر نوشتن در docs/qa/tyv-capture-* (فقط‌خواندنی عین census و S46)"
+ }
+}
