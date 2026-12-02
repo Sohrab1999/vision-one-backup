@@ -1,0 +1,30 @@
+{
+  "recovery": 60,
+  "date": "2026-12-02",
+  "dateJalali": "۱۴۰۵/۹/۱۱",
+  "variant": "mixed-reset + platform-checkpoint-foreign-commit",
+  "trigger": "سندباکس بازسازی بین پیام‌های مالک (trace 1a23825d54d76df5) — HEAD محلی = کامیت خارجی UUID 941d662 (پیام: 046ff0fa-31d5-4d8e-b709-11c8b8127830 — ساخته‌شدهٔ پلتفرم 2026-12-02T19:04:17+0000) با والد 193269b (لنگر دورهٔ O6 — 2026-11-08) درحالی‌که ریموت backup/main = 6cec506 (ثبت اثبات §۱۰-۷ همگام‌سازی نقشه راه — 2026-12-02)",
+  "divergence": "275 behind / 1 ahead (کامیت خارجی چک‌پوینت — ریموت هیچ گمشده‌ای نداشت: rev-list HEAD..backup/main پسا-fetch = 0)",
+  "deltaAnalysis": "دلتای درخت کامیت-UUID نسبت به ریموت = تک‌فایل نقشه-راه-چند-جزوه-ای.md — صفر خط محتوا (0 insertion/0 deletion) — فقط bit مجوز 100644→100755 — عین آرتیفکت stale-mode بازیابی‌های ۴۹/۵۰/۵۱/۵۲/۵۳/۵۴ — صفر محتوای محلی-یگانه (پس از git add -A درخت == ریموت منهای bit مجوز)",
+  "procedure": "chmod 644 فایل + git update-index --chmod=-x + git restore --source=backup/main --staged --worktree -- . + git reset --mixed backup/main (ff-only — صفر reset hard / rebase / force-push)",
+  "postChecks": {
+    "head": "6cec506e3827449f873a1195560eac2440de8d83",
+    "remoteBackupMain": "6cec506e3827449f873a1195560eac2440de8d83",
+    "headEqualsRemote": true,
+    "porcelain": "0/0",
+    "gitDiffCheck": "clean",
+    "dbBlob": "67bd7e93 (2,588,672B) == رکورد سربرگ ۱۶۵مین",
+    "postCommitHook": "ee679bc1 == tracked scripts/git-hooks/post-commit",
+    "a1DiskTruth": { "biz": 98, "elem": 96, "pri": 142, "upp": 153, "total": "489/489 == رکورد" },
+    "pdfIntakeConstants": {
+      "biz": "296197b7 ✓",
+      "elem": "bbe34425 ✓",
+      "pri": "89a8cd2c ✓",
+      "upp": "e4014bdf ✓",
+      "interDup": "7410acee ✓ (واریانت inter-dup عین رکورد A0)"
+    },
+    "g2GatePackage": "docs/qa/tyv-a2-g2-gate-package-2026-12-02.md پسا-بازیابی == نسخهٔ ریموت (بایت‌به‌بیت == کامیت محتوایی 84bb904)"
+  },
+  "zeroLoss": "صفر تلفاتی — درخت کاری پسا-بازیابی == درخت ریموت بایت‌به‌بیت (porcelain ۰/۰) — هیچ تغییر/تصمیم/سند تأییدشده‌ای از دست نرفت",
+  "noHardReset": "صفر reset hard / صفر rebase / صفر force-push — فقط restore+mixed (عین الگوی ۵۴/۵۷/۵۹)"
+}
