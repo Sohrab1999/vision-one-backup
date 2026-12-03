@@ -1,0 +1,33 @@
+{
+  "recovery": 61,
+  "date": "2026-12-02",
+  "dateJalali": "۱۴۰۵/۹/۱۱",
+  "variant": "mixed-reset pure fast-forward (واریانت ۵۸/۵۹)",
+  "trigger": "سندباکس بازسازی بین پیام‌های مالک (trace 1a23a68e039a5bf5 — فرمان A3-S52) — HEAD محلی بازگشته 193269b (لنگر دورهٔ O6 — آخرین مدخل reflog 2026-11-08) درحالی‌که ریموت backup/main = 2e10920 (ثبت اثبات §۱۰-۷ رأی‌های G2 مالک + گام A3-S51 — 2026-12-02) — ریست پنهان ۶۱م",
+  "divergence": "281 behind / 0 ahead (rev-list backup/main..193269b = 0 — ریموت هیچ گمشده‌ای در محلی ندارد)",
+  "deltaAnalysis": "git diff backup/main --numstat پیشا-ریست: صفر insertion (۰/۲۳۸۸) — صفر محتوای متنی محلی-یگانه — درخت محلی زیرمجموعهٔ اکید ریموت — ۴۷۹ untracked همگی IN-REMOTE با cat-file -e — عین درس بازیابی ۵۸ (صفر تلفات چون زیرمجموعهٔ اکید)",
+  "procedure": "git fetch backup (فقط شیء) + git merge-base --is-ancestor 193269b backup/main ✓ + git reset --mixed backup/main (ff-only — درخت کاری دست‌نخورده — صفر reset hard / rebase / force-push — عین الگوی ۵۸/۵۹)",
+  "postChecks": {
+    "head": "2e109207d372fd2ff2946261b796fcb87fbceaee",
+    "remoteBackupMain": "2e109207d372fd2ff2946261b796fcb87fbceaee",
+    "headEqualsRemote": true,
+    "porcelain": "0/0",
+    "dbBlob": "9d1ce7b4b3e542e9230dcdc229f9ab1ef0add606 (2,588,672B) == رکورد بازیابی ۵۸/۵۹ == tracked backup/main:db/custom.db",
+    "postCommitHook": "d53307a0a8adaf163e1d3255306f8d5a71fba81b — live .git/hooks/post-commit == tracked scripts/git-hooks/post-commit",
+    "a1DiskTruth": {
+      "biz": 98, "elem": 96, "pri": 142, "upp": 153, "total": "489/489 == رکورد",
+      "censusRecheck": "bun scripts/tyv-a1-census.mjs پسا-بازیابی: ex=2,290 · items=14,051 · [؟]=80 · allOk ۴/۴ — عین رکورد سربرگ ۱۶۶مین"
+    },
+    "pdfIntakeConstants": {
+      "biz": "296197b7… ✓ (SHA256)",
+      "elem": "bbe34425… ✓ (SHA256)",
+      "pri": "89a8cd2c… ✓ (SHA256)",
+      "upp": "e4014bdf… ✓ (SHA256)",
+      "interDup": "7410acee… ✓ («…-Intermediate.pdf» = inter-dup عین رکورد A0 — منبع هیچ کپچری نیست)"
+    },
+    "a3S51Outputs": "docs/qa/tyv-a3-key-{biz,elem,pri,upp,proof}-2026-12-02.json + scripts/tyv-a3-key-transcribe.mjs روی دیسک == درخت ریموت (بایت‌به‌بیت — porcelain ۰/۰)"
+  },
+  "zeroLoss": "صفر تلفاتی — درخت کاری پسا-بازیابی == درخت ریموت بایت‌به‌بیت (porcelain ۰/۰) — رأی‌های G2 ①..④ و خروجی کامل A3-S51 و هر ۶۰ اثبات بازیابی قبلی محفوظ — هیچ تغییر/تصمیم/سند تأییدشده‌ای از دست نرفت",
+  "noHardReset": "صفر reset hard / صفر rebase / صفر force-push — فقط fetch + mixed-reset ff-only",
+  "timestamp": "2026-12-03T05:42:50+0000"
+}
