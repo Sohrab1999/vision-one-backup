@@ -1,0 +1,161 @@
+{
+  "materials": "tyv-a4-fa-proof",
+  "step": "A4-S53",
+  "date": "2026-12-03",
+  "jalali": "۱۴۰۵/۹/۱۲",
+  "g3Decision": "docs/qa/tyv-a3-g3-gate-decision-2026-12-03.md",
+  "ownerCommand": {
+    "trace": "1a23af03fc525545",
+    "vote": "موافقم (رأی جامع رأی‌نامهٔ ۶بندی G3)",
+    "followUp": "گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]"
+  },
+  "contract": "tyv-a4-fa-v1",
+  "scripts": [
+    "scripts/tyv-a4-translate.mjs",
+    "scripts/tyv-a4-sample.mjs"
+  ],
+  "inputs": [
+    "docs/qa/tyv-a2-parse-{book}-2026-12-02.json",
+    "docs/qa/tyv-a3-link-{book}-2026-12-03.json"
+  ],
+  "outputs": [
+    "docs/qa/tyv-a4-fa-{book}-2026-12-03.json",
+    "docs/qa/tyv-a4-fa-sample-2026-12-03.json"
+  ],
+  "population": {
+    "perBook": {
+      "biz": {
+        "objects": 230,
+        "instruction": 230,
+        "items": 1581,
+        "options": 28,
+        "segments": 1839,
+        "chars": 157821,
+        "translated": 1839,
+        "missing": 0,
+        "status": "A4-FA-NEW-complete"
+      },
+      "elem": {
+        "objects": 189,
+        "instruction": 189,
+        "items": 1546,
+        "options": 10,
+        "segments": 1745,
+        "chars": 91223,
+        "translated": 1745,
+        "missing": 0,
+        "status": "A4-FA-NEW-complete"
+      },
+      "pri": {
+        "objects": 395,
+        "instruction": 395,
+        "items": 2754,
+        "options": 0,
+        "segments": 3149,
+        "chars": 217631,
+        "translated": 3149,
+        "missing": 0,
+        "status": "A4-FA-NEW-complete"
+      },
+      "upp": {
+        "objects": 351,
+        "instruction": 349,
+        "items": 2611,
+        "options": 0,
+        "segments": 2960,
+        "chars": 162476,
+        "translated": 2960,
+        "missing": 0,
+        "status": "A4-FA-NEW-complete"
+      }
+    },
+    "total": {
+      "objects": 1165,
+      "instruction": 1163,
+      "items": 8492,
+      "options": 38,
+      "segments": 9693,
+      "chars": 629151,
+      "parityCheck": "1,165 objects == 1,170 exercises − 5 keyless (رأی G3-①) ✓"
+    }
+  },
+  "coverage": {
+    "translatedTotal": 9693,
+    "missingTotal": 0,
+    "allBooksComplete": true
+  },
+  "cls": "FA-NEW",
+  "law": "پوشش ≠ صحت — کلاس FA-NEW (ترجمهٔ ماشینی GLM)؛ FA-REVIEWED فقط با داوری انسانی مالک",
+  "sampling": {
+    "N": 9693,
+    "n": 369,
+    "n0": 384,
+    "seed": 20261203,
+    "method": "stratified (book×kind×length) — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261203 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت — داوری ماشینی، نه داوری انسانی",
+    "judged": 369,
+    "pass": 270,
+    "fail": 99,
+    "failRate": 0.2683,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": true,
+      "action": "موج اصلاح متوقف — گزارش سیاستی به مالک (مواد G4)"
+    },
+    "byBook": {
+      "biz": {
+        "total": 73,
+        "fail": 21
+      },
+      "elem": {
+        "total": 70,
+        "fail": 15
+      },
+      "pri": {
+        "total": 116,
+        "fail": 30
+      },
+      "upp": {
+        "total": 110,
+        "fail": 33
+      }
+    },
+    "byKind": {
+      "instruction": {
+        "total": 44,
+        "fail": 4
+      },
+      "item": {
+        "total": 322,
+        "fail": 95
+      },
+      "option": {
+        "total": 3,
+        "fail": 0
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 161,
+        "fail": 58
+      },
+      "short": {
+        "total": 200,
+        "fail": 38
+      },
+      "long": {
+        "total": 8,
+        "fail": 3
+      }
+    },
+    "interpretation": "نرخ مردودی داوری ماشینی ۲۶٫۸٪ > خط توقف ۲۵٪ ⇒ قاعدهٔ ثبت‌شده: موج اصلاح متوقف — گزارش سیاستی به مالک — مواد دروازهٔ G4 = همین گزارش + نمونهٔ ۳۶۹موردی + دلایل مردودی (انحراف معنایی/حذف جای‌خالی/ترجمهٔ ناقص) — تصمیم سیاست کیفیت (موج اصلاح/پذیرش/روش دیگر) فقط رأی مالک در G4"
+  },
+  "translationScope": "instruction + item text + options تمرین‌های کلیددار (رأی G3-①/⑥) — پاسخ = کلید چاپی verbatim لایهٔ A3-S51 (بدون ترجمهٔ واژه) — عناوین/باکس‌ها/۵ تمرین بی‌کلید خارج دامنه — دوقلوهای دو-فید G1-S44 با هویت شیء (#idx) پوشش کامل",
+  "zeroGuess": "صفر PDF/VLM/جهش ورودی — ورودی فقط لایه‌های tracked — صفر نوشتن در کپچرهای A1/پارس‌های A2/پیوندهای A3",
+  "controls": {
+    "lint": "bun run lint = 0 (exit 0)",
+    "gitDiffCheck": "clean",
+    "captureWrites": 0,
+    "productCodeChanges": 0
+  },
+  "verdict": "A4-S53 CLOSED — گام بعدی مجاز: دروازهٔ G4 مالک (گزارش کیفیت + نمونه‌گیری آماری — رأی سیاست کیفیت)"
+}
