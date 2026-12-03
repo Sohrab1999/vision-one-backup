@@ -1,0 +1,33 @@
+{
+  "materials": "recovery62-proof",
+  "date": "2026-12-03",
+  "jalali": "۱۴۰۵/۹/۱۲",
+  "incident": "ریست پنهان ۶۲م — الگوی ۳۱..۶۱ — واریانت mixed-reset بدون --hard: HEAD محلی بازگشته `193269b` لنگر دورهٔ O6 درحالی‌که ریموت backup/main = `c574bf0` کامیت محتوایی A4-S54 (پسا-ثبت §۱۰-۷ هنوز انجام نشده بود) — ۲۴۱۰ behind/۰ ahead",
+  "zeroUniqueContentProof": {
+    "numstat": "git diff backup/main --numstat پیشا-ریست = insertions 0 از ۲۴۱۰ فایل (فقط «نبودِ محلی» — deletions 1,008,891) — درخت محلی زیرمجموعهٔ اکید ریموت",
+    "ancestor": "git merge-base --is-ancestor HEAD backup/main ✓",
+    "untracked": "۲,۴۰۹ untracked — همگی IN-REMOTE با git -c core.quotepath=false ls-tree -r (صفر not-in-remote — نکتهٔ ابزاری: core.quotepath=true مسیرهای فارسی را octal-escape می‌کند و چک اول ۱۸ not-in-remote کاذب داد — با quotepath=false صفر)"
+  },
+  "resolution": "git fetch backup + merge-base ✓ + git reset --mixed backup/main (ff-only خالص — صفر reset hard/rebase/force — درخت کاری دست‌نخورده)",
+  "postState": {
+    "head": "c574bf09b0ac4df46eacce9b53abfada55b49d57",
+    "headEqualsLsRemote": true,
+    "porcelain": "0/0",
+    "db": "67bd7e93/2,588,672B == tracked",
+    "hook": "live ee679bc1 == tracked scripts/git-hooks/post-commit",
+    "a1DiskTruth": "489/489 (biz 98 · elem 96 · pri 142 · upp 153 — find page-*.json)",
+    "pdfs": "biz 296197b7 · elem bbe34425 · pri 89a8cd2c · upp e4014bdf == ثابت‌های intake SHA256"
+  },
+  "a4S54StateSurvived": {
+    "faFixed": 758,
+    "perBook": {
+      "biz": 272,
+      "elem": 242,
+      "pri": 214,
+      "upp": 30
+    },
+    "attemptsLedger": 0,
+    "note": "fa-cache ×۴ روی دیسک == کامیت c574bf0 بایت‌به‌بیت (porcelain ۰) — وضعیت موج PARTIAL ۷۵۸/۱,۶۹۰ دست‌نخورده — resample هنوز اجرا نشده"
+  },
+  "verdict": "بازیابی ۶۲ CLOSED — صفرتلفاتی — پروژه در آخرین نقطهٔ تأییدشده (کامیت محتوایی A4-S54) باقی است — گام بعدی مجاز: ثبت-اثبات §۱۰-۷ سربرگ ۱۶۹مین (سپاسگزارانه در همین گام) + ازسرگیری A4-S54 (موج باقی‌مانده ⇒ نمونه‌گیری مجدد)"
+}
