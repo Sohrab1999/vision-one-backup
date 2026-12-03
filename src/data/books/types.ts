@@ -31,7 +31,11 @@ export type BookId =
   | "viu-elem" // English Vocabulary in Use — Elementary — McCarthy & O'Dell (فاز ۳ استخراج از اسکن PDF)
   | "viu-preint" // English Vocabulary in Use — Pre-intermediate & intermediate — Stuart Redman (فاز ۴ استخراج از اسکن PDF)
   | "viu-upper" // English Vocabulary in Use — Upper-intermediate — McCarthy & O'Dell (فاز ۵ استخراج از اسکن PDF)
-  | "viu-advanced"; // English Vocabulary in Use — Advanced (3rd ed) — McCarthy & O'Dell (فاز A5 استخراج مکانیکی از اسکن PDF — کتاب چهارم VIU)
+  | "viu-advanced" // English Vocabulary in Use — Advanced (3rd ed) — McCarthy & O'Dell (فاز A5 استخراج مکانیکی از اسکن PDF — کتاب چهارم VIU)
+  | "tyv-biz" // Test Your Business Vocabulary in Use — Bethell & Aspinall (فاز A5 سری TYV — کتاب تست)
+  | "tyv-elem" // Test Your English Vocabulary in Use — Elementary (فاز A5 سری TYV — کتاب تست)
+  | "tyv-pri" // Test Your English Vocabulary in Use — Pre-int & Int (فاز A5 سری TYV — کتاب تست)
+  | "tyv-upp"; // Test Your English Vocabulary in Use — Upper-int (فاز A5 سری TYV — کتاب تست)
 
 /** نام‌های مجاز برای بخش‌های scoped در localStorage (پیشرفت مخصوص هر کتاب) */
 export const SCOPED_STORE_NAMES = [

@@ -1,0 +1,24 @@
+{
+  "materials": "recovery63-proof",
+  "date": "2026-12-04",
+  "jalali": "۱۴۰۵/۹/۱۳",
+  "incident": "ریست پنهان ۶۳م — الگوی ۳۱..۶۲ — واریانت mixed-reset بدون --hard: HEAD محلی بازگشته `193269b` لنگر دورهٔ O6 درحالی‌که ریموت backup/main = `c1a20f5` (پسا-تکمیل A4-S54: موج اصلاح ۱٬۳۲۱/۱٬۶۹۰ + نمونه‌گیری مجدد ۲۰٫۶٪ + ثبت-اثبات سربرگ ۱۶۹م/۱۷۰م — کامیت‌های 0b2cf65 · 5cf63ed · 762a483 · c1a20f5) — ۲۴۱۱ behind/۰ ahead",
+  "zeroUniqueContentProof": {
+    "ancestor": "git merge-base --is-ancestor HEAD backup/main ✓ (قبل از هر کاری)",
+    "numstat": "git diff backup/main --name-status = ۲۴۱۱ D (فقط «نبودِ محلی») + ۱ M mode-only (نقشه-راه-چند-جزوه-ای.md — 100644→100755 — صفر تغییر محتوا، numstat 0/0) — صفر insertion — درخت محلی زیرمجموعهٔ اکید ریموت",
+    "untracked": "۲٬۴۱۱ untracked (git ls-files --others --exclude-standard) — همگی IN-REMOTE با ls-tree -r backup/main — صفر not-in-remote (نکتهٔ ابزاری تکرار recovery62: core.quotepath=true مسیرهای فارسی را octal-escape می‌کند؛ چک با quotepath=false انجام شد)"
+  },
+  "resolution": "git fetch backup + merge-base ✓ + git reset --mixed backup/main (ff-only خالص — صفر reset hard/rebase/force — درخت کاری دست‌نخورده — درخت پسا-ریست == ریموت)",
+  "postState": {
+    "head": "c1a20f578eacc27c2103cbbde8785f1d96a7f792",
+    "headEqualsLsRemote": true,
+    "porcelain": "0/0",
+    "db": "67bd7e93/2,588,672B == tracked",
+    "hook": "live ee679bc1 == tracked scripts/git-hooks/post-commit",
+    "a1DiskTruth": "489/489 (biz 98 · elem 96 · pri 142 · upp 153 — docs/qa/tyv-capture-<book>/a1/page-*.json)",
+    "pdfs": "biz 296197b7 · elem bbe34425 · pri(Pre&Int) 89a8cd2c · upp e4014bdf == ثابت‌های intake SHA256 (فایل «Intermediate» تکراری — خارج از دامنه)",
+    "faCache": "fa-cache ×۴ روی دیسک == کامیت c1a20f5 بایت‌به‌بیت — وضعیت موج نهایی ۱٬۳۲۱/۱٬۶۹۰ + نمونه‌گیری مجدد ۲۰٫۶٪ پابرجا",
+    "baselineSample": "نمونهٔ پایه seed 20261203 دست‌خوردهٔ صفر"
+  },
+  "verdict": "بازیابی ۶۳ CLOSED — صفرتلفاتی — پروژه در آخرین نقطهٔ تأییدشدهٔ ریموت (c1a20f5 — پسا-بسته‌شدن A4-S54) باقی است — گام بعدی مجاز طبق ریموت: ارائهٔ گزارش نهایی کیفیت به مالک ⇒ A5 فقط با فرمان صریح مالک — فرمان مالک در همین گام رسید (trace 1a23d6b4914fed59 / 1a23d7a5eae064c9 «مجاز به ورود به قفسه کتاب») ⇒ A5 آغاز شد"
+}

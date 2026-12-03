@@ -159,6 +159,46 @@ export const BOOKS: BookMeta[] = [
     emoji: "🌲",
     available: true,
   },
+  {
+    id: "tyv-biz",
+    title: "Test Your Business Vocabulary in Use",
+    gradeLabel: "تست واژگان تجاری — Cambridge",
+    author: "George Bethell & Tricia Aspinall",
+    tagline: "۶۶ تست + ۴ Summary Test چاپی با کلید — دستور و آیتم‌ها با ترجمهٔ ماشینی FA-NEW (ورود فاز A5 سری TYV)",
+    color: "emerald",
+    emoji: "💼",
+    available: true,
+  },
+  {
+    id: "tyv-elem",
+    title: "Test Your Vocabulary in Use — Elementary",
+    gradeLabel: "تست واژگان مقدماتی — Cambridge",
+    author: "Michael McCarthy & Felicity O'Dell",
+    tagline: "۶۰ تست چاپی با کلید — دستور و آیتم‌ها با ترجمهٔ ماشینی FA-NEW (ورود فاز A5 سری TYV)",
+    color: "amber",
+    emoji: "🔤",
+    available: true,
+  },
+  {
+    id: "tyv-pri",
+    title: "Test Your Vocabulary in Use — Pre-int & Int",
+    gradeLabel: "تست واژگان نیمه‌متوسط و متوسط — Cambridge",
+    author: "Stuart Redman & Ruth Gairns",
+    tagline: "۹۸ تست چاپی با کلید — دستور و آیتم‌ها با ترجمهٔ ماشینی FA-NEW (ورود فاز A5 سری TYV)",
+    color: "teal",
+    emoji: "🧩",
+    available: true,
+  },
+  {
+    id: "tyv-upp",
+    title: "Test Your Vocabulary in Use — Upper-int",
+    gradeLabel: "تست واژگان فوق‌متوسط — Cambridge",
+    author: "Michael McCarthy & Felicity O'Dell",
+    tagline: "۹۰ تست چاپی با کلید — دستور و آیتم‌ها با ترجمهٔ ماشینی FA-NEW (ورود فاز A5 سری TYV)",
+    color: "violet",
+    emoji: "🗂️",
+    available: true,
+  },
 ];
 
 // ─── بارگذارهای تنبل هر جزوه — هر جزوه یک chunk مستقل ───
@@ -180,6 +220,10 @@ const LOADERS: Record<BookId, () => Promise<BookData | null>> = {
   "viu-preint": () => import("../viu-preint").then((m) => m.VIU_PREINT_BOOK),
   "viu-upper": () => import("../viu-upper").then((m) => m.VIU_UPPER_BOOK),
   "viu-advanced": () => import("../viu-advanced").then((m) => m.VIU_ADVANCED_BOOK),
+  "tyv-biz": () => import("../tyv-biz").then((m) => m.TYV_BIZ_BOOK),
+  "tyv-elem": () => import("../tyv-elem").then((m) => m.TYV_ELEM_BOOK),
+  "tyv-pri": () => import("../tyv-pri").then((m) => m.TYV_PRI_BOOK),
+  "tyv-upp": () => import("../tyv-upp").then((m) => m.TYV_UPP_BOOK),
 };
 
 export function getBookMeta(id: BookId): BookMeta | undefined {

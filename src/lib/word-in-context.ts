@@ -565,6 +565,24 @@ export const SENTENCE_LOADERS: Record<BookId, SentenceLoader> = {
     meta: () => import("../data/viu-advanced/book-meta"),
     verbs: () => import("../data/viu-advanced/verbs"),
   }),
+  // TYV (فاز A5 سری کتاب تست): فقط readings + chapters — آیتم‌های فارسی‌دار (کلیددار) شاخص می‌شوند؛
+  // پاراگراف‌های بی‌fa عین قاعدهٔ D7 خودکار کنار می‌روند (صفر نشت بی‌ترجمه)
+  "tyv-biz": readingsOnlyLoader("tyv-biz", {
+    readings: () => import("../data/tyv-biz/readings"),
+    meta: () => import("../data/tyv-biz/book-meta"),
+  }),
+  "tyv-elem": readingsOnlyLoader("tyv-elem", {
+    readings: () => import("../data/tyv-elem/readings"),
+    meta: () => import("../data/tyv-elem/book-meta"),
+  }),
+  "tyv-pri": readingsOnlyLoader("tyv-pri", {
+    readings: () => import("../data/tyv-pri/readings"),
+    meta: () => import("../data/tyv-pri/book-meta"),
+  }),
+  "tyv-upp": readingsOnlyLoader("tyv-upp", {
+    readings: () => import("../data/tyv-upp/readings"),
+    meta: () => import("../data/tyv-upp/book-meta"),
+  }),
 };
 
 const indexCache = new Map<BookId, SentenceIndex>();

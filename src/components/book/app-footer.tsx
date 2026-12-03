@@ -123,6 +123,34 @@ export function AppFooter() {
                 ترجمه‌های فارسی تولیدی هستند و بازخوانی انسانی نشده‌اند.
               </p>
             </div>
+
+            {/* attribution کتاب‌های TYV — فاز A5 سری Test Your Vocabulary in Use (فقط همین بخش — عین O4)
+                هویت چاپی هر کتاب عین اسکن A0/A1 (صفحهٔ کپی‌رایت/جلد پشتی) — صفر ادعای خارج از اسکن */}
+            <div className="rounded-xl border bg-background/60 p-3">
+              <p className="font-bold text-foreground/75">مجموعهٔ Test Your (English/Business) Vocabulary in Use — انتشارات Cambridge University Press</p>
+              <ul className="mt-1 space-y-1.5">
+                <li dir="ltr" className="text-left font-en">
+                  Test Your English Vocabulary in Use — Elementary (2nd Edition, 2010) · Michael McCarthy &amp; Felicity O&apos;Dell · © Cambridge University Press
+                </li>
+                <li dir="ltr" className="text-left font-en">
+                  Test Your English Vocabulary in Use — pre-intermediate &amp; intermediate · Stuart Redman &amp; Ruth Gairns ·
+                  ISBN 0-521-77980-4 · © Cambridge University Press
+                </li>
+                <li dir="ltr" className="text-left font-en">
+                  Test Your English Vocabulary in Use — upper-intermediate · Michael McCarthy &amp; Felicity O&apos;Dell ·
+                  ISBN 0-521-66568-X · © Cambridge University Press 2001
+                </li>
+                <li dir="ltr" className="text-left font-en">
+                  Test your Business Vocabulary in Use · George Bethell &amp; Tricia Aspinall ·
+                  ISBN 978-0-521-13621-1 · © Cambridge University Press
+                </li>
+              </ul>
+              <p className="mt-1.5">
+                محتوای این کتاب‌ها (تست‌ها، آیتم‌ها و کلیدهای چاپی) صرفاً به‌صورت پردازش شخصی در همین وب‌اپ مالک به‌کار رفته است؛
+                ترجمهٔ فارسی دستور و آیتم‌های تست‌های کلیددار تولید ماشینی است (کلاس FA-NEW) و بازخوانی انسانی نشده است —
+                کلیدهای چاپی عین متن کتاب و بدون ترجمه‌اند.
+              </p>
+            </div>
           </div>
         </div>
       </div>

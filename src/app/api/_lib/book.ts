@@ -20,6 +20,10 @@ const BOOK_IDS: readonly string[] = [
   "viu-preint",
   "viu-upper",
   "viu-advanced",
+  "tyv-biz",
+  "tyv-elem",
+  "tyv-pri",
+  "tyv-upp",
 ];
 
 /** شناسه پیش‌فرض — کتاب فعلی که محتوا دارد */
@@ -53,6 +57,10 @@ const GRADE_LABELS: Record<Exclude<BookId, "vision-one">, string> = {
   "viu-preint": "English Vocabulary in Use — Pre-intermediate & intermediate (Stuart Redman — Cambridge — سطح نیمه‌متوسط و متوسط)",
   "viu-upper": "English Vocabulary in Use — Upper-intermediate (McCarthy & O'Dell — Cambridge — سطح فوق‌متوسط)",
   "viu-advanced": "English Vocabulary in Use — Advanced 3rd ed (McCarthy & O'Dell — Cambridge — سطح پیشرفته)",
+  "tyv-biz": "Test Your Business Vocabulary in Use (George Bethell & Tricia Aspinall — Cambridge — کتاب تست سری TYV)",
+  "tyv-elem": "Test Your English Vocabulary in Use — Elementary (McCarthy & O'Dell — Cambridge — کتاب تست مقدماتی سری TYV)",
+  "tyv-pri": "Test Your English Vocabulary in Use — pre-intermediate & intermediate (Stuart Redman & Ruth Gairns — Cambridge — کتاب تست نیمه‌متوسط و متوسط سری TYV)",
+  "tyv-upp": "Test Your English Vocabulary in Use — upper-intermediate (McCarthy & O'Dell — Cambridge — کتاب تست فوق‌متوسط سری TYV)",
 };
 
 /**

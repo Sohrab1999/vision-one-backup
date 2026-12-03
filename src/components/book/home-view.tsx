@@ -525,6 +525,8 @@ export function HomeView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           </CardContent>
         </Card>
 
+        {/* واژه‌ی امروز — فقط کتاب‌های دارای واژگان (TYV کتاب تست است — واژگان چاپی ندارد — صفر ساختگی) */}
+        {wordOfDay && (
         <Card className="rise-in rise-in-1 border-primary/25 bg-gradient-to-bl from-primary/8 to-transparent">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between">
@@ -550,6 +552,7 @@ export function HomeView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
             </p>
           </CardContent>
         </Card>
+        )}
       </section>
 
       {/* ── دفتر اشتباهات + ستاره‌دارها — در دسکتاپ کنار هم ── */}

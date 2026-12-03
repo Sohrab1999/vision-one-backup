@@ -1,0 +1,89 @@
+{
+  "materials": "tyv-a5-proof",
+  "phase": "A5 — ورود به قفسهٔ وب‌اپ — ۴ کتاب TYV (A5-1..A5-6 عین الگوی AVU-3 کتاب چهارم)",
+  "date": "2026-12-04",
+  "jalali": "۱۴۰۵/۹/۱۳",
+  "ownerCommand": {
+    "traces": ["1a23d6b4914fed59", "1a23d7a5eae064c9"],
+    "text": "«مجاز به ورود به فسه کتاب و در انتها گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]» — فرمان صریح مالک = بازکنندهٔ دروازهٔ A5 (عین سابقهٔ «مجاز هستی:» کتاب چهارم trace 1a203eb73459b4c5)"
+  },
+  "preStep": {
+    "recovery63": "ریست پنهان ۶۳م رسیدگی شد — صفرتلفاتی — اثبات docs/qa/recovery63-proof-2026-12-04.json — HEAD پسا-بازیابی c1a20f5 == ریموت == آخرین نقطهٔ تأییدشده (پسا-بسته‌شدن A4-S54)",
+    "head": "c1a20f578eacc27c2103cbbde8785f1d96a7f792",
+    "porcelain": "0/0",
+    "db": "67bd7e93/2,588,672B (پیشا-seed)",
+    "a1DiskTruth": "489/489",
+    "pdfs": "۴ PDF == ثابت‌های intake"
+  },
+  "g4Followup": {
+    "fixWaveFinal": "۱٬۳۲۱/۱٬۶۹۰ = ۷۸٫۲٪ (perBook: biz ۲۷۲ · elem ۲۴۹ · pri ۳۶۷ · upp ۴۳۳) + ۳۶۹ attempt-exhausted ثبت صادقانه — از کامیت ریموت 5cf63ed",
+    "resampleFinal": "۳۶۹/۳۶۹ — مردودی پسا-موج ۲۰٫۶٪ < خط توقف ۲۵٪ — بهبود −۶٫۲ واحد درصد نسبت به پایه ۲۶٫۸٪ — از کامیت ریموت 5cf63ed",
+    "note": "گزارش نهایی کیفیت در پیام همین گام به مالک ارائه شد — رأی G4 پیشا-موج اجرا شده بود و گام مالک («گام بعدی رو شروع کن») = ادامهٔ سیاست مصوب بدون رأی جدید"
+  },
+  "a5Steps": {
+    "A5-1_dataBuild": {
+      "generator": "scripts/tyv-a5-build.mjs (NEW — tracked — بازتولیدپذیر)",
+      "inputs": "فقط tracked: A2 parse ×۴ + A3 key ×۴ + A3 link ×۴ + A4 fa-cache ×۴ — صفر PDF/صفر VLM",
+      "outputs": "src/data/tyv-{biz,elem,pri,upp}/ — هر کتاب ۱۶ فایل (book-meta · readings-part-1..6 · readings · quiz-part-1..6 · quiz-seed · index) عین ساختار viu-advanced",
+      "totals": { "chapters": 318, "exerciseReadings": 1170, "introReadings": 317, "quizQuestions": 1478, "keyless": 5 },
+      "faCoverage": { "applied": "instruction ۱٬۱۶۳ + item ۸٬۳۳۷", "missing": 0, "suppressedByA4DetectorRule": 155, "suppressionRule": "عین آشکارسازهای مکانیکی موج A4 (cjk همیشه مردود · untranslated fa==en با واژهٔ ≥۴ حرفی مردود · کپی verbatim کد خالص/مکانیکی مجاز) — en verbatim همیشه نمایش داده می‌شود؛ شمارش صادقانه در گزارش a5-integration" },
+      "report": "docs/qa/tyv-a5-integration-2026-12-04.json"
+    },
+    "A5-2_shelfWiring": {
+      "connectionPoints": [
+        "src/data/books/types.ts — BookId عضو ۱۶م..۱۹م (tyv-biz/tyv-elem/tyv-pri/tyv-upp)",
+        "src/data/books/registry.ts — BOOKS ×۴ + LOADERS ×۴ (lazy chunks)",
+        "src/app/api/_lib/book.ts — BOOK_IDS + GRADE_LABELS ×۴ (اعتبارسنجی API + پرامپت AI)",
+        "src/lib/cross-book-vocab.ts — UNGRADED_ORDER +۴ (رتبه‌بندی مجاورت)",
+        "src/lib/word-in-context.ts — SENTENCE_LOADERS readingsOnlyLoader ×۴ (قاعدهٔ D7 خودکار: پاراگراف بی‌fa شاخص نمی‌شود)",
+        "src/components/book/app-footer.tsx — بلوک منبع TYV در بخش «منابع» (O4 — ISBN/© عین A0/A1 + افشای کلاس FA-NEW)",
+        "src/components/book/home-view.tsx — گارد wordOfDay (فقط کتاب‌های بی‌واژگان — صفر تغییر رندر ۱۵ کتاب موجود)"
+      ],
+      "honestLabels": {
+        "keylessExercises": "برچسب صادقانهٔ رأی ② G3 در titleFa (۵ تمرین — هرگز آزمون نمی‌شوند)",
+        "testTitles": "بدون ترجمه (رأی ⑥ G3 — لایهٔ ناوبری)",
+        "keys": "کلید چاپی verbatim بدون ترجمه (رأی ⑥ G3)",
+        "pictures": "برچسب مکانیکی [role] + توضیح verbatim (رأی ⑤ G3)",
+        "faNewClass": "FA-NEW — «پوشش ≠ صحت» — افشای بازخوانی‌نشده در فوتر + هدر فایل‌های داده"
+      }
+    },
+    "A5-3_dbSeed": {
+      "script": "prisma/seed-tyv.ts (NEW — الگوی امن seed-viu-advanced.ts — فقط book=tyv-*)",
+      "result": { "tyv-biz": 453, "tyv-elem": 170, "tyv-pri": 568, "tyv-upp": 287, "total": 1478 },
+      "otherBooksUntouched": "before==after برای همهٔ ۱۴ کتاب دیگر (groupBy اثبات در خروجی seed)",
+      "dbPost": "8c9af47f/3,260,416B"
+    },
+    "A5-4_footer": "بلوک منبع چهار کتاب TYV — بخش «منابع» فوتر (Attribution Level — Resources-Section-Only — عین O4)",
+    "A5-5_ownerMenu": {
+      "note": "برای TYV سرنوشت تصویرها/صلیب‌واژه/جدول‌ها قبلاً در G3 با رأی جامع مالک بسته شد (بندهای ③④⑤ — متن خام verbatim + برچسب مکانیکی — صفر رندر گرافیک در خط لولهٔ داده) — منوی تصمیم NEW لازم نداشت",
+      "openOwnerDecisions": [
+        "FA-REVIEWED: داوری انسانی ترجمهٔ FA-NEW (گیت ایستاده — پابرجا)",
+        "ترجمهٔ عناوین تست‌ها (رأی ⑥ G3 — آینده‌ای)",
+        "رندر تعاملی/تصویری صلیب‌واژه‌ها (رأی ③ G3 — «حداقل پس از A5»)",
+        "G5: مرور مالک بر قفسه/تست/مطالعهٔ چهار کتاب"
+      ]
+    },
+    "A5-6_controls": {
+      "lint": "bun run lint = ۰ (exit 0)",
+      "tscDelta": "صفر خطای NEW — فقط خطاهای از-پیش-موجود در فایل‌های دست‌نخورده (flappy/speed/wordle/fps/form) — صفر خطای tyv",
+      "apiChecks": "GET / = 200 · /api/questions?book=tyv-biz&count=2 = سؤال واقعی با explanation کلید چاپی · /api/questions?meta=1&book=tyv-upp = total 287 · /api/health = 200",
+      "browser": {
+        "shelf": "۱۹ کتاب (۱۵ + ۴ TYV) — کارت‌های «ورود به Test Your …» رندر شد",
+        "tyv-biz": "ورود ✓ · Home بدون crash و بدون کارت واژه‌ی امروز (واژگان صفر — صادقانه) · آزمون ۴۵۳ تست ✓ · پاسخ سؤال → «پاسخ صحیح» ✓ · متن‌ها: reading مقدمه + تمرین‌ها با FA-NEW ✓ · فهرست: «Test 1 — Work and jobs» ✓",
+        "tyv-elem": "ورود ✓ · ۱۷۰ تست ✓ · متن‌ها: آیتم yes-no + کلید چاپی «1 NO (…)» verbatim ✓",
+        "viu-advanced": "رگرسیون صفر — ۳۲۷ تست + کارت واژه‌ی امروز پابرجا",
+        "footer": "بلوک منبع TYV رندر شد · مکانیزم mt-auto پابرجا (فوتر == انتهای سند — صفر گپ/هم‌پوشانی)",
+        "consoleErrors": "صفر"
+      }
+    }
+  },
+  "zeroLoss": {
+    "faCacheUntouched": "fa-cache ×۴ بایت‌به‌بیت (git status صفر)",
+    "baselineSampleUntouched": "نمونهٔ پایه seed 20261203 صفر تغییر",
+    "a1CapturesUntouched": "۴۸۹ کپچر صفر تغییر",
+    "pdfsUntouched": "۴ PDF صفر تغییر",
+    "hookUntouched": "ee679bc1 == tracked",
+    "otherBooksCodeUntouched": "تغییرات src محدود به ۷ نقطهٔ اتصال additive — رندر ۱۵ کتاب موجود بایت‌به‌بیت (تأیید مرورگری viu-advanced)"
+  },
+  "verdict": "گام A5 تکمیل شد — ۴ کتاب TYV وارد قفسهٔ وب‌اپ شدند — لایهٔ آزمون فقط از کلیددارها (۱٬۴۷۸ سؤال db) — مطالعه verbatim + FA-NEW — صفر پاسخ ساختگی — گام بعدی مجاز: دروازهٔ G5 = مرور مالک بر قفسه/تست/مطالعهٔ چهار کتاب — گیت‌های A6/G6 دست‌نخورده — ایستندهٔ FA-REVIEWED دست‌نخورده"
+}
