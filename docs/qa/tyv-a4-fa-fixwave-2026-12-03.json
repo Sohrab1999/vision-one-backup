@@ -1,0 +1,70 @@
+{
+  "materials": "tyv-a4-fa-fixwave",
+  "step": "A4-S54",
+  "date": "2026-12-03",
+  "jalali": "۱۴۰۵/۹/۱۲",
+  "g4Vote": {
+    "trace": "1a23b91cf30a18c5",
+    "vote": "موافقم باهات — گزینهٔ ①",
+    "policy": "بازترجمهٔ مردودهای نمونه + موج جمعیتی هدفمند بر پایهٔ دلایل (انحراف معنایی / حذف جای‌خالی / ترجمهٔ ناقص) و سپس نمونه‌گیری مجدد — عین الگوی AVU-3"
+  },
+  "script": "scripts/tyv-a4-fix.mjs (tracked)",
+  "reproduce": "bun scripts/tyv-a4-fix.mjs — idempotent (faFixed flag) — dry-run: bun scripts/tyv-a4-fix.mjs --dry-run",
+  "baselineSample": "docs/qa/tyv-a4-fa-sample-2026-12-03.json",
+  "detectorsDeclared": {
+    "W1": "همهٔ مردودهای نمونهٔ پایه با دلیل داور verbatim (AVU-3 A4-3 pattern)",
+    "W2": {
+      "untranslated": "fa==en ∧ en واژهٔ ≥۴حرفی دارد (کد خالص مستثنا)",
+      "cjk": "fa حاوی CJK",
+      "no-fa-script": "en غیرکد ∧ len(en)≥8 ∧ fa بدون [؀-ۿ]",
+      "blank-lost": "blankRuns(fa)<blankRuns(en)",
+      "blank-added": "blankRuns(fa)>blankRuns(en) — خانوادهٔ «حذف یا شکستن جای‌خالی» گزارش A4-S53",
+      "truncated": "kind item/instruction ∧ len(en)≥60 ∧ len(fa)<0.35len(en)",
+      "notMechanical": "انحراف معنایی آشکارساز مکانیکی ندارد ⇒ به نمونه‌گیری مجدد موکول (اعلان‌شده)"
+    }
+  },
+  "postCheck": "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف ۴ تلاش کل per key (دفتر /tmp/tyv-a4-fix-attempts.json)",
+  "status": "A4-S54-fixwave-partial(758/1690 = 44.9% — resume-safe — ازسرگیری با همان دستور bun scripts/tyv-a4-fix.mjs (idempotent faFixed)",
+  "waveCensus": {
+    "preWaveDryRunRecorded": "union 1,690 = W1 99 + W2 1,591 — perDet: untranslated 987 · no-fa-script 998 · blank-added 423 · blank-lost 132 · cjk 67 · truncated 10 (dry-run پیشا-موج — عین تحلیل پیام گام)",
+    "waveOriginal": 1690,
+    "fixedCumulative": 758,
+    "stillBadCumulative": 932,
+    "detectedRemainingAfterRun": 932,
+    "note": "waveOriginal از dry-run پیشا-موج (cached untouched == کامیت 86cfd64) — fixedCumulative از پرچم faFixed روی دیسک — stillBadCumulative = waveOriginal − fixedCumulative"
+  },
+  "population": {
+    "N": 9693,
+    "w1": 99,
+    "w2ObservedThisRun": 927,
+    "perBookWave": {
+      "biz": 46,
+      "elem": 38,
+      "pri": 318,
+      "upp": 624
+    },
+    "perDetector": {
+      "blank-added": 305,
+      "cjk": 55,
+      "blank-lost": 89,
+      "untranslated": 483,
+      "no-fa-script": 481,
+      "truncated": 10
+    }
+  },
+  "totals": {
+    "fixedThisRun": 0,
+    "w1Fixed": 0,
+    "w2Fixed": 0,
+    "stillBadThisRun": 0,
+    "fixedCumulative": 758,
+    "fixedPerBook": {
+      "biz": 272,
+      "elem": 242,
+      "pri": 214,
+      "upp": 30
+    }
+  },
+  "stillBad": [],
+  "law": "پوشش ≠ صحت — کلاس دست‌نخوردهٔ FA-NEW؛ FA-REVIEWED فقط با داوری انسانی مالک — مقادیر قدیمی fa در تاریخچهٔ Git (کامیت A4-S53 محتوایی 86cfd64) و برای W1 در نمونهٔ پایه قابل بازیابی"
+}
