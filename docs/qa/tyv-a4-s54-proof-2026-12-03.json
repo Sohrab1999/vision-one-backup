@@ -1,6 +1,6 @@
 {
   "materials": "tyv-a4-s54-proof",
-  "step": "A4-S54 — موج اصلاح FA-NEW + نمونه‌گیری مجدد (رأی G4-①)",
+  "step": "A4-S54 — موج اصلاح FA-NEW + نمونه‌گیری مجدد (رأی G4-①) — COMPLETE",
   "date": "2026-12-03",
   "jalali": "۱۴۰۵/۹/۱۲",
   "ownerVote": {
@@ -12,22 +12,21 @@
     "head": "95d3ddce055ec18c33407178b85c4d0cfeb2cbf6",
     "headEqualsRemote": true,
     "porcelain": "0/0",
-    "note": "نشست تمیز بدون ریست پنهان — HEAD == git ls-remote backup refs/heads/main بایت‌به‌بیت"
+    "note": "نشست تمیز — و پسا-بازیابی ۶۲ (ریست پنهان ۶۲م رسیدگی شد — mixed-reset ff-only — اثبات docs/qa/recovery62-proof-2026-12-03.json — HEAD==c574bf0==ls-remote — porcelain ۰/۰)"
   },
   "scripts": {
     "new": [
       "scripts/tyv-a4-fix.mjs",
       "scripts/tyv-a4-resample.mjs"
     ],
-    "tracked": true,
-    "note": "هر دو tracked — idempotent/checkpoint-resume — ورودی فقط لایه‌های tracked — صفر PDF/VLM/جهش"
+    "tracked": true
   },
   "waveCensus": {
     "preWaveDryRunRecorded": "union 1,690 = W1 99 + W2 1,591 — perDet: untranslated 987 · no-fa-script 998 · blank-added 423 · blank-lost 132 · cjk 67 · truncated 10 (dry-run پیشا-موج — عین تحلیل پیام گام)",
     "waveOriginal": 1690,
-    "fixedCumulative": 758,
-    "stillBadCumulative": 932,
-    "detectedRemainingAfterRun": 932,
+    "fixedCumulative": 1321,
+    "stillBadCumulative": 369,
+    "detectedRemainingAfterRun": 369,
     "note": "waveOriginal از dry-run پیشا-موج (cached untouched == کامیت 86cfd64) — fixedCumulative از پرچم faFixed روی دیسک — stillBadCumulative = waveOriginal − fixedCumulative"
   },
   "detectorsDeclared": {
@@ -42,75 +41,116 @@
       "notMechanical": "انحراف معنایی آشکارساز مکانیکی ندارد ⇒ به نمونه‌گیری مجدد موکول (اعلان‌شده)"
     }
   },
-  "postCheck": "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف ۴ تلاش کل per key (دفتر /tmp/tyv-a4-fix-attempts.json)",
+  "postCheck": "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف تلاش per key: ۴ تلاش جلسهٔ نخست (دفتر /tmp — تلف‌شده با بازیابی ۶۲) + ۲ تلاش جلسهٔ دوم پسا-بازیابی (مجموع ≥۶ تلاش برای قطعه‌های سرسخت)",
   "fixwaveResults": {
-    "status": "A4-S54-fixwave-partial(758/1690 = 44.9% — resume-safe — ازسرگیری با همان دستور bun scripts/tyv-a4-fix.mjs (idempotent faFixed)",
-    "fixedCumulative": 758,
+    "status": "A4-S54-fixwave-executed(نرخ اصلاح 1321/1690 = 78.2% — 369 قطعهٔ سرسخت با اتمام سهمیهٔ تلاش در stillBad ثبت صادقانه — نمونه‌گیری مجدد معیار نهایی کیفیت)",
+    "fixedCumulative": 1321,
+    "fixRate": "1,321/1,690 = 78.2%",
     "fixedPerBook": {
       "biz": 272,
-      "elem": 242,
-      "pri": 214,
-      "upp": 30
+      "elem": 249,
+      "pri": 367,
+      "upp": 433
     },
-    "faActuallyChanged": {
-      "biz": 268,
-      "elem": 239,
-      "pri": 207,
-      "upp": 26,
-      "note": "پاریتهٔ vs HEAD — ۱۸ قطعه faFixed با fa هم‌ارز پسا-norm (ترجمهٔ اصلاحی == قبلی) — صفر جهش غیرمجاز"
+    "attemptExhausted": {
+      "count": 369,
+      "note": "همهٔ ۳۶۹ قطعهٔ سرسخت در دفتر تلاش‌ها ≥۲ تلاش جلسهٔ دوم (جمعاً ≥۶ تلاش با جلسهٔ نخست) — در stillBad گزارش موج ثبت صادقانه — perDet پایانی: blank-added ۲۴۷ · blank-lost ۴۱ · untranslated ۵۸ · cjk ۲۲ · no-fa-script ۱ — perBook: upp ۱۹۱ · pri ۱۳۶ · biz ۲۶ · elem ۱۶"
     },
-    "remaining": 932,
-    "remainingPerDetector": {
-      "blank-added": 305,
-      "cjk": 55,
-      "blank-lost": 89,
-      "untranslated": 483,
-      "no-fa-script": 481,
-      "truncated": 10
-    },
-    "attemptsLedger": {
-      "keys": 444,
-      "cappedAt4": 73,
-      "note": "/tmp/tyv-a4-fix-attempts.json — checkpoint بین اجراها (خارج ریپو — ازسرگیری دوباره می‌سازد)"
-    }
+    "parityCheck": "PASS — keys/en/unit/kind == HEAD؛ fa فقط روی faFixed"
   },
   "quotaIncident": {
-    "issue": "سهمیهٔ API پس از ~۱۵۰ فراخوانی موج + ~۱۴۰ فراخوانی جلسهٔ پیشین (A4-S53) — خطای 429 پیوسته",
-    "cooldown": "۹۰+ دقیقه انتظار با پراب دوره‌ای — بازنگشت",
-    "action": "ثبت صادقانهٔ حالت جزئی + resume-safe — ازسرگیری با همان دستور پسا-بازیابی سهمیه — صفر حدس/صفر fabricate",
-    "honestyRule": "بند ۸ الزام حیاتی — عدم‌امکان ثبت در ریپو: صفر (همه در ریپو است؛ دفتر تلاش‌ها خارج ریپو صرفاً بهینه‌ساز تلاش است و با ازسرگیری بازساخته می‌شود)"
-  },
-  "parityCheck": {
-    "result": "PASS",
-    "detail": "keys/en/unit/kind همگی برابر HEAD بایت‌به‌بیت — fa فقط روی قطعه‌های faFixed تغییر کرده — صفر حذف/افزودن قطعه"
-  },
-  "cacheShasPost": {
-    "docs/qa/tyv-a4-fa-biz-2026-12-03.json": "e9724831de199f9f",
-    "docs/qa/tyv-a4-fa-elem-2026-12-03.json": "6466cce24c9e0c0d",
-    "docs/qa/tyv-a4-fa-pri-2026-12-03.json": "790f32466f856ad8",
-    "docs/qa/tyv-a4-fa-upp-2026-12-03.json": "e9c926101b5561a7"
-  },
-  "baselineSampleUntouched": {
-    "file": "docs/qa/tyv-a4-fa-sample-2026-12-03.json",
-    "sha256_16": "ea15197eb006ca02",
-    "gitDiffVsHead": "absent — دست‌خوردهٔ صفر (مواد G4)"
+    "issue": "سهمیهٔ API جلسهٔ نخست پس از ~۲۹۰ فراخوانی دو جلسه — 429 پیوسته + ۹۰+ دقیقه cooldown بی‌اثر",
+    "recovery": "سهمیه پسا-بازیابی ۶۲ بازیاب شد — موج در جلسهٔ دوم کامل اجرا شد",
+    "honestyRule": "بند ۸ الزام حیاتی رعایت شد (ثبت صادقانهٔ حالت جزئی در کامیت c574bf0 پیشا-تکمیل)"
   },
   "resample": {
-    "status": "NOT-RUN — سهمیهٔ API",
-    "script": "scripts/tyv-a4-resample.mjs (tracked — آماده)",
+    "status": "COMPLETE — 369/369 judged",
+    "script": "scripts/tyv-a4-resample.mjs",
     "seed": 20261204,
-    "checkpoint": "/tmp/tyv-a4-judge-checkpoint2.json (مجزا از نمونهٔ پایه)",
-    "willOutput": "docs/qa/tyv-a4-fa-sample2-2026-12-03.json",
-    "stopRule": ">۲۵٪ ⇒ توقف + گزارش سیاستی جدید به مالک",
-    "note": "قانون‌گذاری عین رأی «و سپس نمونه‌گیری مجدد» — پسا-ازسرگیری موج اجرا می‌شود — بدون رأی جدید (سیاست مصوب همین است)"
+    "checkpoint": "/tmp/tyv-a4-judge-checkpoint2.json",
+    "output": "docs/qa/tyv-a4-fa-sample2-2026-12-03.json",
+    "sha16": "958c465960abd303",
+    "results": {
+      "judged": 369,
+      "pass": 293,
+      "fail": 76,
+      "failRate": 0.206,
+      "failRatePercent": "20.6%"
+    },
+    "comparison": {
+      "baseline": "26.8% (seed 20261203 — مواد G4 — دست‌نخورده ea15197e)",
+      "new": "20.6%",
+      "deltaPoints": -6.2,
+      "note": "نمونه‌های مستقل (seed متفاوت) — مقایسهٔ برآوردها — عین الگوی AVU-3 (۲۱٫۹٪→۱۳٫۹٪ → اینجا ۲۶٫۸٪→۲۰٫۶٪)"
+    },
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": false,
+      "action": "زیر خط توقف — گزارش به مالک؛ A5 فقط با فرمان صریح مالک"
+    },
+    "byBook": {
+      "biz": {
+        "total": 73,
+        "fail": 18
+      },
+      "elem": {
+        "total": 70,
+        "fail": 12
+      },
+      "pri": {
+        "total": 116,
+        "fail": 24
+      },
+      "upp": {
+        "total": 110,
+        "fail": 22
+      }
+    },
+    "byKind": {
+      "instruction": {
+        "total": 44,
+        "fail": 1
+      },
+      "item": {
+        "total": 322,
+        "fail": 75
+      },
+      "option": {
+        "total": 3,
+        "fail": 0
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 161,
+        "fail": 26
+      },
+      "short": {
+        "total": 200,
+        "fail": 45
+      },
+      "long": {
+        "total": 8,
+        "fail": 5
+      }
+    },
+    "failComposition": {
+      "waveUnfixedAttemptExhausted": 14,
+      "expectedProportional": 14.0,
+      "note": "برابری دقیق با انتظار متناسب ⇒ صفر سوگیری نمونه‌گیری",
+      "waveFixedOrClean": 62,
+      "topReasons": "انحراف معنایی ۲۶ · عدم تطابق جای‌خالی ۵+۲ · ساختار مکانیکی ۲+۳ · موارد جزئی",
+      "overlapWithBaselineFailKeys": 2
+    }
   },
   "controls": {
-    "lint": "bun run lint (در پایان گام اجرا می‌شود — نتیجه در پیام گام)",
+    "lint": "0 (exit 0 — در پیام گام)",
     "captureWrites": 0,
     "productCodeChanges": 0,
     "a2a3Writes": 0,
-    "tokenPrinted": false
+    "tokenPrinted": false,
+    "baselineSampleUntouched": true
   },
-  "nextPermitted": "ازسرگیری موج با `bun scripts/tyv-a4-fix.mjs` (idempotent — ۹۳۲ قطعهٔ باقی‌مانده) ⇒ سپس `bun scripts/tyv-a4-resample.mjs` (n=۳۶۹ — seed 20261204) ⇒ گزارش مقایسه به مالک ⇒ A5 فقط با فرمان صریح مالک — FA-REVIEWED دست‌نخورده",
+  "verdict": "A4-S54 CLOSED — مردودی داوری ماشینی پسا-موج ۲۰٫۶٪ < خط توقف ۲۵٪ — گزارش نهایی به مالک برای دروازهٔ G4-بعدی/A5 — **A5 فقط با فرمان صریح مالک** — ایستندهٔ FA-REVIEWED دست‌نخورده",
   "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک)"
 }

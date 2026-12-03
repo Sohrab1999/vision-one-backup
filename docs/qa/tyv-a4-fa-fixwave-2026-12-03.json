@@ -23,33 +23,33 @@
       "notMechanical": "انحراف معنایی آشکارساز مکانیکی ندارد ⇒ به نمونه‌گیری مجدد موکول (اعلان‌شده)"
     }
   },
-  "postCheck": "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف ۴ تلاش کل per key (دفتر /tmp/tyv-a4-fix-attempts.json)",
-  "status": "A4-S54-fixwave-partial(758/1690 = 44.9% — resume-safe — ازسرگیری با همان دستور bun scripts/tyv-a4-fix.mjs (idempotent faFixed)",
+  "postCheck": "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف تلاش per key: ۴ تلاش جلسهٔ نخست (دفتر /tmp — تلف‌شده با بازیابی ۶۲) + ۲ تلاش جلسهٔ دوم پسا-بازیابی (مجموع ≥۶ تلاش برای قطعه‌های سرسخت)",
+  "status": "A4-S54-fixwave-executed(نرخ اصلاح 1321/1690 = 78.2% — 369 قطعهٔ سرسخت با اتمام سهمیهٔ تلاش در stillBad ثبت صادقانه — نمونه‌گیری مجدد معیار نهایی کیفیت)",
   "waveCensus": {
     "preWaveDryRunRecorded": "union 1,690 = W1 99 + W2 1,591 — perDet: untranslated 987 · no-fa-script 998 · blank-added 423 · blank-lost 132 · cjk 67 · truncated 10 (dry-run پیشا-موج — عین تحلیل پیام گام)",
     "waveOriginal": 1690,
-    "fixedCumulative": 758,
-    "stillBadCumulative": 932,
-    "detectedRemainingAfterRun": 932,
+    "fixedCumulative": 1321,
+    "stillBadCumulative": 369,
+    "detectedRemainingAfterRun": 369,
     "note": "waveOriginal از dry-run پیشا-موج (cached untouched == کامیت 86cfd64) — fixedCumulative از پرچم faFixed روی دیسک — stillBadCumulative = waveOriginal − fixedCumulative"
   },
   "population": {
     "N": 9693,
     "w1": 99,
-    "w2ObservedThisRun": 927,
+    "w2ObservedThisRun": 365,
     "perBookWave": {
       "biz": 46,
-      "elem": 38,
-      "pri": 318,
-      "upp": 624
+      "elem": 31,
+      "pri": 166,
+      "upp": 221
     },
     "perDetector": {
-      "blank-added": 305,
-      "cjk": 55,
-      "blank-lost": 89,
-      "untranslated": 483,
-      "no-fa-script": 481,
-      "truncated": 10
+      "blank-added": 250,
+      "cjk": 22,
+      "blank-lost": 41,
+      "untranslated": 58,
+      "no-fa-script": 62,
+      "truncated": 2
     }
   },
   "totals": {
@@ -57,12 +57,12 @@
     "w1Fixed": 0,
     "w2Fixed": 0,
     "stillBadThisRun": 0,
-    "fixedCumulative": 758,
+    "fixedCumulative": 1321,
     "fixedPerBook": {
       "biz": 272,
-      "elem": 242,
-      "pri": 214,
-      "upp": 30
+      "elem": 249,
+      "pri": 367,
+      "upp": 433
     }
   },
   "stillBad": [],

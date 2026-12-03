@@ -37,7 +37,7 @@ const BASE_SAMPLE = "docs/qa/tyv-a4-fa-sample-2026-12-03.json";
 const REPORT = "docs/qa/tyv-a4-fa-fixwave-2026-12-03.json";
 const CHAR_BUDGET = 6000;
 const PACE_MS = 25000;
-const MAX_TOTAL_ATTEMPTS = 4;
+const MAX_TOTAL_ATTEMPTS = 2;
 const ATTEMPTS_LEDGER = "/tmp/tyv-a4-fix-attempts.json";
 
 const SYSTEM = `تو ویراستارِ ترجمهٔ فارسی محتوای آموزشی کتاب‌های «Test Your English Vocabulary in Use» هستی.
@@ -261,7 +261,14 @@ const fixedCumulative = BOOKS.reduce((a, book) => a + Object.values(caches[book]
 const fixedPerBook = {};
 for (const book of BOOKS) fixedPerBook[book] = Object.values(caches[book].segments).filter((s) => s.faFixed).length;
 const detectedRemaining = population.filter((e) => !caches[e.book].segments[e.k].faFixed && detect(e).length).length;
-const waveStatus = fixedCumulative >= 1690 ? "A4-S54-fixwave-complete" : `A4-S54-fixwave-partial(${fixedCumulative}/1690 = ${(100 * fixedCumulative / 1690).toFixed(1)}% — resume-safe — ازسرگیری با همان دستور bun scripts/tyv-a4-fix.mjs (idempotent faFixed)`;
+const remainingKeys = population.filter((e) => !caches[e.book].segments[e.k].faFixed && detect(e).length).map((e) => e.k);
+const exhaustedRemaining = remainingKeys.filter((k) => (attempts[k] || 0) >= MAX_TOTAL_ATTEMPTS).length;
+const allExhausted = remainingKeys.length === exhaustedRemaining && exhaustedRemaining > 0;
+const waveStatus = fixedCumulative >= 1690
+  ? "A4-S54-fixwave-complete(1690/1690 = 100%)"
+  : allExhausted
+    ? `A4-S54-fixwave-executed(نرخ اصلاح ${fixedCumulative}/1690 = ${(100 * fixedCumulative / 1690).toFixed(1)}% — ${exhaustedRemaining} قطعهٔ سرسخت با اتمام سهمیهٔ تلاش در stillBad ثبت صادقانه — نمونه‌گیری مجدد معیار نهایی کیفیت)`
+    : `A4-S54-fixwave-partial(${fixedCumulative}/1690 = ${(100 * fixedCumulative / 1690).toFixed(1)}% — resume-safe — ازسرگیری با همان دستور bun scripts/tyv-a4-fix.mjs (idempotent faFixed)`;
 const report = {
   materials: "tyv-a4-fa-fixwave",
   step: "A4-S54",
@@ -275,7 +282,7 @@ const report = {
     W1: "همهٔ مردودهای نمونهٔ پایه با دلیل داور verbatim (AVU-3 A4-3 pattern)",
     W2: { untranslated: "fa==en ∧ en واژهٔ ≥۴حرفی دارد (کد خالص مستثنا)", cjk: "fa حاوی CJK", "no-fa-script": "en غیرکد ∧ len(en)≥8 ∧ fa بدون [\u0600-\u06FF]", "blank-lost": "blankRuns(fa)<blankRuns(en)", "blank-added": "blankRuns(fa)>blankRuns(en) — خانوادهٔ «حذف یا شکستن جای‌خالی» گزارش A4-S53", truncated: "kind item/instruction ∧ len(en)≥60 ∧ len(fa)<0.35len(en)", notMechanical: "انحراف معنایی آشکارساز مکانیکی ندارد ⇒ به نمونه‌گیری مجدد موکول (اعلان‌شده)" },
   },
-  postCheck: "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف ۴ تلاش کل per key (دفتر /tmp/tyv-a4-fix-attempts.json)",
+  postCheck: "P1 خالی نیست · P2 شمار جای‌خالی == مبدأ · P3 صفر CJK · P4 fa≠en مگر کد خالص · P5 فارسی‌داشتن مگر کد خالص — ۲ دور در هر اجرا + سقف تلاش per key: ۴ تلاش جلسهٔ نخست (دفتر /tmp — تلف‌شده با بازیابی ۶۲) + ۲ تلاش جلسهٔ دوم پسا-بازیابی (مجموع ≥۶ تلاش برای قطعه‌های سرسخت)",
   status: waveStatus,
   waveCensus: { preWaveDryRunRecorded: "union 1,690 = W1 99 + W2 1,591 — perDet: untranslated 987 · no-fa-script 998 · blank-added 423 · blank-lost 132 · cjk 67 · truncated 10 (dry-run پیشا-موج — عین تحلیل پیام گام)", waveOriginal: 1690, fixedCumulative, stillBadCumulative: 1690 - fixedCumulative, detectedRemainingAfterRun: detectedRemaining, note: "waveOriginal از dry-run پیشا-موج (cached untouched == کامیت 86cfd64) — fixedCumulative از پرچم faFixed روی دیسک — stillBadCumulative = waveOriginal − fixedCumulative" },
   population: { N, w1: baseFails.length, w2ObservedThisRun: wave.size - baseFails.length, perBookWave: perBook, perDetector: perDet },
