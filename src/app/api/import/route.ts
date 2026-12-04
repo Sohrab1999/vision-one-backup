@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { normalizeBookId } from "../_lib/book";
+import { normalizeBookId, isKnownBookId } from "../_lib/book";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
@@ -16,7 +16,6 @@ export const dynamic = "force-dynamic";
  * سقف‌ها: progress ۲۰۰۰ · attempts ۵۰۰ (آخرِ فایل) · reviewStates ۳۰۰۰ · wordNotes ۵۰۰
  */
 
-const BOOKS = ["vision-one", "grade-7", "grade-8", "grade-9", "grade-11", "grade-12"] as const;
 const CATEGORIES = ["grammar", "vocabulary", "all"] as const;
 
 const MAX_PROGRESS = 2000;
@@ -168,7 +167,7 @@ export async function POST(req: NextRequest) {
         if (!item || typeof item !== "object") continue;
         const s = item as IncomingState;
 
-        if (typeof s.book !== "string" || !(BOOKS as readonly string[]).includes(s.book)) continue;
+        if (typeof s.book !== "string" || !isKnownBookId(s.book)) continue;
         if (typeof s.cardKey !== "string") continue;
         const cardKey = s.cardKey.trim();
         if (cardKey.length < 1 || cardKey.length > 128) continue;
@@ -248,7 +247,7 @@ export async function POST(req: NextRequest) {
       for (const item of server.wordNotes.slice(0, MAX_NOTES)) {
         if (!item || typeof item !== "object") continue;
         const n = item as IncomingNote;
-        if (typeof n.book !== "string" || !(BOOKS as readonly string[]).includes(n.book)) continue;
+        if (typeof n.book !== "string" || !isKnownBookId(n.book)) continue;
         const word = cleanText(n.word, WORD_MAX);
         const note = cleanText(n.note, NOTE_MAX);
         if (!word || !note) continue;

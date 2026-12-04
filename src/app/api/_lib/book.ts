@@ -2,29 +2,20 @@
 // این پوشه با پیشوند _ از روتینگ App Router مستثنی است.
 
 import type { BookId } from "@/data/books/types";
+import { BOOKS } from "@/data/books/registry";
 
-/** همه شناسه‌های مجاز جزوه — هماهنگ با BookId در src/data/books/types.ts */
-const BOOK_IDS: readonly string[] = [
-  "vision-one",
-  "grade-7",
-  "grade-8",
-  "grade-9",
-  "grade-11",
-  "grade-12",
-  "collocations",
-  "hill-intro",
-  "hill-elem",
-  "hill-inter",
-  "hill-adv",
-  "viu-elem",
-  "viu-preint",
-  "viu-upper",
-  "viu-advanced",
-  "tyv-biz",
-  "tyv-elem",
-  "tyv-pri",
-  "tyv-upp",
-];
+/**
+ * همه شناسه‌های مجاز جزوه — منبع واحد: رجیستری مرکزی کتابخانه (BOOKS).
+ * (R3 — اصلاح عیب allowlist سرور: فهرست سابق یک کپی دستی ۱۹-موردی بود که از
+ * رجیستری جدا می‌افتاد؛ اکنون مستقیماً از رجیستری مشتق می‌شود تا هر جزوهٔ تازه
+ * خودکار مجاز شود — صفر نگهداشت دستی.)
+ */
+const BOOK_IDS: readonly string[] = BOOKS.map((b) => b.id);
+
+/** آیا شناسهٔ داده‌شده یکی از جزوه‌های شناخته‌شدهٔ رجیستری است؟ (گارد نوع — باریک‌سازی به BookId) */
+export function isKnownBookId(id: unknown): id is BookId {
+  return typeof id === "string" && BOOK_IDS.includes(id);
+}
 
 /** شناسه پیش‌فرض — کتاب فعلی که محتوا دارد */
 export const DEFAULT_BOOK_ID = "vision-one" as const;

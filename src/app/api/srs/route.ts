@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
 import { logEvent } from "../_lib/logger";
+import { isKnownBookId } from "../_lib/book";
 
 export const dynamic = "force-dynamic";
 
@@ -11,9 +12,10 @@ export const dynamic = "force-dynamic";
  * همگام‌سازی وضعیت مرور فاصله‌دار (SRS) — فاز ۲ نقشه راه جامع.
  * GET: خواندن همهٔ ردیف‌های ReviewState کاربر · PUT: آپ‌سل دسته‌ای وضعیت کارت‌ها.
  * سقف: ۳۰۰۰ کارت در هر درخواست · اعتبارسنجی و clamp سخت سمت سرور.
+ * کتاب‌های مجاز = منبع واحد رجیستری (R3 — پیش‌تر allowlist سخت‌کدشدهٔ ۶ کتابی
+ * بود و وضعیت مرور ۱۳ جزوهٔ دیگر بی‌صدا دور ریخته می‌شد).
  */
 
-const BOOKS = ["vision-one", "grade-7", "grade-8", "grade-9", "grade-11", "grade-12"] as const;
 const MAX_STATES = 3000;
 const CHUNK = 60;
 
@@ -119,8 +121,8 @@ export async function PUT(req: NextRequest) {
       if (!item || typeof item !== "object") continue;
       const s = item as IncomingState;
 
-      // book باید یکی از جزوه‌های شناخته‌شده باشد — نامعتبر = skip
-      if (typeof s.book !== "string" || !(BOOKS as readonly string[]).includes(s.book)) continue;
+      // book باید یکی از جزوه‌های شناخته‌شدهٔ رجیستری باشد — نامعتبر = skip
+      if (typeof s.book !== "string" || !isKnownBookId(s.book)) continue;
 
       // cardKey: رشتهٔ ۱ تا ۱۲۸ نویسه (trim شده) — خالی/بلند = skip
       if (typeof s.cardKey !== "string") continue;

@@ -82,7 +82,6 @@ export function DailyDoneView({
         onReplay={startInfinite}
         onExit={backToSetup}
         exitLabel="بازگشت"
-        game={GAME_KEY}
       />
 
       {/* کارت واژهٔ دور — معنی و درس (تکمیل ResultScreen؛ SRS در finishGame ثبت شد) */}
@@ -191,7 +190,6 @@ export function InfiniteDoneView({
         onReplay={startInfinite}
         onExit={() => setPhase("setup")}
         exitLabel="تنظیمات"
-        game={GAME_KEY}
       />
 
       {/* کارت واژهٔ دور — معنی و درس (تکمیل ResultScreen؛ SRS در finishGame ثبت شد) */}

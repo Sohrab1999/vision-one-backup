@@ -13,7 +13,7 @@ import { CheckCircle2, Flame, Hourglass, Star } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
 import { ResultScreen } from "../kit/result-screen";
 import { faNum, fmtTime } from "../shared";
-import { GAME_KEY, type Phase } from "./types";
+import type { Phase } from "./types";
 
 /** props هم‌نام شناسه‌های flappy-quiz-game.tsx — JSX منتقل‌شده صفر تغییر شناسه دارد */
 interface DoneViewProps {
@@ -112,7 +112,6 @@ export function DoneView({
         setPhase("setup");
       }}
       exitLabel="تنظیمات"
-      game={GAME_KEY}
     />
   );
 }

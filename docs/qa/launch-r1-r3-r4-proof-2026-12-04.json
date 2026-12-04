@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "phase": "R1 → R3 → R4 — گام بعدی مجاز طبق §۱۱ نقشهٔ بررسی جامع محصول (اصلاح عیب فنی — بدون فرمان NEW مالک)",
+    "date": "2026-12-04",
+    "jalali": "۱۴۰۵/۹/۱۳",
+    "ownerCommand": "trace 1a2421a68d6c957d — «گام بعدی مجاز (بدون فرمان NEW — اصلاح عیب فنی): R1 → R3 → R4. دروازهٔ G5 پابرجا و باز است.»",
+    "preStep": "بازیابی ۶۵ (ریست پنهان ۶۵م — صفرتلفاتی) — اثبات docs/qa/recovery65-proof-2026-12-04.json — HEAD == ریموت == 7159ab1"
+  },
+  "R1_tscCleanup": {
+    "baseline": "bunx tsc --noEmit = ۶ خطا در ۵ فایل (عین §۲ نقشهٔ بررسی جامع)",
+    "actions": [
+      "حذف ui/form.tsx (۱۶۷ خط — صفر importer — react-hook-form نصب نیست)",
+      "حذف games/fps/survive.ts (۵۴ خط — صفر importer — ارجاع به ثابت ناموجود SURVIVE_BOSS_EVERY)",
+      "هم‌ترازی سه done-view دوقلو با مونولیت زنده: حذف props انحرافی game={GAME_KEY}/level={levelTag} از flappy-quiz/speed-quiz/wordle done-view (ادعای «استخراج بایت‌به‌بیت» نقض شده بود — مونولیت این props را به ResultScreen نمی‌دهد) + تنظیم importها و حذف levelTag از interface/call-site speed-quiz"
+    ],
+    "rationale": "حذف done-view ها زنجیرهٔ TS2307 در index دوقلوها می‌ساخت و ریفکتور تأییدشدهٔ R18 (اتصال دوقلوها) را نابود می‌کرد ⇒ شاخهٔ «اتصال» مجاز نقشه («یا اتصال آن‌ها») انتخاب شد",
+    "result": "tsc = 0 خطا · lint = 0 · next build = سبز (exit 0) — دروازهٔ لانچ-بلاکر P0 بسته شد"
+  },
+  "R3_srsSyncFix": {
+    "bug": "allowlist سخت‌کدشدهٔ ۶ کتابی در سرور (srs/route.ts:16) — وضعیت مرور ۱۳ جزوهٔ دیگر بی‌صدا continue می‌شد",
+    "evidencePreFix": {
+      "method": "PUT دو وضعیت (tyv-biz + vision-one) با حساب آزمون tester10c (PIN موقت + بازیابی بایت‌به‌بیت)",
+      "result": "پاسخ count=1 · دیتابیس فقط vision-one — tyv-biz دور ریخته شد (بازتولید دقیق باگ §۴)"
+    },
+    "fix": "منبع واحد: src/app/api/_lib/book.ts اکنون BOOK_IDS را از رجیستری مرکزی BOOKS (۱۹ جزوه) مشتق می‌کند + گارد نوع isKnownBookId — همان allowlist در srs/notes/import جایگزین شد (سه مسیر هم‌الگو)",
+    "evidencePostFix": {
+      "put": "count=2 — tyv-biz و viu-advanced هر دو ماندگار شدند (clamp سالم: ease 2.5/2.7 · interval 1/5)",
+      "device2": "نشست B تازه (دستگاه دوم) GET /api/srs → هر ۳ ردیف برگشت — سینک بین‌دستگاهی برای ۱۹ کتاب کارا",
+      "notes": "GET ?book=viu-upper → ok (پیشا-فیکس 400 بود) · PUT یادداشت tyv-biz → ماندگار",
+      "cleanup": "ردیف‌های آزمون حذف شدند (۳ reviewState + ۱ wordNote) · PIN بازیابی شد (بایت‌به‌بیت) · db بایت‌به‌بیت == HEAD (8c9af47f/3,260,416B)"
+    },
+    "scopeNote": "notes/import همان عیب allowlist را داشتند (همان الگوی کپی‌شده) — در اصلاح عیب فنیِ همان کلاس، هم‌زمان اصلاح شدند؛ صفر تغییر محصولی دیگر"
+  },
+  "R4_deadCodeWave1": {
+    "method": "تحلیل دقیق reachability از entry-points (app/lib/middleware) با resolver کامل مسیرهای ./ ../ @/ + اجرای grep مستقل پیشا-حذف برای هر هدف",
+    "removed26Files": {
+      "components6": "quiz-game.tsx · kpi-dashboard.tsx · next-action-card.tsx · stats-charts.tsx · pdf-reader.tsx · games/fps-shooter-game.tsx (همه صفر importer زنده)",
+      "data2": "books/pdf-books.ts (فقط pdf-reader مرده import می‌کرد) · viu-images/manifest.ts (صفر importer)",
+      "rootData18": "book-meta · conversations · dictionary · grammar · irregular-verbs · questions-grammar-comprehensive · questions-grammar-lessons · questions-vocab · questions-vocab-2 · questions-vocab-3 · quiz-seed · readings · vocab · vocab-junior · vocab-lesson-1..4 (هجده فایل unreachable از هر entry)",
+      "locRemoved": 17160
+    },
+    "deviations": [
+      "global-search.tsx حذف نشد — نقشه آن را مرده برآورد کرد ولی اثبات importer زنده: app-header.tsx:42 import + رندر در خط ۲۳۶ (دکمهٔ «جستوجوی سراسری») — قاعدهٔ grep خودِ R4 حذف را وتو کرد",
+      "تعداد فایل‌های legacy ریشه ۱۸ شد نه ۱۴ (برآورد §۶) — تحلیل دقیق reachability چهار فایل مردهٔ بیشتر را اثبات کرد؛ هر ۲۶ حذف با صفر importer زنده",
+      "types.ts و whats-new.ts زنده‌اند (۴۸۹ و ۲ importer) — دست‌نخورده"
+    ],
+    "result": "tsc = 0 · lint = 0 · next build = سبز (exit 0، پسا-حذف) · health ۳/۳ PASS"
+  },
+  "browserSmoke": {
+    "tool": "agent-browser headless",
+    "paths": "قفسهٔ ۱۹کتابه (۱۴۴۰×۹۰۰) → TYV-BIZ home (بدون کارت واژهٔ امروز — گارد صادقانه پابرجا) → آزمایشگاه ۱۵بازی → لانچ «تست برقی» (چانک مونولیت زنده پسا-حذف — راهنمای ۳قدمی باز شد) → آزمون (۴۵۳ سؤال db) → پاسخ گزینه ۳ → «پاسخ صحیح» + «توضیح با هوش مصنوعی» → فوتر منابع → موبایل ۳۹۰×۸۴۴ (فوتر push طبیعی در محتوای بلند)",
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "screenshots": [
+      "docs/qa/r1r3r4-smoke-01-shelf-1440.png",
+      "docs/qa/r1r3r4-smoke-02-tyv-biz-home.png",
+      "docs/qa/r1r3r4-smoke-03-speed-quiz.png",
+      "docs/qa/r1r3r4-smoke-04-test.png",
+      "docs/qa/r1r3r4-smoke-05-answer-feedback.png",
+      "docs/qa/r1r3r4-smoke-06-mobile-390.png"
+    ]
+  },
+  "gates": {
+    "untouched": "FA-REVIEWED · A6/G5/G6 · رأی‌های باز G3 (عناوین ⑥ · صلیب‌واژهٔ ③) — صفر تغییر",
+    "g5": "پابرجا و باز — فرمان مالک برای مرور قفسه/تست/مطالعهٔ چهار کتاب TYV معلق است"
+  },
+  "verdict": "R1 → R3 → R4 کامل شد — هر سه آیتم P0 نقشهٔ لانچ پایدار با اثبات قابل‌بررسی بسته شدند؛ صفر تغییر محصولی/UI؛ دروازه‌های مالک دست‌خوردهٔ صفر"
+}

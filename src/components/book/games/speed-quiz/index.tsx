@@ -786,7 +786,6 @@ export function SpeedQuizGame() {
         wrongList={wrongList}
         isRecord={isRecord}
         maxCombo={maxCombo}
-        levelTag={scopeFor(lesson, cat, duration, level, mode)}
         beginRound={beginRound}
         setPhase={setPhase}
       />

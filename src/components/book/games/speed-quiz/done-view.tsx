@@ -11,7 +11,6 @@ import { levelScore, type DifficultyKey } from "../kit/difficulty";
 import { ResultScreen } from "../kit/result-screen";
 import { faNum } from "../shared";
 import { rankOf } from "./helpers";
-import { GAME_KEY } from "./types";
 import type { Phase, RoundMode, WrongItem } from "./types";
 
 interface DoneViewProps {
@@ -23,8 +22,6 @@ interface DoneViewProps {
   wrongList: WrongItem[];
   isRecord: boolean;
   maxCombo: number;
-  /** برچسب اسکوپ جلسه برای رویداد K3 — همان scopeFor(...) لحظهٔ شروع دور */
-  levelTag: string;
   beginRound: (roundMode: RoundMode) => void;
   setPhase: (p: Phase) => void;
 }
@@ -38,7 +35,6 @@ export function DoneView({
   wrongList,
   isRecord,
   maxCombo,
-  levelTag,
   beginRound,
   setPhase,
 }: DoneViewProps) {
@@ -62,8 +58,6 @@ export function DoneView({
       onReplay={() => beginRound(mode)}
       onExit={() => setPhase("setup")}
       exitLabel="تنظیمات"
-      game={GAME_KEY}
-      level={levelTag}
     />
   );
 }

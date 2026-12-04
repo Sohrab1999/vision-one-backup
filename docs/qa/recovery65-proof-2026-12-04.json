@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "phase": "بازیابی ۶۵ — ریست پنهان ۶۵م (الگوی ۳۱..۶۴) — واریانت mixed-reset بدون --hard",
+    "date": "2026-12-04",
+    "jalali": "۱۴۰۵/۹/۱۳",
+    "trigger": "بازگشت از پیام مالک (trace 1a2421a68d6c957d — گام بعدی مجاز R1→R3→R4 بدون فرمان NEW — اصلاح عیب فنی — دروازهٔ G5 پابرجا)"
+  },
+  "preRecovery": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "localHeadAnchor": "لنگر دورهٔ O6 (2026-11-08) — عقب‌گرد ۶۵م — همان لنگر ریست ۶۴م",
+    "remoteBackupMain": "7159ab1a9818390b5969574c41746584c774d015",
+    "remoteMeaning": "ثبت اثبات §۱۰-۷ سربرگ ۱۷۲مین — پسا-کامیت محتوایی بررسی جامع محصول (d0ce7ba)",
+    "porcelainPre": "32 M + 512 ?? (دایرکتوری‌ها؛ با -uall ≈ 2,480 فایل) — تطابق کاذب ایندکس کهنه",
+    "staleMarkerNote": "_⚠️-STALE-COPY-DO-NOT-USE.txt همگی IN-REMOTE — فایل اعلان نسخهٔ کهنه، نه محتوای محلی‌یگانه"
+  },
+  "zeroLocalUniqueProof": {
+    "method": "bun script: git ls-files --cached --others --exclude-standard -z (۵٬۰۰۴ مسیر خام) + git hash-object --no-filters --stdin-paths در برابر git ls-tree -r -z backup/main (۵٬۰۰۳ مسیر)",
+    "mismatchCount": 0,
+    "localOnlyCount": 1,
+    "localOnlyIdentity": "scripts/tmp-recovery65-verify.ts — اسکریپت موقت همین راستی‌آزمایی (پیشا-reset حذف شد)",
+    "remoteOnlyCount": 0,
+    "verdict": "صفر محتوای محلی‌یگانه — صفر تغییر ازدست‌رفته — درخت‌کار بایت‌به‌بیت == درخت ریموت"
+  },
+  "recoveryActions": [
+    "git fetch backup",
+    "git merge-base --is-ancestor HEAD backup/main → OK (ff-able)",
+    "git reset --mixed backup/main (صفر reset hard/rebase/force-push)",
+    "راستی‌آزمایی پسا-بازیابی"
+  ],
+  "postRecovery": {
+    "head": "7159ab1a9818390b5969574c41746584c774d015",
+    "headEqualsLsRemote": "بایت‌به‌بیت ✓ (۷۱۵۹ab1… = backup/main HEAD)",
+    "porcelain": "0/0",
+    "db": "8c9af47f841bb41f55973…/3,260,416B == وضعیت پسا-بازیابی ۶۴ (ثابت)",
+    "hook": "ee679bc1 == ثابت tracked",
+    "ancestorChain": "193269b (local قدیمی) → 56a3e12 (پسا-A5/اثبات سربرگ ۱۷۱م) → d0ce7ba (محتوایی بررسی جامع محصول) → 7159ab1 (اثبات سربرگ ۱۷۲مین)"
+  },
+  "verdict": "بازیابی ۶۵ صفرتلفاتی کامل شد — HEAD == ریموت == آخرین نقطهٔ تأییدشده (ثبت اثبات سربرگ ۱۷۲مین — پسا-بررسی جامع محصول) — وضعیت گیت‌دار: گام بعدی مجاز = R1 → R3 → R4 (بدون فرمان NEW — اصلاح عیب فنی) — دروازهٔ G5 پابرجا و باز"
+}

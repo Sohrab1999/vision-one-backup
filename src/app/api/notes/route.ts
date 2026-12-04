@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
 import { logEvent } from "../_lib/logger";
+import { isKnownBookId } from "../_lib/book";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +13,9 @@ export const dynamic = "force-dynamic";
  * GET    ?book=<bookId> → همهٔ یادداشت‌های آن جزوه (مرتب بر اساس updatedAt نزولی)
  * PUT    {book, word, note} → آپ‌سل با کلید یکتا (userId, book, word)
  * DELETE ?id=<id> → حذف فقط اگر مالِ همان کاربر باشد
- * سقف‌ها: word ۱..۴۰ نویسه · note ۱..۵۰۰ نویسه · book از فهرست شناخته‌شده
+ * سقف‌ها: word ۱..۴۰ نویسه · note ۱..۵۰۰ نویسه · book از رجیستری مرکزی (منبع واحد)
  */
 
-const BOOKS = ["vision-one", "grade-7", "grade-8", "grade-9", "grade-11", "grade-12"] as const;
 const WORD_MIN = 1;
 const WORD_MAX = 40;
 const NOTE_MIN = 1;
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const book = (searchParams.get("book") ?? "").trim();
-  if (!(BOOKS as readonly string[]).includes(book)) {
+  if (!isKnownBookId(book)) {
     return NextResponse.json({ error: "شناسه جزوه نامعتبر است" }, { status: 400 });
   }
 
@@ -72,8 +72,8 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: "داده نامعتبر" }, { status: 400 });
     }
 
-    // book باید یکی از جزوه‌های شناخته‌شده باشد
-    if (typeof body.book !== "string" || !(BOOKS as readonly string[]).includes(body.book)) {
+    // book باید یکی از جزوه‌های شناخته‌شدهٔ رجیستری باشد
+    if (typeof body.book !== "string" || !isKnownBookId(body.book)) {
       return NextResponse.json({ error: "شناسه جزوه نامعتبر است" }, { status: 400 });
     }
     const book = body.book;
