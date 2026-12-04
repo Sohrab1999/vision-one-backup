@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "phase": "بازیابی ۶۴ — ریست پنهان ۶۴م (الگوی ۳۱..۶۳) — واریانت mixed-reset بدون --hard",
+    "date": "2026-12-04",
+    "jalali": "۱۴۰۵/۹/۱۳",
+    "trigger": "بازگشت از پیام مالک (trace 1a240106132ad50d — فرمان بررسی جامع محصول + ثبت نقشه راه استاندارد با چک‌باکس در پوشهٔ نقشه راه‌ها)"
+  },
+  "preRecovery": {
+    "localHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "localHeadAnchor": "لنگر دورهٔ O6 (2026-11-08) — عقب‌گرد ۶۴م",
+    "remoteBackupMain": "56a3e12b868f6aa6b2532a1181757a392713e411",
+    "remoteMeaning": "ثبت اثبات §۱۰-۷ سربرگ ۱۷۱مین — پسا-کامیت محتوایی A5 (d2d6882)",
+    "behindAhead": "292 behind / 0 ahead",
+    "porcelainPre": "32 M + 512 ?? (دایرکتوری‌ها؛ با -uall = 2,480 فایل)",
+    "staleMarkerNote": "_⚠️-STALE-COPY-DO-NOT-USE.txt همگی IN-REMOTE — فایل اعلان نسخهٔ کهنه، نه محتوای محلی‌یگانه"
+  },
+  "zeroLocalUniqueProof": {
+    "numstatVsRemote": "insertions_total: 0 از 2,481 فایل متفاوت (همهٔ اختلاف = حذف از دید ریموت — محلی کهنه)",
+    "untrackedFullyExpanded": "git ls-files --others --exclude-standard = 2,480 فایل — NOT_IN_REMOTE: 0 (grep -xF اکید روی ls-tree -r backup/main)",
+    "toolingNote": "git status --porcelain مسیرهای فارسی/فاصله‌دار را quote می‌کند ⇒ تطابق کاذب؛ ابزار درست: core.quotepath=false + ls-files --others + استخراج quote",
+    "verdict": "صفر محتوای محلی‌یگانه — صفر تغییر ازدست‌رفته"
+  },
+  "recoveryActions": [
+    "git fetch backup",
+    "git merge-base --is-ancestor HEAD backup/main → OK (ff-able)",
+    "git reset --mixed backup/main (صفر reset hard/rebase/force-push)",
+    "راستی‌آزمایی پسا-بازیابی"
+  ],
+  "postRecovery": {
+    "head": "56a3e12b868f6aa6b2532a1181757a392713e411",
+    "headEqualsLsRemote": "بایت‌به‌بیت ✓",
+    "porcelain": "0/0",
+    "db": "8c9af47f/3,260,416B == tracked (وضعیت پسا-seed A5-3)",
+    "hook": "ee679bc1 == ثابت tracked",
+    "a1DiskTruth": "489/489 کپچر page-*.json (find واقعی)",
+    "tyvPdfs": "۴ PDF == ثابت‌های intake SHA256 [biz 296197b7 · elem bbe34425 · pri 7410acee · upp e4014bdf]",
+    "a4s54State": "موج اصلاح ۱٬۳۲۱/۱٬۶۹۰ + نمونه‌گیری مجدد ۲۰٫۶٪ — دست‌خوردهٔ صفر (از ریموت 5cf63ed در اجداد HEAD)",
+    "a5State": "قفسهٔ ۱۹کتابه + ۱٬۴۷۸ سؤال db + ۷ نقطهٔ اتصال — از ریموت d2d6882"
+  },
+  "verdict": "بازیابی ۶۴ صفرتلفاتی کامل شد — HEAD == ریموت == آخرین نقطهٔ تأییدشدهٔ پسا-A5 (ثبت اثبات سربرگ ۱۷۱مین) — وضعیت گیت‌دار: گام بعدی مجاز پیشا-بازیابی = G5 (مرور مالک) — اکنون فرمان NEW مالک (بررسی جامع محصول) در جریان"
+}
