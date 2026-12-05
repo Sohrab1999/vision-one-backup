@@ -1,0 +1,60 @@
+{
+  "id": "recovery-66",
+  "date": "2026-12-05",
+  "pattern": "hidden-reset 66th — hard-reset variant (aligned to project precedent recovery-31..65)",
+  "preState": {
+    "localHead": "7bc55ac07b84c4969f16a30b15b9801c5cd8ff48",
+    "localHeadDate": "2026-12-05T11:35:17+00:00",
+    "localHeadMessage": "c5bcfe60-af65-490d-8cf7-a3e92e172f51 (sandbox-infra commit of restored disk state)",
+    "localHeadParent": "193269b76cf4 (O6 registration 2026-11-08 — NOT the TYV lineage)",
+    "mergeBaseWithBackupMain": "193269b76cf4",
+    "porcelain": 0,
+    "dbSha256Prefix": "8c9af47f841bb41f",
+    "dbSize": 3260416,
+    "hookSha256Prefix": "ee679bc1b642db0f",
+    "diagnosis": "sandbox restored an older/pre-R4 src tree while docs+db+worklog carried post-R1R3R4 state; TYV-era commits (d0ce7ba, 7159ab1, 907bd2e, b248fbc) absent from local object DB; infra committed disk state as 7bc55ac with parent 193269b"
+  },
+  "remoteState": {
+    "remote": "backup",
+    "branch": "refs/heads/main",
+    "shaBefore": "b248fbc5af606ea7547b729219fc3fab16558fcc",
+    "tipCommit": "ثبت اثبات §۱۰-۷ سربرگ ۱۷۳مین (2026-12-04) — post R1→R3→R4",
+    "lineage": "d2d6882 (TYV A5) → 56a3e12 → d0ce7ba (review) → 7159ab1 → 907bd2e (R1R3R4 content) → b248fbc (proof registration)"
+  },
+  "zeroLossProof": {
+    "method": "git diff --name-status HEAD backup/main (tree comparison, no object needed from local-only commits)",
+    "diffPathCount": 30,
+    "uniqueToLocalContent": [
+      {
+        "path": "upload/Reading for the Real World 1.pdf",
+        "disposition": "NEW owner upload (2026-12-05 11:32) — preserved to /tmp/rw1-preserve.pdf pre-reset, restored post-reset, committed this step",
+        "sha256": "44c5a3fbe255a0351fc5d8873d7ceae1374d012e8d4974d71c197bd91e05a2fe",
+        "size": 6026737
+      },
+      {
+        "paths": "28 files (src/components/ui/form.tsx, src/components/book/games/fps/survive.ts, 6 dead components, data/books/pdf-books.ts, data/viu-images/manifest.ts, 18 legacy data-root files) + mode-only change on نقشه راه ها/نقشه-راه-چند-جزوه-آی.md",
+        "disposition": "approved R1/R4 deletions + mode drift — remote tip already reflects the approved post-R4 state; local copies were stale duplicates; content remains in remote history at 7159ab1^ tree — zero loss"
+      }
+    ],
+    "docDivergence": 0,
+    "dbDivergence": 0
+  },
+  "actions": [
+    "cp upload/Reading for the Real World 1.pdf /tmp/rw1-preserve.pdf (sha256 verified)",
+    "git fetch backup",
+    "git reset --hard b248fbc5af606ea7547b729219fc3fab16558fcc",
+    "cp /tmp/rw1-preserve.pdf upload/Reading for the Real World 1.pdf"
+  ],
+  "postState": {
+    "head": "b248fbc5af606ea7547b729219fc3fab16558fcc",
+    "lsRemoteBackupMain": "b248fbc5af606ea7547b729219fc3fab16558fcc",
+    "headEqualsRemote": true,
+    "porcelain": "only untracked upload/Reading for the Real World 1.pdf (staged+committed later in this step)",
+    "deadCodeFilesAbsent": ["src/components/ui/form.tsx", "src/components/book/games/fps/survive.ts", "src/data/vocab.ts", "src/data/book-meta.ts", "src/components/book/quiz-game.tsx"],
+    "dbSha256PrefixAfter": "8c9af47f841bb41f",
+    "hookSha256PrefixAfter": "ee679bc1b642db0f",
+    "devServerHealth": "3/3 PASS (srs-interval-monotonic, xp-level-boundaries, db-ok)"
+  },
+  "gatesTouched": "none — FA-REVIEWED / A6/G5/G6 / G3 votes ③⑥ untouched",
+  "conclusion": "zero-loss recovery 66 complete; local main == remote backup/main == post-R1R3R4 approved state; new owner upload preserved"
+}

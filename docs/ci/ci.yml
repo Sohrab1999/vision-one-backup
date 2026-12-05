@@ -1,0 +1,72 @@
+# ============================================================================
+# R2 نقشه-راه-بررسی-جامع-محصول-تکمیل-کیفیت-لانچ-پایدار-2026-12-04 §۱۰ فاز P0
+# CI مینیمال: lint + tsc + build + health-smoke (فقط-خواندنی — صفر نوشتن داده)
+#
+# ⛔ وضعیت این فایل (۲۰۲۶-۱۲-۰۵): پیاده‌سازی کامل — فعال‌سازی روی ریموت معلق بر منبع بیرونی (مالک)
+# علت ثبت‌شدهٔ صادقانه (بند ۸ الزام پایداری): توکن PAT ریموت backup بدون `workflow` scope است و
+#   GitHub هر push حاوی مسیر `.github/workflows/**` را رد می‌کند.
+# اثبات زندهٔ رد شدن (۲۰۲۶-۱۲-۰۵ — push واقعی): «! [remote rejected] main -> main (refusing to
+#   allow a Personal Access Token to create or update workflow `.github/workflows/ci.yml`
+#   without `workflow` scope)» — هم در هوک post-commit [auto-push FAILED] و هم در push دستی.
+# فعال‌سازی تک‌خطی پس از ارتقای scope توسط مالک (عین بایت این فایل):
+#   mkdir -p .github/workflows && cp docs/ci/ci.yml .github/workflows/ci.yml && \
+#   git add -A && git commit -m "R2 activate — CI مینیمال (workflow scope)" && git push backup main
+# تا آن لحظه اثبات محلی هم‌ارز CI ثبت شده است: bun run lint = ۰ (exit 0) · bunx tsc --noEmit = ۰ (exit 0)
+# ============================================================================
+
+name: CI (minimal — lint + typecheck + build + health smoke)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: lint + tsc + build + health-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: bunx prisma generate
+
+      - name: Lint (eslint — expected exit 0)
+        run: bun run lint
+
+      - name: Typecheck (tsc --noEmit — expected zero errors per R1)
+        run: bunx tsc --noEmit
+
+      - name: Build (next build — expected green per R1 evidence)
+        run: bun run build
+
+      - name: Health smoke (boot standalone server + GET /api/health — read-only)
+        run: |
+          bun run start &
+          SERVER_PID=$!
+          for i in $(seq 1 40); do
+            if curl -sf -m 2 http://localhost:3000/api/health > /tmp/health.json; then
+              echo "health response:"; cat /tmp/health.json
+              grep -q '"ok":true' /tmp/health.json && echo "HEALTH SMOKE: PASS" && kill $SERVER_PID && exit 0
+            fi
+            sleep 1
+          done
+          echo "HEALTH SMOKE: FAIL (server did not report ok:true within 40s)"
+          kill $SERVER_PID 2>/dev/null || true
+          exit 1
