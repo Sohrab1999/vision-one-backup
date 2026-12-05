@@ -1,0 +1,50 @@
+{
+  "id": "recovery-67",
+  "date": "2026-12-05",
+  "type": "hidden-reset (hard-reset variant) — pattern 31..66",
+  "discovery": {
+    "localHeadAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 anchor 2026-11-08)",
+    "remoteHead": "536913f53c724d50f41159ce98af172df23e2579 (2026-12-05 13:36 UTC)",
+    "behind": 301,
+    "divergence": "0/301 — zero unique local commits",
+    "mergeBase": "193269b76cf46f9dcb210c71953bd1614c4dc45f (= local HEAD — local history is strict ancestor)"
+  },
+  "zeroLossProof": {
+    "method": "disk-content hashing (git hash-object) vs remote tree (ls-tree -r) + full remote object set (rev-list --objects --all)",
+    "trackedLocal": 2521,
+    "trackedMatchRemote": 2494,
+    "trackedContentMismatch": 0,
+    "trackedLocalOnly": 27,
+    "trackedLocalOnlyRetrievable": 27,
+    "trackedLocalOnlyIrretrievable": 0,
+    "untrackedDisk": 2508,
+    "untrackedMatchRemote": 2507,
+    "untrackedMismatch": 0,
+    "untrackedNotInRemote": ["src/data/viu-images/manifest.ts"],
+    "modeOnlyDiff": "نقشه راه ها/نقشه-راه-چند-جزوه-ای.md (100644→100755 — صفر تفاوت محتوا)",
+    "stale27Removal": "reset --hard removed them (tracked-in-old-index, absent from remote tree) — retrievability proven via rev-list --objects --all membership (27/27 present)"
+  },
+  "preserved": {
+    "manifestTs": {
+      "path": "src/data/viu-images/manifest.ts",
+      "sha256": "c78d275138bd0e963363c09f99a65aa5f6fc2c24f5959a86c941d55c81aaa3ab",
+      "copy": "/tmp/recovery67-keep/manifest.ts",
+      "status": "untracked — kept on disk + /tmp copy; NOT committed (not part of remote canonical state; no remote component imports it — phase-3 report delta claim discrepancy documented honestly; kept for owner decision)"
+    },
+    "uploadPdfs": "all owner PDFs tracked on remote (incl. upload/Reading for the Real World 1.pdf) — verified byte-identical"
+  },
+  "integrity": {
+    "dbSha256Prefix": "8c9af47f841bb41f",
+    "dbSize": 3260416,
+    "hookSha256Prefix": "ee679bc1b642db0f",
+    "hookLiveEqualsTrackedCopy": true
+  },
+  "postState": {
+    "head": "536913f53c724d50f41159ce98af172df23e2579",
+    "lsRemoteEqual": true,
+    "porcelain": ["?? src/data/viu-images/"],
+    "health": "/ 200 · /api/health 200"
+  },
+  "resetCommand": "git reset --hard backup/main",
+  "zeroLoss": true
+}

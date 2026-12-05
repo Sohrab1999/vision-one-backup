@@ -1,0 +1,167 @@
+{
+  "suite": "R5 smoke suite — ۷ مسیر طلایی",
+  "date": "2026-12-05",
+  "url": "http://localhost:3000",
+  "mode": "guest (صفر نوشتن سروری — عین قرارداد srs-sync §۱) · headless agent-browser",
+  "session": "r5",
+  "incidents": [],
+  "steps": [
+    {
+      "id": "01-shelf",
+      "title": "قفسه — ۱۹ کتاب رجیستری رندر می‌شوند",
+      "ok": true,
+      "evidence": {
+        "assert": "shelf rendered",
+        "hits": [
+          "ویژن وان",
+          "Test Your Business Vocabulary in Use",
+          "Test Your Vocabulary in Use — Pre-int",
+          "Test Your Vocabulary in Use — Elementary",
+          "Test Your Vocabulary in Use — Upper-int"
+        ],
+        "buttons": 25
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-01-shelf.png"
+      ],
+      "consoleErrors": [],
+      "ms": 6894
+    },
+    {
+      "id": "02-book",
+      "title": "کتاب — ورود به tyv-biz و رندر جلد",
+      "ok": true,
+      "evidence": {
+        "assert": "book home rendered",
+        "hasCover": true,
+        "hasTitle": true
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-02-book-home.png"
+      ],
+      "consoleErrors": [],
+      "ms": 3493
+    },
+    {
+      "id": "03-contents",
+      "title": "فهرست — ردیف‌های فهرست کتاب",
+      "ok": true,
+      "evidence": {
+        "assert": "contents entries > 0",
+        "chars": 14966,
+        "hasList": true,
+        "rows": 294
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-03-contents.png"
+      ],
+      "consoleErrors": [],
+      "ms": 3403
+    },
+    {
+      "id": "04-quiz-answer",
+      "title": "آزمون پاسخ — چالش روزانه با سؤال واقعی db",
+      "ok": true,
+      "evidence": {
+        "assert": "correct-answer feedback shown",
+        "verdict": {
+          "question": 1,
+          "feedback": "پاسخ صحیح"
+        },
+        "trials": [
+          {
+            "q": 1,
+            "chars": 5810,
+            "correct": true,
+            "wrong": true
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-04-quiz-answer.png"
+      ],
+      "consoleErrors": [],
+      "ms": 6833
+    },
+    {
+      "id": "05-text",
+      "title": "متن — رندر متن درس (ReadingCard)",
+      "ok": true,
+      "evidence": {
+        "assert": "reading text rendered",
+        "bodyChars": 11945,
+        "textChars": 498
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-05-text.png"
+      ],
+      "consoleErrors": [],
+      "ms": 2895
+    },
+    {
+      "id": "06-srs-grade",
+      "title": "SRS grade — موتور محلی + persist مهمان (کتاب واژگان‌دار)",
+      "ok": true,
+      "evidence": {
+        "assert": "SRS grade applied + guest persistence (localStorage scoped)",
+        "startLabel": "شروع مرور (۱۵ کارت)",
+        "before": {
+          "hasCard": true,
+          "srsCount": 0
+        },
+        "after": {
+          "firstItem": {
+            "dueAt": true,
+            "reps": 1,
+            "streak": 1
+          },
+          "srsCount": 1
+        }
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-06-srs-grade.png"
+      ],
+      "consoleErrors": [],
+      "ms": 16567
+    },
+    {
+      "id": "07-footer-offline",
+      "title": "فوتر چسبان + آماده‌سازی آفلاین (PWA/SW)",
+      "ok": true,
+      "evidence": {
+        "assert": "footer structure + natural push + mobile 390 + offline fallback + recovery",
+        "struct": {
+          "footerMtAuto": true,
+          "present": true,
+          "rootFlex": true
+        },
+        "push": {
+          "docBottom": 1297,
+          "footerBottom": 1297,
+          "gap": 0
+        },
+        "mobile": {
+          "visible": true,
+          "vw": 390
+        },
+        "sw": {
+          "swSupported": true
+        },
+        "offline": {
+          "chars": 7114,
+          "sample": "پرش به محتوای اصلی\n📗\nCommand Palette\n\nSearch for a command to run...\n\nخانه\nفهرس"
+        },
+        "recovered": true
+      },
+      "screenshots": [
+        "docs/qa/r5-smoke-07-footer-mobile-390.png",
+        "docs/qa/r5-smoke-08-offline.png"
+      ],
+      "consoleErrors": [],
+      "ms": 8388
+    }
+  ],
+  "globalConsoleErrorsNote": "خطاهای کنسول پیشا-آفلاین باید صفر باشد؛ خطای قطع اتصال حین گام آفلاین مورد انتظار است و در رکورد آن گام آمده",
+  "failedCount": 0,
+  "verdict": "PASS — هر ۷ مسیر طلایی سبز"
+}
