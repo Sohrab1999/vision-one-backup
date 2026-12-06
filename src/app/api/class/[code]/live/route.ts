@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cleanKey, isValidCode, isValidKey } from "../../_lib/state";
+import { checkRateDual, rateLimited } from "../../../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -112,6 +113,10 @@ export async function POST(req: NextRequest, ctx: Ctx) {
       return NextResponse.json({ error: "کلید معلم نامعتبر است" }, { status: 400 });
     }
 
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم)
+    const rl = checkRateDual(req, "class:live:post", teacherKey, 30, 30);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
+
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
       return NextResponse.json({ error: "کلاسی با این کد پیدا نشد" }, { status: 404 });
@@ -190,6 +195,12 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(key)) {
       return NextResponse.json({ error: "کلید نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه — این endpoint با polling ۲٫۵–۳ ثانیه‌ای (۲۰–۲۴/دقیقه به‌ازای هر
+    // سرنشین) و کلاس ~۳۰ نفره روی یک NAT کار می‌کند؛ سقف سرنشین ۶۰ و سقف IP ۱۵۰۰ هر دو
+    // بالای مصرف قانونی‌اند — هیچ UX قانونی سد نمی‌شود و بررسی کد کلاس بسته می‌ماند.
+    const rl = checkRateDual(req, "class:live:get", key, 60, 1500);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
@@ -300,6 +311,11 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(studentKey)) {
       return NextResponse.json({ error: "کلید دانش‌آموز نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید دانش‌آموز)
+    const rl = checkRateDual(req, "class:live:put", studentKey, 60, 1200);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
+
     const displayName = typeof body.displayName === "string" ? body.displayName.trim() : "";
     if (displayName.length < 2 || displayName.length > 30) {
       return NextResponse.json(
@@ -410,6 +426,10 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(teacherKey)) {
       return NextResponse.json({ error: "کلید معلم نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم؛ کلیک next/finish هر سؤال)
+    const rl = checkRateDual(req, "class:live:patch", teacherKey, 60, 60);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {

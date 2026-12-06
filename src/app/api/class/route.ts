@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { checkRate, rateLimited } from "../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
  * کلاس مجازی — فاز ۹ نقشه راه جامع.
  * POST: معلم کلاس می‌سازد — کد ۶ رقمی یکتا تولید و teacherKey (uuid) یک‌بار تحویل می‌شود.
  * بدون نیاز به لاگین؛ هویت معلم فقط با teacherKey دستگاه حفظ می‌شود.
+ * R11: rate-limit IP-محور (ساخت کلاس قبل از هر هویتی رخ می‌دهد — سقف ۱۰/دقیقه).
  */
 
 const MAX_CODE_ATTEMPTS = 10;
@@ -17,6 +19,8 @@ function randomCode(): string {
 }
 
 export async function POST(req: NextRequest) {
+  const rl = checkRate(req, "class:create", 10, 60_000);
+  if (!rl.ok) return rateLimited(rl.retryAfter);
   try {
     let body: { name?: unknown; teacherName?: unknown; book?: unknown };
     try {

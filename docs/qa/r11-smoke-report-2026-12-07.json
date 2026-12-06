@@ -1,0 +1,268 @@
+{
+  "suite": "r11-smoke-suite",
+  "item": "R11 — هاردنینگ سبک کلاس: rate-limit همهٔ endpointهای کلاس + اعتبارسنجی teacherKey (سرنشینِ کلاس) — بدون تغییر UX",
+  "date": "2026-12-07",
+  "base": "http://localhost:3000",
+  "passed": 12,
+  "total": 12,
+  "allPass": true,
+  "incidents": [],
+  "steps": [
+    {
+      "id": "01-health-pre",
+      "title": "GET /api/health پیشا-گام — ۲۰۰ + اثر انگشت SHA256 db ثبت می‌شود",
+      "ok": true,
+      "evidence": {
+        "assert": "health 200 ok:true — db fingerprint recorded",
+        "dbSha256": "8c9af47f841bb41f…"
+      },
+      "ms": 51
+    },
+    {
+      "id": "02-static-coverage",
+      "title": "پوشش استاتیک: ۱۴/۱۴ هندلر کلاس rate-limit دارد + گارد عضویت notifications PUT + صفر تغییر UI",
+      "ok": true,
+      "evidence": {
+        "assert": "14/14 handlers rate-limited + occupant guard + zero UI diff",
+        "handlersTotal": 14,
+        "routes": [
+          "src/app/api/class/route.ts:POST",
+          "src/app/api/class/join/route.ts:POST",
+          "src/app/api/class/[code]/route.ts:GET+DELETE",
+          "src/app/api/class/[code]/assignments/route.ts:POST+PUT",
+          "src/app/api/class/[code]/notifications/route.ts:POST+PUT",
+          "src/app/api/class/[code]/challenge/route.ts:GET+PUT",
+          "src/app/api/class/[code]/live/route.ts:POST+GET+PUT+PATCH"
+        ],
+        "apiDiffFiles": [
+          "src/app/api/_lib/rate-limit.ts",
+          "src/app/api/class/[code]/assignments/route.ts",
+          "src/app/api/class/[code]/challenge/route.ts",
+          "src/app/api/class/[code]/live/route.ts",
+          "src/app/api/class/[code]/notifications/route.ts",
+          "src/app/api/class/[code]/route.ts",
+          "src/app/api/class/route.ts"
+        ],
+        "uiDiff": "empty"
+      },
+      "ms": 10
+    },
+    {
+      "id": "03-real-data-ux",
+      "title": "UX واقعی: معلم واقعی state/live/challenge = ۲۰۰ · عضو واقعی notifications PUT = ۲۰۰ · غیرعضو = ۴۰۳",
+      "ok": true,
+      "evidence": {
+        "assert": "real-teacher UX intact (200×3) + occupant guard live-proof",
+        "teacherClassroom": "code=18****",
+        "stateTeacher": 200,
+        "liveTeacher": 200,
+        "challengeTeacher": 200,
+        "occupantGuard": "member(redacted=orc***len=10) → 200 ok:true marked=0 · outsider → 403 «اول عضو کلاس شو»",
+        "writePolicy": "teacher-branch read-only · member branch = updateMany روی صفر ردیف نخوانده ⇒ صفر نوشتن"
+      },
+      "ms": 554
+    },
+    {
+      "id": "04-ratelimit-state-get",
+      "title": "۴۲۹ واقعی — GET /api/class/[code] (سرنشین ۹۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced with Retry-After — 404s identical to pre-R11",
+        "stateGet": {
+          "requests": 96,
+          "got429": 6,
+          "retryAfterMax": 59,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 1791
+    },
+    {
+      "id": "05-ratelimit-class-delete",
+      "title": "۴۲۹ واقعی — DELETE /api/class/[code] (سرنشین ۱۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced — destructive op bounded",
+        "classDelete": {
+          "requests": 16,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 120
+    },
+    {
+      "id": "06-ratelimit-assignments",
+      "title": "۴۲۹ واقعی — POST و PUT assignments (سرنشین ۳۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced on both assignment ops",
+        "assignmentsPost": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "assignmentsPut": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 985
+    },
+    {
+      "id": "07-ratelimit-notifications",
+      "title": "۴۲۹ واقعی — POST و PUT notifications (سرنشین ۳۰/۶۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced on both notification ops",
+        "notificationsPost": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "notificationsPut": {
+          "requests": 66,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 1049
+    },
+    {
+      "id": "08-ratelimit-challenge",
+      "title": "۴۲۹ واقعی — GET و PUT challenge (سرنشین ۶۰/۳۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced on both challenge ops",
+        "challengeGet": {
+          "requests": 66,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "challengePut": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 972
+    },
+    {
+      "id": "09-ratelimit-live",
+      "title": "۴۲۹ واقعی — POST/GET/PUT/PATCH live (سرنشین ۳۰/۶۰/۶۰/۶۰) — کد ناموجود ⇒ ۴۰۴ها سپس ۴۲۹",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced on all four live ops",
+        "livePost": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "liveGet": {
+          "requests": 66,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "livePut": {
+          "requests": 66,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        },
+        "livePatch": {
+          "requests": 66,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 2414
+    },
+    {
+      "id": "10-ratelimit-create-join",
+      "title": "۴۲۹ واقعی — POST /api/class (IP ۱۰ — بدنهٔ نامعتبر ⇒ ۴۰۰) و POST join (IP ۳۰ — کد ناموجود ⇒ ۴۰۴)",
+      "ok": true,
+      "evidence": {
+        "assert": "429 enforced on create+join (IP-layer)",
+        "classCreate": {
+          "requests": 16,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            400
+          ]
+        },
+        "classJoin": {
+          "requests": 36,
+          "got429": 6,
+          "retryAfterMax": 60,
+          "expectedAlongside429": [
+            404
+          ]
+        }
+      },
+      "ms": 331
+    },
+    {
+      "id": "11-zero-write-proof",
+      "title": "اثبات صفر نوشتن سروری: SHA256 db پسا = پیشا (بایت‌به‌بیت)",
+      "ok": true,
+      "evidence": {
+        "assert": "db byte-identical pre==post — zero server writes across 700+ requests",
+        "dbSha256": "8c9af47f841bb41f…"
+      },
+      "ms": 4
+    },
+    {
+      "id": "12-health-post",
+      "title": "GET /api/health پسا-گام — ۲۰۰ + ok:true",
+      "ok": true,
+      "evidence": {
+        "assert": "health 200 ok:true after full suite",
+        "checks": [
+          "srs-interval-monotonic:pass",
+          "xp-level-boundaries:pass",
+          "db-ok:pass",
+          "duel-service:pass"
+        ]
+      },
+      "ms": 25
+    }
+  ],
+  "zeroWriteNote": "صفر نوشتن سروری — پمپاژ ۴۲۹ فقط با کد کلاس ناموجود/بدنهٔ نامعتبر (۴۰۰/۴۰۴)؛ مسیرهای معلم فقط-خواندنی؛ db بایت‌به‌بیت پیشا=پسا (اثبات گام ۱۱)",
+  "limitsTable": "rate-limit.ts §سقف‌های کلاس — create ۱۰/join ۳۰ (IP) · get ۹۰·۹۰۰ · delete ۱۰·۱۵ · assignments ۳۰·۳۰/۳۰·۳۰۰ · notifications ۳۰·۳۰/۶۰·۶۰۰ · challenge ۶۰·۶۰۰/۳۰·۳۰ · live ۳۰·۳۰/۶۰·۱۵۰۰/۶۰·۱۲۰۰/۶۰·۶۰ (سرنشین·IP)"
+}

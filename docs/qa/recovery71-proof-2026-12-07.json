@@ -1,0 +1,36 @@
+{
+  "id": "recovery-71",
+  "date": "2026-12-07",
+  "jalali": "۱۴۰۵/۹/۱۶",
+  "type": "hidden-reset — pattern 31..70 (variant: stale sandbox .git + stale hybrid worktree — exact rc67/69/70 playbook)",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "trace": "1a24d7450cd0012d",
+  "discovery": {
+    "localHeadAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 anchor 2026-11-08 — stale sandbox .git again; local object db lacked ALL R-series commits: d0875be/ede7221/946f821/61d7483 all absent)",
+    "remoteHead": "ede722171713d55b8c0a0c0ae6062f7441365579 (= d0875be R10-content + ede7221 §10-7 proof registration — owner-confirmed R10 CLOSED state, fetched byte-for-byte)",
+    "behind": 308,
+    "divergence": "0 local unique commits — merge-base == local HEAD (193269b), strict ancestor ⇒ pure fast-forward situation",
+    "diskAnomalies": "44 tracked-modified vs stale HEAD + 2540 untracked — worktree was a stale HYBRID copy (~2026-11-12/13 era); temp-index-free verification: git diff FETCH_HEAD --name-status = 1 M (mode-only 100644→100755 on نقشه-راه-چند-جزوه-ای.md — zero content delta) + 2539 D (remote-tracked files absent from stale disk) + 27 A (approved R1/R4 deletion set, byte-recoverable from remote history — same 27-file set registered by rc67/rc69/rc70)"
+  },
+  "zeroLossProof": {
+    "method": "fetch-only first; then byte-level comparison of worktree vs FETCH_HEAD (git diff FETCH_HEAD --name-status) + untracked cross-check (git ls-tree -r FETCH_HEAD vs git ls-files --others --exclude-standard, core.quotepath=false)",
+    "uniqueContentCheck": "2540 untracked → 2539 byte-identical to remote tree paths; exactly ONE disk-only file = src/data/viu-images/manifest.ts (R4 approved-deletion remnant, blob recoverable in remote history at 907bd2e tree)",
+    "preservedRemnant": "manifest.ts copied verbatim to /tmp/recovery71-keep/ (sha256 c78d275138bd0e96-family — same content as rc67/rc68/rc69/rc70 preserved copies) then removed from disk per approved state",
+    "recoverability": "27 tracked-absent files = approved R1/R4 deletions (git cat-file -e on remote history per-file proven in rc67); marker file _⚠️-STALE-COPY-DO-NOT-USE.txt = tracked in remote tree (restored by checkout)"
+  },
+  "recoveryMethod": {
+    "command": "git fetch backup main → git reset --hard backup/main (= ede7221) — precedent: rc67 (identical start-HEAD 193269b, identical playbook, owner-accepted) ",
+    "rationale": "applied only after (a) strict-ancestor proof (merge-base == local HEAD, 0 ahead/308 behind), (b) zero-unique-content proof (1 mode-only diff, 0 content mismatches), (c) sole remnant preserved to /tmp/recovery71-keep/ — zero history rewrite, zero force, zero local commits lost (there were none)",
+    "postState": {
+      "head": "ede722171713d55b8c0a0c0ae6062f7441365579",
+      "lsRemoteEqual": true,
+      "porcelainCount": "0/0 (0 modified, 0 untracked)",
+      "dbSha256Prefix": "8c9af47f841bb41f",
+      "dbSize": 3260416,
+      "hookSha256Prefix": "ee679bc1b642db0f",
+      "matchesRecordedAnchors": true
+    }
+  },
+  "resumedWorkState": "Owner command (trace 1a24d7450cd0012d) citing R10 CLOSED at d0875be/ede7221 + standing persistence mandate — next allowed step = R11 (هاردنینگ سبک کلاس) without NEW command, exactly as roadmap §10 R10-note declares; G5 gate open; R6/R8/R9 ⛔ owner-only; A1-rw1 owner-only",
+  "verdict": "ZERO-LOSS RECOVERY PROVEN — HEAD == ls-remote == ede7221 byte-for-byte; porcelain 0/0; db/hook anchors intact; no approved change lost; R11 execution begins from the exact owner-confirmed point"
+}

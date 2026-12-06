@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cleanKey, isValidCode, isValidKey } from "../../_lib/state";
+import { checkRateDual, rateLimited } from "../../../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,10 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(key)) {
       return NextResponse.json({ error: "کلید نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم/دانش‌آموز)
+    const rl = checkRateDual(req, "class:challenge:get", key, 60, 600);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
@@ -165,6 +170,10 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
     if (searchParams.get("role") !== "teacher") {
       return NextResponse.json({ error: "فقط معلم می‌تواند چالش تعیین کند" }, { status: 403 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم)
+    const rl = checkRateDual(req, "class:challenge:put", key, 30, 30);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {

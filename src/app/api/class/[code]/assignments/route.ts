@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cleanKey, isValidCode, isValidKey } from "../../_lib/state";
+import { checkRateDual, rateLimited } from "../../../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,10 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(teacherKey)) {
       return NextResponse.json({ error: "کلید معلم نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم)
+    const rl = checkRateDual(req, "class:assignments:post", teacherKey, 30, 30);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
@@ -153,6 +158,11 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(studentKey)) {
       return NextResponse.json({ error: "کلید دانش‌آموز نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید دانش‌آموز)
+    const rl = checkRateDual(req, "class:assignments:put", studentKey, 30, 300);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
+
     const assignmentId =
       typeof body.assignmentId === "string" && body.assignmentId.trim().length >= 1 && body.assignmentId.trim().length <= 64
         ? body.assignmentId.trim()

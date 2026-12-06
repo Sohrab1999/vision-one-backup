@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cleanKey, isValidCode, isValidKey } from "../../_lib/state";
+import { checkRateDual, rateLimited } from "../../../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,10 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(teacherKey)) {
       return NextResponse.json({ error: "کلید معلم نامعتبر است" }, { status: 400 });
     }
+
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید معلم)
+    const rl = checkRateDual(req, "class:notifications:post", teacherKey, 30, 30);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
@@ -96,12 +101,26 @@ export async function PUT(req: NextRequest, ctx: Ctx) {
       return NextResponse.json({ error: "کلید نامعتبر است" }, { status: 400 });
     }
 
+    // R11: چک دو-لایه قبل از هر پرس‌وجوی db (سرنشین = کلید گیرنده)
+    const rl = checkRateDual(req, "class:notifications:put", key, 60, 600);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
+
     const classroom = await db.classroom.findUnique({
       where: { code: code.trim() },
       select: { id: true },
     });
     if (!classroom) {
       return NextResponse.json({ error: "کلاسی با این کد پیدا نشد" }, { status: 404 });
+    }
+
+    // R11 — اعتبارسنجی سرنشینِ کلاس: فقط عضو واقعی می‌تواند اعلان‌ها را خوانده‌شده علامت بزند
+    // (قبل از این، کلید تصادفیِ قالب‌معتبر هم updateMany می‌توانست بزند؛ برای عضو واقعی UX عین قبل است)
+    const member = await db.classMember.findUnique({
+      where: { classroomId_studentKey: { classroomId: classroom.id, studentKey: key } },
+      select: { id: true },
+    });
+    if (!member) {
+      return NextResponse.json({ error: "اول عضو کلاس شو" }, { status: 403 });
     }
 
     const result = await db.notification.updateMany({

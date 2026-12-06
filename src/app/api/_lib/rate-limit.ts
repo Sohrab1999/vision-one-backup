@@ -51,9 +51,14 @@ export function checkRate(
   name: string,
   limit: number,
   windowMs: number,
+  identity?: string,
 ): { ok: boolean; retryAfter: number } {
   const now = Date.now();
-  const key = `${ipOf(req)}|${name}`;
+  // R11 — هاردنینگ سبک کلاس: وقتی identity (کلید سرنشین معلم/دانش‌آموز) ارائه شود،
+  // سبد بر پایهٔ هویت سرنشین کلید می‌خورد نه IP — چون کلاس واقعی روی یک NAT مشترک
+  // است و سقف IP-محور polling قانونی ~۳۰ دانش‌آموز را می‌شکند. پیشوند id: از تصادم
+  // با فضای کلیدهای IP جلوگیری می‌کند؛ رفتار تماس‌های موجود (بدون identity) دست‌نخورده است.
+  const key = `${identity ? `id:${identity}` : ipOf(req)}|${name}`;
 
   let bucket = buckets.get(key);
   if (!bucket) {
@@ -99,8 +104,46 @@ export function rateLimited(retryAfter: number): NextResponse {
   );
 }
 
+/**
+ * چک دو-لایهٔ کلاس (R11 — هاردنینگ سبک کلاس):
+ *   لایهٔ ۱ — سهمیهٔ هر سرنشین (identity = کلید معلم/دانش‌آموز؛ سدّ سوءاستفادهٔ تک‌کاربر)
+ *   لایهٔ ۲ — سقف درشت IP (بند آوردن کلیدهای تصادفی/بررسی کد کلاس؛ برای ~۳۰× سهمیهٔ آزاد روی NAT کلاس)
+ *
+ * هر دو لایه بالاتر از بیشینهٔ مصرف قانونی‌اند (کلاس ~۳۰ نفره روی یک IP):
+ *   polling وضعیت ۱۵/دقیقه و live ۲۰–۲۴/دقیقه به‌ازای هر سرنشین — سقف سرنشین ≥ ۲٫۵× و
+ *   سقف IP ≥ ۲× جمع کلاس. هیچ مسیر UX قانونی سد نمی‌شود — عین متن آیتم R11.
+ */
+export function checkRateDual(
+  req: NextRequest,
+  name: string,
+  identity: string,
+  idLimit: number,
+  ipLimit: number,
+  windowMs = 60_000,
+): { ok: boolean; retryAfter: number } {
+  const byIdentity = checkRate(req, name, idLimit, windowMs, identity);
+  if (!byIdentity.ok) return byIdentity;
+  return checkRate(req, `${name}@ip`, ipLimit, windowMs);
+}
+
 // ─── سقف‌های پیشنهادی پروژه (برای هماهنگی عامل‌ها) ───
 // خواندنی‌ها (GET):            ۹۰ در دقیقه
 // POST/PUT حساس (attempts/import/class/join/notes/client-log و syncها): ۳۰ در دقیقه
 // auth-مرتبط (register و…):    ۲۰ در دقیقه
 // حذف حساب (profile DELETE):   ۵ در ساعت
+//
+// ─── سقف‌های کلاس (R11 — پوشش کامل همهٔ endpointهای کلاس) ───
+//   POST /api/class (ساخت کلاس)     IP:      ۱۰/دقیقه
+//   POST /api/class/join            IP:      ۳۰/دقیقه (موجود از قبل)
+//   GET  /api/class/[code]          سرنشین ۹۰ · IP ۹۰۰
+//   DELETE /api/class/[code]        سرنشین ۱۰ · IP ۱۵
+//   POST [code]/assignments         سرنشین ۳۰ · IP ۳۰
+//   PUT  [code]/assignments         سرنشین ۳۰ · IP ۳۰۰
+//   POST [code]/notifications       سرنشین ۳۰ · IP ۳۰
+//   PUT  [code]/notifications       سرنشین ۶۰ · IP ۶۰۰
+//   GET  [code]/challenge           سرنشین ۶۰ · IP ۶۰۰
+//   PUT  [code]/challenge           سرنشین ۳۰ · IP ۳۰
+//   POST [code]/live                سرنشین ۳۰ · IP ۳۰
+//   GET  [code]/live (polling)      سرنشین ۶۰ · IP ۱۵۰۰
+//   PUT  [code]/live (ثبت پاسخ)     سرنشین ۶۰ · IP ۱۲۰۰
+//   PATCH [code]/live (بعدی/پایان)  سرنشین ۶۰ · IP ۶۰

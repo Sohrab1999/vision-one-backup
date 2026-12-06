@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { buildClassState, cleanKey, isValidCode, isValidKey } from "../_lib/state";
+import { checkRateDual, rateLimited } from "../../_lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,9 @@ type Ctx = { params: Promise<{ code: string }> };
  * state کامل کلاس — فاز ۹ نقشه راه جامع.
  * GET  ?key=&role=teacher|student → داشبورد معلم / نمای دانش‌آموز
  * DELETE ?key=teacherKey → حذف کامل کلاس (Cascade)
+ * R11: چک دو-لایه (سرنشین + سقف درشت IP) قبل از هر پرس‌وجوی db — polling قانونی
+ * ۴ ثانیه‌ای (۱۵/دقیقه) و live ۲٫۵–۳ ثانیه‌ای زیر سقف‌ها می‌ماند؛ سقف IP برای
+ * کلاس ~۳۰ نفره روی یک NAT آزاد است (۹۰۰/دقیقه ≥ ۲× جمع کلاس).
  */
 export async function GET(req: NextRequest, ctx: Ctx) {
   try {
@@ -28,6 +32,9 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(key)) {
       return NextResponse.json({ error: "کلید نامعتبر است" }, { status: 400 });
     }
+
+    const rl = checkRateDual(req, "class:get", key, 90, 900);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
@@ -70,6 +77,10 @@ export async function DELETE(req: NextRequest, ctx: Ctx) {
     if (!isValidKey(key)) {
       return NextResponse.json({ error: "کلید نامعتبر است" }, { status: 400 });
     }
+
+    // R11: عملیات تخریبی — سقف سختِ سرنشین و IP (بررسی teacherKey حدس‌زدنی نمی‌ماند)
+    const rl = checkRateDual(req, "class:delete", key, 10, 15);
+    if (!rl.ok) return rateLimited(rl.retryAfter);
 
     const classroom = await db.classroom.findUnique({ where: { code: code.trim() } });
     if (!classroom) {
