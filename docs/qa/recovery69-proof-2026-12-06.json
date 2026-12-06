@@ -1,0 +1,52 @@
+{
+  "id": "recovery-69",
+  "date": "2026-12-06",
+  "type": "hidden-reset — pattern 31..68 (variant: forward mixed-reset, exact rc68 playbook)",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "trace": "1a24c59ca958d681",
+  "discovery": {
+    "localHeadAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 anchor 2026-11-08 — stale sandbox .git)",
+    "remoteHead": "61d7483f9d8af113c7cabfbdecc6d037d954ceca (owner-quoted R7-closed proof-registration commit 2026-12-06 — content commit 946f821)",
+    "behind": 305,
+    "divergence": "0/305 — zero unique local commits (rev-list --left-right --count main...backup/main)",
+    "mergeBase": "193269b76cf46f9dcb210c71953bd1614c4dc45f (= local HEAD — local history strict ancestor; merge-base --is-ancestor passed)",
+    "diskAnomalies": "603 dirty entries vs stale HEAD + stale marker file _⚠️-STALE-COPY-DO-NOT-USE.txt on disk (tracked in remote tree — verified cat-file -e)"
+  },
+  "zeroLossProof": {
+    "method": "temp-index byte-exact comparison: GIT_INDEX_FILE=/tmp/wtidx git read-tree backup/main → git status --porcelain — full content verification of every disk file against 61d7483 tree (column-2-empty M entries = index==worktree, differing only from stale HEAD)",
+    "result": "41 'M ' (worktree==remote index, stale-vs-HEAD only) + 27 ' D' (approved R4 deletions present in stale HEAD, absent in remote tree AND disk — recoverable via git show 193269b:<path>, all membership-proven) + 28 '??' disk extras = 26 R1/R4-approved-deletion files (IN-STALE-HEAD proven per file) + src/data/viu-images/manifest.ts (rc67/rc68-preserved leftover, sha256 c78d275138bd0e96 identical) — 0 content mismatches vs remote",
+    "diskExtrasDisposition": "28 preserved verbatim to /tmp/orphans-rc69-2026-12-06/ + MANIFEST.txt (29 lines = 28 files + MANIFEST itself) before removal — nothing disk-only outside approved-deletion set"
+  },
+  "preserved": {
+    "dir": "/tmp/orphans-rc69-2026-12-06/ (28 files copied verbatim + MANIFEST.txt with sha256 per file)",
+    "manifestTs": {
+      "path": "src/data/viu-images/manifest.ts",
+      "sha256Prefix": "c78d275138bd0e96",
+      "fullSha256MatchRecovery67And68": true,
+      "status": "never committed to 61d7483 tree; blob exists at 907bd2e; deleted-by-approved-history (R4); no tracked importer"
+    },
+    "safetyBranch": "recovery/rc69-pre-ff-2026-12-06 -> 193269b (local; 193269b itself already on remote history — zero unique data)"
+  },
+  "recoveryMethod": {
+    "command": "git fetch backup → git merge --ff-only backup/main (ABORTED by local-changes-to-be-overwritten — expected rc68 variant) → git reset --mixed backup/main",
+    "rationale": "reset --mixed = forward ref move + index sync, WORKTREE UNTOUCHED — used only after (a) strict-ancestor proof, (b) temp-index byte-identity of worktree vs target pre-verified, (c) orphans preserved — zero history rewrite, zero force, zero content overwrite",
+    "postCleanup": "28 preserved extras removed from disk → porcelain 0",
+    "postState": {
+      "head": "61d7483f9d8af113c7cabfbdecc6d037d954ceca",
+      "branch": "main",
+      "lsRemoteEqual": true,
+      "porcelainCount": 0,
+      "diffVsRemote": 0,
+      "health": "/ 200 · /api/health 200 (3 checks pass pre-R10)"
+    }
+  },
+  "integrity": {
+    "dbSha256Prefix": "8c9af47f841bb41f",
+    "dbSize": 3260416,
+    "hookSha256Prefix": "ee679bc1b642db0f",
+    "matchesR7RecordedAnchors": true
+  },
+  "environmentNotes": "web dev server also found dead post-reset — revived via documented revive-server.sh (daemon pattern, sync-guard 0/0 pre-boot); duel-service stale pre-reset instance (old code, PID 1543) killed and replaced by daemon-managed instance for R10",
+  "resumedWork": "گام R10 (اتصال duel-service به lifecycle) — بدون فرمان NEW — عین NBA سربرگ ۱۷۶مین («گام بعدی مجاز: R10 یا R11»)",
+  "verdict": "ZERO-LOSS RECOVERY PROVEN — every approved change byte-identical to remote-confirmed 61d7483 before any new work"
+}

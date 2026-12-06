@@ -12,6 +12,10 @@
 #   mkdir -p .github/workflows && cp docs/ci/ci.yml .github/workflows/ci.yml && \
 #   git add -A && git commit -m "R2 activate — CI مینیمال (workflow scope)" && git push backup main
 # تا آن لحظه اثبات محلی هم‌ارز CI ثبت شده است: bun run lint = ۰ (exit 0) · bunx tsc --noEmit = ۰ (exit 0)
+#
+# R10 آپدیت (۲۰۲۶-۱۲-۰۶): گام «Start duel service» پیش از health-smoke اضافه شد — چک duel-service
+#   در /api/health از R10 به ok:true شمار می‌شود (مرگ ساکت دوئل بلند می‌شود) و smoke بدون سرویس دوئل
+#   سبز نمی‌ماند؛ پس CI سرویس را با bun install --frozen-lockfile + bun run start بالا می‌آورد.
 # ============================================================================
 
 name: CI (minimal — lint + typecheck + build + health smoke)
@@ -56,7 +60,21 @@ jobs:
       - name: Build (next build — expected green per R1 evidence)
         run: bun run build
 
-      - name: Health smoke (boot standalone server + GET /api/health — read-only)
+      - name: Start duel service (mini-service :3003 — R10 lifecycle)
+        run: |
+          cd mini-services/duel-service
+          bun install --frozen-lockfile
+          bun run start &
+          cd ../..
+          # پروب = هندشیک موتور socket.io (path:'/' همهٔ HTTP را می‌گیرد — /health اختصاصی نداریم)
+          for i in $(seq 1 20); do
+            if curl -sf -m 2 "http://localhost:3003/?EIO=4&transport=polling" | grep -q '^0{'; then
+              echo "DUEL SERVICE: UP (engine handshake ok)"; break
+            fi
+            sleep 1
+          done
+
+      - name: Health smoke (boot standalone server + GET /api/health — read-only; ok:true now includes duel-service check per R10)
         run: |
           bun run start &
           SERVER_PID=$!

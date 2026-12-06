@@ -1,0 +1,126 @@
+{
+  "suite": "r10-smoke-suite",
+  "item": "R10 — اتصال duel-service به lifecycle (نقشهٔ لانچ پایدار §۱۰)",
+  "date": "2026-12-06",
+  "base": "http://localhost:81",
+  "duelProbe": "http://127.0.0.1:3003/?EIO=4&transport=polling",
+  "passed": 6,
+  "total": 6,
+  "allPass": true,
+  "incidents": [
+    {
+      "at": "2026-12-06T17:46:43.883Z",
+      "action": "duel was down at suite start — starting via daemon"
+    },
+    {
+      "at": "2026-12-06T17:46:43.883Z",
+      "action": "start duel via dev-server-daemon.mjs"
+    },
+    {
+      "at": "2026-12-06T17:47:02.248Z",
+      "action": "kill duel service (pkill duel-service)"
+    },
+    {
+      "at": "2026-12-06T17:47:23.928Z",
+      "action": "start duel via dev-server-daemon.mjs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "01-api-health-duel-check",
+      "title": "GET /api/health — چک چهارم duel-service pass + ok:true (R10-ب)",
+      "ok": true,
+      "evidence": {
+        "assert": "4 checks incl. duel-service pass, ok:true",
+        "ok": true,
+        "names": [
+          "srs-interval-monotonic:pass",
+          "xp-level-boundaries:pass",
+          "db-ok:pass",
+          "duel-service:pass"
+        ]
+      },
+      "screenshots": [
+        "docs/qa/r10-smoke-01-api-health.png"
+      ],
+      "consoleErrors": [],
+      "ms": 119
+    },
+    {
+      "id": "02-duel-engine-handshake-direct",
+      "title": "هندشیک موتور duel :3003 + مسیر gateway — بستهٔ open «0{» (پروب درست)",
+      "ok": true,
+      "evidence": {
+        "assert": "engine.io open packet — direct :3003 AND via gateway XTransformPort",
+        "prefix": "0{\"sid\":\"4AIfFfosmC53GaE",
+        "gatewayPrefix": "0{\"sid\":\"FmezMfFV_PpTEv5"
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 25
+    },
+    {
+      "id": "03-browser-duel-connected",
+      "title": "مرورگر — دیالوگ دوئل با سرویس بالا: StatusDot «متصل» و بدون بنر قطع (R10 lifecycle زنده)",
+      "ok": true,
+      "evidence": {
+        "assert": "duel dialog connected with service up",
+        "connected": true,
+        "connecting": false,
+        "down": false,
+        "nav": "games-clicked",
+        "clicked": "دوئل آنلاین\nزنده\n\nرقابت زندهٔ ۱ به ۱ با "
+      },
+      "screenshots": [
+        "docs/qa/r10-smoke-03-duel-connected.png"
+      ],
+      "consoleErrors": [],
+      "ms": 16522
+    },
+    {
+      "id": "04-browser-duel-service-down-clean-ux",
+      "title": "مرورگر — باز شدن دوئل وقتی سرویس نیست: پیام UX تمیز + دکمه‌های غیرفعال (R10-ج)",
+      "ok": true,
+      "evidence": {
+        "assert": "clean honest UX message when opening duel with service absent + disabled actions",
+        "connected": false,
+        "createDisabled": true,
+        "down": true
+      },
+      "screenshots": [
+        "docs/qa/r10-smoke-04-duel-service-down.png"
+      ],
+      "consoleErrors": [],
+      "ms": 21678
+    },
+    {
+      "id": "05-browser-duel-recovery",
+      "title": "مرورگر — راه‌اندازی دوباره با دیمن: بازگشت خودکار به «متصل» بدون reload (اتصال خودکار + پاک شدن پیام)",
+      "ok": true,
+      "evidence": {
+        "assert": "auto-reconnect after service restart — serviceDown banner cleared",
+        "connected": true,
+        "down": false
+      },
+      "screenshots": [
+        "docs/qa/r10-smoke-05-duel-recovered.png"
+      ],
+      "consoleErrors": [],
+      "ms": 1847
+    },
+    {
+      "id": "06-api-health-after-recovery",
+      "title": "GET /api/health پسا-بازیابی — ok:true و پروب LOUD به سبز برگشت",
+      "ok": true,
+      "evidence": {
+        "assert": "health LOUD→green after recovery",
+        "ok": true,
+        "duelPass": true
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 22
+    }
+  ],
+  "dbUntouchedNote": "صفر نوشتن سروری — kill/start فقط مدیریت پروسس؛ db بایت‌به‌بیت دست‌نخورده"
+}

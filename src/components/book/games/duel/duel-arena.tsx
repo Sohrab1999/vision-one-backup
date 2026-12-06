@@ -152,6 +152,8 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
   const [joinCode, setJoinCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [connected, setConnected] = useState(false);
+  // R10 — تمایز صادقانهٔ «سرویس در دسترس نیست» از «در حال اتصال» — پیام UX تمیز در نبود سرویس
+  const [serviceDown, setServiceDown] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [roomCode, setRoomCode] = useState("");
@@ -226,11 +228,14 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
 
     const onConnect = () => {
       setConnected(true);
+      setServiceDown(false); // R10 — بازگشت سرویس: پیام قطعی پاک می‌شود
       // اولین وصل شدن یا اتصال دوباره بعد از قطعی → اگر عضو اتاقی هستیم rejoin
       const j = joinedRef.current;
       if (j) socket.emit("rejoin", { code: j.code, playerId: j.playerId });
     };
     const onDisconnect = () => setConnected(false);
+    // R10 — connect_error: تلاش‌های reconnection ادامه می‌یابد ولی پیام صادقانه نمایش داده می‌شود
+    const onConnectError = () => setServiceDown(true);
 
     const onCreated = (d: { code: string; playerId: string; total: number }) => {
       setRoomCode(d.code);
@@ -412,6 +417,7 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
 
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
+    socket.on("connect_error", onConnectError);
     socket.on("created", onCreated);
     socket.on("joined", onJoined);
     socket.on("question", onQuestion);
@@ -585,27 +591,44 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
     onExit?.();
   };
 
-  // ── نوار وضعیت اتصال ──
+  // ── نوار وضعیت اتصال (R10 — سه حالت صادقانه: متصل · در حال اتصال… · سرویس در دسترس نیست) ──
   const StatusDot = (
     <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground" aria-hidden>
       <span
         className={cn(
           "h-2 w-2 rounded-full",
-          connected ? "bg-emerald-500 shadow-[0_0_6px] shadow-emerald-500/60" : "bg-rose-500 animate-pulse",
+          connected
+            ? "bg-emerald-500 shadow-[0_0_6px] shadow-emerald-500/60"
+            : serviceDown
+              ? "bg-rose-500"
+              : "bg-rose-500 animate-pulse",
         )}
       />
-      {connected ? "متصل" : "در حال اتصال…"}
+      {connected ? "متصل" : serviceDown ? "سرویس دوئل در دسترس نیست" : "در حال اتصال…"}
     </span>
   );
 
+  // R10 — پیام UX تمیز در نبود سرویس (به‌جای مرگ ساکت) — اتصال خودکار وقتی سرویس برگردد
   const DisconnectBanner = !connected ? (
-    <div
-      className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[12px] font-medium text-rose-700 dark:text-rose-300"
-      role="alert"
-    >
-      <WifiOff size={15} className="shrink-0" />
-      ارتباط قطع شد — تلاش برای اتصال دوباره…
-    </div>
+    serviceDown ? (
+      <div
+        className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[12px] font-medium text-amber-700 dark:text-amber-300"
+        role="alert"
+      >
+        <WifiOff size={15} className="mt-0.5 shrink-0" />
+        <span>
+          سرویس دوئل آنلاین در دسترس نیست — بقیهٔ بخش‌ها بدون دوئل کار می‌کنند؛ تلاش خودکار اتصال ادامه دارد و وقتی سرویس برگردد این پیام پاک می‌شود.
+        </span>
+      </div>
+    ) : (
+      <div
+        className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[12px] font-medium text-rose-700 dark:text-rose-300"
+        role="alert"
+      >
+        <WifiOff size={15} className="shrink-0" />
+        ارتباط قطع شد — تلاش برای اتصال دوباره…
+      </div>
+    )
   ) : null;
 
   const NoticeBanner = notice ? (
@@ -664,6 +687,7 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
           </header>
 
           {StatusDot}
+          {DisconnectBanner /* R10 — پیام تمیز در نبود سرویس در فاز setup */}
 
           <div className="space-y-1.5">
             <label htmlFor="duel-name" className="text-[12px] font-bold">
@@ -748,6 +772,7 @@ export function DuelArena({ onLockChange, onExit }: DuelArenaProps) {
             <h2 className="text-sm font-black">اتاق آماده است</h2>
             {StatusDot}
           </div>
+          {DisconnectBanner /* R10 — پیام تمیز در نبود سرویس در فاز lobby */}
 
           <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
             <p className="text-[11px] text-muted-foreground">کد اتاق — به حریفت بگو تا با آن بپیوندد</p>

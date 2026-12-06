@@ -400,6 +400,10 @@ function clearGraceIfAllConnected(room: Room): void {
 
 // ─── سرور ───
 
+// R10 یافتهٔ ثبت‌شده (۲۰۲۶-۱۲-۰۶): socket.io با path:'/' همهٔ درخواست‌های HTTP را خودش
+// intersept می‌کند (اثبات زنده: GET /health → {"code":0,"message":"Transport unknown"}) —
+// بنابراین هندلر HTTP اختصاصی قابل‌دسترس نیست؛ پروب سلامت مینی‌سرویس = هندشیک موتور
+// GET /?EIO=4&transport=polling → بستهٔ open «0{» (عین پیاده‌سازی checkDuel در /api/health).
 const httpServer = createServer();
 const io = new Server(httpServer, {
   // DO NOT change the path — Caddy forwards via XTransformPort

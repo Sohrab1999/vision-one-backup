@@ -36,6 +36,7 @@ function levelInfoMirror(totalXp: number): { level: number; inLevel: number; nee
  *   و ease در بازهٔ ۱.۳..۳.۵ بدهد.
  * - xp-level-boundaries: مرزهای سطح (xp=0 → سطح ۱، ورودی منفی/NaN نباید کرش کند).
  * - db-ok: یک کوئری سبک روی دیتابیس با تایم‌اوت ۳ ثانیه.
+ * - duel-service (R10): پروب فقط-خواندنی مینی‌سرویس دوئل روی ۱۲۷.۰.۰.۱:۳۰۰۳ — نبود سرویس = fail (مرگ ساکت بلند می‌شود).
  * هر چک try/catch جدا دارد؛ پاسخ همیشه 200 است تا مانیتور خارجی بتواند بخواند.
  */
 
@@ -153,8 +154,40 @@ async function checkDb(): Promise<HealthCheck> {
   }
 }
 
+/**
+ * R10 (نقشهٔ لانچ پایدار §۱۰) — پروب سلامت مینی‌سرویس دوئل (پورت ۳۰۰۳).
+ * یافتهٔ ثبت‌شده: socket.io با path:'/' همهٔ درخواست‌های HTTP را intersept می‌کند، پس
+ * هندشیک موتور (GET /?EIO=4&transport=polling → بستهٔ open «0{») پروب درست است.
+ * فقط-خواندنی با تایم‌اوت کوتاه — نبود سرویس یعنی ok=false تا «مرگ ساکت دوئل» بلند شود.
+ */
+const DUEL_PROBE_URL = "http://127.0.0.1:3003/?EIO=4&transport=polling";
+
+async function checkDuel(): Promise<HealthCheck> {
+  try {
+    const res = await withTimeout(
+      fetch(DUEL_PROBE_URL, { cache: "no-store", signal: AbortSignal.timeout(1500) }),
+      2000,
+    );
+    if (!res.ok) {
+      return { name: "duel-service", pass: false, detail: `HTTP ${res.status}` };
+    }
+    const text = (await res.text()).trimStart();
+    if (!text.startsWith("0{")) {
+      return { name: "duel-service", pass: false, detail: "پاسخ هندشیک موتور نامعتبر" };
+    }
+    return { name: "duel-service", pass: true };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "خطا";
+    return {
+      name: "duel-service",
+      pass: false,
+      detail: msg.includes("timeout") || msg.includes("TimeoutError") ? "timeout" : "در دسترس نیست (پورت ۳۰۰۳)",
+    };
+  }
+}
+
 export async function GET() {
-  const checks: HealthCheck[] = [await checkSrs(), await checkXp(), await checkDb()];
+  const checks: HealthCheck[] = [await checkSrs(), await checkXp(), await checkDb(), await checkDuel()];
   const ok = checks.every((c) => c.pass);
   // حتی با fail هم 200 — مانیتور باید بتواند بدنه را بخواند
   return NextResponse.json({ ok, checks });
