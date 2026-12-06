@@ -1,0 +1,38 @@
+{
+  "id": "recovery-70",
+  "date": "2026-12-06",
+  "type": "hidden-reset — pattern 31..69 (variant: forward mixed-reset, exact rc68/69 playbook)",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "trace": "1a24d0147dea0155",
+  "discovery": {
+    "localHeadAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 anchor 2026-11-08 — stale sandbox .git again after rc69 recovery)",
+    "remoteHead": "9d73fa7f3a0e7e1f4c14ce8b1df5cd168fc01a15 (= 61d7483 R7-proof + sandbox auto-commit \"bad014b1-0c2f-4c37-8fd5-802c0a905147\" carrying rc69 proof + R10 smoke work artifacts — 2026-12-06 17:50:45)",
+    "behind": 307,
+    "divergence": "0 local unique commits — merge-base == local HEAD, strict ancestor",
+    "diskAnomalies": "615 dirty entries vs stale HEAD; marker file _⚠️-STALE-COPY-DO-NOT-USE.txt re-materialized on disk (tracked in remote tree)"
+  },
+  "zeroLossProof": {
+    "method": "temp-index byte-exact comparison: GIT_INDEX_FILE=/tmp/wtidx70 git read-tree 9d73fa7 → git status --porcelain, column-2 (worktree-vs-remote-tree) analysis",
+    "result": "2609 paths disk==remote-tree byte-identical (column-2 empty) + 28 '??' disk extras + 1 mode-only diff (نقشه-راه-چند-جزوه-ای.md 100644→100755, content identical, chmod 644 applied) — 0 content mismatches vs remote 9d73fa7",
+    "diskExtrasDisposition": {
+      "preserved": "28 files copied verbatim to /tmp/orphans-rc70-2026-12-06/ + MANIFEST.txt (sha256 per file) before removal",
+      "recoverability": "27/28 in 193269b tree (git cat-file -e 193269b:<path> per-file YES) — 193269b is on remote history; 1/28 = src/data/viu-images/manifest.ts blob 3cb9542e6a5922562f82b9a0aecbd28bc5935b29 in object db + recoverable at 907bd2e^ tree; sha256 c78d275138bd0e96 identical to rc67/rc68/rc69 preserved copies — all 28 = R1/R4 approved-deletion leftovers (same set as rc69)",
+      "postCleanup": "28 extras removed from disk → porcelain 0/0; marker file restored via checkout (tracked in remote tree, never an orphan)"
+    }
+  },
+  "recoveryMethod": {
+    "command": "git fetch backup → git merge --ff-only backup/main (ABORTED by local-changes — expected rc68 variant, documented) → git reset --mixed 9d73fa7",
+    "rationale": "reset --mixed = forward ref move + index sync, WORKTREE UNTOUCHED — used only after (a) strict-ancestor proof, (b) temp-index byte-identity of worktree vs 9d73fa7 pre-verified, (c) orphans preserved + per-file recoverability proven — zero history rewrite, zero force, zero content overwrite",
+    "postState": {
+      "head": "9d73fa7f3a0e7e1f4c14ce8b1df5cd168fc01a15",
+      "lsRemoteEqual": true,
+      "porcelainCount": 0,
+      "dbSha256Prefix": "8c9af47f841bb41f",
+      "dbSize": 3260416,
+      "hookSha256Prefix": "ee679bc1b642db0f",
+      "matchesR7RecordedAnchors": true
+    }
+  },
+  "resumedWorkState": "R10 work artifacts from interrupted prior session (same session_id, trace 1a24c59ca958d681) verified intact on disk AND safely on remote via 9d73fa7: scripts/r10-smoke-suite.mjs (302 lines) · docs/qa/r10-smoke-report-2026-12-06.json (6/6 PASS allPass=true) · 5 screenshots · code (package.json dev:duel/start:duel/dev:all + scripts/dev-all.mjs + /api/health checkDuel + duel-arena three-state UX + duel-service probe note + docs/ci/ci.yml start-duel step) — remaining: official R10 documentation (roadmap §10 checkbox [ ] still, SNAPSHOT 177th, worklog, doc-index, §10-7 dual-commit)",
+  "verdict": "ZERO-LOSS RECOVERY PROVEN — disk byte-identical to remote-confirmed 9d73fa7; no approved change lost; R10 work resumes from its exact interrupted point"
+}

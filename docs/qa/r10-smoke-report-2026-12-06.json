@@ -9,19 +9,15 @@
   "allPass": true,
   "incidents": [
     {
-      "at": "2026-12-06T17:46:43.883Z",
-      "action": "duel was down at suite start — starting via daemon"
+      "at": "2026-12-06T20:27:24.571Z",
+      "action": "revive-server.sh"
     },
     {
-      "at": "2026-12-06T17:46:43.883Z",
-      "action": "start duel via dev-server-daemon.mjs"
-    },
-    {
-      "at": "2026-12-06T17:47:02.248Z",
+      "at": "2026-12-06T20:28:06.594Z",
       "action": "kill duel service (pkill duel-service)"
     },
     {
-      "at": "2026-12-06T17:47:23.928Z",
+      "at": "2026-12-06T20:28:28.386Z",
       "action": "start duel via dev-server-daemon.mjs"
     }
   ],
@@ -44,7 +40,7 @@
         "docs/qa/r10-smoke-01-api-health.png"
       ],
       "consoleErrors": [],
-      "ms": 119
+      "ms": 22145
     },
     {
       "id": "02-duel-engine-handshake-direct",
@@ -52,12 +48,12 @@
       "ok": true,
       "evidence": {
         "assert": "engine.io open packet — direct :3003 AND via gateway XTransformPort",
-        "prefix": "0{\"sid\":\"4AIfFfosmC53GaE",
-        "gatewayPrefix": "0{\"sid\":\"FmezMfFV_PpTEv5"
+        "prefix": "0{\"sid\":\"YnSegzkfKPjv-s-",
+        "gatewayPrefix": "0{\"sid\":\"lh_Af0u3afBIDP6"
       },
       "screenshots": [],
       "consoleErrors": [],
-      "ms": 25
+      "ms": 32
     },
     {
       "id": "03-browser-duel-connected",
@@ -75,7 +71,7 @@
         "docs/qa/r10-smoke-03-duel-connected.png"
       ],
       "consoleErrors": [],
-      "ms": 16522
+      "ms": 19842
     },
     {
       "id": "04-browser-duel-service-down-clean-ux",
@@ -91,7 +87,7 @@
         "docs/qa/r10-smoke-04-duel-service-down.png"
       ],
       "consoleErrors": [],
-      "ms": 21678
+      "ms": 21789
     },
     {
       "id": "05-browser-duel-recovery",
@@ -106,7 +102,7 @@
         "docs/qa/r10-smoke-05-duel-recovered.png"
       ],
       "consoleErrors": [],
-      "ms": 1847
+      "ms": 2912
     },
     {
       "id": "06-api-health-after-recovery",
@@ -119,7 +115,7 @@
       },
       "screenshots": [],
       "consoleErrors": [],
-      "ms": 22
+      "ms": 32
     }
   ],
   "dbUntouchedNote": "صفر نوشتن سروری — kill/start فقط مدیریت پروسس؛ db بایت‌به‌بیت دست‌نخورده"
