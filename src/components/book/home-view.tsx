@@ -140,6 +140,8 @@ export function HomeView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   }, [bookId]);
 
   const learnedPct = Math.round((learned / data.stats.words) * 100);
+  // R7 — گارد فیچر بی‌اثر: کتاب بی‌واژگان (TYV) هدف روزانهٔ «واژه» ندارد — ویجت با ۰/۰ بی‌معناست
+  const hasVocabSource = data.vocab.all.length > 0;
 
   return (
     <div className="space-y-8 pb-4">
@@ -210,7 +212,8 @@ export function HomeView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         </section>
       )}
 
-      {/* ── هدف روزانه ─────────────────────────────── */}
+      {/* ── هدف روزانه — R7: فقط برای کتاب واژگان‌دار (کتاب بی‌واژگان TYV بدون کارت واژهٔ امروز صادقانه است) ─────────── */}
+      {hasVocabSource && (
       <section>
         <Card
           className={`rise-in overflow-hidden border transition-colors ${
@@ -311,6 +314,7 @@ export function HomeView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           </CardContent>
         </Card>
       </section>
+      )}
 
       {/* ── چالش روزانه + هفتگی — در دسکتاپ کنار هم (بهینه‌سازی xl) ── */}
       <div className="grid gap-3 lg:grid-cols-2">

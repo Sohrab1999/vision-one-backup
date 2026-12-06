@@ -18,10 +18,12 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { WHATS_NEW, LATEST_WHATS_NEW_ID } from "@/data/whats-new";
 import { wasDeepLinkUsed } from "@/lib/deep-link";
 
@@ -112,7 +114,8 @@ export function WhatsNewDialog() {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="max-h-96 space-y-3 overflow-y-auto pl-1">
+        {/* R7 — موبایل: سقف لیست ۳۸vh تا سربرگ + چند ورود اول + دکمه در همان fold اول دیده شوند */}
+        <div className="max-h-[38vh] space-y-3 overflow-y-auto pl-1 sm:max-h-96">
           {WHATS_NEW.map((entry) => (
             <article key={entry.id} className="rounded-2xl border bg-card/60 p-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -135,6 +138,19 @@ export function WhatsNewDialog() {
             </article>
           ))}
         </div>
+
+        {/* R7 — یافتهٔ §۳-۵: در موبایل فقط X دیده می‌شد — دکمهٔ تأیید صریح خارج از ناحیهٔ
+            اسکرول و همیشه مرئی (بالای fold)؛ همان قرارداد بستن: markAllSeen */}
+        <DialogFooter className="border-t pt-3">
+          <Button
+            type="button"
+            onClick={() => handleOpenChange(false)}
+            className="h-11 min-h-11 w-full text-sm font-black sm:w-auto sm:min-w-44"
+            aria-label="بستن تازه‌ها — متوجه شدم"
+          >
+            متوجه‌شدم
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

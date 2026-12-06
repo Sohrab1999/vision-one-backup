@@ -1,0 +1,50 @@
+{
+  "id": "recovery-68",
+  "date": "2026-12-06",
+  "type": "hidden-reset (forward mixed-reset variant) — pattern 31..67",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "trace": "1a24a93d805d0085",
+  "discovery": {
+    "localHeadAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 anchor 2026-11-08 — stale sandbox .git)",
+    "remoteHead": "a889bc5b843ab0468a4a1e8bfa7c57063ce420a5 (owner-quoted R5-closed proof-registration commit 2026-12-05)",
+    "behind": 303,
+    "divergence": "0/303 — zero unique local commits (rev-list --left-right --count main...backup/main)",
+    "mergeBase": "193269b76cf46f9dcb210c71953bd1614c4dc45f (= local HEAD — local history is strict ancestor; merge-base --is-ancestor passed)"
+  },
+  "zeroLossProof": {
+    "method": "temp-index byte-exact comparison: GIT_INDEX_FILE=/tmp/wtidx git read-tree backup/main → git status --porcelain — full content verification of every disk file against a889bc5 tree (stat-dirty entries content-hashed by status)",
+    "result": "disk tree content-identical to a889bc5 for every tracked path (2518 index-vs-stale-HEAD additions + 39 modifications + 27 deletions ALL worktree==a889bc5; 0 content mismatches)",
+    "diskExtras": 28,
+    "diskExtrasDisposition": "27 = files deleted-by-approved-history between 193269b and a889bc5 (R1/R4 approved deletions — recoverable via git show 193269b:<path>; membership proven with git cat-file -e per file) + 1 dir src/data/viu-images/manifest.ts (R4 leftover — identical to recovery67's preserved copy)"
+  },
+  "preserved": {
+    "dir": "/tmp/orphans-rc68-2026-12-05/ (28 entries copied verbatim + MANIFEST.txt before removal)",
+    "manifestTs": {
+      "path": "src/data/viu-images/manifest.ts",
+      "sha256Prefix": "c78d275138bd0e96",
+      "fullSha256MatchRecovery67": true,
+      "status": "never committed to a889bc5 tree; blob exists at 907bd2e (per recovery67 proof); no tracked importer (grep zero); preserved copy identical to rc67 preservation"
+    },
+    "safetyBranch": "recovery/rc68-pre-ff-2026-12-05 -> 193269b (local; 193269b itself already on remote history — zero unique data)"
+  },
+  "recoveryMethod": {
+    "command": "git fetch backup → git merge --ff-only backup/main (ABORTED by untracked-blockers — disk files untracked vs stale real index) → git reset --mixed backup/main",
+    "rationale": "reset --mixed = forward ref move + index sync, WORKTREE UNTOUCHED — used only after (a) strict-ancestor proof, (b) byte-identity of worktree vs target pre-verified, (c) orphans preserved — zero history rewrite, zero force, zero content overwrite; hard-reset variant NOT used (stricter than rc67 variant)",
+    "postState": {
+      "head": "a889bc5b843ab0468a4a1e8bfa7c57063ce420a5",
+      "branch": "main",
+      "lsRemoteEqual": true,
+      "porcelainCount": 0,
+      "diffVsRemote": 0,
+      "health": "/ 200 · /api/health 200 (3 checks pass)"
+    }
+  },
+  "integrity": {
+    "dbSha256Prefix": "8c9af47f841bb41f",
+    "dbSize": 3260416,
+    "hookSha256Prefix": "ee679bc1b642db0f",
+    "matchesR5RecordedAnchors": true
+  },
+  "resumedWork": "گام R7 (گارد فیچرهای بی‌اثر) — بدون فرمان NEW — عین سربرگ ۱۷۵مین NBA",
+  "verdict": "ZERO-LOSS RECOVERY PROVEN — every approved change byte-identical to remote-confirmed a889bc5 before any new work"
+}

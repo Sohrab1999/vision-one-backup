@@ -18,6 +18,7 @@ import {
   Brain,
   CalendarClock,
   CheckCircle2,
+  ClipboardList,
   Clock,
   Eye,
   Home,
@@ -307,6 +308,9 @@ export function ReviewView({ onNavigate }: { onNavigate?: (v: string) => void })
 
   const words = data.vocab.all;
   const verbs = data.verbs;
+  // R7 — گارد فیچر بی‌اثر: کتاب بی‌واژگان (بدون واژه و بدون فعل) هرگز کارت SRS ندارد؛
+  // تنظیمات سقف کارت نو/فیلتر درس/پیش‌بینی بار با «۰ واژه» بی‌معناست → جایگزین حالت صادقانه
+  const hasSrsSource = words.length > 0 || verbs.length > 0;
   const now = Date.now();
   const current = queue[index];
 
@@ -433,8 +437,33 @@ export function ReviewView({ onNavigate }: { onNavigate?: (v: string) => void })
         {announcement}
       </div>
 
+      {/* R7 — گارد فیچر بی‌اثر (کتاب بی‌واژگان — TYV عین طرح O3=S2): جایگزین صادقانهٔ
+          داشبورد تنظیمات SRS — پیام دقیق «چرا نیست» + مسیر واقعی کتاب (آزمون) — صفر قول غیرواقعی */}
+      {phase === "setup" && !hasSrsSource && (
+        <Card className="rise-in">
+          <CardContent className="space-y-4 p-8 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+              <Brain size={28} aria-hidden />
+            </span>
+            <h1 className="text-lg font-black">این جزوه بخش مرور واژگان ندارد</h1>
+            <p className="mx-auto max-w-md text-[13px] leading-6 text-muted-foreground">
+              این جزوه تست‌محور است و فهرست واژگان/فلاش‌کارت SRS ندارد — پس صف مرور روزانه برای آن تعریف نشده است.
+              به‌جای آن، بانک تست واقعی کتاب با چالش روزانه و هفتگی در دسترس است.
+            </p>
+            <Button
+              onClick={() => onNavigate?.("quiz")}
+              className="mx-auto h-11 min-h-11 gap-2"
+              aria-label="رفتن به بانک آزمون"
+            >
+              <ClipboardList size={16} aria-hidden />
+              رفتن به آزمون
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
       {/* ── فاز setup — دسکتاپ (lg+): داشبورد + ستون کنار (دردسرسازها + شروع) ── */}
-      {phase === "setup" && (
+      {phase === "setup" && hasSrsSource && (
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4">
           <Card className="rise-in">
             <CardContent className="space-y-6 p-6">

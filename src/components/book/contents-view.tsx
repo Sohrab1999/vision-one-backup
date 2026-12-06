@@ -79,15 +79,23 @@ export function ContentsView({
                     <h2 dir="ltr" className="font-en text-lg font-black text-foreground text-left group-hover:text-primary transition-colors">
                       {ch.title}
                     </h2>
-                    <p className="text-[13px] font-bold text-muted-foreground">{ch.titleFa}</p>
+                    {/* R7 — یک‌بار-نمایی عنوان: در TYV titleFa==title است (رأی ⑥ G3 — عناوین تست ترجمه نشده‌اند)
+                        → زیرتیتر فقط وقتی ترجمهٔ واقعی دارد رندر می‌شود */}
+                    {ch.titleFa !== ch.title && (
+                      <p className="text-[13px] font-bold text-muted-foreground">{ch.titleFa}</p>
+                    )}
                   </div>
                   <ArrowLeft size={18} className="mt-1 text-muted-foreground transition-transform group-hover:-translate-x-1 group-hover:text-primary" />
                 </div>
 
-                <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-muted/50 p-2.5 text-[11px] leading-5 text-muted-foreground">
-                  <Sparkles size={12} className="mt-0.5 shrink-0 text-amber-500" />
-                  <span dir="ltr" className="font-en">{ch.quote.en}</span>
-                </p>
+                {/* R7 — در TYV quote.en/quote.fa همان رشتهٔ عنوان است (متادیتای verbatim بدون نقل‌قول واقعی)
+                    → جعبهٔ نقل‌قول وقتی «کپی عنوان» است رندر نمی‌شود تا عنوان در کارت یک‌بار دیده شود */}
+                {!(ch.quote.en === ch.title && ch.quote.fa === ch.titleFa) && (
+                  <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-muted/50 p-2.5 text-[11px] leading-5 text-muted-foreground">
+                    <Sparkles size={12} className="mt-0.5 shrink-0 text-amber-500" />
+                    <span dir="ltr" className="font-en">{ch.quote.en}</span>
+                  </p>
+                )}
 
                 {/* R5 — فیلد مردهٔ grammarTopics در ۱۰۰٪ فصل‌های VIU خالی است (یافتهٔ ۲-۴ ممیزی کیفیت)
                     — تصمیم دروازهٔ مالک: پنهان در مسیرهای UI (بدون تغییر داده — پرکردن مستلزم دروازهٔ مستقل + منبع چاپی است) */}

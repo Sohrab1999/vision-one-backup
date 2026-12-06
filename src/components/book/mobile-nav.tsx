@@ -8,16 +8,17 @@
  *  - قرص‌ها ~۳۰px (زیر حد ۴۴px اپل) و هدر تا ~۱۰۰px رشد می‌کرد
  *  - هیچ افوردنس «قابل اسکرول بودن» نداشت (اسکرول‌بار عمداً مخفی)
  *
- * الگوی جدید: Bottom Navigation با ۵ مقصد پرکاربرد + کشوی «بیشتر» (vaul Drawer)
- * برای ۱۳ مقصد بقیه + ردیف اقدامات کم‌تکرار (نصب PWA / پوسته) — پروگرسیو دیسکلوژر.
- *  - min-h 56px هر زبانه، safe-area-inset-bottom رعایت می‌شود
+ * الگوی جدید: Bottom Navigation با ۶ مقصد پرکاربرد (از R7: «جزوه‌ها» = بازگشت به قفسه —
+ * پیش‌تر تنها لوگوی هدر مسیر بازگشت بود و در مرور زنده ۳ تلاش لازم شد) + کشوی «بیشتر» (vaul Drawer)
+ * برای ۱۲ مقصد بقیه + ردیف اقدامات کم‌تکرار (نصب PWA / پوسته) — پروگرسیو دیسکلوژر.
+ *  - min-h 56px هر زبانه، safe-area-inset-bottom رعایت می‌شود؛ ۷ ستون روی ۳۶۰px ≈ ۵۱px ≥ ۴۴px
  *  - هنگام فوکوس روی input/textarea (کیبورد نرم) خودکار مخفی می‌شود
  *  - در lg+ رندر نمی‌شود (فاز ۱ نقشه راه کیفیت: تبلت ۷۶۸-۱۰۲۳ هم ناوبری لمسی شست‌دست
  *    می‌گیرد، نه موبایل کشیده‌شده؛ هدر قرصی lg..xl و ریل xl+ برقرارند)
  */
 
 import { useEffect, useState } from "react";
-import { MoreHorizontal, Smartphone, Sun, Moon } from "lucide-react";
+import { Library, MoreHorizontal, Smartphone, Sun, Moon } from "lucide-react";
 import {
   Drawer,
   DrawerContent,
@@ -29,8 +30,9 @@ import { useIsDark, setDark } from "@/lib/theme-store";
 import { NAV, type ViewId } from "./app-header";
 import { OPEN_INSTALL_EVENT } from "./pwa-install-guide";
 
-/** ۵ مقصد اصلی حلقهٔ کاربر موبایل: خواندن → واژه → آزمون → بازی + خانه */
-const TABS: { id: ViewId; label: string }[] = [
+/** ۶ مقصد اصلی حلقهٔ کاربر موبایل (R7): قفسه(بازگشت) → خواندن → واژه → آزمون → بازی + خانه */
+const TABS: { id: ViewId; label: string; icon?: typeof Library }[] = [
+  { id: "shelf", label: "جزوه‌ها", icon: Library },
   { id: "home", label: "خانه" },
   { id: "contents", label: "فهرست" },
   { id: "vocab", label: "واژگان" },
@@ -84,11 +86,11 @@ export function MobileNav({
       )}
     >
       <div className="border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg supports-[backdrop-filter]:bg-background/85">
-        <div className="mx-auto grid max-w-md grid-cols-6">
+        <div className="mx-auto grid max-w-md grid-cols-7">
           {TABS.map((tab) => {
-            const item = NAV.find((i) => i.id === tab.id);
-            if (!item) return null;
-            const Icon = item.icon;
+            // R7 — زبانهٔ «جزوه‌ها» خارج از NAV کتاب-محور است (icon خودش را حمل می‌کند)
+            const Icon = tab.icon ?? NAV.find((i) => i.id === tab.id)?.icon;
+            if (!Icon) return null;
             const active =
               view === tab.id || (view === "chapter" && tab.id === "contents");
             return (

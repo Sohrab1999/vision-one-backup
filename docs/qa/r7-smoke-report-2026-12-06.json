@@ -1,0 +1,132 @@
+{
+  "suite": "R7 smoke suite — گارد فیچرهای بی‌اثر (۴ زی‌مورد نقشهٔ R7 + رگرسیون)",
+  "date": "2026-12-06",
+  "url": "http://localhost:3000",
+  "mode": "guest (صفر نوشتن سروری — عین قرارداد srs-sync §۱) · headless agent-browser",
+  "session": "r7",
+  "incidents": [],
+  "steps": [
+    {
+      "id": "01-tyv-home-goal-hidden",
+      "title": "TYV home — ویجت «هدف روزانهٔ واژه» مخفی (R7-الف)",
+      "ok": true,
+      "evidence": {
+        "assert": "goal widget hidden for vocab-less book, daily challenge intact",
+        "dailyChallenge": true,
+        "goalWidget": false,
+        "hasTitle": true,
+        "len": 12670,
+        "clicked": "💼\nتست واژگان تجاری — Cambridge\nTest You"
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-01-tyv-home.png"
+      ],
+      "consoleErrors": [],
+      "ms": 17635
+    },
+    {
+      "id": "02-tyv-review-honest",
+      "title": "TYV مرور — جایگزین صادقانهٔ تنظیمات SRS + رفتن به آزمون (R7-الف)",
+      "ok": true,
+      "evidence": {
+        "assert": "honest empty-state replaces SRS settings; CTA navigates to quiz",
+        "hasCta": true,
+        "honest": true,
+        "noSettings": true,
+        "onQuiz": true
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-02-tyv-review-honest.png",
+        "docs/qa/r7-smoke-02b-tyv-review-cta-quiz.png"
+      ],
+      "consoleErrors": [],
+      "ms": 8354
+    },
+    {
+      "id": "03-tyv-contents-title-once",
+      "title": "TYV فهرست — عنوان هر تست یک‌بار در کارت (R7-ج)",
+      "ok": true,
+      "evidence": {
+        "assert": "test title rendered exactly once per card (subtitle + quote-copy removed)",
+        "occurrences": 1,
+        "listRows": 70
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-03-tyv-contents.png"
+      ],
+      "consoleErrors": [],
+      "ms": 3478
+    },
+    {
+      "id": "04-mobile-nav-shelf",
+      "title": "nav پایین موبایل — زبانهٔ «جزوه‌ها» و بازگشت به قفسه (R7-ب)",
+      "ok": true,
+      "evidence": {
+        "assert": "shelf tab present (7 tabs, >=44px) and navigates back to bookshelf",
+        "hasShelf": true,
+        "shelfH": 56,
+        "shelfLabel": "جزوه‌ها",
+        "tabs": 7,
+        "onShelf": true
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-04-mobile-nav.png",
+        "docs/qa/r7-smoke-04b-mobile-shelf-return.png"
+      ],
+      "consoleErrors": [],
+      "ms": 4898
+    },
+    {
+      "id": "05-whats-new-got-it",
+      "title": "دیالوگ تازه‌ها در موبایل — «متوجه‌شدم» بالای fold (R7-د)",
+      "ok": true,
+      "evidence": {
+        "assert": "متوجه‌شدم button visible above the fold on mobile and closes dialog",
+        "aboveFold": true,
+        "btn": true,
+        "open": true,
+        "rect": {
+          "bottom": 669,
+          "h": 44,
+          "top": 625
+        },
+        "vh": 844,
+        "closed": true
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-05-whats-new-got-it.png"
+      ],
+      "consoleErrors": [],
+      "ms": 2609
+    },
+    {
+      "id": "06-vocab-book-regression",
+      "title": "رگرسیون کتاب واژگان‌دار — هدف روزانه + تنظیمات SRS پابرجا (R7-ه)",
+      "ok": true,
+      "evidence": {
+        "assert": "vocab-rich book keeps daily-goal widget, FA subtitle and full SRS dashboard",
+        "home": {
+          "goalVisible": true,
+          "wordOfDay": true
+        },
+        "contents": {
+          "en": 1,
+          "fa": 1
+        },
+        "srs": {
+          "forecast": true,
+          "honestGuard": false,
+          "settings": true
+        },
+        "entered": "📗\nپایه دهم\nویژن وان\n\nجزوه جامع — واژگان"
+      },
+      "screenshots": [
+        "docs/qa/r7-smoke-06-vocab-book-regression.png"
+      ],
+      "consoleErrors": [],
+      "ms": 14961
+    }
+  ],
+  "failedCount": 0,
+  "verdict": "PASS — هر ۶ مسیر R7 سبز"
+}
