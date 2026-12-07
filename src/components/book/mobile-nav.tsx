@@ -27,16 +27,16 @@ import {
 } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 import { useIsDark, setDark } from "@/lib/theme-store";
-import { NAV, type ViewId } from "./app-header";
+import { NAV, NAV_LABEL_QUIZ, type ViewId } from "./app-header";
 import { OPEN_INSTALL_EVENT } from "./pwa-install-guide";
 
-/** ۶ مقصد اصلی حلقهٔ کاربر موبایل (R7): قفسه(بازگشت) → خواندن → واژه → آزمون → بازی + خانه */
+/** ۶ مقصد اصلی حلقهٔ کاربر موبایل (R7): قفسه(بازگشت) → خواندن → واژه → بانک سؤال → بازی + خانه — نام زبانهٔ بانک سؤال از واژه‌نامهٔ رسمی R14 می‌آید (منبع واحد با rail) */
 const TABS: { id: ViewId; label: string; icon?: typeof Library }[] = [
   { id: "shelf", label: "جزوه‌ها", icon: Library },
   { id: "home", label: "خانه" },
   { id: "contents", label: "فهرست" },
   { id: "vocab", label: "واژگان" },
-  { id: "quiz", label: "آزمون" },
+  { id: "quiz", label: NAV_LABEL_QUIZ },
   { id: "games", label: "بازی‌ها" },
 ];
 

@@ -22,6 +22,7 @@ import { QuizGame } from "./games/quiz";
 import { ReadingCard, ConversationsList } from "./texts-view";
 import { cn } from "@/lib/utils";
 import type { ViewId } from "./app-header";
+import { NAV_LABEL_PRACTICE, NAV_LABEL_QUIZ } from "./app-header";
 
 export function ChapterView({
   chapterId,
@@ -96,7 +97,7 @@ export function ChapterView({
             </TabsTrigger>
           )}
           <TabsTrigger value="quiz" className="gap-1.5 text-[12px]">
-            <ClipboardList size={13} /> تمرین
+            <ClipboardList size={13} /> {NAV_LABEL_PRACTICE}
           </TabsTrigger>
         </TabsList>
 
@@ -120,7 +121,7 @@ export function ChapterView({
         <TabsContent value="quiz" className="rise-in">
           {chapter.id === 0 ? (
             <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">
-              برای فصل مرور، از آزمون جامع در بخش «آزمون» استفاده کنید.
+              برای فصل مرور، از آزمون جامع در بخش «{NAV_LABEL_QUIZ}» استفاده کنید.
             </p>
           ) : (
             <QuizGame lessonFilter={chapter.id} />
@@ -173,7 +174,7 @@ function ChapterIntro({
           tab: "grammar" as const,
         }]
       : []),
-    { icon: ClipboardList, title: "تمرین", desc: "تست‌های آموزشی اختصاصی همین درس", tab: "quiz" },
+    { icon: ClipboardList, title: NAV_LABEL_PRACTICE, desc: "تست‌های آموزشی اختصاصی همین درس", tab: "quiz" },
   ];
 
   return (

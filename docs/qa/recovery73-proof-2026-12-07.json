@@ -1,0 +1,76 @@
+{
+  "recovery": 73,
+  "variant": "rc67/69/70/71/72 — ریست پنهان ۷۳م پلتفرمی: stale .git + درخت کار هیبریدی",
+  "date": "2026-12-07",
+  "tehranDate": "1405/09/16",
+  "trigger": "نشست تازه پس از Reset سندباکس — فرمان مالک «گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها» (trace وضعیت مالک: R12 CLOSED — فاز P1 ۱ آیتم بسته — گام بعدی مجاز R14 یا R15 — R13/R6/R8/R9 ⛔ فقط فرمان مالک — G5 باز) + الزام حیاتی پایداری ۱۰بندی",
+  "preState": {
+    "headAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "headNote": "لنگر O6 (2026-11-08) — ODB محلی فاقد همهٔ کامیت‌های R-سری (d0875be/ede7221/401a8e7/c216538/194ce60 همگی غایب از ODB محلی پیشا-fetch)",
+    "remoteBackupMainAfterFetch": "daec6f95fb1c373f98285a1f1572115ca3215699",
+    "remoteNote": "= ثبت-اثبات §۱۰-۷ سربرگ ۱۷۹مین (بازیابی۷۲+R12 — وضعیت مالک-تأیید: R12 CLOSED / فاز P1 ۱/۱ بسته)",
+    "divergence": "0/312 (۰ ahead / ۳۱۲ behind — rev-list --left-right --count)",
+    "mergeBase": "193269b76cf46f9dcb210c71953bd1614c4dc45f (= HEAD آغاز ⇒ صفر کامیت یکتای محلی)",
+    "conclusion": "محلی فقط عقب است — وضعیت دیسک دقیقاً همان مالک-تأیید پسا-R12"
+  },
+  "byteProofBeforeAnyChange": {
+    "method": "git fetch backup → مقایسهٔ blob-سطح فایل‌های کلیدی دیسک با درخت ریموت پیشا هر تغییر",
+    "keyFiles": {
+      "docs/SNAPSHOT.md": "3cdc76458f6ff389cd1cd379aeee95d8d4b796e2123cf41722e47de60cb5d722 == blob ریموت (IDENTICAL)",
+      "worklog.md": "1ba1e3341a8ab8cb350bc6558761333a67815f6c21548e031b6efd67ce400521 == blob ریموت (IDENTICAL)",
+      "db/custom.db": "8c9af47f841bb41f7b20805c5333fc2aaaf50432a602ae1c69e878ccc4f55973 == blob ریموت (IDENTICAL) — 3,260,416B",
+      "hooksNote": "کپی tracked هوک = scripts/git-hooks/post-commit = ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71 == هوک فعال .git/hooks/post-commit (هر دو ee679bc1…)"
+    }
+  },
+  "recoveryMethod": {
+    "steps": [
+      "① git fetch backup (بدون تغییر شاخه/درخت)",
+      "② git reset backup/main (mixed — ff-only منطقی چون merge-base == HEAD آغاز و صفر ahead؛ ایندکس تازه‌سازی شد، درخت کاری دست‌نخورده — واریانت محافظه‌کارانه‌تر از reset --hard الگوی rc67/69/70/71/72)",
+      "③ HEAD محلی == daec6f9 == ریموت",
+      "④ حذف ۲۸ بازماندهٔ untracked پیشا-ریفکتور پس از احراز عضویت هر ۲۸ مورد در مجموعهٔ حذف-های مصوب R1/R4 [همان ۲۸ فایل ثبت‌شدهٔ rc67/68/69/70/71/72] — هر ۲۸ بازیافت‌پذیر از تاریخچهٔ ریموت (همگی tracked در لنگر 193269b و پیشینیان؛ manifest.ts blob 907bd2e عین رکورد rc71/72) — صفر محتوای محلی-یگانه در میان بازمانده‌ها",
+      "⑤ تأیید نهایی: porcelain ۰/۰ + git diff backup/main خالی (بایت‌به‌بیت) + db/هوک ثابت"
+    ],
+    "leftoversRemoved": [
+      "src/components/ui/form.tsx (حذف مصوب R1)",
+      "src/components/book/games/fps/survive.ts (حذف مصوب R1)",
+      "src/components/book/games/fps-shooter-game.tsx",
+      "src/components/book/kpi-dashboard.tsx",
+      "src/components/book/next-action-card.tsx",
+      "src/components/book/pdf-reader.tsx",
+      "src/components/book/quiz-game.tsx",
+      "src/components/book/stats-charts.tsx",
+      "src/data/book-meta.ts",
+      "src/data/books/pdf-books.ts",
+      "src/data/conversations.ts",
+      "src/data/dictionary.ts",
+      "src/data/grammar.ts",
+      "src/data/irregular-verbs.ts",
+      "src/data/questions-grammar-comprehensive.ts",
+      "src/data/questions-grammar-lessons.ts",
+      "src/data/questions-vocab.ts",
+      "src/data/questions-vocab-2.ts",
+      "src/data/questions-vocab-3.ts",
+      "src/data/quiz-seed.ts",
+      "src/data/readings.ts",
+      "src/data/vocab-junior.ts",
+      "src/data/vocab-lesson-1.ts",
+      "src/data/vocab-lesson-2.ts",
+      "src/data/vocab-lesson-3.ts",
+      "src/data/vocab-lesson-4.ts",
+      "src/data/vocab.ts",
+      "src/data/viu-images/ (شامل manifest.ts — بازماندهٔ حذف مصوب R4 — blob 907bd2e در تاریخچهٔ ریموت عین رکورد rc71/72)"
+    ],
+    "leftoversNote": "۲۷ فایل = حذف‌های مصوب R1/R4 (۲ فایل R1 + ۲۶ فایل R4) + پوشهٔ viu-images — همگی در remote history بازیافت‌پذیر ⇒ صفر پیشرفت تأییدشده از دست رفت — عین مجموعهٔ ثبت‌شدهٔ rc67..72"
+  },
+  "postState": {
+    "head": "daec6f95fb1c373f98285a1f1572115ca3215699",
+    "remoteEqual": true,
+    "porcelain": "0/0",
+    "gitDiffBackupMain": "خالی (بایت‌به‌بیت)",
+    "db": "8c9af47f841bb41f7b20805c5333fc2aaaf50432a602ae1c69e878ccc4f55973 / 3,260,416B (ثابت — صفر نوشتن سروری)",
+    "hookLive": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71 == tracked scripts/git-hooks/post-commit",
+    "devServer": "احیا با scripts/revive-server.sh پس از مرگ میانه‌نشست (zombie bun run dev) — revived-after-2x5s — sync-guard ۰/۰ ضمن احیا"
+  },
+  "lessonNote": "این بازمانده‌های stale .git هر نشست پس از Reset تکرار می‌شوند (rc29..rc72) — الگوی اثبات بایتی پیشا-تغییر + ff-only + بازیافت‌پذیری از تاریخچهٔ ریموت بار دیگر صفرتلفاتی اجرا شد.",
+  "conclusion": "بازیابی ۷۳ صفرتلفاتی — وضعیت دقیقاً مالک-تأیید پسا-R12 بازیابی شد؛ هیچ پیشرفت تأییدشده‌ای از دست نرفت."
+}

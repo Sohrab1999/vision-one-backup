@@ -72,16 +72,29 @@ interface NavItem {
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
 }
 
+/**
+ * R14 — واژه‌نامهٔ رسمی نام‌های nav (منبع واحد نام‌ها)
+ * ─────────────────────────────────────────────────────────────
+ * نقشهٔ لانچ پایدار §۱۰ R14 — سه نام رسمی که rail دسکتاپ، هدر قرصی،
+ * کشوی موبایل و تب‌های چپتر باید یکسان رندر کنند:
+ *   تمرین = «تمرین درس» · مرور = «مرور SRS» · آزمون = «بانک سؤال»
+ * هر تغییر نام آینده فقط از همین ثابت‌ها می‌گذرد — رشتهٔ تکراری در
+ * rail/چپتر ممنوع (جلوگیری از «سه‌نامی» یافتهٔ §۳-۷ نقشه).
+ */
+export const NAV_LABEL_PRACTICE = "تمرین درس";
+export const NAV_LABEL_REVIEW = "مرور SRS";
+export const NAV_LABEL_QUIZ = "بانک سؤال";
+
 /** فهرست ناوبری سراسری — هدر (md..lg) و ریل دسکتاپ (xl+) هر دو از همین منبع می‌خوانند */
 export const NAV: NavItem[] = [
   { id: "home", label: "جلد", icon: Home },
   { id: "contents", label: "فهرست", icon: ListOrdered },
   { id: "vocab", label: "واژگان", icon: BookOpen },
-  { id: "flashcards", label: "تمرین", icon: Layers },
-  { id: "review", label: "مرور امروز", icon: Brain },
+  { id: "flashcards", label: NAV_LABEL_PRACTICE, icon: Layers },
+  { id: "review", label: NAV_LABEL_REVIEW, icon: Brain },
   { id: "notebook", label: "دفتر خطاها", icon: NotebookText },
   { id: "grammar", label: "گرامر", icon: GraduationCap },
-  { id: "quiz", label: "آزمون", icon: ClipboardList },
+  { id: "quiz", label: NAV_LABEL_QUIZ, icon: ClipboardList },
   { id: "games", label: "بازی‌ها", icon: Gamepad2 },
   { id: "rewards", label: "جایزه‌ها", icon: Trophy },
   { id: "stats", label: "آمار", icon: BarChart3 },

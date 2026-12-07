@@ -29,7 +29,7 @@
  *  - A6: شمارش سررسید باید با فرمول نمای مرور (`reps > 0 && dueAt <= now`,
  *    review-view.tsx:294-302) هم‌خوان بماند — `countDueSrsCards` همان فرمول را
  *    به‌شکل خالص پیاده می‌کند تا فراخوانندهٔ گام N1-1.b/c عدد `dueCount` را با آن
- *    بسازد و عدد کارت با داشبورد «مرور امروز» هرگز نخواند.
+ *    بسازد و عدد کارت با داشبورد «مرور SRS» هرگز نخواند.
  *
  * تقدم درونی (tie-break دترمینیستیک):
  *  - تکالیف: نزدیک‌ترین `dueAt` (null آخر) → در تساوی `createdAt` جدیدتر → در
@@ -169,7 +169,7 @@ function isoTimeOf(v: unknown): number | null {
 export type SrsStateLike = Readonly<{ reps?: unknown; dueAt?: unknown }>;
 
 /**
- * شمارش کارت‌های سررسید — عین فرمول KPI نمای «مرور امروز»
+ * شمارش کارت‌های سررسید — عین فرمول KPI نمای «مرور SRS»
  * (review-view.tsx:294-302): reps > 0 && dueAt <= now.
  * فراخوانندهٔ N1-1.b/c باید `dueCount` را فقط با همین تابع بسازد.
  */
