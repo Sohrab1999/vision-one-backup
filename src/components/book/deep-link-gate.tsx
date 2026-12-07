@@ -9,14 +9,21 @@
  *   ۳. اگر lesson بود → کلید «درس جاری» با writeScoped ثبت می‌شود (بعد از
  *      setActiveBookId تا scoped به کتاب درست شود)
  *   ۴. ناوبری با requestView (در کانتکست timeout — مجاز طبق قرارداد nav-store)
- *   ۵. پاک‌سازی URL با history.replaceState تا refresh دوباره jump نکند
+ *
+ * R16 — سازگاری با مسیرهای متعارف /b/[bookId]:
+ *   • تنها قالب «legacy» لینک اشتراک (presence کتاب یا درس) اینجا مصرف می‌شود؛
+ *     URL متعارف جدید «/b/<id>?view=<v>» با props اولیهٔ page سرور رندر می‌شود
+ *     و نیازی به gate ندارد (گارد book/lesson پایین).
+ *   • پاک‌سازی URL حذف شد: پس از مصرف، ناوبریِ خود gate با syncUrl مربوط به
+ *     R16، URL را به متعارف /b/<id>?view=… می‌برد؛ و «رفرش دوباره jump می‌کند»
+ *     اکنون رفتار مطلوب است (رفرش‌پذیری deep-link عین آیتم R16) نه عارض.
  *
  * مسیر باز شدن درس خواسته‌شده:
- *   chapter-view درس را از state داخلی page.tsx می‌گیرد (کلید localStorage برای
+ *   chapter-view درس را از state داخلی app-root می‌گیرد (کلید localStorage برای
  *   «درس جاری» وجود ندارد — تنها API عمومی برای openChapter کارت درس در نمای
  *   «فهرست» است). پس gate همان مسیر انسانی را می‌رود:
  *   requestView("contents") → انتظار برای کارت درس → dispatch کلیک بومی →
- *   openChapter(lesson) در page.tsx اجرا می‌شود. اگر کارت تا ۴ ثانیه پیدا نشد
+ *   openChapter(lesson) در app-root اجرا می‌شود. اگر کارت تا ۴ ثانیه پیدا نشد
  *   (درس خارج از فهرست یا خطا)، به‌جایش نمای chapter پیش‌فرض باز می‌شود.
  */
 
@@ -76,7 +83,10 @@ export function DeepLinkGate() {
     consumed = true;
 
     const link = parseDeepLink(window.location.search);
-    if (!link.book && !link.lesson && !link.view) return;
+    // R16: تنها قالب legacy (کتاب یا درس) اینجا مصرف می‌شود؛ «?view=» تنها
+    // قالب متعارف URL است (مسیر /b/[bookId] یا /?view=compare) و با props
+    // اولیهٔ page سرور رندر شده — دست gate در آن باز نمی‌شود.
+    if (!link.book && !link.lesson) return;
     markDeepLinkUsed();
 
     if (link.book) setActiveBookId(link.book);
@@ -94,14 +104,9 @@ export function DeepLinkGate() {
       }, 120);
     }
 
-    // پاک‌سازی URL — refresh دوباره jump نمی‌کند
-    setTimeout(() => {
-      try {
-        window.history.replaceState(null, "", window.location.pathname);
-      } catch {
-        /* noop */
-      }
-    }, 160);
+    // R16: پاک‌سازی URL حذف شد — ناوبریِ خود gate به URL متعارف
+    // /b/<id>?view=… می‌برد (syncUrl) و رفرشِ همان URL همان نما را
+    // بازمی‌گرداند (رفرش‌پذیری عین آیتم R16).
   }, []);
 
   return null;

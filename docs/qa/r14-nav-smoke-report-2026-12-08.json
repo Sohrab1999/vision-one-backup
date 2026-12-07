@@ -1,0 +1,171 @@
+{
+  "suite": "R14 — یکسان‌سازی نام‌های nav (واژه‌نامهٔ رسمی + رندر یکدست rail/چپتر)",
+  "item": "نقشهٔ لانچ پایدار §۱۰ فاز P1 — آیتم R14",
+  "date": "2026-12-07T22:03:33.617Z",
+  "tehranDate": "2026-12-08",
+  "base": "http://127.0.0.1:3000",
+  "passed": 10,
+  "total": 11,
+  "allPass": false,
+  "incidents": [],
+  "steps": [
+    {
+      "id": "01",
+      "title": "منبع واحد واژه‌نامهٔ رسمی در app-header.tsx (سه ثابت، هر کدام دقیقاً یک‌بار)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "constants": {
+          "practice": "تمرین درس",
+          "review": "مرور SRS",
+          "quiz": "بانک سؤال"
+        }
+      },
+      "ms": 1
+    },
+    {
+      "id": "02",
+      "title": "رندر یکدست rail دسکتاپ — desktop-sidebar مستقیم از NAV می‌خواند (صفر هاردکد)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "note": "rail با تغییر NAV خودکار یکدست شد — صفر رشتهٔ nav-نامی داخل فایل"
+      },
+      "ms": 0
+    },
+    {
+      "id": "03",
+      "title": "رندر یکدست چپتر — تب تمرین + کارت معرفی + ارجاعِ بانک سؤال از ثابت‌های رسمی",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "note": "سه نقطهٔ نام در چپتر از منبع واحد می‌خوانند — مفهوم مستقل «فصل مرور» لمس نشد"
+      },
+      "ms": 1
+    },
+    {
+      "id": "04",
+      "title": "یکدستی nav موبایل — زبانهٔ quiz از ثابت رسمی؛ کشوی «بیشتر» از NAV",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "note": "زبانه‌های پایین + کشوی بیشتر با rail/چپتر هم‌نام شدند"
+      },
+      "ms": 0
+    },
+    {
+      "id": "05",
+      "title": "ریشه‌کنی نام‌های کهنه در سطح‌های nav + فهرست صادقانهٔ باقی‌مانده‌های بیرون-دامنه",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "outOfScopeRemainingFiles": [
+          "src/components/book/srs-stats-section.tsx",
+          "src/components/book/lesson-exercise-runner.tsx",
+          "src/components/book/review-view.tsx",
+          "src/components/book/bookshelf-view.tsx"
+        ],
+        "outOfScopeHits": "15",
+        "boundary": "عناوین صفحات و بخش‌های ثالث عمداً دست‌نخورده (دامنهٔ آیتم: rail/چپتر/nav)"
+      },
+      "ms": 291
+    },
+    {
+      "id": "06",
+      "title": "صفر دلتای دامنه — git diff دقیقاً ۴ فایل درون-دامنه",
+      "ok": false,
+      "evidence": {
+        "assert": "FAILED"
+      },
+      "error": "دلتا باید دقیقاً ۴ فایل درون-دامنه باشد — یافته: src/app/page.tsx, src/components/book/deep-link-gate.tsx, src/lib/book-context.tsx",
+      "ms": 8533
+    },
+    {
+      "id": "07",
+      "title": "مرزهای بیرون-دامنه دست‌نخورده — عناوین صفحات و مفاهیم مستقل",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "note": "۴ مرز بیرون-دامنه بایت‌به‌بیت برقرار — تغییر نام فقط در rail/چپتر/nav"
+      },
+      "ms": 2
+    },
+    {
+      "id": "08",
+      "title": "runtime فقط-خواندنی — health چهارچک 200 + صفحهٔ اصلی 200",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "healthChecks": [
+          "0:?",
+          "1:?",
+          "2:?",
+          "3:?"
+        ],
+        "homeStatus": 200
+      },
+      "ms": 151
+    },
+    {
+      "id": "09",
+      "title": "کنترل‌های صفرتلفاتی — db بایت‌به‌بیت پیشا=پسا + هوک دست‌نخورده",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "db": {
+          "pre": {
+            "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+            "size": 3268608
+          },
+          "post": {
+            "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+            "size": 3268608
+          }
+        },
+        "hook": {
+          "live": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+          "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
+        }
+      },
+      "ms": 18
+    },
+    {
+      "id": "10",
+      "title": "کیفیت کد — lint=0 و tsc=0 (اجرای واقعی داخل سوئیت)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "lint": "0",
+        "tsc": "0"
+      },
+      "ms": 47658
+    },
+    {
+      "id": "11",
+      "title": "sync-guard --check — همگامی ۰/۰ با ریموت backup",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "output": "[sync-guard 2026-12-07T22:03:33.614Z] branch=main HEAD=476b25d remote=476b25d divergence=0/0\n[sync-guard 2026-12-07T22:03:33.614Z] OK: in sync (۰/۰)"
+      },
+      "ms": 764
+    }
+  ],
+  "zeroWriteNote": "صفر نوشتن سروری — db بایت‌به‌بیت پیشا=پسا (رکورد پسا-R15: 550ec422…/3,268,608B) · هوک فعال ee679bc1… == tracked · همهٔ درخواست‌های runtime فقط GET",
+  "boundaries": {
+    "inScope": [
+      "app-header.tsx (منبع واحد واژه‌نامه + NAV)",
+      "chapter-view.tsx (تب + کارت معرفی + ارجاع)",
+      "mobile-nav.tsx (زبانهٔ quiz)",
+      "next-action.ts (دو کامنت هم‌واژه‌نامه)"
+    ],
+    "outOfScopeUntouched": [
+      "quiz-view h1 «آزمون تعاملی»",
+      "flashcard-view h2 «تمرین فلاش‌کارت»",
+      "srs-stats-section «شروع مرور امروز»",
+      "bookshelf چیپ «مرور امروز»",
+      "contents-view «مرور» فصل صفر",
+      "whats-new (سجل تاریخی)"
+    ]
+  }
+}
