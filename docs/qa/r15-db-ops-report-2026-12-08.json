@@ -1,0 +1,228 @@
+{
+  "suite": "R15 — عملیات DB: بکاپ خودکار شبانه + migrations baseline + حذف --accept-data-loss",
+  "date": "2026-12-08",
+  "jalali": "۱۴۰۵/۹/۱۶",
+  "roadmap": "نقشهٔ لانچ پایدار §۱۰ فاز P1 — آیتم R15 — عین متن: «بکاپ خودکار شبانهٔ db + شروع migrations (baseline) و حذف --accept-data-loss از اسکریپت روتین»",
+  "runner": "scripts/r15-db-ops-smoke.mjs — bun 1.3.14 — هارنس گام‌محور",
+  "allPass": true,
+  "totals": {
+    "steps": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "steps": [
+    {
+      "id": "01",
+      "title": "قرارداد package.json — db:push بدون --accept-data-loss + db:backup/db:migrate حاضر",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "dbPush": "prisma db push",
+        "dbBackup": "bun scripts/db-backup.mjs",
+        "note": "تغییرِ وابسته به ازدست‌رفتن داده دیگر در حالت غیر-تعاملی بی‌صدا نمی‌گذرد — شکست پرسرصداست"
+      },
+      "ms": 0
+    },
+    {
+      "id": "02",
+      "title": "زیرساخت بکاپ — scripts/db-backup.mjs + .gitignore db/backups/",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "script": "scripts/db-backup.mjs",
+        "keepDefault": 14,
+        "gitignored": "db/backups/"
+      },
+      "ms": 0
+    },
+    {
+      "id": "03",
+      "title": "اجرای واقعی بکاپ — bun run db:backup → exit 0 + فایل معتبر + log به‌روز + منبع دست‌نخورده",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "output": "BACKUP-OK: db/backups/custom-2026-12-07-205401.db · sha256=f4736786… · 3186688B · integrity=ok · tables=18 · src-unchanged=true · removed=0 · log=db/backups/backup-log.json",
+        "createdBackup": "db/backups/custom-2026-12-07-205401.db",
+        "sha256": "f47367867fd29ff1ef00391e7c2aab05f83ee443359af9439a67dc4d8ee1ea0a",
+        "sizeBytes": 3186688,
+        "backupCount": 2,
+        "logEntries": 2
+      },
+      "ms": 90
+    },
+    {
+      "id": "04",
+      "title": "migrations baseline — 0_init (۱۷ CREATE TABLE) + lock=sqlite + drift-check = مهاجرت خالی",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "migrationFile": "prisma/migrations/0_init/migration.sql",
+        "migrationSha256": "c2ef3061eaee24db54a08d2a78ca487f0ec716c24fc9ef7dd3163c7d1cb6a5ba",
+        "createTableCount": 17,
+        "lockProvider": "sqlite",
+        "driftCheck": "-- This is an empty migration."
+      },
+      "ms": 860
+    },
+    {
+      "id": "05",
+      "title": "prisma migrate status (اجرای واقعی) — «Database schema is up to date!»",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "statusTail": "1 migration found in prisma/migrations |  | Database schema is up to date!"
+      },
+      "ms": 814
+    },
+    {
+      "id": "06",
+      "title": "_prisma_migrations زنده — دقیقاً ۱ ردیف 0_init (فقط-خواندنی)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "row": {
+          "migration_name": "0_init",
+          "finished_at": 1796676739795,
+          "applied_steps_count": 0,
+          "rolled_back_at": null
+        }
+      },
+      "ms": 3
+    },
+    {
+      "id": "07",
+      "title": "صفرتلفاتی — ۱۷ شمارش جدول زنده == پیشا-baseline + جدول ۱۸م جمعی + integrity ok",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "integrity": "ok",
+        "preSha": "8c9af47f841bb41f7b20805c5333fc2aaaf50432a602ae1c69e878ccc4f55973",
+        "preSize": 3260416,
+        "liveCounts": {
+          "Assignment": 4,
+          "AssignmentDone": 3,
+          "Attempt": 183,
+          "ClassChallenge": 1,
+          "ClassMember": 6,
+          "Classroom": 6,
+          "LiveAnswer": 6,
+          "LiveQuiz": 8,
+          "Notification": 23,
+          "Progress": 27,
+          "Question": 6939,
+          "ReviewState": 10,
+          "Suggestion": 0,
+          "SuggestionVote": 0,
+          "SurveyResponse": 0,
+          "User": 3,
+          "WordNote": 2
+        },
+        "addedTable": "_prisma_migrations"
+      },
+      "ms": 11
+    },
+    {
+      "id": "08",
+      "title": "باز-لنگر رکورد db در runners تاریخی (r12/r14) — رکورد پسا-R15 با یادداشت صداقت",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "note": "تغییر db در R15 مصوب مالک است — رکوردهای رکورد-ثابت به وضعیت پسا-R15 باز-لنگر شدند؛ رکوردهای تاریخی هر گام در گزارش JSON همان گام محفوظ مانده‌اند"
+      },
+      "ms": 0
+    },
+    {
+      "id": "09",
+      "title": "کنترل‌ها — db == رکورد پسا-R15 بایت‌به‌بیت + هوک live==tracked==ee679bc1…",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "db": {
+          "pre": {
+            "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+            "size": 3268608
+          },
+          "post": {
+            "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+            "size": 3268608
+          }
+        },
+        "hook": {
+          "live": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+          "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
+        }
+      },
+      "ms": 6
+    },
+    {
+      "id": "10",
+      "title": "runtime فقط-خواندنی — GET / + GET /api/health = 200 (سرور پسا-baseline سالم)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "healthStatus": 200,
+        "healthOk": true,
+        "rootStatus": 200
+      },
+      "ms": 73
+    },
+    {
+      "id": "11",
+      "title": "گیت‌های ایستا — bun run lint = 0 · bunx tsc --noEmit = 0",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "lint": "exit 0",
+        "tsc": "exit 0"
+      },
+      "ms": 46756
+    },
+    {
+      "id": "12",
+      "title": "sync-guard — ۰/۰ (local==remote)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "output": "[sync-guard 2026-12-07T20:54:51.017Z] branch=main HEAD=e7033a9 remote=e7033a9 divergence=0/0\n[sync-guard 2026-12-07T20:54:51.017Z] OK: in sync (۰/۰)"
+      },
+      "ms": 737
+    }
+  ],
+  "incidents": [],
+  "gates": {
+    "lint": "exit 0",
+    "tsc": "exit 0",
+    "healthSmoke": "200 (GET / + GET /api/health)",
+    "syncGuard": "0/0",
+    "dbSha256Prefix": "550ec422",
+    "dbSize": 3268608,
+    "hookSha256Prefix": "ee679bc1",
+    "dbWriteInsideRunner": 0,
+    "aiVlmCalls": 0
+  },
+  "zeroWriteNote": "تنها نوشتِ db در کل گام R15 = ردیف baseline مصوب مالک (_prisma_migrations/0_init) پیشا-اجرا با اثبات صفرتلفاتی (گام ۰۷) — این runner صفر نوشتِ db دارد: بکاپ فقط-خواندنی از منبع (اثبات SHA پیشا=پسا در گام ۰۳) و بقیهٔ خوانش‌ها readonly",
+  "honestNotes": [
+    "بکاپ‌ها فقط-محلی‌اند (db/backups/ gitignored) — دلیل: جلوگیری از تورم ریپو (3.2MB/شب) — خود db در git tracked است و در هر گام گیت‌دار کامیت/پوش می‌شود — روش بازیابی در SNAPSHOT §۱۱-ب",
+    "زمان‌بند شبانه بیرون-ریپو است (پلتفرم) — بازیابی محیط تازه: اجرای دستی «bun run db:backup» عین همان نتیجه — ثبت صادقانه",
+    "روتین توسعه همچنان db:push است (اکنون بدون --accept-data-loss) — تغییرات وابسته به ازدست‌رفتن داده در حالت غیر-تعاملی با شکست پرسرصدا مسدود می‌شود",
+    "مفهوم «بکاپ شبانهٔ خودکار»: اسکریپت idempotent + زمان‌بند ثبت‌شده — هر دو بازتولید-پذیر در محیط تازه"
+  ],
+  "boundaries": {
+    "inScope": [
+      "scripts/db-backup.mjs (NEW)",
+      "prisma/migrations/0_init/migration.sql (NEW)",
+      "prisma/migrations/migration_lock.toml (NEW)",
+      "package.json (db:push + db:backup)",
+      ".gitignore (db/backups/)",
+      "scripts/r14-nav-smoke.mjs (باز-لنگر رکورد db)",
+      "scripts/r12-unit-suite.ts (باز-لنگر رکورد db)"
+    ],
+    "outOfScopeUntouched": [
+      "schema.prisma (صفر تغییر — baseline نه تغییر اسکیما)",
+      "کد src/ (صفر تغییر)",
+      "دادهٔ محصولی ۱۷ جدول (صفر تغییر — اثبات گام ۰۷)",
+      "هوک post-commit (صفر تغییر)",
+      "duel-service (صفر تغییر)"
+    ]
+  }
+}

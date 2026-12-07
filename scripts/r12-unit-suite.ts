@@ -575,8 +575,8 @@ const report = {
     tsc: "pending",
     healthSmoke: "pending",
     syncGuard: "pending",
-    dbSha256Prefix: "8c9af47f",
-    dbSize: 3260416,
+    dbSha256Prefix: "550ec422", // رکورد پسا-R15 (باز-لنگر پس از تغییر db مصوب مالک — migrations baseline) — رکورد تاریخی R12: 8c9af47f در docs/qa/r12-unit-report-2026-12-07.json محفوظ است
+    dbSize: 3268608,
     hookSha256Prefix: "ee679bc1",
     serverWrites: 0,
     aiVlmCalls: 0,
