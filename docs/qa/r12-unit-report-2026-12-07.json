@@ -1,0 +1,50 @@
+{
+  "id": "r12-unit-suite",
+  "date": "2026-12-07",
+  "jalali": "۱۴۰۵/۹/۱۶",
+  "roadmap": "نقشهٔ لانچ پایدار §۱۰ — R12 (نخستین آیتم P1) — عین متن: «srs-engine · next-action · mulberry32/seed · توافق XP-mirror (حداقل ~۶۰ assert در runner سبک بدون فریم‌ورک)»",
+  "runner": "scripts/r12-unit-suite.ts — bun 1.3.14 — هارنس دست‌ساز بدون فریم‌ورک (بدون jest/vitest/bun:test)",
+  "purity": "صفر سرور · صفر db-write · صفر AI/VLM — فقط توابع خالص + خواندن فقط-خواندنی سورس برای آزمون توافق",
+  "suites": [
+    {
+      "name": "۱ · srs-engine — موتور SM-2 سه‌درجه‌ای خالص",
+      "pass": 73,
+      "fail": 0
+    },
+    {
+      "name": "۲ · next-action — هستهٔ تصمیم «قدم بعدی» (۸ سطح اولویت)",
+      "pass": 37,
+      "fail": 0
+    },
+    {
+      "name": "۳ · mulberry32/seed — PRNG قطعی و توافق دو کپی",
+      "pass": 27,
+      "fail": 0
+    },
+    {
+      "name": "۴ · توافق XP-mirror — فرمول XP در دو مسیر سروری (آینهٔ XP ×۲)",
+      "pass": 14,
+      "fail": 0
+    }
+  ],
+  "totals": {
+    "asserts": 151,
+    "pass": 151,
+    "fail": 0,
+    "minRequiredAsserts": 60
+  },
+  "failed": [],
+  "gates": {
+    "lint": "۰ (exit 0 — eslint .)",
+    "tsc": "۰ خطا (exit 0 — bunx tsc --noEmit)",
+    "healthSmoke": "۲۰۰ — ۴/۴ چک سبز (srs-interval-monotonic · xp-level-boundaries · db-ok · duel-service) — فقط-خواندنی",
+    "syncGuard": "۰/۰ (branch=main HEAD=c216538 remote=c216538)",
+    "dbSha256Prefix": "8c9af47f841bb41f",
+    "dbSize": 3260416,
+    "dbPrePostIdentical": true,
+    "hookSha256Prefix": "ee679bc1b642db0f",
+    "serverWrites": 0,
+    "aiVlmCalls": 0
+  },
+  "recovery72": "پیشا-گام این گام — ریست پنهان ۷۲م (واریانت rc67: stale .git + worktree هیبریدی) — بازیابی صفرتلفاتی به backup/main = c216538 (وضعیت مالک-تأیید R11 CLOSED) — اثبات: docs/qa/recovery72-proof-2026-12-07.json"
+}
