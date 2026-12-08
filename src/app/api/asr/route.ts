@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
-import { consumeDailyQuota, userKeyOf } from "../_lib/ai-guard";
+import {
+  consumeDailyQuota,
+  quotaExceededMessage,
+  quotaResetInfo,
+  userKeyOf,
+} from "../_lib/ai-guard";
+import { withUpstreamRetry } from "../_lib/upstream-retry";
 import { logEvent } from "../_lib/logger";
 
 export const dynamic = "force-dynamic";
@@ -12,16 +18,6 @@ const MAX_BASE64 = 10 * 1024 * 1024; // ~7.5MB audio
 const RATE_LIMIT = 20; // درخواست در دقیقه — مصوب مالک ۱۴۰۵/۸/۱ (۲۰۲۶-۱۰-۲۳)
 const RATE_WINDOW_MS = 60_000;
 const DAILY_LIMIT = 30; // درخواست در شبانه‌روز تهران — مصوب مالک ۱۴۰۵/۸/۱ (۲۰۲۶-۱۰-۲۳)
-
-/**
- * ثانیه تا نیمه‌شب بعدی تهران — قرارداد مصوب U3 (فاز ۱/B): عدد صحیح ≥ ۱.
- * محاسبهٔ محلی با همان ثابت آفست ai-guard؛ بدون تغییر helper مشترک.
- */
-function secondsToTehranMidnight(): number {
-  const TEHRAN_UTC_OFFSET_MS = 3.5 * 60 * 60 * 1000; // UTC+3:30
-  const msIntoDay = (Date.now() + TEHRAN_UTC_OFFSET_MS) % 86_400_000;
-  return Math.max(1, Math.ceil((86_400_000 - msIntoDay) / 1000));
-}
 
 /**
  * POST /api/asr — تبدیل گفتار کاربر به متن (Speech-to-Text)
@@ -54,18 +50,28 @@ export async function POST(req: NextRequest) {
 
     // ۲) سقف روزانه — فقط روی مسیر فراخوانی واقعی سرویس گفتار (این مسیر کش ندارد؛
     //    422 «متن خالی» پس از upstream است و سقف را قبلاً مصرف کرده — تصمیم مصوب U1:
-    //    بدون بازپرداخت؛ 429 روزانه با Retry-After طبق U3)
+    //    بدون بازپرداخت؛ 429 روزانه با Retry-After طبق U3؛
+    //    R17: پیام شفاف با زمان بازنشانی نیمه‌شب تهران + فیلد ساختاری quota)
     if (!consumeDailyQuota(userKeyOf(req, "asr"), DAILY_LIMIT)) {
+      const quota = quotaResetInfo();
       return NextResponse.json(
-        { error: "سقف روزانهٔ تبدیل گفتار پر شد — فردا دوباره بیا! 🌱" },
-        { status: 429, headers: { "Retry-After": String(secondsToTehranMidnight()) } },
+        {
+          error: quotaExceededMessage("تبدیل گفتار", quota),
+          quota,
+        },
+        { status: 429, headers: { "Retry-After": String(quota.secondsToReset) } },
       );
     }
 
     const ZAI = (await import("z-ai-web-dev-sdk")).default;
     const zai = await ZAI.create();
 
-    const response = await zai.audio.asr.create({ file_base64: audioBase64 });
+    // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+    const response = (
+      await withUpstreamRetry(() =>
+        zai.audio.asr.create({ file_base64: audioBase64 }),
+      )
+    ).value;
     const text = (response?.text ?? "").trim();
 
     if (!text) {

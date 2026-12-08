@@ -1,6 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
-import { consumeDailyQuota, sha1Of, userKeyOf } from "../_lib/ai-guard";
+import {
+  consumeDailyQuota,
+  quotaExceededMessage,
+  quotaResetInfo,
+  sha1Of,
+  userKeyOf,
+} from "../_lib/ai-guard";
+import { withUpstreamRetry } from "../_lib/upstream-retry";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -60,10 +67,16 @@ export async function POST(req: NextRequest) {
     }
 
     // ── ۲) سقف روزانه — فقط برای تولید واقعی تصویر ──
+    //    R17: پیام شفاف با زمان بازنشانی نیمه‌شب تهران + Retry-After طبق U3 + فیلد ساختاری quota؛
+    //    بند refund طبق تصمیم مالک ⛔ اجرا نمی‌شود (U1)
     if (!consumeDailyQuota(userKeyOf(req, "word-image"), DAILY_LIMIT)) {
+      const quota = quotaResetInfo();
       return NextResponse.json(
-        { error: "سقف روزانهٔ تصویرسازی حافظه پر شد (۱۰ تصویر) — فردا دوباره بیا! 🎨" },
-        { status: 429 },
+        {
+          error: quotaExceededMessage("تصویرسازی حافظه", quota, "🎨"),
+          quota,
+        },
+        { status: 429, headers: { "Retry-After": String(quota.secondsToReset) } },
       );
     }
 
@@ -74,10 +87,15 @@ export async function POST(req: NextRequest) {
 
     const ZAI = (await import("z-ai-web-dev-sdk")).default;
     const zai = await ZAI.create();
-    const response = await zai.images.generations.create({
-      prompt,
-      size: "1024x1024",
-    });
+    // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+    const response = (
+      await withUpstreamRetry(() =>
+        zai.images.generations.create({
+          prompt,
+          size: "1024x1024",
+        }),
+      )
+    ).value;
     const base64 = response.data?.[0]?.base64 ?? "";
 
     if (!base64) {

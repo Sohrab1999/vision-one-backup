@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { bookPromptLine } from "../_lib/book";
-import { BoundedCache, consumeDailyQuota, sha1Of, userKeyOf } from "../_lib/ai-guard";
+import {
+  BoundedCache,
+  consumeDailyQuota,
+  quotaExceededMessage,
+  quotaResetInfo,
+  sha1Of,
+  userKeyOf,
+} from "../_lib/ai-guard";
+import { withUpstreamRetry } from "../_lib/upstream-retry";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -130,10 +138,15 @@ export async function POST(req: NextRequest) {
     }
 
     // ۲) سقف روزانه — فقط روی مسیر فراخوانی واقعی LLM
+    //    R17: پیام شفاف با زمان بازنشانی نیمه‌شب تهران + Retry-After طبق U3 + فیلد ساختاری quota
     if (!consumeDailyQuota(userKeyOf(req, "similar-question"), DAILY_LIMIT)) {
+      const quota = quotaResetInfo();
       return NextResponse.json(
-        { error: "سقف روزانهٔ سؤال‌ساز مشابه پر شد — فردا دوباره تلاش کن! 🌱" },
-        { status: 429 },
+        {
+          error: quotaExceededMessage("سؤال‌ساز مشابه", quota),
+          quota,
+        },
+        { status: 429, headers: { "Retry-After": String(quota.secondsToReset) } },
       );
     }
 
@@ -165,17 +178,23 @@ export async function POST(req: NextRequest) {
     let rawHistory = "";
     for (let attempt = 0; attempt < 3 && !payload; attempt++) {
       try {
-        const completion = await zai.chat.completions.create({
-          messages:
-            attempt === 0
-              ? baseMessages
-              : [
-                  ...baseMessages,
-                  ...(rawHistory ? [{ role: "assistant" as const, content: rawHistory.slice(0, 2000) }] : []),
-                  { role: "user", content: NUDGE },
-                ],
-          thinking: { type: "disabled" },
-        });
+        // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+        // حلقهٔ بیرونی، retry پارس خالی/خراب است — دو لایه مستقل‌اند
+        const completion = (
+          await withUpstreamRetry(() =>
+            zai.chat.completions.create({
+              messages:
+                attempt === 0
+                  ? baseMessages
+                  : [
+                      ...baseMessages,
+                      ...(rawHistory ? [{ role: "assistant" as const, content: rawHistory.slice(0, 2000) }] : []),
+                      { role: "user", content: NUDGE },
+                    ],
+              thinking: { type: "disabled" },
+            }),
+          )
+        ).value;
         const raw = completion.choices[0]?.message?.content ?? "";
         rawHistory = raw;
         payload = extractSimilar(raw, text, options);

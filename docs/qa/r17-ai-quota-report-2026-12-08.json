@@ -1,0 +1,88 @@
+{
+  "step": "R17",
+  "title": "تجربهٔ AI در سقف/خطا — پیام شفاف سهمیه (نیمه‌شب تهران) + retry با backoff فقط برای 5xx آپ‌استریم",
+  "date": "2026-12-08",
+  "tehranDate": "1405/09/17",
+  "scopeNote": "بند «refund سهمیه در شکست» اجرا نشد — تصمیم مالک ⛔ ایستاده (هماهنگ با U1). مسیرهای game-hint/game-questions سقف روزانه ندارند و خارج از دامنهٔ آیتم‌اند.",
+  "honestLimits": [
+    "429 زندهٔ با payload سقف اجرا نشد — نیازمند ۳۰+ فراخوانی واقعی LLM (سوخت سهمیهٔ واقعی)؛ پوشش: گزاره‌های خالص quotaResetInfo/quotaExceededMessage + سیم‌کشی ایستا در هر ۱۰ مسیر.",
+    "retry واقعی روی 5xx آپ‌استریم اجرا نشد — نیازمند تزریق خرابی واقعی upstream؛ پوشش: گزاره‌های خالص withUpstreamRetry با sleep تزریقی.",
+    "صفر فراخوانی واقعی AI/VLM در کل اجرا — پause فنی 429 سهمیهٔ AI پابرجا."
+  ],
+  "totals": {
+    "pass": 121,
+    "fail": 0,
+    "checks": 121
+  },
+  "failures": [],
+  "steps": [
+    {
+      "group": "pure",
+      "name": "quotaResetInfo@18:42:30",
+      "checks": 5,
+      "ok": true
+    },
+    {
+      "group": "pure",
+      "name": "midnight-instant",
+      "checks": 4,
+      "ok": true
+    },
+    {
+      "group": "pure",
+      "name": "quotaExceededMessage",
+      "checks": 7,
+      "ok": true
+    },
+    {
+      "group": "pure",
+      "name": "classifyUpstreamError",
+      "checks": 14,
+      "ok": true
+    },
+    {
+      "group": "pure",
+      "name": "upstreamBackoffDelayMs",
+      "checks": 5,
+      "ok": true
+    },
+    {
+      "group": "pure",
+      "name": "withUpstreamRetry",
+      "checks": 8,
+      "ok": true
+    },
+    {
+      "group": "static",
+      "name": "ai-routes-wiring",
+      "checks": 61,
+      "ok": true
+    },
+    {
+      "group": "static",
+      "name": "refund-boundary",
+      "checks": 3,
+      "ok": true
+    },
+    {
+      "group": "static",
+      "name": "out-of-scope-untouched",
+      "checks": 4,
+      "ok": true
+    },
+    {
+      "group": "static",
+      "name": "legacy-local-helpers-gone",
+      "checks": 4,
+      "ok": true
+    },
+    {
+      "group": "live",
+      "name": "live-probes",
+      "checks": 6,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "evidence": "docs/qa/r17-ai-quota-report-2026-12-08.json"
+}

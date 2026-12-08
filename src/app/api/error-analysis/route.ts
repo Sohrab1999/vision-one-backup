@@ -3,9 +3,12 @@ import { bookPromptLine } from "../_lib/book";
 import {
   BoundedCache,
   consumeDailyQuota,
+  quotaExceededMessage,
+  quotaResetInfo,
   sha1Of,
   userKeyOf,
 } from "../_lib/ai-guard";
+import { withUpstreamRetry } from "../_lib/upstream-retry";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -175,10 +178,15 @@ export async function POST(req: NextRequest) {
     }
 
     // ۳) سقف روزانه — فقط برای مسیر فراخوانی واقعی LLM
+    //    R17: پیام شفاف با زمان بازنشانی نیمه‌شب تهران + Retry-After طبق U3 + فیلد ساختاری quota
     if (!consumeDailyQuota(userKeyOf(req, "error-analysis"), DAILY_LIMIT)) {
+      const quota = quotaResetInfo();
       return NextResponse.json(
-        { error: "سقف روزانهٔ تحلیل خطاها پر شد — فردا بیا، فعلاً با تمرین‌های خود آزمون ادامه بده! 🌱" },
-        { status: 429 },
+        {
+          error: quotaExceededMessage("تحلیل خطاها", quota),
+          quota,
+        },
+        { status: 429, headers: { "Retry-After": String(quota.secondsToReset) } },
       );
     }
 
@@ -201,30 +209,40 @@ export async function POST(req: NextRequest) {
     const ZAI = (await import("z-ai-web-dev-sdk")).default;
     const zai = await ZAI.create();
 
-    const first = await zai.chat.completions.create({
-      messages: [
-        { role: "assistant", content: SYSTEM_PROMPT },
-        { role: "user", content: user },
-      ],
-      thinking: { type: "disabled" },
-    });
+    // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+    const first = (
+      await withUpstreamRetry(() =>
+        zai.chat.completions.create({
+          messages: [
+            { role: "assistant", content: SYSTEM_PROMPT },
+            { role: "user", content: user },
+          ],
+          thinking: { type: "disabled" },
+        }),
+      )
+    ).value;
     const raw = first.choices[0]?.message?.content ?? "";
     let payload = extractAnalysis(raw);
 
     // شکست پارس → retry یک‌بار با «فقط JSON خالص»
     if (!payload && raw.trim()) {
-      const second = await zai.chat.completions.create({
-        messages: [
-          { role: "assistant", content: SYSTEM_PROMPT },
-          { role: "user", content: user },
-          { role: "assistant", content: raw.slice(0, 2000) },
-          {
-            role: "user",
-            content: "پاسخ قبلی JSON معتبر نبود. فقط JSON خالص بده — بدون هیچ متن اضافه‌ای.",
-          },
-        ],
-        thinking: { type: "disabled" },
-      });
+      // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+      const second = (
+        await withUpstreamRetry(() =>
+          zai.chat.completions.create({
+            messages: [
+              { role: "assistant", content: SYSTEM_PROMPT },
+              { role: "user", content: user },
+              { role: "assistant", content: raw.slice(0, 2000) },
+              {
+                role: "user",
+                content: "پاسخ قبلی JSON معتبر نبود. فقط JSON خالص بده — بدون هیچ متن اضافه‌ای.",
+              },
+            ],
+            thinking: { type: "disabled" },
+          }),
+        )
+      ).value;
       payload = extractAnalysis(second.choices[0]?.message?.content ?? "");
     }
 

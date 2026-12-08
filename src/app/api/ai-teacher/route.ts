@@ -4,9 +4,12 @@ import {
   BoundedCache,
   cleanWordList,
   consumeDailyQuota,
+  quotaExceededMessage,
+  quotaResetInfo,
   sha1Of,
   userKeyOf,
 } from "../_lib/ai-guard";
+import { withUpstreamRetry } from "../_lib/upstream-retry";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -77,11 +80,16 @@ export async function POST(req: NextRequest) {
     }
 
     // ۲) سقف روزانه — فقط برای مسیر فراخوانی واقعی LLM
+    //    R17: پیام شفاف با زمان بازنشانی نیمه‌شب تهران + Retry-After طبق U3 + فیلد ساختاری quota
     const userKey = userKeyOf(req, "ai-teacher");
     if (!consumeDailyQuota(userKey, DAILY_LIMIT)) {
+      const quota = quotaResetInfo();
       return NextResponse.json(
-        { error: "سقف روزانهٔ معلم خصوصی پر شد — فردا بیا، یا فعلاً با داستان‌ساز تمرین کن! 🌱" },
-        { status: 429 },
+        {
+          error: quotaExceededMessage("معلم خصوصی", quota),
+          quota,
+        },
+        { status: 429, headers: { "Retry-After": String(quota.secondsToReset) } },
       );
     }
 
@@ -93,13 +101,18 @@ export async function POST(req: NextRequest) {
     const ZAI = (await import("z-ai-web-dev-sdk")).default;
     const zai = await ZAI.create();
 
-    const completion = await zai.chat.completions.create({
-      messages: [
-        { role: "assistant", content: system },
-        { role: "user", content: user },
-      ],
-      thinking: { type: "disabled" },
-    });
+    // R17: retry با backoff فقط برای 5xx آپ‌استریم — بدون بازپرداخت سهمیه (U1 + ⛔ مالک)
+    const completion = (
+      await withUpstreamRetry(() =>
+        zai.chat.completions.create({
+          messages: [
+            { role: "assistant", content: system },
+            { role: "user", content: user },
+          ],
+          thinking: { type: "disabled" },
+        }),
+      )
+    ).value;
 
     const reply = completion.choices[0]?.message?.content?.trim() ?? "";
     if (!reply) {

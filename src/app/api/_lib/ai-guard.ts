@@ -89,6 +89,88 @@ export function sha1Of(input: string): string {
   return createHash("sha1").update(input).digest("hex");
 }
 
+// ─── R17 — پیام شفاف سهمیه (نقشهٔ لانچ پایدار §۱۰ آیتم R17) ───
+// مرز مصوب: بند «refund سهمیه در شکست» اجرا نمی‌شود — تصمیم مالک ⛔ ایستاده
+// (هماهنگ با تصمیم مصوب U1: خطای upstream بازپرداخت ندارد).
+
+/** آفست ثابت تهران (UTC+3:30) — همان ثابت موروثی همهٔ مسیرهای AI؛ بدون DST */
+const TEHRAN_UTC_OFFSET_MS = 3.5 * 60 * 60 * 1000;
+
+/** تبدیل ارقام لاتین به فارسی — فقط برای پیام‌های کاربر */
+function toFaDigits(input: string): string {
+  return input.replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)] ?? d);
+}
+
+/** ساعت تهران به‌شکل «HH:MM» با ارقام فارسی از یک مُهر epoch-ms */
+function tehranClock(ms: number): string {
+  const intoDay =
+    (((ms + TEHRAN_UTC_OFFSET_MS) % 86_400_000) + 86_400_000) % 86_400_000;
+  const totalMin = Math.floor(intoDay / 60_000);
+  const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, "0");
+  const mm = String(totalMin % 60).padStart(2, "0");
+  return toFaDigits(`${hh}:${mm}`);
+}
+
+/** اطلاعات شفاف بازنشانی سقف روزانه — خروجی خالص و تست‌پذیر (R17) */
+export interface QuotaResetInfo {
+  /** ثانیه تا نیمه‌شب بعدی تهران — قرارداد مصوب U3: عدد صحیح ≥ ۱ */
+  secondsToReset: number;
+  /** «۰۰:۰۰» — ساعت لحظهٔ بازنشانی (نیمه‌شب تهران) */
+  resetAtTehranClock: string;
+  /** «۱۸:۴۲» — ساعت تهرانِ اکنون */
+  nowTehranClock: string;
+  /** «۵ ساعت و ۱۸ دقیقه» — باقی‌ماندهٔ خوانا */
+  humanRemaining: string;
+  /** ISO 8601 با آفست تهران — برای UI قابل‌پارس */
+  resetAtIso: string;
+}
+
+/** محاسبهٔ شفاف زمان بازنشانی سقف روزانه (نیمه‌شب تهران) — بدون side-effect */
+export function quotaResetInfo(nowMs: number = Date.now()): QuotaResetInfo {
+  const intoDay =
+    (((nowMs + TEHRAN_UTC_OFFSET_MS) % 86_400_000) + 86_400_000) % 86_400_000;
+  // قرارداد U3 — عین فرمول موجود مسیرها: عدد صحیح ≥ ۱ (در لحظهٔ دقیق نیمه‌شب = کل شبانه‌روز بعدی)
+  const secondsToReset = Math.max(1, Math.ceil((86_400_000 - intoDay) / 1000));
+  const remainSec = Math.max(0, Math.round((86_400_000 - intoDay) / 1000));
+  const h = Math.floor(remainSec / 3600);
+  const m = Math.floor((remainSec % 3600) / 60);
+  const s = remainSec % 60;
+  let humanRemaining: string;
+  if (h > 0) {
+    humanRemaining =
+      m > 0
+        ? `${toFaDigits(String(h))} ساعت و ${toFaDigits(String(m))} دقیقه`
+        : `${toFaDigits(String(h))} ساعت`;
+  } else if (m > 0) {
+    humanRemaining = `${toFaDigits(String(m))} دقیقه`;
+  } else {
+    humanRemaining = `${toFaDigits(String(Math.max(1, s)))} ثانیه`;
+  }
+  const midnightMs = nowMs + (86_400_000 - intoDay);
+  const resetAtIso = `${new Date(midnightMs)
+    .toISOString()
+    .slice(0, 10)}T00:00:00+03:30`;
+  return {
+    secondsToReset,
+    resetAtTehranClock: "۰۰:۰۰",
+    nowTehranClock: tehranClock(nowMs),
+    humanRemaining,
+    resetAtIso,
+  };
+}
+
+/**
+ * پیام شفاف سقف روزانه — همیشه زمان بازنشانی (نیمه‌شب تهران) و باقی‌ماندهٔ
+ * خوانا را می‌گوید (R17 — پیام شفاف سهمیه). متن کوتاه و بدون اصطلاح فنی.
+ */
+export function quotaExceededMessage(
+  feature: string,
+  info: QuotaResetInfo,
+  emoji = "🌱",
+): string {
+  return `سقف روزانهٔ ${feature} پر شد — بازنشانی در نیمه‌شب تهران (۰۰:۰۰)؛ حدود ${info.humanRemaining} دیگر. الان ساعت ${info.nowTehranClock} تهران است ${emoji}`;
+}
+
 /** پاک‌سازی فهرست واژه‌های ورودی: trim/فاصله‌زدایی/dedup/سقف تعداد */
 export function cleanWordList(input: unknown, max: number): string[] {
   if (!Array.isArray(input)) return [];
