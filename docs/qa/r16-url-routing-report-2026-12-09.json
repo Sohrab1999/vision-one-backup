@@ -1,0 +1,241 @@
+{
+  "suite": "R16 smoke suite — URL routing مرحلهٔ ۱ (مسیر /b/[bookId] با نگاشت view→query)",
+  "date": "2026-12-09",
+  "url": "http://127.0.0.1:3000",
+  "mode": "guest (صفر نوشتن سروری) · headless agent-browser + تست واحد خالص route-view با bun",
+  "session": "r16-1796765719184",
+  "incidents": [],
+  "steps": [
+    {
+      "id": "01",
+      "title": "قرارداد سورس — دو page سرور نازک + app-root + route-view + gate",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "files": [
+          "src/app/page.tsx",
+          "src/app/b/[bookId]/page.tsx",
+          "src/components/book/app-root.tsx",
+          "src/lib/route-view.ts",
+          "src/lib/book-context.tsx",
+          "src/components/book/deep-link-gate.tsx"
+        ]
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 0
+    },
+    {
+      "id": "02",
+      "title": "نگاشت متعارف view→query — تست واحد خالص route-view (round-trip + rejectها)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "checksPassed": 55,
+        "note": "تست روی ماژول واقعی src/lib/route-view.ts با bun — جدول کامل نگاشت + rejectها + round-trip ۱۹نما"
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 4
+    },
+    {
+      "id": "03",
+      "title": "runtime — health و مسیرهای HTTP (SSR + redirect)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "probes": {
+          "health": {
+            "status": 200,
+            "location": null
+          },
+          "root": {
+            "status": 200,
+            "location": null
+          },
+          "book": {
+            "status": 200,
+            "location": null
+          },
+          "quiz": {
+            "status": 200,
+            "location": null
+          },
+          "compare": {
+            "status": 200,
+            "location": null
+          },
+          "invalid": {
+            "status": 307,
+            "location": "/"
+          }
+        },
+        "title": "Test Your Business Vocabulary in Use — کتابخانه ویژن"
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 1015
+    },
+    {
+      "id": "04",
+      "title": "SPA-feel — ناوبری کلیکی بدون reload + URL همگام",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "clickedIn": "[aria-label=\"ناوبری دسکتاپ\"]",
+        "url": "/b/tyv-biz?view=quiz",
+        "probeSurvived": true,
+        "activeNav": "بانک سؤال",
+        "bodyChars": 6217
+      },
+      "screenshots": [
+        "docs/qa/r16-url-04-spa-quiz.png"
+      ],
+      "consoleErrors": [],
+      "ms": 8929
+    },
+    {
+      "id": "05",
+      "title": "نگاشت زنده view→URL — فهرست، فصل، بازگشت به فهرست (Back)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "chapterCard": "باز کردن فصل Test 1 — Work and jobs",
+        "backUrl": "/b/tyv-biz?view=contents",
+        "forwardUrl": "/b/tyv-biz?view=chapter&ch=1",
+        "probeSurvived": true
+      },
+      "screenshots": [
+        "docs/qa/r16-url-05-chapter-backforward.png"
+      ],
+      "consoleErrors": [],
+      "ms": 6629
+    },
+    {
+      "id": "06",
+      "title": "رفرش‌پذیری — لود مستقیم deep-link روی کتاب دوم (viu-elem?view=dict)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "url": "/b/viu-elem?view=dict",
+        "bodyChars": 6921
+      },
+      "screenshots": [
+        "docs/qa/r16-url-06-deeplink-dict.png"
+      ],
+      "consoleErrors": [],
+      "ms": 5917
+    },
+    {
+      "id": "07",
+      "title": "رفرش‌پذیری — رفرش واقعی روی deep-link (reload → همان نما)",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "url": "/b/tyv-biz?view=quiz",
+        "bodyChars": 6217
+      },
+      "screenshots": [
+        "docs/qa/r16-url-07-refresh-quiz.png"
+      ],
+      "consoleErrors": [],
+      "ms": 9970
+    },
+    {
+      "id": "08",
+      "title": "بازگشت قفسه → URL «/» + مقایسهٔ قفسه → /?view=compare",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "shelfClicked": "جزوه‌ها",
+        "shelfUrl": "/",
+        "compareUrl": "/b/tyv-biz?view=compare"
+      },
+      "screenshots": [
+        "docs/qa/r16-url-08-shelf-compare.png"
+      ],
+      "consoleErrors": [],
+      "ms": 3910
+    },
+    {
+      "id": "09",
+      "title": "قالب legacy لینک اشتراک — /?book=…&view=… → متعارف /b/…",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "url": "/b/tyv-biz?view=quiz",
+        "bodyChars": 3668
+      },
+      "screenshots": [
+        "docs/qa/r16-url-09-legacy-gate.png"
+      ],
+      "consoleErrors": [],
+      "ms": 5427
+    },
+    {
+      "id": "10",
+      "title": "کتاب نامعتبر — /b/nonsense → پاس به «/» بدون کرش",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "url": "/b/tyv-biz",
+        "bodyChars": 12676
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 5919
+    },
+    {
+      "id": "11",
+      "title": "کنترل‌ها — lint=0 و tsc=0",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "lint": "0 errors",
+        "tsc": "0 errors"
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 66840
+    },
+    {
+      "id": "12",
+      "title": "کنترل‌ها — db/هوک بایت‌به‌بیت + sync-guard ۰/۰",
+      "ok": true,
+      "evidence": {
+        "assert": "PASS",
+        "db": {
+          "pre": {
+            "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+            "size": 6168576
+          },
+          "post": {
+            "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+            "size": 6168576
+          }
+        },
+        "hook": {
+          "live": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+          "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
+        },
+        "syncGuard": "[sync-guard 2026-12-08T21:37:14.523Z] branch=main HEAD=04d921d remote=04d921d divergence=0/0\n[sync-guard 2026-12-08T21:37:14.524Z] OK: in sync (۰/۰)"
+      },
+      "screenshots": [],
+      "consoleErrors": [],
+      "ms": 770
+    }
+  ],
+  "dbRecord": {
+    "expected": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+    "pre": {
+      "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+      "size": 6168576
+    },
+    "post": {
+      "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+      "size": 6168576
+    }
+  },
+  "failedCount": 0,
+  "verdict": "PASS — URL routing مرحلهٔ ۱ اثبات شد (deep-link واقعی + نگاشت view→query + SPA-feel + رفرش‌پذیری)"
+}

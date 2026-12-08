@@ -36,7 +36,7 @@ const SESSION = `r16-${Date.now()}`;
 
 const DB_PATH = "db/custom.db";
 const dbSha = () => createHash("sha256").update(readFileSync(DB_PATH)).digest("hex");
-const DB_SHA_EXPECTED = "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4"; // رکورد پسا-R15 — رکورد تاریخی هر گام در گزارش JSON همان گام محفوظ است
+const DB_SHA_EXPECTED = "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95"; // رکورد پسا-R19 (باز-لنگر — جدول SearchIndexCache) — رکورد پسا-R15 تاریخی: 550ec422…/3,268,608B در گزارش همان گام
 const HOOK_SHA_EXPECTED = "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71";
 
 const DB_PRE = { sha: dbSha(), size: readFileSync(DB_PATH).length };
@@ -455,7 +455,7 @@ await step("11", "کنترل‌ها — lint=0 و tsc=0", async () => {
 
 await step("12", "کنترل‌ها — db/هوک بایت‌به‌بیت + sync-guard ۰/۰", async () => {
   const post = { sha: dbSha(), size: readFileSync(DB_PATH).length };
-  assert(post.sha === DB_SHA_EXPECTED, `db == رکورد ثابت پسا-R15 (550ec422…) — یافته: ${post.sha.slice(0, 8)}…`);
+  assert(post.sha === DB_SHA_EXPECTED, `db == رکورد باز-لنگر پسا-R19 (b1c28519…) — یافته: ${post.sha.slice(0, 8)}…`);
   assert(post.size === DB_PRE.size, "اندازه db باید ثابت باشد");
   const liveHook = createHash("sha256").update(readFileSync(".git/hooks/post-commit")).digest("hex");
   const trackedHook = createHash("sha256").update(readFileSync("scripts/git-hooks/post-commit")).digest("hex");

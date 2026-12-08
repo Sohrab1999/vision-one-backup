@@ -1,12 +1,15 @@
-// رجیستری مرکزی کتابخانه — فهرست همه جزوه‌ها + بارگذاری تنبل داده کتاب فعال.
+// رجیستری مرکزی کتابخانه — فهرست همه جزوه‌ها + متادیتای سبک قفسه.
 // افزودن جزوه جدید (مثلاً فاز جدید): (۱) عضو جدید در BookId، (۲) ورودی در BOOKS،
-// (۳) پوشه src/data/grade-X/ با BookData، (۴) یک loader در LOADERS.
+// (۳) پوشه src/data/grade-X/ با BookData، (۴) یک loader در LOADERSِ `server-registry.ts`.
 //
-// فاز ۷: داده جزوه‌ها دیگر import استاتیک نمی‌شوند — هر جزوه یک chunk جداگانه
-// است که فقط هنگام ورود به آن جزوه بارگذاری می‌شود (lazy-load با dynamic import).
-// متادیتای قفسه (BOOKS) استاتیک و سبک می‌ماند.
+// فاز ۷: داده جزوه‌ها دیگر import استاتیک نمی‌شوند — هر جزوه یک chunk جداگانه است.
+// R19 (دادهٔ سنگین از client به لایهٔ سرویس): LOADERS + loadBookData به
+// `server-registry.ts` منتقل شدند — این فایل دیگر هیچ ارجاعی به چانک‌های سنگین
+// ندارد و سبک می‌ماند؛ client دادهٔ کتاب را با fetch از /api/book-data/[bookId]
+// می‌گیرد (book-data-store)، نه با دانلود چانک چند-MB JS.
+// متادیتای قفسه (BOOKS) استاتیک و سبک می‌ماند — کلاینت-امن.
 
-import type { BookId, BookData, BookMeta } from "./types";
+import type { BookId, BookMeta } from "./types";
 
 export const BOOKS: BookMeta[] = [
   {
@@ -201,43 +204,19 @@ export const BOOKS: BookMeta[] = [
   },
 ];
 
-// ─── بارگذارهای تنبل هر جزوه — هر جزوه یک chunk مستقل ───
+/**
+ * R19 — نسخهٔ دادهٔ کتاب‌ها: کلید کش HTTP نسخه‌دارِ /api/book-data و کلید نسخهٔ
+ * ایندکس ماندگار جست‌وجو (SearchIndexCache).
+ * ⚠️ با هر تغییر محتوایی در src/data/<book>/ باید یک واحد افزایش یابد تا کش‌ها
+ * (HTTP immutable + ردیف‌های ایندکس db) باطل شوند.
+ */
+export const BOOKS_DATA_VERSION = 1;
 
-const LOADERS: Record<BookId, () => Promise<BookData | null>> = {
-  "vision-one": () => import("../vision-one").then((m) => m.VISION_ONE_BOOK),
-  "grade-7": () => import("../grade-7").then((m) => m.GRADE_SEVEN_BOOK),
-  "grade-8": () => import("../grade-8").then((m) => m.GRADE_EIGHT_BOOK),
-  "grade-9": () => import("../grade-9").then((m) => m.GRADE_NINE_BOOK),
-  "grade-11": () => import("../grade-11").then((m) => m.GRADE_ELEVEN_BOOK),
-  "grade-12": () => import("../grade-12").then((m) => m.GRADE_TWELVE_BOOK),
-  collocations: () => import("../collocations").then((m) => m.COLLOCATIONS_BOOK),
-  // کتاب‌های داستانی Steps to Understanding — نسخهٔ متنی استخراج‌شده از اسکن PDF
-  "hill-intro": () => import("../hill-intro").then((m) => m.HILL_INTRO_BOOK),
-  "hill-elem": () => import("../hill-elem").then((m) => m.HILL_ELEMENTARY_BOOK),
-  "hill-inter": () => import("../hill-inter").then((m) => m.HILL_INTERMEDIATE_BOOK),
-  "hill-adv": () => import("../hill-adv").then((m) => m.HILL_ADVANCED_BOOK),
-  "viu-elem": () => import("../viu-elem").then((m) => m.VIU_ELEMENTARY_BOOK),
-  "viu-preint": () => import("../viu-preint").then((m) => m.VIU_PREINT_BOOK),
-  "viu-upper": () => import("../viu-upper").then((m) => m.VIU_UPPER_BOOK),
-  "viu-advanced": () => import("../viu-advanced").then((m) => m.VIU_ADVANCED_BOOK),
-  "tyv-biz": () => import("../tyv-biz").then((m) => m.TYV_BIZ_BOOK),
-  "tyv-elem": () => import("../tyv-elem").then((m) => m.TYV_ELEM_BOOK),
-  "tyv-pri": () => import("../tyv-pri").then((m) => m.TYV_PRI_BOOK),
-  "tyv-upp": () => import("../tyv-upp").then((m) => m.TYV_UPP_BOOK),
-};
+// ─── بارگذارهای تنبل هر جزوه — به server-registry.ts منتقل شد (R19) ───
+// (مرجع تاریخی برای جست‌وجو: git log — LOADERS در R19 از این فایل بیرون رفت)
 
 export function getBookMeta(id: BookId): BookMeta | undefined {
   return BOOKS.find((b) => b.id === id);
-}
-
-/** همه واژه‌های همه جزوه‌ها — فقط سمت سرور (API جست‌وجوی سراسری) استفاده می‌شود */
-export async function loadBookData(id: BookId): Promise<BookData | null> {
-  try {
-    return await LOADERS[id]();
-  } catch (err) {
-    console.error(`registry: خطا در بارگذاری جزوه ${id}`, err);
-    return null;
-  }
 }
 
 export const DEFAULT_BOOK_ID: BookId = "vision-one";

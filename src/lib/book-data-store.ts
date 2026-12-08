@@ -14,6 +14,12 @@
  * نمی‌شود — فقط متدهای استور بیرونی؛ رندر مجدد با useSyncExternalStore انجام
  * می‌شود و اسنپ‌شات سرور همیشه null است (اسکلت بارگذاری سمت کلاینت).
  *
+ * R19 «دادهٔ سنگین از client به لایهٔ سرویس»: حمل‌ونقل داده از dynamic import
+ * چانک چند-MB JS به GET JSON از `/api/book-data/[bookId]?v=<BOOKS_DATA_VERSION>`
+ * تغییر کرد — داده در server بارگذاری و با کش نسخه‌دار سرو می‌شود؛
+ * Service Worker همین GET را network-first + کش می‌کند (وعدهٔ آفلاین پابرجا).
+ * تمام معناشناسی پیشین عیناً حفظ شده: کش در-حافظه، timeout، خطای مرئی، retry امن.
+ *
  * P0-BOOK-LOADING-1 (شکست بارگذاری = خطای مرئی، نه اسکلت بی‌پایان):
  * قبلاً reject/null شدن import فقط console.error می‌شد و data برای همیشه null
  * می‌ماند → اسکلت «در حال باز کردن جزوه…» بی‌پایان (بازتولید و اثبات: گزارش
@@ -27,7 +33,7 @@
  */
 
 import type { BookData, BookId } from "@/data/books/types";
-import { loadBookData } from "@/data/books/registry";
+import { BOOKS_DATA_VERSION } from "@/data/books/registry";
 import { getActiveBookSnapshot } from "./book-storage";
 
 const listeners = new Set<() => void>();
@@ -41,8 +47,52 @@ const pending = new Set<BookId>();
 /** خطای آخرین تلاش هر کتاب — UI مرئی به‌جای اسکلت بی‌پایان؛ با موفقیت بعدی پاک می‌شود */
 const errors = new Map<BookId, Error>();
 
-/** سقف انتظار برای settle شدن import — سنجش‌شده در dev: کامپایل سرد بزرگ‌ترین جزوه‌ها < ۶۰ث */
+/** سقف انتظار برای settle شدن fetch — سنجش‌شده در dev: کامپایل سرد بزرگ‌ترین جزوه‌ها < ۶۰ث */
 const BOOK_DATA_TIMEOUT_MS = 60_000;
+
+/**
+ * بازسازی API توابعی BookData پس از حمل‌ونقل JSON (R19) — وفادار به معناشناسی سورس:
+ * همهٔ ۱۹ جزوه از یک الگوی یکنواخت استفاده می‌کنند:
+ *   vocab.ofLesson = all.filter(v => v.lesson === lesson)   [یا () => [] روی مجموعهٔ خالی — هم‌ارز]
+ *   grammar.ofLesson = lessons.filter(g => g.lesson === lesson)  [یا () => [] — هم‌ارز]
+ * JSON توابع را نمی‌برد — این بازسازی قرارداد BookVocabApi/BookGrammarApi را حفظ می‌کند
+ * (قرارداد runner R19 گام ۰۱ این بازسازی را ثابت می‌کند).
+ */
+function rehydrateBookApi(raw: BookData): BookData {
+  return {
+    ...raw,
+    vocab: {
+      ...raw.vocab,
+      ofLesson: (lesson: number) => (raw.vocab.all ?? []).filter((v) => v.lesson === lesson),
+    },
+    grammar: {
+      ...raw.grammar,
+      ofLesson: (lesson: number) => (raw.grammar?.lessons ?? []).filter((g) => g.lesson === lesson),
+    },
+  };
+}
+
+/**
+ * واکشی دادهٔ کتاب از لایهٔ سرویس (R19) — null = شکست (مسیر خطای مرئی P0-BOOK-LOADING-1).
+ * abort عمدی نداریم: پاسخ دیرهنگام پس از timeout هم مثل قبل کش/emit می‌شود (race بی‌ضرر).
+ */
+async function fetchBookData(id: BookId): Promise<BookData | null> {
+  try {
+    const res = await fetch(`/api/book-data/${id}?v=${BOOKS_DATA_VERSION}`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const raw = (await res.json()) as BookData | null;
+    // گارد سبک شکل داده — پاسخ خراب/ناقص = شکست مرئی، نه اسکلت بی‌پایان
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.readings) || !raw.vocab) {
+      return null;
+    }
+    return rehydrateBookApi(raw);
+  } catch (err) {
+    console.error(`book-data-store: خطای fetch /api/book-data/${id}`, err);
+    return null;
+  }
+}
 
 function emit() {
   listeners.forEach((l) => l());
@@ -67,11 +117,11 @@ export function requestBookData(id: BookId | null) {
     BOOK_DATA_TIMEOUT_MS,
   );
 
-  loadBookData(id)
+  fetchBookData(id)
     .then((data) => {
       clearTimeout(timer);
       if (!data) {
-        // registry خطا را لاگ می‌کند و null برمی‌گرداند (ChunkLoadError/شبکه/خروجی نامعتبر)
+        // لایهٔ سرویس null برمی‌گرداند (شبکه/پاسخ نامعتبر/دادهٔ ناموجود) — خطای مرئی
         finishError(new Error("دادهٔ جزوه بارگذاری نشد"));
         return;
       }

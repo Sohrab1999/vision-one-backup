@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { BOOKS, loadBookData } from "@/data/books/registry";
+import { BOOKS, BOOKS_DATA_VERSION } from "@/data/books/registry";
+import { loadBookData } from "@/data/books/server-registry";
 import type { BookData, BookId } from "@/data/books/types";
+import { db } from "@/lib/db";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
 import { logEvent } from "../_lib/logger";
 
@@ -9,9 +11,13 @@ export const dynamic = "force-dynamic";
 /**
  * API جست‌وجوی سراسری بین همه جزوه‌ها (فاز ۷) — واژه / گرامر / تست / فعل / دیکشنری.
  *
- * ایندکس در اولین درخواست از loadBookData (dynamic import سمت سرور) ساخته و در
- * حافظه کش می‌شود — درخواست‌های بعدی سبک‌اند. نتایج سمت کلاینت با فراخوانی
- * setBook + requestView به جزوه و نمای مربوطه باز می‌شوند.
+ * R19 «ایندکس search ماندگار (به‌جای rebuild cold-start)»: ایندکس در اولین درخواست
+ * ساخته می‌شود ولی دیگر با ری‌استارت سرور از دست نمی‌رود — در جدول SearchIndexCache
+ * (db) با نسخهٔ BOOKS_DATA_VERSION ماندگار می‌شود؛ سرور تازه اول از db هیدریت
+ * می‌کند و فقط ردیف‌های غایب را می‌سازد و می‌نویسد.
+ * هدر پاسخ «X-Search-Index-Source» منبع ایندکس جاری را اعلام می‌کند:
+ *   db = هیدریت کامل از db (بدون rebuild) · built = ساخت کامل/جزئی در این پروسه
+ * نتایج سمت کلاینت با فراخوانی setBook + requestView به جزوه و نمای مربوطه باز می‌شوند.
  */
 
 const PER_TYPE_LIMIT = 4;
@@ -44,8 +50,10 @@ interface BookIndex {
   quiz: { text: string; scope: string }[];
 }
 
-/** کش ایندکس سراسری — یک بار برای عمر پروسه سرور ساخته می‌شود (null = کتاب بدون داده، مثل کتاب‌های PDF) */
+/** کش ایندکس سراسری — یک بار برای عمر پروسه سرور (null = کتاب بدون داده) */
 let indexCache: Map<BookId, BookIndex | null> | null = null;
+/** منبع ایندکس جاری برای هدر پاسخ — ثبت صادقانهٔ مسیر هیدریت/ساخت */
+let indexSource: "db" | "built" = "built";
 
 function buildIndex(data: BookData): BookIndex {
   return {
@@ -73,15 +81,59 @@ function buildIndex(data: BookData): BookIndex {
 
 async function getIndex(): Promise<Map<BookId, BookIndex | null>> {
   if (indexCache) return indexCache;
-  const entries = await Promise.all(
+
+  // R19 — هیدریت ماندگار: اول db (ردیف‌های نسخهٔ جاری)؛ سپس فقط غایب‌ها ساخته می‌شوند
+  const map = new Map<BookId, BookIndex | null>();
+  let hydrated = 0;
+  try {
+    const rows = await db.searchIndexCache.findMany({
+      where: { version: BOOKS_DATA_VERSION },
+    });
+    for (const row of rows) {
+      try {
+        map.set(row.bookId as BookId, JSON.parse(row.payload) as BookIndex);
+        hydrated++;
+      } catch {
+        // payload خراب — مثل غایب رفتار می‌شود (بازسازی می‌شود)
+      }
+    }
+  } catch (e) {
+    // db در دسترس نیست — مسیر قدیمی کامل-ساخت (هیچ تفاوتی در نتایج)
+    console.error("search: هیدریت ایندکس از db ناموفق — بازسازی کامل", e);
+  }
+
+  let built = 0;
+  await Promise.all(
     BOOKS.map(async (b) => {
+      if (map.has(b.id)) return;
       const data = await loadBookData(b.id);
       // کتاب‌های PDF (kind:"pdf") داده ساختاریافته ندارند — بدون ایندکس جست‌وجو
-      return [b.id, data ? buildIndex(data) : null] as const;
+      const idx = data ? buildIndex(data) : null;
+      map.set(b.id, idx);
+      built++;
+      // ماندگاری — شکست نوشتن نتایج جست‌وجو را نمی‌شکند (فقط rebuild بعدی را گران نگه می‌دارد)
+      if (idx) {
+        try {
+          await db.searchIndexCache.upsert({
+            where: { bookId: b.id },
+            create: { bookId: b.id, version: BOOKS_DATA_VERSION, payload: JSON.stringify(idx) },
+            update: { version: BOOKS_DATA_VERSION, payload: JSON.stringify(idx), builtAt: new Date() },
+          });
+        } catch (e) {
+          console.error(`search: ماندگاری ایندکس ${b.id} ناموفق`, e);
+        }
+      }
     }),
   );
-  indexCache = new Map(entries);
-  return indexCache;
+  if (built > 0) {
+    // بهداشت: ردیف‌های نسخهٔ کهنه — بی‌اثر، آتش‌وفراموش
+    db.searchIndexCache
+      .deleteMany({ where: { version: { not: BOOKS_DATA_VERSION } } })
+      .catch(() => {});
+  }
+  indexCache = map;
+  indexSource = built === 0 && hydrated > 0 ? "db" : "built";
+  return map;
 }
 
 function includes(haystack: string, needle: string): boolean {
@@ -95,7 +147,10 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const q = (searchParams.get("q") ?? "").trim();
     if (q.length < 2) {
-      return NextResponse.json({ query: q, books: [], total: 0 });
+      return NextResponse.json(
+        { query: q, books: [], total: 0 },
+        { headers: { "X-Search-Index-Source": indexSource } },
+      );
     }
     const needle = q.toLowerCase();
 
@@ -170,7 +225,10 @@ export async function GET(req: NextRequest) {
     // کتاب‌های با نتیجه بیشتر جلوتر
     books.sort((a, b) => b.hits.length - a.hits.length);
 
-    return NextResponse.json({ query: q, books, total });
+    return NextResponse.json(
+      { query: q, books, total },
+      { headers: { "X-Search-Index-Source": indexSource } },
+    );
   } catch (e) {
     console.error("GET /api/search error:", e);
     return NextResponse.json({ error: "خطا در جست‌وجو" }, { status: 500 });

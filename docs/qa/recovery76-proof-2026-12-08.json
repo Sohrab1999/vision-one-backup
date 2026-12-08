@@ -1,0 +1,264 @@
+{
+  "step": "recovery76",
+  "title": "بازیابی ۷۶ — ریست پنهان ۳۷م پلتفرمی: stale .git لنگر O6 عقب ۳۲۱ کامیت از ریموت سربرگ ۱۸۴مین + احیای ۳۰ فایل stale و manifest.ts در درخت کاری",
+  "date": "2026-12-09",
+  "tehranDate": "1405/09/17",
+  "incident": {
+    "headAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (anchor O6 — 2026-11-08)",
+    "remoteHead": "04d921de82954978b9802a18323b67c17c3fe318 (184th proof header — 2026-12-08 13:49:54 UTC)",
+    "divergence": "0 ahead / 321 behind — merge-base == HEAD at start ⇒ zero unique local commits — ANCESTRY-OK",
+    "staleResurrected": "31 untracked stale entries (old mtimes 2026-05..2026-11) absent from remote tree — incl. 3 monoliths deleted by R18 (violating the verified R18 contract) + legacy src/data heavy files + viu-images/manifest.ts (insured blob)"
+  },
+  "recovery": [
+    "git fetch backup main → git reset backup/main (mixed — ff-equivalent, pattern rc28; tracked files already byte-equal to remote tree ⇒ zero tracked deltas after reset)",
+    "precise import-reference audit of all 31 stale paths against the tracked tree: 0 imports (src/data/types.ts false-positive resolved: tracked blob 7f0595ea, clean)",
+    "byte-equal backup of all 31 items to /home/z/recovery76-stale-backup-2026-12-08 (cmp / diff -r — ALL-BACKED-UP-BYTE-EQUAL)",
+    "approved deletion of the 31 stale items — R18 contract restored (monoliths absent)",
+    "manifest.ts sha256 c78d2751… == recovery75 insurance record; remote insurance branch archive/recovery74 == 8e739765… (ls-remote proof)",
+    "repo-root marker _⚠️-STALE-COPY-DO-NOT-USE.txt verified TRACKED since c0eb535 (git-guard era) — RESTORED, not deleted"
+  ],
+  "importAudit": {
+    "method": "git grep import-statement specifiers (from \"…\" / import(\"…\") per path against backup/main tree — src/ only",
+    "result": "0 refs for all 31 paths"
+  },
+  "staleFiles": [
+    {
+      "path": "src/components/book/games/flappy-quiz-game.tsx",
+      "sha256": "da346ce07f807a5257662915aa9fac0ba89e34b6e318ebc7e59bd372912358a0",
+      "bytes": 62675,
+      "mtime": "2026-12-08T21:06:09.679Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/games/fps-shooter-game.tsx",
+      "sha256": "79f1caaa484e7cde3ebb326dfe4ebcdf69f32440055824ded439b329c69e5644",
+      "bytes": 198631,
+      "mtime": "2026-12-08T21:06:09.680Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/games/fps/survive.ts",
+      "sha256": "41de00ff0704d1ed367672ca5a09a2ccd6bb6a1146cbfd8f609c66a066ada3d8",
+      "bytes": 3121,
+      "mtime": "2026-12-08T21:06:09.681Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/games/speed-quiz-game.tsx",
+      "sha256": "af6bd662ccd85e07fe1fa1f9fe1a1bba8819f04dde89f1f2c1abb3c36cdcd959",
+      "bytes": 70217,
+      "mtime": "2026-12-08T21:06:09.682Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/games/wordle-game.tsx",
+      "sha256": "405ec36dca9655003dc8e8bcc949f299c355569004408e6c3263f62329b1fe33",
+      "bytes": 60032,
+      "mtime": "2026-12-08T21:06:09.683Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/kpi-dashboard.tsx",
+      "sha256": "1e3ac8d03fcd9897fe6fb4096e75a402a3940372cc551a74c505deae1ad5c24e",
+      "bytes": 23771,
+      "mtime": "2026-12-08T21:06:09.684Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/next-action-card.tsx",
+      "sha256": "3e14af75dd12197f70a0f5fc468694361c53eec4cf5fbae5170059eec62f1389",
+      "bytes": 15931,
+      "mtime": "2026-12-08T21:06:09.685Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/pdf-reader.tsx",
+      "sha256": "3ec4dafac1dabb2a0608a47118d48ce9f0c183780ef74ac649e13e826a66fe27",
+      "bytes": 26284,
+      "mtime": "2026-12-08T21:06:09.686Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/quiz-game.tsx",
+      "sha256": "41a8b55c11147baccc1f2e297511b75769c3507e77791bc8e7b32461a1c4fa26",
+      "bytes": 77726,
+      "mtime": "2026-12-08T21:06:09.686Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/book/stats-charts.tsx",
+      "sha256": "00e75d4969804a3d38e1e3f841d373be2955f235894c70cc6ac3ccf1e3d8bf00",
+      "bytes": 8558,
+      "mtime": "2026-12-08T21:06:09.687Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/components/ui/form.tsx",
+      "sha256": "b41b4b10f5e11b2acc1accb7b027eba0581b5cdd549d3ccef92e30d1f4efcf54",
+      "bytes": 3759,
+      "mtime": "2026-12-08T21:06:09.688Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/book-meta.ts",
+      "sha256": "a07396d5c53f40fc54cb91fd550adafcb0cf229122eec1cfccd5c8d0e3993c21",
+      "bytes": 4085,
+      "mtime": "2026-12-08T21:06:09.689Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/books/pdf-books.ts",
+      "sha256": "50f18c1c29998627e3a8634c6b30908fb6d3f58d3248a85646c6401054a7e6cb",
+      "bytes": 7127,
+      "mtime": "2026-12-08T21:06:09.690Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/conversations.ts",
+      "sha256": "bb873af58304b9cbae81b081ed9cb317c3cf411b8dbf6650422ff398b59351eb",
+      "bytes": 12730,
+      "mtime": "2026-12-08T21:06:09.691Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/dictionary.ts",
+      "sha256": "eaa85260f61194e6f5fef84a251d85c479ea55718538b104b37fa14d644eecf9",
+      "bytes": 75855,
+      "mtime": "2026-12-08T21:06:09.692Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/grammar.ts",
+      "sha256": "630a605d3d9902aa6ac0af0bd54d346a8d910ce695a2174060d2eee22d282daf",
+      "bytes": 24568,
+      "mtime": "2026-12-08T21:06:09.693Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/irregular-verbs.ts",
+      "sha256": "d10b43506490216314fe0369b8384ee2ae9eb529a08febfc8672e15e3d882651",
+      "bytes": 8549,
+      "mtime": "2026-12-08T21:06:09.693Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/questions-grammar-comprehensive.ts",
+      "sha256": "f4484a5f2d4a67848123891d91806662df9f74419d08f211774c6818723e626f",
+      "bytes": 28872,
+      "mtime": "2026-12-08T21:06:09.694Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/questions-grammar-lessons.ts",
+      "sha256": "84ca7e3b3ea99b67b60dbecc227b9a816cc68093661ba7024b589a7844553ec8",
+      "bytes": 20104,
+      "mtime": "2026-12-08T21:06:09.695Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/questions-vocab-2.ts",
+      "sha256": "74cb32f0d430436fcd7bc0efa2da83d1ca37ffb3e9c4e44f3e0647e7d4804314",
+      "bytes": 34649,
+      "mtime": "2026-12-08T21:06:09.696Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/questions-vocab-3.ts",
+      "sha256": "cbe469a5b7624a4f9599c8dfeedbff435cbc57bef1232ba457b6943d040e81a1",
+      "bytes": 37227,
+      "mtime": "2026-12-08T21:06:09.697Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/questions-vocab.ts",
+      "sha256": "b998b9dcd908ca6f8a514ccb644decf59010c3cfa480043ef058899c443f47d5",
+      "bytes": 36801,
+      "mtime": "2026-12-08T21:06:09.698Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/quiz-seed.ts",
+      "sha256": "ec9206f6dead3e1a0487594c8ab61176b9085d931fddc1a9a3daa7928051ee2b",
+      "bytes": 710,
+      "mtime": "2026-12-08T21:06:09.698Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/readings.ts",
+      "sha256": "0e883142a5689754a95872ff757fda06f975fd4a0371e25c66657eb1d4878043",
+      "bytes": 26191,
+      "mtime": "2026-12-08T21:06:09.699Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab-junior.ts",
+      "sha256": "ed1a6891497e3a7901f08fb138edb616cf34b605cf97ff5a2d871c8ef2933772",
+      "bytes": 54965,
+      "mtime": "2026-12-08T21:06:09.703Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab-lesson-1.ts",
+      "sha256": "2df05403def4ffb0b7f033156fd75acdba13cea87d5b0ff1fd436b5054d43310",
+      "bytes": 11207,
+      "mtime": "2026-12-08T21:06:09.704Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab-lesson-2.ts",
+      "sha256": "65b47580b4ee9a46ecee70ac79648bfdb7be2100dab50cf5fbd00f72a7c4cb92",
+      "bytes": 17706,
+      "mtime": "2026-12-08T21:06:09.705Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab-lesson-3.ts",
+      "sha256": "df55d9daa7ac9260aaf7ff469da3b3d755fc0bafd9a6a1eb2f72f461a8f923f3",
+      "bytes": 13190,
+      "mtime": "2026-12-08T21:06:09.706Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab-lesson-4.ts",
+      "sha256": "93c984aa90c21dbaa8aa1713910aa6ee62388d45d0658284769a6fc160d151fd",
+      "bytes": 14112,
+      "mtime": "2026-12-08T21:06:09.707Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/vocab.ts",
+      "sha256": "39776b8508713ee14552fb61bdca1f50d1b8fabdab65cf2a34bf41d3fa3d522b",
+      "bytes": 1449,
+      "mtime": "2026-12-08T21:06:09.708Z",
+      "source": "backup copy (byte-equal verified)"
+    },
+    {
+      "path": "src/data/viu-images/manifest.ts",
+      "sha256": "c78d275138bd0e963363c09f99a65aa5f6fc2c24f5959a86c941d55c81aaa3ab",
+      "bytes": 8502,
+      "mtime": "2026-12-02T14:47:56.000Z",
+      "note": "insured blob — deleted per recovery75 policy"
+    }
+  ],
+  "marker": {
+    "path": "_⚠️-STALE-COPY-DO-NOT-USE.txt",
+    "status": "TRACKED — restored",
+    "backupCopy": "/home/z/recovery76-stale-backup-2026-12-08/_⚠️-STALE-COPY-DO-NOT-USE.txt"
+  },
+  "controls": {
+    "db": {
+      "sha256": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+      "bytes": 3268608
+    },
+    "hook": {
+      "sha256": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+      "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
+    },
+    "hookByteEqual": true,
+    "porcelainAfter": 0,
+    "diffVsRemote": 0,
+    "headAfter": "04d921de82954978b9802a18323b67c17c3fe318"
+  },
+  "acceptanceProof": "سی‌وسپنجم اثبات معیار پذیرش الزام پایداری: درخت کاری == درخت ریموت سربرگ ۱۸۴مین — صفر پیشرفت تأییدشدهٔ خارج از ریپو",
+  "status": "PASS"
+}

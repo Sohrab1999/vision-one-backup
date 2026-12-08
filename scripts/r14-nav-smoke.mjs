@@ -34,7 +34,7 @@ mkdirSync(OUT_DIR, { recursive: true });
 
 const DB_PATH = "db/custom.db";
 const dbSha = () => createHash("sha256").update(readFileSync(DB_PATH)).digest("hex");
-const DB_SHA_EXPECTED = "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4"; // رکورد پسا-R15 (باز-لنگر پس از تغییر db مصوب مالک — migrations baseline) — رکورد پیشا-R15 تاریخی: 8c9af47f…/3,260,416B در گزارش همان گام
+const DB_SHA_EXPECTED = "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95"; // رکورد پسا-R19 (باز-لنگر پس از تغییر db مصوب آیتم R19 — جدول SearchIndexCache) — رکورد پسا-R15 تاریخی: 550ec422…/3,268,608B در گزارش همان گام
 const HOOK_SHA_EXPECTED = "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71";
 
 const DB_PRE = { sha: dbSha(), size: readFileSync(DB_PATH).length };
@@ -195,8 +195,8 @@ await step("08", "runtime فقط-خواندنی — health چهارچک 200 + ص
 await step("09", "کنترل‌های صفرتلفاتی — db بایت‌به‌بیت پیشا=پسا + هوک دست‌نخورده", async () => {
   const post = { sha: dbSha(), size: readFileSync(DB_PATH).length };
   assert(post.sha === DB_PRE.sha && post.size === DB_PRE.size, "db پیشا=پسا بایت‌به‌بیت");
-  assert(post.sha === DB_SHA_EXPECTED, `db == رکورد ثابت پسا-R15 (550ec422…) — یافته: ${post.sha.slice(0, 8)}…`);
-  assert(post.size === 3268608, `اندازهٔ db = 3,268,608B (رکورد پسا-R15) — یافته: ${post.size}`);
+  assert(post.sha === DB_SHA_EXPECTED, `db == رکورد باز-لنگر پسا-R19 (b1c28519…) — یافته: ${post.sha.slice(0, 8)}…`);
+  assert(post.size === 6168576, `اندازهٔ db = 6,168,576B (رکورد پسا-R19 — جدول SearchIndexCache) — یافته: ${post.size}`);
   const liveHook = createHash("sha256").update(readFileSync(".git/hooks/post-commit")).digest("hex");
   const trackedHook = createHash("sha256").update(readFileSync("scripts/git-hooks/post-commit")).digest("hex");
   assert(liveHook === HOOK_SHA_EXPECTED, `هوک فعال == رکورد ee679bc1… — یافته: ${liveHook.slice(0, 8)}…`);

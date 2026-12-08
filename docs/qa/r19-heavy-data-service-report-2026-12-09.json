@@ -1,0 +1,187 @@
+{
+  "step": "R19",
+  "title": "دادهٔ سنگین از client به لایهٔ سرویس — API نسخه‌دار برای چانک‌های چند-MB + ایندکس search ماندگار",
+  "date": "2026-12-09",
+  "tehranDate": "1405/09/17",
+  "scopeNote": "حمل‌ونقل دادهٔ کامل کتاب از dynamic import چانک چند-MB JS در مرورگر به GET JSON از /api/book-data/[bookId] با کش نسخه‌دار (immutable) + قاعدهٔ SW network-first (وعدهٔ آفلاین پابرجا) + انتقال LOADERS به server-registry (خروج کامل چانک‌های سنگین از گراف باندل client) + ایندکس جست‌وجوی سراسری ماندگار در SearchIndexCache با هیدریت cold-start از db. معناشناسی استور (کش/timeout/خطای مرئی/retry) عیناً محفوظ — صفر تغییر UI.",
+  "honestLimits": [
+    "feature word-in-context و cross-book-lookup ماژول‌های تنبل خود را نگه داشتند — تصمیم محصولی مستند خودشان (آفلاین کلاینت‌محور / موج‌بندی) و خارج از دامنهٔ متن این آیتم؛ چانک اصلی چند-MBِ هر کتاب (BookData در ورود کتاب) مسیر سرویس شد.",
+    "ISR CDN-محور اجرا نشد — کش نسخه‌دار immutable + کش SW معادل قرارداد آیتم («API/ISR یا cache») در همین سندباکس است؛ bump BOOKS_DATA_VERSION ابطال می‌کند.",
+    "تست آفلاین واقعی مرورگر (قطع شبکه پس از اولین بازدید) در این runner اجرا نشد — پوشش: قاعدهٔ SW network-first + الگوی اثبات‌شدهٔ handleQuestions؛ آفلاین‌سنجی کامل در گام PWA بعدی طبق نقشه."
+  ],
+  "totals": {
+    "steps": 9,
+    "failed": 0
+  },
+  "failures": [],
+  "steps": [
+    {
+      "id": "01",
+      "title": "قرارداد سورس — registry سبک · server-registry سرور-فقط · store با fetch نسخه‌دار · route · SW · schema · hydrate",
+      "ok": true,
+      "ms": 3,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "registry": "سبک — صفر dynamic import + BOOKS_DATA_VERSION",
+        "serverRegistry": "18 loader + loadBookData",
+        "store": "fetch نسخه‌دار + timeout/guard/retry محفوظ",
+        "route": "immutable/no-store + 404 + هدر نسخه",
+        "sw": "قاعدهٔ network-first + کش مستقل",
+        "schema": "SearchIndexCache",
+        "search": "hydrate→build→persist + هدر منبع"
+      }
+    },
+    {
+      "id": "02",
+      "title": "سیم‌کشی ایستا — صفر مرجع client به loadBookData/server-registry (فقط src/app/api/ مجاز)",
+      "ok": true,
+      "ms": 68,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "scanned": "src/ (tsx/ts)",
+        "offenders": 0,
+        "rule": "loadBookData/server-registry فقط در src/app/api/**"
+      }
+    },
+    {
+      "id": "03",
+      "title": "runtime API — 200 نسخه‌دار (immutable) · بی-نسخه (no-store) · 404 · اندازهٔ واقعی چانک چند-MB",
+      "ok": true,
+      "ms": 21792,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "tyvBizBytes": 761108,
+        "viuUpperBytes": 2973237,
+        "viuUpperMB": 2.84,
+        "version": 1,
+        "cacheContract": "v=درست→immutable · بی-v/v-نادرست→no-store · نامعتبر→404"
+      }
+    },
+    {
+      "id": "04",
+      "title": "ایندکس search ماندگار — ردیف‌های db · هدر منبع · hydrate در پروسهٔ سرد (ری‌استارت واقعی)",
+      "ok": true,
+      "ms": 25843,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "firstCallSource": "db",
+        "coldStartSource": "db",
+        "rows": 19,
+        "version": 1,
+        "resultsIdentical": true
+      }
+    },
+    {
+      "id": "05",
+      "title": "مرور زنده — ورود deep-link به کتاب بزرگ viu-upper: render از دادهٔ سرویس (بدون چانک JS)",
+      "ok": true,
+      "ms": 8355,
+      "screenshots": [
+        "docs/qa/r19-browser-01-viu-upper-vocab.png.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "textLen": 10362,
+        "bookDataRequests": "[{\"u\":\"/book-data/viu-upper?v=1\",\"s\":2973537}]",
+        "screenshot": "docs/qa/r19-browser-01-viu-upper-vocab.png.png"
+      }
+    },
+    {
+      "id": "06",
+      "title": "مرور زنده — جست‌وجوی سراسری از UI (پالت ⌘K): نتایج از ایندکس ماندگار",
+      "ok": true,
+      "ms": 6976,
+      "screenshots": [
+        "docs/qa/r19-browser-02-global-search.png.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "state": {
+          "results": true,
+          "empty": false
+        },
+        "screenshot": "docs/qa/r19-browser-02-global-search.png.png"
+      }
+    },
+    {
+      "id": "07",
+      "title": "رگرسیون — r14-nav-smoke (۱۰ invariant ایستاده) + r16-url-routing (۱۲/۱۲)",
+      "ok": true,
+      "ms": 207660,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "r14": "10/11 — گام ۰۶ نقطه‌زمانی (عین الگوی R16/R17/R18)",
+        "r16": "12/12"
+      }
+    },
+    {
+      "id": "08",
+      "title": "کنترل‌ها — lint=0 و tsc=0",
+      "ok": true,
+      "ms": 43551,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "lint": "0 errors",
+        "tsc": "0 errors"
+      }
+    },
+    {
+      "id": "09",
+      "title": "کنترل‌ها — هوک بایت‌به‌بیت + sync-guard ۰/۰ + رکورد db (تغییر عمدی ثبت‌شده)",
+      "ok": true,
+      "ms": 653,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "hook": "ee679bc1… == tracked",
+        "syncGuard": "0/0",
+        "dbPre": "b1c28519…/6168576B",
+        "dbPost": "b1c28519…/6168576B",
+        "dbChanged": false,
+        "searchIndexRows": 19,
+        "distinctVersions": 1,
+        "note": "تغییر db عمداً هستهٔ آیتم است (جدول SearchIndexCache) — رکورد تاریخی پسا-R15 به رکورد پسا-R19 منتقل می‌شود"
+      }
+    }
+  ],
+  "incidents": [
+    {
+      "at": "2026-12-08T21:32:44.096Z",
+      "action": "revive-server.sh"
+    },
+    {
+      "at": "2026-12-08T21:34:59.382Z",
+      "action": "revive-server.sh"
+    }
+  ],
+  "dbRecord": {
+    "preR15Record": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+    "pre": {
+      "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+      "size": 6168576
+    },
+    "post": {
+      "sha": "b1c28519636fc98d3ce40417a6250961074ab6c41e508dfe33d7e1f65688da95",
+      "size": 6168576
+    },
+    "changedIntentionally": true
+  },
+  "hookSha": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+  "status": "PASS",
+  "evidence": "docs/qa/r19-heavy-data-service-report-2026-12-09.json"
+}

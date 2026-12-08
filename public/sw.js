@@ -9,6 +9,9 @@
  *    به‌روزرسانی پس‌زمینه (SWR)
  *  - GET /api/questions: network-first + کش ملایم (سقف ۳۰ کلید) — آفلاین هم واژه/گرامر جواب می‌دهد
  *    (پاسخ از کش با هدر «x-from-cache: 1» علامت می‌خورد)
+ *  - R19: GET /api/book-data/*: network-first + کش (بدون سقف — ۱۹ جزوه حداکثر) —
+ *    دادهٔ کامل جزوه اکنون JSON سرویسی است نه چانک JS؛ همین قاعده وعدهٔ مطالعهٔ
+ *    آفلاین جزوه را پس از اولین بازدید پابرجا نگه می‌دارد (الگوی handleQuestions)
  *  - سایر GETهای /api/: فقط شبکه (بدون کش)
  *  - متدهای غیر GET: هیچ‌گاه کش نمی‌شوند (صف آفلاین سمت صفحه مدیریت می‌شود)
  *  - پیام CACHE_BOOK از صفحه: پیش‌بارگذاری هوشمند chunkهای JS دیده‌شده —
@@ -18,6 +21,8 @@ const CACHE_NAME = "visionone-v3";
 // کش سؤال‌ها بین نسخه‌های SW حفظ می‌شود (در activate پاک نمی‌شود)
 const QUESTIONS_CACHE = "visionone-api-questions";
 const QUESTIONS_CACHE_LIMIT = 30;
+// R19: کش دادهٔ کامل جزوه‌ها — نام مستقل تا پاک‌سازی CACHE_NAME آن را نبرد
+const BOOK_DATA_CACHE = "visionone-api-book-data";
 
 const PRECACHE_URLS = [
   "/",
@@ -182,6 +187,30 @@ async function handleQuestions(request) {
   }
 }
 
+/** network-first برای GET /api/book-data/* (R19) — در نبود شبکه → کش؛ حداکثر ۱۹ جزوه — بدون prune */
+async function handleBookData(request) {
+  const cache = await caches.open(BOOK_DATA_CACHE);
+  try {
+    const fresh = await fetch(request);
+    if (fresh && fresh.ok) {
+      cache.put(request, fresh.clone()).catch(() => {});
+    }
+    return fresh;
+  } catch {
+    const cached = await cache.match(request);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      headers.set("x-from-cache", "1");
+      const body = await cached.arrayBuffer();
+      return new Response(body, { status: 200, statusText: "OK (offline)", headers });
+    }
+    return new Response(
+      JSON.stringify({ error: "آفلاین هستید و نسخهٔ کش‌شدهٔ دادهٔ این جزوه موجود نیست" }),
+      { status: 503, headers: { "Content-Type": "application/json; charset=utf-8" } }
+    );
+  }
+}
+
 // ─── پیش‌بارگذاری هوشمند کتاب (پیام CACHE_BOOK از صفحه) ───
 
 /** فهرست chunkهای JS دیده‌شدهٔ صفحات باز — از performance resource entries همان صفحات */
@@ -276,6 +305,12 @@ self.addEventListener("fetch", (event) => {
   // سؤال‌ها: network-first با کش ملایم — آفلاین هم بانک سؤال در دسترس است
   if (url.pathname === "/api/questions") {
     event.respondWith(handleQuestions(request));
+    return;
+  }
+
+  // R19 — دادهٔ کامل جزوه: network-first با کش — آفلاین هم جزوهٔ دیده‌شده در دسترس است
+  if (url.pathname.startsWith("/api/book-data/")) {
+    event.respondWith(handleBookData(request));
     return;
   }
 

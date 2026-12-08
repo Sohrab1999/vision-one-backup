@@ -318,3 +318,19 @@ model SurveyResponse {
 
   @@index([createdAt])
 }
+
+/// R19 — ایندکس ماندگار جست‌وجوی سراسری: پس از ری‌استارت سرور از db هیدریت
+/// می‌شود (به‌جای rebuild cold-start از dynamic import همهٔ جزوه‌ها).
+/// نسخه (BOOKS_DATA_VERSION) کلید ابطال است — ردیف‌های نسخهٔ کهنه حذف می‌شوند.
+model SearchIndexCache {
+  id      Int      @id @default(autoincrement())
+  /// شناسه جزوه (BookId) — یک ردیف برای هر جزوه
+  bookId  String   @unique
+  /// نسخهٔ دادهٔ کتاب‌ها هنگام ساخت ایندکس (registry.ts)
+  version Int
+  /// ایندکس سری‌شدهٔ JSON (همان BookIndex مسیر /api/search)
+  payload String
+  builtAt DateTime @default(now())
+
+  @@index([version])
+}
