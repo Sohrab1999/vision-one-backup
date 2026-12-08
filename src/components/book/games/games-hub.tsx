@@ -71,11 +71,11 @@ const MemoryGame = dynamic(() => import("./memory-game").then((m) => m.MemoryGam
 const ScrambleGame = dynamic(() => import("./scramble-game").then((m) => m.ScrambleGame), { ssr: false, loading: GameChunkLoading });
 const ClozeGame = dynamic(() => import("./cloze-game").then((m) => m.ClozeGame), { ssr: false, loading: GameChunkLoading });
 const WordSearchGame = dynamic(() => import("./wordsearch-game").then((m) => m.WordSearchGame), { ssr: false, loading: GameChunkLoading });
-const SpeedQuizGame = dynamic(() => import("./speed-quiz-game").then((m) => m.SpeedQuizGame), { ssr: false, loading: GameChunkLoading });
-const FlappyQuizGame = dynamic(() => import("./flappy-quiz-game").then((m) => m.FlappyQuizGame), { ssr: false, loading: GameChunkLoading });
+const SpeedQuizGame = dynamic(() => import("./speed-quiz").then((m) => m.SpeedQuizGame), { ssr: false, loading: GameChunkLoading });
+const FlappyQuizGame = dynamic(() => import("./flappy-quiz").then((m) => m.FlappyQuizGame), { ssr: false, loading: GameChunkLoading });
 const SnakesLaddersGame = dynamic(() => import("./snakes-ladders").then((m) => m.SnakesLaddersGame), { ssr: false, loading: GameChunkLoading });
 const CrosswordGame = dynamic(() => import("./crossword").then((m) => m.CrosswordGame), { ssr: false, loading: GameChunkLoading });
-const WordleGame = dynamic(() => import("./wordle-game").then((m) => m.WordleGame), { ssr: false, loading: GameChunkLoading });
+const WordleGame = dynamic(() => import("./wordle").then((m) => m.WordleGame), { ssr: false, loading: GameChunkLoading });
 const HangmanGame = dynamic(() => import("./hangman-game").then((m) => m.HangmanGame), { ssr: false, loading: GameChunkLoading });
 const SentenceBuilderGame = dynamic(() => import("./sentence-builder-game").then((m) => m.SentenceBuilderGame), { ssr: false, loading: GameChunkLoading });
 const DuelGame = dynamic(() => import("./duel-game").then((m) => m.DuelGame), { ssr: false, loading: GameChunkLoading });
@@ -320,14 +320,14 @@ export function GamesHub() {
     };
     const QUEUE: Array<() => void> = [
       () => void import("./memory-game"),
-      () => void import("./wordle-game"),
+      () => void import("./wordle"),
       () => void import("./hangman-game"),
-      () => void import("./speed-quiz-game"),
+      () => void import("./speed-quiz"),
       () => void import("./crossword"),
       () => void import("./scramble-game"),
       () => void import("./cloze-game"),
       () => void import("./wordsearch-game"),
-      () => void import("./flappy-quiz-game"),
+      () => void import("./flappy-quiz"),
       () => void import("./snakes-ladders"),
       () => void import("./sentence-builder-game"),
       () => void import("./listening-hunt-game"),

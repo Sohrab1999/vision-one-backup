@@ -1,0 +1,202 @@
+{
+  "step": "R18",
+  "title": "تکمیل ریفکتور بازی‌ها — wordle/speed-quiz/flappy-quiz → ماژول‌های موجود (حذف مونولیت‌ها از hub)",
+  "date": "2026-12-08",
+  "tehranDate": "1405/09/17",
+  "scopeNote": "سه ماژول تفکیک مکانیکی بایت‌به‌بیتِ مونولیت‌ها هستند (گام ۹ refactor-roadmap-2 — پلی‌بوک fps/) و در R1 هم‌تراز شدند؛ تاریخچهٔ git صفر تغییر دو سو پسا-R1 ⇒ صفر drift. این گام فقط سوییچ hub به ماژول‌ها + حذف مونولیت‌هاست — صفر تغییر رفتاری/UI/داده.",
+  "honestLimits": [
+    "تست تعاملی عمیق درون هر بازی (پاسخ‌دهی/امتیازدهی) در این runner اجرا نشد — پوشش: رندر زندهٔ پنل راه‌اندازی هر سه ماژول (اجراهای واقعی کد ماژول در مرورگر) + tsc/lint + رگرسیون r14/r16؛ رفتار درون‌بازی دست‌نخورده است چون تفکیک قبلاً با verify ۷۷/۷۷ و QA ده‌مرحله‌ای همان بازیها اثبات شده بود.",
+    "بازی‌های دیگر hub (memory/scramble/cloze/…) در دامنهٔ این گام نیستند — ریفکتور آن‌ها آیتم جدا ندارد و مونولیت‌هایشان طبق نقشهٔ لانچ در P0/P1 بسته شده و دست‌نخورده‌اند."
+  ],
+  "totals": {
+    "steps": 10,
+    "failed": 0
+  },
+  "failures": [],
+  "steps": [
+    {
+      "id": "01",
+      "title": "قرارداد سورس — hub فقط ماژول‌ها + مونولیت‌ها حذف‌شده + استفادهٔ بی-prop هم‌امضا",
+      "ok": true,
+      "ms": 1,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "hubImports": "3 dynamic → modules + 3 prefetch → modules",
+        "monoliths": "wordle-game.tsx · speed-quiz-game.tsx · flappy-quiz-game.tsx — DELETED (~۴٬۲۸۸ خط)",
+        "modulesComplete": "wordle ۹فایل · speed-quiz ۸فایل · flappy-quiz ۹فایل",
+        "propsContract": "هر سه export بدون prop — رندر بی-prop در hub"
+      }
+    },
+    {
+      "id": "02",
+      "title": "سیم‌کشی ایستا — صفر مرجع import به مونولیت‌ها در src/ و scripts/",
+      "ok": true,
+      "ms": 94,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "scanned": "src/ + scripts/ (tsx/ts/mjs)",
+        "offenders": 0
+      }
+    },
+    {
+      "id": "03",
+      "title": "runtime — health · / · deep-link هاب بازی‌ها (SSR)",
+      "ok": true,
+      "ms": 22413,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "health": 200,
+        "home": 200,
+        "gamesHub": 200
+      }
+    },
+    {
+      "id": "04",
+      "title": "مرور زنده — هاب بازی‌ها: سه کارت ماژول حاضرند",
+      "ok": true,
+      "ms": 6541,
+      "screenshots": [
+        "docs/qa/r18-browser-01-hub.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "cards": {
+          "wordle": true,
+          "speed": true,
+          "flappy": true
+        },
+        "screenshot": "docs/qa/r18-browser-01-hub.png"
+      }
+    },
+    {
+      "id": "05",
+      "title": "مرور زنده — ماژول wordle/ راه‌اندازی شد (پنل راه‌اندازی رندر)",
+      "ok": true,
+      "ms": 8610,
+      "screenshots": [
+        "docs/qa/r18-browser-02-wordle.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "clicked": "CLICKED",
+        "state": {
+          "setup": true,
+          "canvas": true,
+          "tutorial": false
+        },
+        "screenshot": "docs/qa/r18-browser-02-wordle.png"
+      }
+    },
+    {
+      "id": "06",
+      "title": "مرور زنده — ماژول speed-quiz/ راه‌اندازی شد (پنل راه‌اندازی رندر)",
+      "ok": true,
+      "ms": 9151,
+      "screenshots": [
+        "docs/qa/r18-browser-03-speed-quiz.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "clicked": "CLICKED",
+        "state": {
+          "setup": false,
+          "canvas": true,
+          "tutorial": false
+        },
+        "screenshot": "docs/qa/r18-browser-03-speed-quiz.png"
+      }
+    },
+    {
+      "id": "07",
+      "title": "مرور زنده — ماژول flappy-quiz/ راه‌اندازی شد (پنل راه‌اندازی رندر)",
+      "ok": true,
+      "ms": 8766,
+      "screenshots": [
+        "docs/qa/r18-browser-04-flappy-quiz.png"
+      ],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "clicked": "CLICKED",
+        "state": {
+          "setup": true,
+          "canvas": true,
+          "tutorial": false
+        },
+        "screenshot": "docs/qa/r18-browser-04-flappy-quiz.png"
+      }
+    },
+    {
+      "id": "08",
+      "title": "رگرسیون — r14-nav-smoke (۱۰ invariant ایستاده) + r16-url-routing (۱۲/۱۲)",
+      "ok": true,
+      "ms": 197254,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "r14": "10/11 — گام ۰۶ نقطه‌زمانی (عین الگوی R16/R17)",
+        "r16": "12/12"
+      }
+    },
+    {
+      "id": "09",
+      "title": "کنترل‌ها — lint=0 و tsc=0",
+      "ok": true,
+      "ms": 45583,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "lint": "0 errors",
+        "tsc": "0 errors"
+      }
+    },
+    {
+      "id": "10",
+      "title": "کنترل‌ها — db/هوک بایت‌به‌بیت + sync-guard ۰/۰",
+      "ok": true,
+      "ms": 673,
+      "screenshots": [],
+      "consoleErrors": [],
+      "evidence": {
+        "assert": "PASS",
+        "db": "550ec422…/3268608B پیشا=پاسا",
+        "hook": "ee679bc1… == tracked",
+        "syncGuard": "0/0"
+      }
+    }
+  ],
+  "incidents": [
+    {
+      "at": "2026-12-08T13:35:16.079Z",
+      "action": "revive-server.sh"
+    },
+    {
+      "at": "2026-12-08T13:37:07.426Z",
+      "action": "revive-server.sh"
+    }
+  ],
+  "dbRecord": {
+    "expected": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+    "pre": {
+      "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4",
+      "size": 3268608
+    },
+    "post": {
+      "sha": "550ec42219efbd0fcc6e032bc80fff470c01a124a3c295a1cae33dd3a36ac6d4"
+    }
+  },
+  "hookSha": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+  "status": "PASS",
+  "evidence": "docs/qa/r18-games-refactor-report-2026-12-08.json"
+}

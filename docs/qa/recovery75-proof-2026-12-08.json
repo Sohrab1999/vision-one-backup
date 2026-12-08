@@ -1,0 +1,63 @@
+{
+  "recovery": 75,
+  "variant": "rc28-الگو — ریست پنهان ۳۶م پلتفرمی: stale .git لنگر O6 + درخت کار پسا-R17",
+  "date": "2026-12-08",
+  "tehranDate": "1405/09/17",
+  "trigger": "نشست تازه پس از ریست پنهان دیگر پلتفرمی — فرمان مالک «گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها» + الزام پایداری ۱۰بندی کامل (وضعیت مالک-تأیید روی ریموت: بازیابی ۷۴ + R17 CLOSED — سربرگ ۱۸۳مین — گام بعدی مجاز R18 نخستین آیتم فاز P2)",
+  "preState": {
+    "headAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "headNote": "لنگر O6 (2026-11-08) — عین الگوی ریست‌های پنهان ۲۵/۲۶/۲۷/۲۸/۷۱/۷۲/۷۳/۷۴/۳۵م — reflog محلی بدون ورودی دسامبر",
+    "remoteBackupMainAfterFetch": "186b1e40ff81d98f07bfa682c86116fd62b3466a",
+    "remoteNote": "= ثبت-اثبات §۱۰-۷ سربرگ ۱۸۳مین (وضعیت مالک-تأیید پسا-R17: R16 ba4b673 · R17 a3c6a3f · ثبت‌های اثبات 88719ac/186b1e4 روی ریموت)",
+    "divergence": "0/321 (۰ جلو / ۳۲۱ عقب — rev-list --count دوطرفه پسا-fetch)",
+    "mergeBase": "193269b76cf46f9dcb210c71953bd1614c4dc45f (= HEAD آغاز ⇒ صفر کامیت یکتای محلی)",
+    "conclusion": "محلی فقط عقب است — ANCESTRY-OK با git merge-base --is-ancestor"
+  },
+  "byteProofBeforeAnyChange": {
+    "method": "git fetch backup → هش per-file تک‌فراخوانی (بدون batch) همهٔ فایل‌های dirty دیسک [۵۴ tracked-modified + ۲٬۵۸۸ untracked پس از بسط پوشه‌ها = ۲٬۶۵۰] با درخت ریموت backup/main (git ls-tree -r -z → نقشه path→blob + git hash-object تک‌تک)",
+    "result": "۲٬۶۴۹/۲٬۶۵۰ فایل بایت‌به‌بیت == blob ریموت · mismatchContent=۰ · remoteMissingLocally=۱",
+    "localOnlyFiles": {
+      "count": 1,
+      "list": ["src/data/viu-images/manifest.ts"],
+      "note": "تنها فایل دیسکِ خارج از درخت ریموت — blob دیسک `3cb9542e` == `git rev-parse FETCH_HEAD:src/data/viu-images/manifest.ts` روی شاخهٔ بیمهٔ دوردست archive/recovery74-manifest-preserve-2026-12-08 (`8e739765`) — SHA256 دیسک `c78d2751…` عین رکورد بازیابی ۶۷/۷۴ — عین رکوردهای بازیابی ۷۱/۷۲/۷۳/۷۴",
+      "insuranceCopy": "/home/z/recovery75/manifest.ts.insurance"
+    },
+    "keyFiles": {
+      "db/custom.db": "550ec422…/3,268,608B == blob ریموت (رکورد پسا-R15 — IDENTICAL با sha256 مستقیم `git show 186b1e4:db/custom.db | sha256sum`)",
+      "hookNote": "هوک فعال .git/hooks/post-commit == scripts/git-hooks/post-commit tracked — هر دو sha256 `ee679bc1…`",
+      "keyR16R17Files": ["src/app/b/[bookId]/page.tsx", "src/components/book/app-root.tsx", "src/lib/route-view.ts", "src/app/api/_lib/upstream-retry.ts", "scripts/r17-ai-quota-smoke.mjs", "scripts/r16-url-routing-smoke.mjs", "docs/qa/r17-ai-quota-report-2026-12-08.json", "docs/qa/r16-url-routing-report-2026-12-08.json"]
+    },
+    "methodCorrectionNote": "دو اجرای اولیهٔ اسکریپت اثبات با hash-object دسته‌ای (--stdin-paths) نتیجهٔ غلط «۶۳۹ مغایر/۲۶۴۱ یگانه» داد — ریشه: ورودیِ پوشه‌های collapsed-porcelain (مثل docs/ci/) در batch باعث خطای هش و جابجایی اندیس خروجی→مسیر شد؛ با هش per-file تک‌فراخوانی + نمونه‌مقایسهٔ مستقیم `git show <sha>:<path> | diff <path>` [SNAPSHOT/worklog/api-class-route/db — هر چهار صفرخطا] تصحیح شد — نتیجهٔ نهایی مبتنی بر اجرای per-file"
+  },
+  "preservation": {
+    "manifestTs": {
+      "method": "بدون نیاز به commit-tree جدید — blob دیسک از قبل روی شاخهٔ بیمهٔ دوردست بازیابی ۷۴ محفوظ است",
+      "archiveBranch": "archive/recovery74-manifest-preserve-2026-12-08",
+      "archiveCommit": "8e7397650917e2c3f145d333ff3d940b361239f5",
+      "remoteProof": "git ls-remote backup → 8e739765… == refs/heads/archive/recovery74-manifest-preserve-2026-12-08 و blob `3cb9542e` == blob دیسک",
+      "honestNote": "منبع اصلی بازیابی = تاریخچهٔ ریموت (`git show 907bd2e~1:src/data/viu-images/manifest.ts`)؛ شاخهٔ archive بیمهٔ دوردست افزوده"
+    },
+    "insuranceCopy": "/home/z/recovery75/manifest.ts.insurance (کپی بایتی دیسک پیشا-reset)"
+  },
+  "recoveryMethod": {
+    "steps": [
+      "① git fetch backup (بدون تغییر شاخه/درخت) → ریموت = 186b1e4",
+      "② اثبات بایتی per-file (۲٬۶۵۰ فایل dirty) — mismatch صفر، تنها استثنا manifest.ts",
+      "③ تطبیق manifest.ts با blob شاخهٔ archive ریموت (برابر) + کپی بیمه‌ای خارج-مخزن",
+      "④ git reset --hard backup/main (معادل ff-only — عین الگوی مصوب بازیابی ۲۸/۷۴: صفر reset/rebase/force روی تاریخچهٔ ریموت — HEAD اکیداً پشت ریموت بود)",
+      "⑤ حذف manifest.ts از دیسک (حذف مصوب R4 — blob برای همیشه روی شاخهٔ archive ریموت محفوظ)",
+      "⑥ تأیید نهایی: porcelain=۰ · HEAD = 186b1e4 == ریموت ls-remote · divergence ۰/۰ · فایل‌های کلیدی R16/R17 حاضر · db/هوک ثابت"
+    ],
+    "nightlyBackupsNote": "db/backups/ (بکاپ‌های شبانهٔ gitignored-محلی R15) در ریست پلتفرمی پاک شده — صفر تلفات داده چون db خودش tracked است و بکاپ با `bun run db:backup` هر لحظه بازتولیدشدنی است (ثبت صادقانه — طبق §۱۱-ب SNAPSHOT بکاپ فقط-محلی است)"
+  },
+  "postState": {
+    "head": "186b1e40ff81d98f07bfa682c86116fd62b3466a",
+    "porcelain": 0,
+    "stash": 0,
+    "divergence": "0/0",
+    "db": "550ec422…/3,268,608B (ثابت پیشا=پاسا)",
+    "hook": "ee679bc1… == tracked"
+  },
+  "ownerMandateAcceptance": "سی‌وسومین اثبات معیار پذیرش الزام پایداری: ریست سندباکس واقعاً پیشا-نشست رخ داده بود؛ بازیابی کامل صرفاً با لایهٔ مستقل Remote — Clone تازه = بازیابی کامل زنجیرهٔ R10..R17 + هر ۱۸۳ سربرگ سابقه — صفر پیشرفت تأییدشدهٔ خارج از ریپو (تنها manifest.ts هم روی شاخهٔ archive ریموت محفوظ)",
+  "followUpStep": "بازیابی۷۵ + اجرای گام R18 (تکمیل ریفکتور بازی‌ها — نخستین آیتم فاز P2 نقشهٔ لانچ پایدار §۱۰) در همین نشست — سربرگ ۱۸۴مین"
+}

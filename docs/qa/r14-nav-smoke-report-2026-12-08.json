@@ -1,7 +1,7 @@
 {
   "suite": "R14 — یکسان‌سازی نام‌های nav (واژه‌نامهٔ رسمی + رندر یکدست rail/چپتر)",
   "item": "نقشهٔ لانچ پایدار §۱۰ فاز P1 — آیتم R14",
-  "date": "2026-12-08T09:55:13.804Z",
+  "date": "2026-12-08T13:37:07.408Z",
   "tehranDate": "2026-12-08",
   "base": "http://127.0.0.1:3000",
   "passed": 10,
@@ -61,14 +61,14 @@
         "assert": "PASS",
         "outOfScopeRemainingFiles": [
           "src/components/book/lesson-exercise-runner.tsx",
+          "src/components/book/bookshelf-view.tsx",
           "src/components/book/srs-stats-section.tsx",
-          "src/components/book/review-view.tsx",
-          "src/components/book/bookshelf-view.tsx"
+          "src/components/book/review-view.tsx"
         ],
         "outOfScopeHits": "15",
         "boundary": "عناوین صفحات و بخش‌های ثالث عمداً دست‌نخورده (دامنهٔ آیتم: rail/چپتر/nav)"
       },
-      "ms": 312
+      "ms": 461
     },
     {
       "id": "06",
@@ -77,8 +77,8 @@
       "evidence": {
         "assert": "FAILED"
       },
-      "error": "دلتا باید دقیقاً ۴ فایل درون-دامنه باشد — یافته: docs/qa/r14-nav-smoke-report-2026-12-08.json, src/app/api/_lib/ai-guard.ts, src/app/api/ai-story/route.ts, src/app/api/ai-teacher/route.ts, src/app/api/asr/route.ts, src/app/api/error-analysis/route.ts, src/app/api/explain/route.ts, src/app/api/persona-chat/route.ts, src/app/api/similar-question/route.ts, src/app/api/tts/route.ts, src/app/api/tutor/route.ts, src/app/api/word-image/route.ts",
-      "ms": 374
+      "error": "دلتا باید دقیقاً ۴ فایل درون-دامنه باشد — یافته: docs/qa/r14-nav-smoke-report-2026-12-08.json, docs/qa/r16-url-04-spa-quiz.png, docs/qa/r16-url-05-chapter-backforward.png, docs/qa/r16-url-06-deeplink-dict.png, docs/qa/r16-url-09-legacy-gate.png, docs/qa/r16-url-routing-report-2026-12-08.json, src/components/book/games/flappy-quiz-game.tsx, src/components/book/games/games-hub.tsx, src/components/book/games/speed-quiz-game.tsx, src/components/book/games/wordle-game.tsx",
+      "ms": 6244
     },
     {
       "id": "07",
@@ -104,7 +104,7 @@
         ],
         "homeStatus": 200
       },
-      "ms": 68
+      "ms": 93
     },
     {
       "id": "09",
@@ -127,7 +127,7 @@
           "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
         }
       },
-      "ms": 7
+      "ms": 8
     },
     {
       "id": "10",
@@ -138,7 +138,7 @@
         "lint": "0",
         "tsc": "0"
       },
-      "ms": 47834
+      "ms": 48134
     },
     {
       "id": "11",
@@ -146,9 +146,9 @@
       "ok": true,
       "evidence": {
         "assert": "PASS",
-        "output": "[sync-guard 2026-12-08T09:55:13.801Z] branch=main HEAD=88719ac remote=88719ac divergence=0/0\n[sync-guard 2026-12-08T09:55:13.801Z] OK: in sync (۰/۰)"
+        "output": "[sync-guard 2026-12-08T13:37:07.405Z] branch=main HEAD=186b1e4 remote=186b1e4 divergence=0/0\n[sync-guard 2026-12-08T13:37:07.405Z] OK: in sync (۰/۰)"
       },
-      "ms": 717
+      "ms": 797
     }
   ],
   "zeroWriteNote": "صفر نوشتن سروری — db بایت‌به‌بیت پیشا=پسا (رکورد پسا-R15: 550ec422…/3,268,608B) · هوک فعال ee679bc1… == tracked · همهٔ درخواست‌های runtime فقط GET",
