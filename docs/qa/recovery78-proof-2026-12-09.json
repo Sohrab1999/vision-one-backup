@@ -1,0 +1,72 @@
+{
+  "step": "recovery78",
+  "title": "بازیابی ۷۸ — ریست پنهان ۳۹م پلتفرمی: stale .git لنگر O6 عقب ۳۲۸ کامیت از ریموت سربرگ ۱۸۶مین + کامیت خودکار پلتفرمی ۱۳۰۳۰cc (پیام UUID) با احیای همان ۳۱ ورودی stale بازیابی ۷۶/۷۷ + ۱ تغییر mode",
+  "date": "2026-12-09",
+  "tehranDate": "1405/09/18",
+  "incident": {
+    "headAtStart": "13030cc4563a3820761e8418fa67f76dadb701d8 (کامیت خودکار پلتفرمی با پیام UUID e6ce944d-010d-4480-b13a-9f7c9cc02a08 — 2026-12-09 11:57:11 UTC) بالای لنگر 193269b76cf46f9dcb210c71953bd1614c4dc45f (O6 — 2026-11-08)",
+    "remoteHead": "60660cd4d8f27371b1d6b85400687a4d47afe071 (سربرگ ۱۸۶مین — بازیابی ۷۷ + R20 CLOSED)",
+    "divergence": "1 ahead / 328 behind — merge-base == 193269b (لنگر O6) ⇒ فقط ۱ کامیت یکتای محلی (خودکار پلتفرمی) — زنجیرهٔ واقعی کامل روی ریموت",
+    "staleResurrected": "دقیقاً همان ۳۱ ورودی stale بازیابی ۷۶/۷۷ (mono-lithهای حذف‌شدهٔ R18 + fps/survive.ts + داده‌های سنگین legacy src/data + viu-images/manifest.ts بیمه‌شده) — این بار tracked در کامیت خودکار ۱۳۰۳۰cc + ۱ تغییر mode-only (100644→100755) روی «نقشه راه ها/نقشه-راه-چند-جزوه-ای.md» با صفر دلتای محتوا"
+  },
+  "byteProof": {
+    "diff": "git diff backup/main HEAD = دقیقاً ۳۱ ورودی A + ۱ ورودی M(mode-only) — صفر M محتوایی · صفر D ⇒ SNAPSHOT و worklog و db/custom.db بایت‌به‌بیت یکسان ریموت↔محلی",
+    "ghostStaleness": "نمونه‌گیری diff سه شبح در برابر لنگر 193269b = ۰ سطر ⇒ بایت‌به‌بیت نسخهٔ Nov-8 (کهنه)",
+    "manifestInsurance": "sha256 src/data/viu-images/manifest.ts = c78d275138bd0e96… == رکورد بیمهٔ بازیابی ۷۵/۷۶/۷۷ (عین)"
+  },
+  "recovery": [
+    "git fetch backup → اثبات واگرایی rev-list: 1 ahead / 328 behind — merge-base 193269b",
+    "پشتیبان بایت‌به‌بیت ۳۱ شبح + کپی M(mode) به /home/z/recovery78-stale-backup-2026-12-09 (cmp — ALL-BACKED-UP-BYTE-EQUAL=31/31) + SHA256SUMS + LEDGER.txt",
+    "git reset backup/main (mixed — ff-معادل، الگوی rc28/بازیابی ۷۶/۷۷ — صفر بازنویسی تاریخچه؛ کامیت خودکار ۱۳۰۳۰cc به dangling تبدیل شد — محتوایش مازاد: SNAPSHOT/worklog عین ریموت، ۳۱ شبح کهنه و پشتیبان‌گرفته)",
+    "حذف دقیق ۳۱ شبح از درخت کاری ⇒ porcelain = 0",
+    "core.filemode=false سندباکس ⇒ تغییر mode در وضعیت نادیده (بی‌خطر) — mode ریموت 100644 ملاک",
+    "ممیزی ارجاع قطعی: bunx tsc --noEmit = EXIT 0 (حل ماژول TS — صفر ارجاع tracked به هر ۳۱ مسیر حذف‌شده)",
+    "راستی‌آزمایی نهایی: HEAD = 60660cd == backup/main == git ls-remote → SYNC-OK · درخت پاک ۰/۰"
+  ],
+  "importAudit": {
+    "method": "bunx tsc --noEmit پس از حذف ۳۱ مسیر (الگوی بازیابی ۷۷ — حل ماژول TypeScript قطعی‌تر از grep)",
+    "result": "EXIT 0 — صفر خطا ⇒ صفر ارجاع tracked به شبح‌ها"
+  },
+  "staleFiles31": [
+    "src/components/book/games/flappy-quiz-game.tsx",
+    "src/components/book/games/fps-shooter-game.tsx",
+    "src/components/book/games/fps/survive.ts",
+    "src/components/book/games/speed-quiz-game.tsx",
+    "src/components/book/games/wordle-game.tsx",
+    "src/components/book/kpi-dashboard.tsx",
+    "src/components/book/next-action-card.tsx",
+    "src/components/book/pdf-reader.tsx",
+    "src/components/book/quiz-game.tsx",
+    "src/components/book/stats-charts.tsx",
+    "src/components/ui/form.tsx",
+    "src/data/book-meta.ts",
+    "src/data/books/pdf-books.ts",
+    "src/data/conversations.ts",
+    "src/data/dictionary.ts",
+    "src/data/grammar.ts",
+    "src/data/irregular-verbs.ts",
+    "src/data/questions-grammar-comprehensive.ts",
+    "src/data/questions-grammar-lessons.ts",
+    "src/data/questions-vocab-2.ts",
+    "src/data/questions-vocab-3.ts",
+    "src/data/questions-vocab.ts",
+    "src/data/quiz-seed.ts",
+    "src/data/readings.ts",
+    "src/data/viu-images/manifest.ts",
+    "src/data/vocab-junior.ts",
+    "src/data/vocab-lesson-1.ts",
+    "src/data/vocab-lesson-2.ts",
+    "src/data/vocab-lesson-3.ts",
+    "src/data/vocab-lesson-4.ts",
+    "src/data/vocab.ts"
+  ],
+  "keyHashes": {
+    "localHeadAtStart": "13030cc4563a3820761e8418fa67f76dadb701d8",
+    "anchor": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteHeadAfter": "60660cd4d8f27371b1d6b85400687a4d47afe071",
+    "manifestTsSha256": "c78d275138bd0e96",
+    "backupDir": "/home/z/recovery78-stale-backup-2026-12-09/"
+  },
+  "honestNote": "پشتیبان‌های /home/z توسط ریست‌های پلتفرمی پاک‌شدنی‌اند (پشتیبان بازیابی ۷۶ قربانی قبلی شد) — بیمهٔ دائمی = blobs ریموت + شاخهٔ archive/recovery74 + SHA256SUMS این پشتیبان",
+  "governance": "صفر بازنویسی تاریخچه · صفر force-push · صفر تغییر محتوای tracked · گیت‌های ایستاده دست‌خوردهٔ صفر"
+}
