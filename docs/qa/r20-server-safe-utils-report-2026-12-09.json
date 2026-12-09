@@ -1,0 +1,49 @@
+{
+  "id": "r20-server-safe-utils-suite",
+  "date": "2026-12-09",
+  "jalali": "۱۴۰۵/۹/۱۸",
+  "roadmap": "نقشهٔ لانچ پایدار §۱۰ — R20 (سومین آیتم P2 پس از R18/R19) — عین متن: «توحید utils سرور-امن: secondsToTehranMidnight/weekStart/XP-mirror در lib مشترک + تست توافق.»",
+  "runner": "scripts/r20-server-safe-utils-suite.ts — bun — هارنس دست‌ساز بدون فریم‌ورک (الگوی R12)",
+  "purity": "صفر db-write · صفر AI/VLM — توابع خالص + سیم‌کشی ایستا فقط-خواندنی + پروب زندهٔ GET-only",
+  "suites": [
+    {
+      "name": "۱ · زمان تهران — secondsToTehranMidnight (U3) + توافق با quotaResetInfo + tehranEpochDay",
+      "pass": 14,
+      "fail": 0
+    },
+    {
+      "name": "۲ · هفتهٔ ایرانی — توافق با رویهٔ کلاینت (weekly-store) + رفتار قراردادی",
+      "pass": 14,
+      "fail": 0
+    },
+    {
+      "name": "۳ · XP-mirror — attemptXp منبع واحد (۱۰×پاسخ درست + ۲۵ پاداش کامل‌کردن)",
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "۴ · سیم‌کشی ایستا — صفر کپی محلی در ۶ نقطهٔ پیشین + گیت‌های R17 دست‌خوردهٔ صفر",
+      "pass": 14,
+      "fail": 0
+    },
+    {
+      "name": "۵ · پروب زندهٔ GET-only — توافق runtime API با منبع واحد + db بایت‌به‌بیت",
+      "pass": 6,
+      "fail": 0
+    }
+  ],
+  "totals": {
+    "asserts": 57,
+    "pass": 57,
+    "fail": 0
+  },
+  "failed": [],
+  "gates": {
+    "dbSha256Prefix": "b1c28519",
+    "dbSize": 6168576,
+    "hookSha256Prefix": "ee679bc1",
+    "serverWrites": 0,
+    "aiVlmCalls": 0
+  },
+  "recovery77": "پیشا-گام این گام — ریست پنهان ۳۸م پلتفرمی (stale .git لنگر O6 عقب ۳۲۵ کامیت از ریموت سربرگ ۱۸۵مین + احیای همان ۳۱ ورودی stale بازیابی ۷۶) — بازیابی صفرتلفاتی reset ff-معادل عین الگوی بازیابی ۲۸/۷۴/۷۵/۷۶ — پشتیبان بایت‌به‌بیت /home/z/recovery77-stale-backup-2026-12-09 — tsc=۰ پس از حذف شبح‌ها — اثبات: docs/qa/recovery77-proof-2026-12-09.json"
+}

@@ -39,6 +39,7 @@ import {
 } from "../src/lib/srs-engine";
 import { pickNextAction, countDueSrsCards } from "../src/lib/next-action";
 import { buildLessonExercises } from "../src/lib/viu-exercise-engine";
+import { attemptXp } from "../src/lib/server-safe-utils";
 
 // ─────────────────────────── هارنس سبک (بدون فریم‌ورک) ───────────────────────────
 
@@ -505,46 +506,35 @@ const engFiltered = buildLessonExercises({
 const matchItem = engFiltered.items.find((it) => it.kind === "word-meaning-match") as { pairs: { word: string }[] } | undefined;
 ok("واژهٔ بی‌معنا/غیرفارسی از پالایش می‌گذرد (گار validFa)", matchItem !== undefined && matchItem.pairs.length === 2);
 
-// ═══════════════════════════ هدف ۴ — توافق XP-mirror ═══════════════════════════
+// ═══════════════════════ هدف ۴ — توافق XP-mirror (پسا-توحید R20 — منبع واحد) ═══════════════════════
 
-section("۴ · توافق XP-mirror — فرمول XP در دو مسیر سروری (آینهٔ XP ×۲)");
+// پسا-R20: فرمول از سه نقطهٔ تکراری به منبع واحد src/lib/server-safe-utils.ts
+// منتقل شد (آیتم R20 نقشهٔ لانچ پایدار). توافق اکنون از مسیر «منبع واحد + سیم‌کشی»
+// اثبات می‌شود: رفتار قراردادی از import مستقیم + هر ۳ نقطهٔ پیشین از همان تابع.
+section("۴ · توافق XP-mirror — پسا-توحید R20: منبع واحد attemptXp در server-safe-utils");
 
-// کپی ۱ — چالش کلاس: attemptScore
-let c1 = "";
-try {
-  c1 = norm(extractOr(CHALLENGE_SRC, /function attemptScore\(correct: number\): number \{\s*return ([^;]+);/, "attemptScore@challenge"));
-} catch (e) {
-  ok(`استخراج attemptScore: ${(e as Error).message}`, false);
-}
-eq("کپی ۱ (class-challenge) = correct*10+25", c1, "correct*10+25");
+// رفتار قراردادی — ۱۰×پاسخ‌درست + ۲۵ پاداش کامل‌کردن (import مستقیم از منبع واحد)
+eq("قرارداد: ۰ پاسخ درست = ۲۵ (پاداش کامل‌کردن)", attemptXp(0), 25);
+eq("قرارداد: ۱ پاسخ = ۳۵", attemptXp(1), 35);
+eq("قرارداد: ۲ پاسخ = ۴۵", attemptXp(2), 45);
+eq("قرارداد: ۵ پاسخ = ۷۵", attemptXp(5), 75);
+eq("قرارداد: ۱۰ پاسخ = ۱۲۵", attemptXp(10), 125);
+eq("قرارداد: ۲۰ پاسخ = ۲۲۵", attemptXp(20), 225);
+eq("قرارداد: ۴۰ پاسخ = ۴۲۵", attemptXp(40), 425);
 
-// کپی ۲ — رده‌بندی سراسری: دو فراخوانی در یک فایل
-let c2 = "";
-let c3 = "";
-try {
-  c2 = norm(extractOr(LEADERBOARD_SRC, /g\.xp \+= ([^;]+);/, "xp@leaderboard-1"));
-  c3 = norm(extractOr(LEADERBOARD_SRC, /reduce\(\(s, r\) => s \+ ([^,]+), 0\)/, "xp@leaderboard-2"));
-} catch (e) {
-  ok(`استخراج leaderboard: ${(e as Error).message}`, false);
-}
-eq("کپی ۲-الف (leaderboard تجمیع) = r.correct*10+25", c2, "r.correct*10+25");
-eq("کپی ۲-ب (leaderboard جمع روز) = r.correct*10+25", c3, "r.correct*10+25");
-
-// توافق — هستهٔ فرمول در هر سه نقطه یکسان است (پیشا-توحید R20)
-ok("توافق ۱↔۲-الف: هستهٔ فرمول یکسان", c1 === c2.replace(/^r\./, ""));
-ok("توافق ۱↔۲-ب: هستهٔ فرمول یکسان", c1 === c3.replace(/^r\./, ""));
-ok("توافق ۲-الف↔۲-ب: هر دو فراخوانی هم‌فرمول", c2 === c3);
-
-// رفتار قراردادی — ۱۰×پاسخ‌درست + ۲۵ پاداش کامل‌کردن
-const attemptScore = (correct: number): number => correct * 10 + 25;
-eq("قرارداد: ۰ پاسخ درست = ۲۵ (پاداش کامل‌کردن)", attemptScore(0), 25);
-eq("قرارداد: ۱ پاسخ = ۳۵", attemptScore(1), 35);
-eq("قرارداد: ۲ پاسخ = ۴۵", attemptScore(2), 45);
-eq("قرارداد: ۵ پاسخ = ۷۵", attemptScore(5), 75);
-eq("قرارداد: ۱۰ پاسخ = ۱۲۵", attemptScore(10), 125);
-eq("قرارداد: ۲۰ پاسخ = ۲۲۵", attemptScore(20), 225);
-eq("قرارداد: ۴۰ پاسخ = ۴۲۵", attemptScore(40), 425);
-ok("ثابت‌ها عین سورس: ×۱۰ و +۲۵ (نه مقادیر دیگر)", c1 === "correct*10+25");
+// سیم‌کشی ایستا — هر ۳ نقطهٔ پیشین از منبع واحد می‌خوانند (کپی محلی حذف شده)
+const SAFE_SRC = readSrc("src/lib/server-safe-utils.ts");
+ok("منبع واحد: فرمول عین سورس ×۱۰ و +۲۵ (نه مقادیر دیگر)", norm(SAFE_SRC).includes("correct*10+25"));
+ok("چالش کلاس: کپی محلی attemptScore حذف شد — import از منبع واحد",
+  CHALLENGE_SRC.includes("server-safe-utils") && CHALLENGE_SRC.includes("attemptXp") &&
+  !CHALLENGE_SRC.includes("function attemptScore"));
+ok("چالش کلاس — نقطهٔ رده‌بندی از منبع واحد", CHALLENGE_SRC.includes("attemptXp(r.correct)"));
+ok("رده‌بندی — تجمیع از منبع واحد", LEADERBOARD_SRC.includes("g.xp += attemptXp(r.correct)"));
+ok("رده‌بندی — جمع دستی «جای تو» از منبع واحد", LEADERBOARD_SRC.includes("s + attemptXp(r.correct)"));
+ok("رده‌بندی: فرمول تحت‌اللفظی باقی نمانده", !norm(LEADERBOARD_SRC).includes("correct*10+25"));
+ok("توافق ۱↔۲-الف↔۲-ب: هر سه نقطهٔ پیشین یک تابع مشترک را صدا می‌زنند",
+  SAFE_SRC.includes("export function attemptXp") && CHALLENGE_SRC.includes("attemptXp(r.correct)") &&
+  LEADERBOARD_SRC.includes("attemptXp(r.correct)"));
 
 // ═══════════════════════════ جمع‌بندی و گزارش ═══════════════════════════
 
@@ -575,13 +565,16 @@ const report = {
     tsc: "pending",
     healthSmoke: "pending",
     syncGuard: "pending",
-    dbSha256Prefix: "550ec422", // رکورد پسا-R15 (باز-لنگر پس از تغییر db مصوب مالک — migrations baseline) — رکورد تاریخی R12: 8c9af47f در docs/qa/r12-unit-report-2026-12-07.json محفوظ است
-    dbSize: 3268608,
+    dbSha256Prefix: "b1c28519", // رکورد پسا-R19 (باز-لنگر پس از تغییر db مصوب آیتم R19 — جدول SearchIndexCache) — رکوردهای تاریخی: R12=8c9af47f · پسا-R15=550ec422 در گزارش‌های همان گام‌ها محفوظ است
+    dbSize: 6168576,
     hookSha256Prefix: "ee679bc1",
     serverWrites: 0,
     aiVlmCalls: 0,
   },
   recovery72: "پیشا-گام این گام — ریست پنهان ۷۲م (واریانت rc67: stale .git + worktree هیبریدی) — بازیابی صفرتلفاتی به backup/main = c216538 (وضعیت مالک-تأیید R11 CLOSED) — اثبات: docs/qa/recovery72-proof-2026-12-07.json",
+  r20Rerun: "اجرای مجدد در گام R20 (۱۴۰۵/۹/۱۸ — ۲۰۲۶-۱۲-۰۹) — هدف ۴ پسا-توحید انطباق یافت: توافق از مسیر «منبع واحد attemptXp + سیم‌کشی ایستا» (۱۰/۱۰ سطح قبلی — تعداد assert بخش ۴ حفظ شد: ۱۴) — رکورد db باز-لنگر شد به پسا-R19",
+  r20RerunDate: "2026-12-09",
+  jalaliR20Rerun: "۱۴۰۵/۹/۱۸",
 };
 
 try {

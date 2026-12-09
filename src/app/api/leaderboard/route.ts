@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { normalizeBookId } from "../_lib/book";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
+import { attemptXp, weekStartOf } from "@/lib/server-safe-utils";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
@@ -74,8 +75,8 @@ export async function GET(req: NextRequest) {
     const gameMode = category.length > 0;
 
     const now = new Date();
-    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 1) % 7)); // شنبه
+    // R20 — شنبهٔ آغازین هفتهٔ ایرانی از منبع واحد server-safe-utils (weekStartOf)
+    const weekStart = weekStartOf(now);
 
     // جلسهٔ کاربر برای «جای تو»
     const session = await getServerSession(authOptions);
@@ -120,7 +121,7 @@ export async function GET(req: NextRequest) {
       g.quizzes += 1;
       g.answered += r.total;
       g.correct += r.correct;
-      g.xp += r.correct * 10 + 25;
+      g.xp += attemptXp(r.correct);
       if (gameMode) g.best = Math.max(g.best, extractBestScore(r.detail)); // فقط حالت بازی — آزمون مثل قبل بدون parse
       groups.set(name, g);
     }
@@ -149,7 +150,7 @@ export async function GET(req: NextRequest) {
         // شاید خارج از سقف (۲۰ آزمون / ۱۰ بازی) باشد — جمع دستی روی همان فیلتر
         const mine = rows
           .filter((r) => r.userId === userId)
-          .reduce((s, r) => s + r.correct * 10 + 25, 0);
+          .reduce((s, r) => s + attemptXp(r.correct), 0);
         me = { xp: mine, rank: 0 }; // ۰ = خارج از برترها (نمایش محترمانه)
       }
     }

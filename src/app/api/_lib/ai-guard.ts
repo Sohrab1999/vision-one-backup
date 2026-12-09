@@ -3,12 +3,15 @@
 
 import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
+import {
+  secondsToTehranMidnight,
+  tehranEpochDay,
+  TEHRAN_UTC_OFFSET_MS,
+} from "@/lib/server-safe-utils";
 
-/** شمارهٔ روز (epochDay) به‌وقت تهران — با تغییرش سقف‌های روزانه خودکار ریست می‌شوند */
-export function tehranEpochDay(): number {
-  const TEHRAN_UTC_OFFSET_MS = 3.5 * 60 * 60 * 1000; // UTC+3:30
-  return Math.floor((Date.now() + TEHRAN_UTC_OFFSET_MS) / 86_400_000);
-}
+// R20 — توحید utils سرور-امن: tehranEpochDay و secondsToTehranMidnight از
+// منبع واحد src/lib/server-safe-utils می‌آیند (صفر کپی محلی).
+export { tehranEpochDay };
 
 /** کش حافظهٔ کوچک با سقف تعداد ورودی (LRU ساده) — پاسخ تکراری بدون فراخوانی LLM */
 export class BoundedCache {
@@ -93,9 +96,6 @@ export function sha1Of(input: string): string {
 // مرز مصوب: بند «refund سهمیه در شکست» اجرا نمی‌شود — تصمیم مالک ⛔ ایستاده
 // (هماهنگ با تصمیم مصوب U1: خطای upstream بازپرداخت ندارد).
 
-/** آفست ثابت تهران (UTC+3:30) — همان ثابت موروثی همهٔ مسیرهای AI؛ بدون DST */
-const TEHRAN_UTC_OFFSET_MS = 3.5 * 60 * 60 * 1000;
-
 /** تبدیل ارقام لاتین به فارسی — فقط برای پیام‌های کاربر */
 function toFaDigits(input: string): string {
   return input.replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)] ?? d);
@@ -129,8 +129,9 @@ export interface QuotaResetInfo {
 export function quotaResetInfo(nowMs: number = Date.now()): QuotaResetInfo {
   const intoDay =
     (((nowMs + TEHRAN_UTC_OFFSET_MS) % 86_400_000) + 86_400_000) % 86_400_000;
-  // قرارداد U3 — عین فرمول موجود مسیرها: عدد صحیح ≥ ۱ (در لحظهٔ دقیق نیمه‌شب = کل شبانه‌روز بعدی)
-  const secondsToReset = Math.max(1, Math.ceil((86_400_000 - intoDay) / 1000));
+  // قرارداد U3 — منبع واحد R20: secondsToTehranMidnight در server-safe-utils
+  // (عین فرمول سابق: عدد صحیح ≥ ۱ — در لحظهٔ دقیق نیمه‌شب = کل شبانه‌روز بعدی)
+  const secondsToReset = secondsToTehranMidnight(nowMs);
   const remainSec = Math.max(0, Math.round((86_400_000 - intoDay) / 1000));
   const h = Math.floor(remainSec / 3600);
   const m = Math.floor((remainSec % 3600) / 60);

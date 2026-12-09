@@ -4,6 +4,7 @@ import { normalizeBookId } from "../_lib/book";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
 import { logEvent } from "../_lib/logger";
 import { stripPrintedExerciseNumber } from "@/lib/display-text";
+import { weekKeyOf, weekIndexOf } from "@/lib/server-safe-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -59,27 +60,8 @@ function todayKey(): string {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
-/** شنبهٔ آغازین هفتهٔ جاری (هفتهٔ ایرانی از شنبه شروع می‌شود) — هماهنگ با weekly-store سمت کلاینت */
-function weekStart(now = new Date()): Date {
-  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
-  return d;
-}
-
-/** کلید هفته به شکل YYYY-MM-DDِ شنبهٔ آغازین — برای seed چالش هفتگی */
-function weekKeyOf(now = new Date()): string {
-  const s = weekStart(now);
-  const mm = String(s.getMonth() + 1).padStart(2, "0");
-  const dd = String(s.getDate()).padStart(2, "0");
-  return `${s.getFullYear()}-${mm}-${dd}`;
-}
-
-/** شمارهٔ هفته برای نمایش (از شنبهٔ آغازین سال) */
-function weekIndexOf(now = new Date()): number {
-  const s = weekStart(now);
-  const dayOfYear = Math.floor((s.getTime() - new Date(s.getFullYear(), 0, 1).getTime()) / 86400000);
-  return Math.floor(dayOfYear / 7) + 1;
-}
+// R20 — هفتهٔ ایرانی (weekKeyOf/weekIndexOf) از منبع واحد server-safe-utils
+// می‌آید (کپی محلی حذف شد — هماهنگ با weekly-store سمت کلاینت).
 
 const LEVEL_KEYS = ["آموزشی", "متوسط", "استاندارد", "کنکوری"] as const;
 

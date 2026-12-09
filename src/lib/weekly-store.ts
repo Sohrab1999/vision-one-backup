@@ -2,6 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { readScoped, writeScoped, registerScopedReset } from "./book-storage";
+import {
+  weekStartOf,
+  weekKeyOf,
+  weekIndexOf,
+} from "./server-safe-utils";
 
 /**
  * Weekly Challenge store — بهترین نتیجهٔ هر هفته را در localStorage نگه می‌دارد (scoped هر کتاب).
@@ -30,29 +35,12 @@ registerScopedReset(() => {
   cache = null;
 });
 
-/** شنبهٔ آغازین هفتهٔ جاری (هفتهٔ ایرانی از شنبه) */
-export function weekStartOf(now = new Date()): Date {
-  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
-  return d;
-}
-
-/** کلید هفته = تاریخ شنبهٔ آغازین به شکل YYYY-MM-DD */
-export function weekKeyOf(now = new Date()): string {
-  const s = weekStartOf(now);
-  const mm = String(s.getMonth() + 1).padStart(2, "0");
-  const dd = String(s.getDate()).padStart(2, "0");
-  return `${s.getFullYear()}-${mm}-${dd}`;
-}
-
-/** شمارهٔ هفته برای نمایش (فاصله از اولین شنبهٔ سال) */
-export function weekIndexOf(now = new Date()): number {
-  const s = weekStartOf(now);
-  const dayOfYear = Math.floor(
-    (s.getTime() - new Date(s.getFullYear(), 0, 1).getTime()) / 86400000,
-  );
-  return Math.floor(dayOfYear / 7) + 1;
-}
+/**
+ * R20 — توحید utils سرور-امن: توابع هفتهٔ ایرانی از منبع واحد
+ * src/lib/server-safe-utils می‌آیند و با همان نام عمومی قبلی re-export
+ * می‌شوند (صفر تغییر سطح API برای مصرف‌کننده‌ها — home-view و quiz).
+ */
+export { weekStartOf, weekKeyOf, weekIndexOf };
 
 function read(): WeeklyStore {
   if (cache) return cache;

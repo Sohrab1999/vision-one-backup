@@ -1,0 +1,85 @@
+{
+  "step": "recovery77",
+  "title": "بازیابی ۷۷ — ریست پنهان ۳۸م پلتفرمی: stale .git لنگر O6 عقب ۳۲۵ کامیت از ریموت سربرگ ۱۸۵مین + احیای همان ۳۱ ورودی stale بازیابی ۷۶ در درخت کاری",
+  "date": "2026-12-09",
+  "tehranDate": "1405/09/18",
+  "incident": {
+    "headAtStart": "193269b76cf46f9dcb210c71953bd1614c4dc45f (anchor O6 — 2026-11-08)",
+    "remoteHead": "655b9885697bb62f2cc0e579e080785c722fa797 (185th proof header — 2026-12-08 21:44 UTC — پسا-R19 CLOSED)",
+    "divergence": "0 ahead / 325 behind — merge-base == HEAD at start ⇒ zero unique local commits — ANCESTRY-OK",
+    "staleResurrected": "31 untracked stale entries (همان مجموعهٔ بازیابی ۷۶ — old mtimes) absent from remote tree: 3 monoliths deleted by R18 (wordle-game/speed-quiz-game/flappy-quiz-game) + fps/survive.ts + legacy src/data heavy files + viu-images/manifest.ts (insured blob) — نشانگر tracked _⚠️-STALE-COPY-DO-NOT-USE.txt در درخت ریموت حاضر و بایت‌به‌بیت سالم بود (در فهرست شبح‌ها نیست)"
+  },
+  "recovery": [
+    "git fetch backup → divergence proof: rev-list --left-right --count HEAD...backup/main = 0/325 — merge-base == HEAD ⇒ صفر کامیت یکتای محلی",
+    "byte-proof با ایندکس موقت (الگوی بازیابی ۲۳): read-tree backup/main + add -A → diff --cached backup/main = دقیقاً ۳۱ ورودی A (فقط-افزودن) · صفر M · صفر D ⇒ محتوای tracked درخت کاری بایت‌به‌بیت == درخت ریموت سربرگ ۱۸۵مین",
+    "hash ledger هر ۳۱ شبح (sha256+bytes+blob+in-objects) — همه blobها در اشیاء git (پس از fetch) حاضرند — بازیافت‌پذیری از تاریخچهٔ ریموت",
+    "manifest.ts sha256 c78d2751… == رکورد بیمهٔ بازیابی ۷۵/۷۶ (عین) — blob 3cb9542e در اشیاء",
+    "byte-equal backup همهٔ ۳۱ مورد به /home/z/recovery77-stale-backup-2026-12-09 (cmp — ALL-BACKED-UP-BYTE-EQUAL=31/31) + SHA256SUMS + LEDGER.txt — توجه صادقانه: پشتیبان بازیابی ۷۶ (/home/z/recovery76-stale-backup-2026-12-08) توسط همین ریست پلتفرمی از دیسک پاک شده بود — بیمهٔ دائمی = blobs ریموت + شاخهٔ archive/recovery74",
+    "import-reference audit پس از حذف با روش قطعی: bunx tsc --noEmit = EXIT 0 (حل ماژول TS — هر ارجاعِ به شبح‌ها TS2307 می‌داد) — ویراست‌تر از grep (false-positiveهای basename بازیابی ۷۶ صفر)",
+    "git reset backup/main (mixed — ff-معادل، الگوی rc28/بازیابی ۷۶ — صفر بازنویسی تاریخچه — trackedها بایت‌برابر بودند ⇒ صفر دلتای پس از reset)",
+    "حذف دقیق ۳۱ شبح ⇒ porcelain = 0 · HEAD = 655b988 == backup/main == git ls-remote",
+    "sync-guard --check: branch=main HEAD=655b988 remote=655b988 divergence=0/0 — OK"
+  ],
+  "importAudit": {
+    "method": "bunx tsc --noEmit پس از حذف ۳۱ مسیر (حل ماژول TypeScript — قطعی‌تر از grep)",
+    "result": "EXIT 0 — صفر خطا ⇒ صفر ارجاع tracked به هر ۳۱ مسیر حذف‌شده"
+  },
+  "staleFiles31": [
+    "src/components/book/games/flappy-quiz-game.tsx",
+    "src/components/book/games/fps-shooter-game.tsx",
+    "src/components/book/games/fps/survive.ts",
+    "src/components/book/games/speed-quiz-game.tsx",
+    "src/components/book/games/wordle-game.tsx",
+    "src/components/book/kpi-dashboard.tsx",
+    "src/components/book/next-action-card.tsx",
+    "src/components/book/pdf-reader.tsx",
+    "src/components/book/quiz-game.tsx",
+    "src/components/book/stats-charts.tsx",
+    "src/components/ui/form.tsx",
+    "src/data/book-meta.ts",
+    "src/data/books/pdf-books.ts",
+    "src/data/conversations.ts",
+    "src/data/dictionary.ts",
+    "src/data/grammar.ts",
+    "src/data/irregular-verbs.ts",
+    "src/data/questions-grammar-comprehensive.ts",
+    "src/data/questions-grammar-lessons.ts",
+    "src/data/questions-vocab-2.ts",
+    "src/data/questions-vocab-3.ts",
+    "src/data/questions-vocab.ts",
+    "src/data/quiz-seed.ts",
+    "src/data/readings.ts",
+    "src/data/viu-images/manifest.ts",
+    "src/data/vocab-junior.ts",
+    "src/data/vocab-lesson-1.ts",
+    "src/data/vocab-lesson-2.ts",
+    "src/data/vocab-lesson-3.ts",
+    "src/data/vocab-lesson-4.ts",
+    "src/data/vocab.ts"
+  ],
+  "keyHashes": {
+    "manifestTs_sha256": "c78d275138bd0e963363c09f99a65aa5f6fc2c24f5959a86c941d55c81aaa3ab",
+    "manifestTs_blob": "3cb9542e6a5922562f82b9a0aecbd28bc5935b29",
+    "readingsTs_sha256": "0e883142a5689754a95872ff757fda06f975fd4a0371e25c66657eb1d4878043",
+    "vocabTs_sha256": "39776b8508713ee14552fb61bdca1f50d1b8fabdab65cf2a34bf41d3fa3d522b"
+  },
+  "backup": {
+    "path": "/home/z/recovery77-stale-backup-2026-12-09/",
+    "items": 31,
+    "byteEqualVerified": 31,
+    "sha256sums": "SHA256SUMS (31 entries)",
+    "ledger": "LEDGER.txt (sha256+bytes+blob+in-objects per file)",
+    "volatileNote": "پشتیبان‌های محلی /home/z طی ریست پلتفرمی پاک می‌شوند (پشتیبان بازیابی ۷۶ همین‌گونه پاک شد) — بیمهٔ پایدار = اشیاء blob در ریموت (تاریخچه) + شاخهٔ بیمهٔ archive/recovery74 برای manifest.ts"
+  },
+  "postState": {
+    "head": "655b9885697bb62f2cc0e579e080785c722fa797",
+    "remote": "655b9885697bb62f2cc0e579e080785c722fa797",
+    "porcelain": 0,
+    "db": "b1c28519…/6,168,576B (پسا-R19 — بایت‌به‌بیت == tracked)",
+    "hook": "ee679bc1… == tracked",
+    "tsc": "EXIT 0",
+    "devServer": "احیا با revive-server.sh — health 200"
+  },
+  "acceptanceCriterion": "۳۸مین اثبات معیار پذیرش مالک — Clone ریموت + مطالعهٔ SNAPSHOT وضعیت را کامل بازیابی می‌کند: شواهد = divergence-proof + byte-proof ایندکس-موقت + ledger + tsc=۰ + porcelain ۰ + ls-remote برابری",
+  "nextStep": "R20 (توحید utils سرور-امن) بدون ⛔ — اجرا در همین نشست پس از این بازیابی"
+}

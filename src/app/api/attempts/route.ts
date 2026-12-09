@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { checkRate, rateLimited } from "../_lib/rate-limit";
 import { logEvent } from "../_lib/logger";
+import { weekStartOf } from "@/lib/server-safe-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -78,8 +79,8 @@ export async function GET(req: NextRequest) {
     // ── نبض چالش هفتگی: آزمون‌های weekly از شنبهٔ آغازین هفته (هفتهٔ ایرانی از شنبه) ──
     const now = new Date();
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 1) % 7));
+    // R20 — شنبهٔ آغازین هفتهٔ ایرانی از منبع واحد server-safe-utils (weekStartOf)
+    const weekStart = weekStartOf(now);
 
     const [recent, agg, last60, chart, detailRows, dailyToday, weeklyThisWeek] = await Promise.all([
       db.attempt.findMany({ where: { book }, orderBy: { createdAt: "desc" }, take: 8 }),

@@ -1,7 +1,7 @@
 {
   "suite": "R14 — یکسان‌سازی نام‌های nav (واژه‌نامهٔ رسمی + رندر یکدست rail/چپتر)",
   "item": "نقشهٔ لانچ پایدار §۱۰ فاز P1 — آیتم R14",
-  "date": "2026-12-08T21:34:59.361Z",
+  "date": "2026-12-09T10:16:42.087Z",
   "tehranDate": "2026-12-09",
   "base": "http://127.0.0.1:3000",
   "passed": 10,
@@ -21,7 +21,7 @@
           "quiz": "بانک سؤال"
         }
       },
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "02",
@@ -51,7 +51,7 @@
         "assert": "PASS",
         "note": "زبانه‌های پایین + کشوی بیشتر با rail/چپتر هم‌نام شدند"
       },
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "05",
@@ -60,15 +60,15 @@
       "evidence": {
         "assert": "PASS",
         "outOfScopeRemainingFiles": [
-          "src/components/book/srs-stats-section.tsx",
           "src/components/book/lesson-exercise-runner.tsx",
+          "src/components/book/bookshelf-view.tsx",
           "src/components/book/review-view.tsx",
-          "src/components/book/bookshelf-view.tsx"
+          "src/components/book/srs-stats-section.tsx"
         ],
         "outOfScopeHits": "15",
         "boundary": "عناوین صفحات و بخش‌های ثالث عمداً دست‌نخورده (دامنهٔ آیتم: rail/چپتر/nav)"
       },
-      "ms": 429
+      "ms": 100
     },
     {
       "id": "06",
@@ -77,8 +77,8 @@
       "evidence": {
         "assert": "FAILED"
       },
-      "error": "دلتا باید دقیقاً ۴ فایل درون-دامنه باشد — یافته: db/custom.db, docs/qa/r16-url-04-spa-quiz.png, docs/qa/r16-url-05-chapter-backforward.png, docs/qa/r16-url-06-deeplink-dict.png, docs/qa/r16-url-07-refresh-quiz.png, docs/qa/r16-url-08-shelf-compare.png, docs/qa/r16-url-09-legacy-gate.png, prisma/schema.prisma, public/sw.js, scripts/r14-nav-smoke.mjs, scripts/r16-url-routing-smoke.mjs, src/app/api/search/route.ts, src/data/books/registry.ts, src/lib/book-data-store.ts",
-      "ms": 6721
+      "error": "دلتا باید دقیقاً ۴ فایل درون-دامنه باشد — یافته: docs/qa/r12-unit-report-2026-12-07.json, scripts/r12-unit-suite.ts, src/app/api/_lib/ai-guard.ts, src/app/api/attempts/route.ts, src/app/api/class/[code]/challenge/route.ts, src/app/api/leaderboard/route.ts, src/app/api/questions/route.ts, src/lib/weekly-store.ts",
+      "ms": 6700
     },
     {
       "id": "07",
@@ -88,7 +88,7 @@
         "assert": "PASS",
         "note": "۴ مرز بیرون-دامنه بایت‌به‌بیت برقرار — تغییر نام فقط در rail/چپتر/nav"
       },
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "08",
@@ -104,7 +104,7 @@
         ],
         "homeStatus": 200
       },
-      "ms": 128
+      "ms": 78
     },
     {
       "id": "09",
@@ -127,7 +127,7 @@
           "tracked": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71"
         }
       },
-      "ms": 14
+      "ms": 51
     },
     {
       "id": "10",
@@ -138,7 +138,7 @@
         "lint": "0",
         "tsc": "0"
       },
-      "ms": 63994
+      "ms": 45690
     },
     {
       "id": "11",
@@ -146,9 +146,9 @@
       "ok": true,
       "evidence": {
         "assert": "PASS",
-        "output": "[sync-guard 2026-12-08T21:34:59.358Z] branch=main HEAD=04d921d remote=04d921d divergence=0/0\n[sync-guard 2026-12-08T21:34:59.358Z] OK: in sync (۰/۰)"
+        "output": "[sync-guard 2026-12-09T10:16:42.085Z] branch=main HEAD=655b988 remote=655b988 divergence=0/0\n[sync-guard 2026-12-09T10:16:42.085Z] OK: in sync (۰/۰)"
       },
-      "ms": 907
+      "ms": 791
     }
   ],
   "zeroWriteNote": "صفر نوشتن سروری — db بایت‌به‌بیت پیشا=پسا (رکورد پسا-R15: 550ec422…/3,268,608B) · هوک فعال ee679bc1… == tracked · همهٔ درخواست‌های runtime فقط GET",

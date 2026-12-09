@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cleanKey, isValidCode, isValidKey } from "../../_lib/state";
 import { checkRateDual, rateLimited } from "../../../_lib/rate-limit";
+import { attemptXp } from "@/lib/server-safe-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,8 @@ type Ctx = { params: Promise<{ code: string }> };
  * PUT  ?key=&role=teacher  body { category, minScore } → غیرفعال‌سازی قبلی‌ها + ساخت چالش جدید
  */
 
-/** امتیاز هر Attempt — همان فرمول XP رده‌بندی سراسری (۱۰×پاسخ درست + ۲۵ پاداش کامل‌کردن) */
-function attemptScore(correct: number): number {
-  return correct * 10 + 25;
-}
+// R20 — امتیاز هر Attempt = attemptXp از منبع واحد server-safe-utils
+// (۱۰×پاسخ درست + ۲۵ پاداش کامل‌کردن — همان فرمول XP رده‌بندی سراسری)
 
 /** کلید بازی معتبر: kebab-case لاتین ۲ تا ۴۰ نویسه (مثل "speed-quiz") */
 function isValidCategory(cat: unknown): cat is string {
@@ -116,7 +115,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     for (const r of rows) {
       const name = ((r.userId ? userMap.get(r.userId) : undefined) ?? r.name ?? "").trim();
       if (!name) continue;
-      const score = attemptScore(r.correct);
+      const score = attemptXp(r.correct);
       const g = groups.get(name);
       if (g) {
         g.plays += 1;
