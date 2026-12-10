@@ -1,0 +1,37 @@
+{
+  "id": "recovery81",
+  "date": "2026-12-10",
+  "hiddenPlatformResetIndex": 42,
+  "nature": "stale .git — لنگر O6 (193269b، 2026-11-08) عقب ۳۳۵ کامیت از ریموت (a18b541 = ثبت-اثبات بازیابی-۸۰/بازشدن-G2) — عین خانوادهٔ بازیابی‌های ۷۶..۸۰ (ریست پنهان پلتفرمی .git به اسنپ‌شات نوامبر؛ درخت کاری دسامبر سالم روی دیسک باقی مانده)؛ دلتای درخت‌کاری نسبت به ریموت صرفاً: ۲٬۸۰۳ فایل tracked مفقود از دیسک (احیاشدنی از git) + ۴ مدخل M همگی mode-only (۱۰۰۶۴۴→۱۰۰۷۵۵ آرتیفکت chmod پلتفرمی — صفر تفاوت محتوایی؛ اثبات: git diff --stat a18b541 = 2807 files / 1,176,355 deletions / ۰ insertions) — صفر افزونگی محتوایی محلی",
+  "headBefore": "193269b",
+  "headAfter": "a18b541803b91ab1841e2fc62383536283224945",
+  "remoteMainAtAllTimes": "a18b541803b91ab1841e2fc62383536283224945",
+  "method": [
+    "git ls-remote backup main → a18b541 (ریموت خارج از سندباکس سالم — منبع حقیقت)",
+    "git fetch backup → احیای مراجع",
+    "اثبات ANCESTOR-YES: git merge-base --is-ancestor 193269b a18b541 ⇒ true ⇒ ff-معادل، صفر بازنویسی تاریخچه، صفر کامیت یکتای محلی (divergence ۰/۳۳۵)",
+    "ممیزی پیشا-بازیابی db: git hash-object db/custom.db = c52e0390… == git rev-parse a18b541:db/custom.db ⇒ بایت‌به‌بیت == ریموت ⇒ صفر ریسک داده (ادامهٔ زنجیرهٔ حفاظت بازیابی‌های ۷۹/۸۰ + بکاپ شبانهٔ R15 ۲۰۲۶-۱۲-۱۰ ۰۰:۰۱ hash 68268ebf)",
+    "شواهد پیشا-بازیابی به /home/z/r81/pre-restore/: full-diff-vs-remote.patch (~۹۰MB — کل دلتای درخت‌کاری نسبت به نوک ریموت) + custom.db.pre (6,168,576B) + کپی db/backups/ + porcelain-pre.txt + diffstat-vs-remote.txt",
+    "git reset --hard a18b541 (۲٬۸۷۷ فایل به‌روز شد) — الگوی rc28/۷۶..۸۰",
+    "پسا-reset: git status --porcelain = ۰/۰ (M/D=۰ · صفر ??)",
+    "هوک: sha1(.git/hooks/post-commit) == sha1(scripts/git-hooks/post-commit) = 48f8f0d2f157… ⇒ زنده و یکسان با tracked — بدون نیاز به cp (بازماندهٔ cp بازیابی ۸۰ روی دیسک باقی بود)"
+  ],
+  "postState": {
+    "HEADequalsRemote": true,
+    "porcelainMD": 0,
+    "porcelainUntracked": 0,
+    "db": "دیسک == blob ریموت c52e0390… (6,168,576B) — بایت‌به‌بیت پیشا==پسا == بازیابی‌های ۷۹/۸۰ (صفر نوشتن سروری در فاصله)",
+    "hook": "live 48f8f0d2… == tracked scripts/git-hooks/post-commit",
+    "decemberStateIntact": "SNAPSHOT سربرگ ۱۸۹مین + worklog (بازیابی ۷۹/۸۰) + نقشهٔ rw1 (A2 CLOSED/G2 OPEN) + مواد A1 (docs/qa/rw1-capture/) + مواد A2 (src/data/reading-rw1/ + اثبات + بستهٔ G2 + رندرهای r01/r24) همگی tracked-ریموت و سالم"
+  },
+  "lossAssertion": "صفرتلفاتی — reset --hard فقط فایل‌های مفقودشدهٔ tracked را از git احیا کرد و mode-onlyهای chmod را نرمال کرد؛ db پیشا-ممیزی‌شده بایت‌به‌بیت == ریموت؛ صفر محتوای یگانهٔ محلی کنارگذاشته شد (۰ insertions در دلتای پیشا-reset)؛ شواهد کامل در /home/z/r81/pre-restore/",
+  "pushNote": "این بازیابی چیزی برای push نداشت (ریموت از قبل a18b541 را داشت)؛ این سند با کامیت محتوایی مأموریت (ثبت رأی G2 مالک + بستهٔ رأی A3 + مستندات بازیابی ۸۱) ثبت و push می‌شود.",
+  "scanArtifacts": {
+    "preRestorePatch": "/home/z/r81/pre-restore/full-diff-vs-remote.patch",
+    "dbCopy": "/home/z/r81/pre-restore/custom.db.pre",
+    "backupsCopy": "/home/z/r81/pre-restore/backups/",
+    "porcelainPre": "/home/z/r81/pre-restore/porcelain-pre.txt",
+    "diffstatPre": "/home/z/r81/pre-restore/diffstat-vs-remote.txt"
+  },
+  "lessonLearned": "الگوی بازیابی ۷۶..۸۰ عیناً و بدون انحراف اجرا شد: ls-remote با ریموت «backup» + ANCESTOR-YES + ممیزی بایتی db پیشا-reset + reset --hard ff-معادل + porcelain پسا-reset + برابری هوک — قرارداد SNAPSHOT باز هم طبق طراحی عمل کرد: وضعیت واقعی (G1 CLOSED + A2 CLOSED + G2 OPEN منتظر رأی) صرفاً از ریموت+SNAPSHOT+worklog بازسازی شد و ادعای حافظهٔ فشرده‌شده («گام بعدی = G1») نادیده گرفته شد."
+}
