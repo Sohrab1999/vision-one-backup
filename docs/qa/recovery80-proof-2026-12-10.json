@@ -1,0 +1,35 @@
+{
+  "id": "recovery80",
+  "date": "2026-12-10",
+  "hiddenPlatformResetIndex": 41,
+  "nature": "stale .git — لنگر O6 (193269b، 2026-11-08) عقب ۳۳۳ کامیت از ریموت سربرگ ۱۸۸مین؛ درخت کاری مخلوط (بخشی دسامبر سالم — SNAPSHOT ۱۸۸مین · worklog · نقشهٔ rw1 · مواد A1/A2 · package.json با db:backup — و بخشی آلوده به نسخه‌های کهنه: page.tsx stub اولیهٔ scaffold و ~۷۰ فایل M دیگر بر ایندکس نوامبر + مارکر خارجی ⚠️-STALE-COPY) — نوک ریموت شامل کامیت خودکار پلتفرمی پیام-UUID cbdf494 (پیام d041a638-9ba2-4f60-93c7-415422712e0e، 2026-12-10 09:17) که فایل‌های مونولیت/stale را tracked کرده — عین خانوادهٔ بازیابی ۷۸، دست‌نخورده",
+  "headBefore": "193269b",
+  "headAfter": "cbdf49428e12465f2720ebc17c1c51faa9ed3a6b",
+  "remoteMainAtAllTimes": "cbdf49428e12465f2720ebc17c1c51faa9ed3a6b",
+  "method": [
+    "git ls-remote backup main → cbdf494 (ریموت خارج از سندباکس سالم — منبع حقیقت)",
+    "git fetch backup main → 193269b..cbdf494 main -> backup/main",
+    "اثبات ANCESTOR-YES: git merge-base --is-ancestor 193269b7 cbdf494 ⇒ ff-معادل، صفر بازنویسی تاریخچه، صفر کامیت یکتای محلی (divergence ۰/۳۳۳)",
+    "ممیزی پیشا-بازیابی db: git hash-object db/custom.db = c52e0390… == git rev-parse cbdf494:db/custom.db ⇒ بایت‌به‌بیت == ریموت ⇒ صفر ریسک داده (نتیجهٔ حفاظت بازیابی ۷۹ + بکاپ شبانهٔ R15 ۲۰۲۶-۱۲-۱۰ ۰۰:۰۱ با hash 68268ebf)",
+    "شواهد پیشا-بازیابی به /home/z/r80/pre-restore/: full-diff.patch (~۹۰MB — وضعیت آلودهٔ کامل نسبت به ریموت) + کپی db-custom.db (6,168,576B) + کپی db/backups/",
+    "git reset --hard cbdf494 (۲٬۸۷۶ فایل به‌روز شد) — الگوی rc28/۷۶..۷۹",
+    "راستی‌آزمایی و بازگردانی هوک: cp scripts/git-hooks/post-commit → .git/hooks/post-commit (هر دو ee679bc1… — هوک زندهٔ کهنه==tracked؛ نسخهٔ دسامبرِ هوک همان است)",
+    "پسا-reset: git status --porcelain = ۰/۰ (M/D=۰ · صفر ?? — تمیزتر از بازیابی ۷۹ که ۳۱ ?? قراردادی داشت؛ staleهای احیاشدهٔ پلتفرمی در cbdf494 حالا tracked-ریموت‌اند)"
+  ],
+  "postState": {
+    "HEADequalsRemote": true,
+    "porcelainMD": 0,
+    "porcelainUntracked": 0,
+    "db": "دیسک == blob ریموت c52e0390… (6,168,576B) — بایت‌به‌بیت پیشا==پسا",
+    "hook": "live ee679bc1… == tracked scripts/git-hooks/post-commit",
+    "decemberStateIntact": "SNAPSHOT سربرگ ۱۸۸مین + worklog A2 + نقشهٔ rw1 §۲/§۴/§۶ + مواد A1 (docs/qa/rw1-capture/ ۱۴۸ JSON) + مواد A2 (src/data/reading-rw1/ ۲۶ فایل + scripts/rw1-a2-parse.ts + اثبات + بستهٔ G2 + رندرهای r01/r24) همگی سالم"
+  },
+  "lossAssertion": "صفرتلفاتی — reset --hard فقط ایندکس/HEAD را به ریموت تأییدشده آورد؛ db پیشا-ممیزی‌شده بایت‌به‌بیت == ریموت؛ تنها محتوای کنارگذاشته = نسخه‌های آلودهٔ کهنهٔ فایل‌ها (stub scaffold و هم‌خانواده) که هیچ محتوای یگانهٔ محلی نداشتند؛ شواهد کامل در /home/z/r80/pre-restore/",
+  "pushNote": "این بازیابی چیزی برای push نداشت (ریموت از قبل cbdf494 را داشت)؛ این سند با کامیت محتوایی مأموریت (بازشدن رسمی G2 + مستندات بازیابی ۸۰) ثبت و push می‌شود.",
+  "scanArtifacts": {
+    "preRestorePatch": "/home/z/r80/pre-restore/full-diff.patch",
+    "dbCopy": "/home/z/r80/pre-restore/db-custom.db",
+    "backupsCopy": "/home/z/r80/pre-restore/backups/"
+  },
+  "lessonLearned": "① SNAPSHOT دقیقاً طبق قرارداد طراحی‌شده عمل کرد: پنجرهٔ مفقودشده (بازیابی ۷۹ + G1 CLOSED + A2 CLOSED + سربرگ ۱۸۸مین) صرفاً از ریموت + SNAPSHOT بازسازی شد؛ حافظهٔ مکالمهٔ فشرده‌شده که وضعیت را «گام بعدی = G1» ادعا می‌کرد غلط بود و شواهد مخزن ملاک شد — هیچ اقدامی بر پایهٔ حافظه انجام نشد. ② نام ریموت «backup» است نه «origin» — خطای 'origin does not appear to be a git repository' در این نشست ناشی از اسم اشتباه بود نه قطع ریموت. ③ الگوی بازیابی‌های بعدی: ls-remote با اسم درست ریموت + ANCESTOR-YES + ممیزی بایتی db (hash-object vs rev-parse) پیشا-reset + reset --hard ff-معادل + cp هوک + porcelain پسا-reset هر دو الزامی."
+}
