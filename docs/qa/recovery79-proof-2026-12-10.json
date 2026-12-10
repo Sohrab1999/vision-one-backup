@@ -1,0 +1,31 @@
+{
+  "id": "recovery79",
+  "date": "2026-12-10",
+  "hiddenPlatformResetIndex": 40,
+  "nature": "stale .git — لنگر O6 (193269b، 2026-11-08) عقب ۳۳۰ کامیت از ریموت؛ درخت کاری دسامبر سالم روی دیسک (همان الگوی ثبت‌شدهٔ بازیابی ۷۲..۷۸ — خانوادهٔ rc67)",
+  "headBefore": "193269b",
+  "headAfter": "6525f207a9f68bf7ad60d50980c92d2c144edf01",
+  "remoteMainAtAllTimes": "6525f207a9f68bf7ad60d50980c92d2c144edf01",
+  "method": [
+    "git fetch backup (read-only برای درخت کاری)",
+    "اثبات بایتی per-file تک‌فراخوانی: ۲٬۸۴۰ مسیر کاندید (modified-tracked بر ایندکس کهنه + untracked-not-ignored) مقابل blobهای backup/main → ۲٬۸۳۷ IDENTICAL · صفر MISMATCH · ۳ notInRemote (db/backups/×۲ پوشش-یافته با gitignore دسامبر + src/data/viu-images/manifest.ts بیمه)",
+    "کشف کوراسکن با porcelain پسا-reset: ۲ فایل tracked-پاک-در-ایندکس-کهنه که تاریخچهٔ دسامبر تغییرشان داده بود (.gitignore + docs/owner-persistence-mandate-2026-11-04.md — دیسک نسخهٔ Nov) — پشتیبان بایتی به /home/z/r79/pre-restore/ سپس بازیابی نسخهٔ دسامبر از ایندکس با git checkout --",
+    "git reset backup/main (mixed ff-only — واریانت محافظه‌کارانه‌تر؛ درخت کاری دست‌نخورده؛ ANCESTOR-YES ⇒ صفر بازنویسی تاریخچه)",
+    "راستی‌آزمایی هوک: .git/hooks/post-commit (d53307a0…) == tracked scripts/git-hooks/post-commit (d53307a0…)"
+  ],
+  "postState": {
+    "HEADequalsRemote": true,
+    "porcelainMD": 0,
+    "porcelainUntracked": "دقیقاً ۳۱ ورودی stale قرارداد بازیابی ۷۶/۷۷/۷۸ (مونولیت‌های حذف‌مصوب R18 + بازمانده‌های fps + دادهٔ سنگین legacy پسا-R19 + src/data/viu-images/ بیمه) — عمداً خارج از درخت حفظ‌شده؛ بازیافت‌پذیر از /home/z/recovery76-stale-backup-2026-12-08/ و blobهای تاریخچهٔ ریموت",
+    "db": "دیسک == blob ریموت c52e0390… (6,168,576B) — بایت‌به‌بیت",
+    "gitignoreRestored": "نسخهٔ دسامبر (شامل db/backups/ و tool-results/)"
+  },
+  "lossAssertion": "صفرتلفاتی — هیچ محتوای محلی-یگانه‌ای حذف یا بازنویسی نشد؛ تنها تغییرات: آوردن ایندکس/HEAD به ریموت تأییدشده + بازگردانی ۲ فایل به نسخهٔ دسامبر (پشتیبان Nov در /home/z/r79/pre-restore/)",
+  "pushNote": "این بازیابی چیزی برای push نداشت (ریموت از قبل همان وضعیت را داشت)؛ این سند با کامیت مأموریت G1+A2 ثبت و push می‌شود.",
+  "scanArtifacts": {
+    "preResetPerFileProof": "/home/z/r79/proof-scan.json",
+    "matchDiagnostics": "/home/z/r79/",
+    "novDiskBackups": "/home/z/r79/pre-restore/"
+  },
+  "lessonLearned": "کوراسکن اولیه دو اسباب-خطا داشت: (۱) آفست اشتباه استخراج هش از ls-tree، (۲) quoting اکتالی git ls-tree برای مسیرهای غیر-ASCII در برابر مسیرهای خام -z — هر دو با ls-tree -z و آفست درست (slice(12,52)) رفع شد؛ و پوشش ناقص اسکن مبتنی-بر-ایندکس-کهنه (فایل‌های پاک-در-کهنه که دسامبر تغییرشان داده) فقط با porcelain پسا-reset آشکار می‌شود — الگو برای بازیابی‌های بعدی: اثبات per-file + porcelain پسا-reset هر دو الزامی."
+}
