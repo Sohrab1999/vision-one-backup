@@ -1,0 +1,46 @@
+{
+  "id": "rw1-a3-derived-key-proof",
+  "date": "2026-12-10",
+  "vote": {
+    "gate": "A3-rw1",
+    "ownerCommand": "«موافقم با پیشنهادهای مجری — موافقم»",
+    "trace": "1a2623ad02c59de5",
+    "resolution": "گزینهٔ ۲ §۴ نقشه (عین §۵.۳ بستهٔ A3): پاسخ‌های مشتقِ اجرا (T/F + MCQ) توسط مجری تولید و مالک داوری می‌کند — داوری مالک مبدأ حقیقت نهایی"
+  },
+  "counts": {
+    "readings": 24,
+    "itemsA_trueFalse": 96,
+    "itemsA_true": 47,
+    "itemsA_false": 49,
+    "itemsB_mcq": 72,
+    "itemsKeyableTotal": 168,
+    "itemsC_openQuestions_noKey": 48,
+    "confidence": { "high": 144, "medium": 24, "low": 0 },
+    "perReadingUniform": "هر ریدینگ دقیقاً A1..A4 + B1..B3"
+  },
+  "validation": {
+    "quoteVerbatimCheck": "۱۶۸/۱۶۸ پاس — نقل‌قول هر آیتم به‌صورت نرمال‌شده در خطوط ارجاع‌شدهٔ همان passage یافت شد",
+    "lineRangeCheck": "۱۶۸/۱۶۸ پاس — همهٔ ارجاع‌ها در بازهٔ 1..len(passage.lines) هر ریدینگ",
+    "unitIndexMatch": "۲۴/۲۴ پاس — unit/indexInUnit کلید == متادیتای فایل A2",
+    "personalSpotCheck": "۲۱ آیتم به‌صورت شخصی توسط مجری خط‌به‌خط بازبینی شد (r01 کامل ۷ · r07 کامل ۷ · r13 کامل ۷) — صفر مغایرت؛ مورد r07-B1 با شواهد gloss مکانیکی همان صفحه مستند شد",
+    "parallelPasses": "چهار گذر مستقل بچ‌محور (r01-06 · r07-12 · r13-18 · r19-24) با پروتکل یکسان و برچسب اطمینان اجباری"
+  },
+  "integrity": {
+    "inputDataUnchanged": "صفر تغییر در src/data/reading-rw1/ (دادهٔ A2 verbatim) — کلید فقط در docs/qa/ و خارج از درخت اپ (UNWIRED)",
+    "db": "صفر نوشتن سروری — بانک سؤال db seed نشد (A5-rw1 ⛔)",
+    "aiServiceCalls": 0,
+    "note": "مشتق‌سازی = استدلال مجری؛ صفر فراخوان سرویس AI/VLM؛ صفر تغییر کد محصول/API/UI"
+  },
+  "artifacts": [
+    "docs/qa/rw1-a3-derived-key-2026-12-10.json",
+    "docs/qa/rw1-a3-derived-key-2026-12-10.md"
+  ],
+  "honestNotes": [
+    "قرارداد not-supported=F (اصطلاح ESL) مستند شده — رأی مالک می‌تواند آن را تغییر دهد",
+    "r07 خطوط ۳۰-۳۱ حین استخراج A1 بخشاً گم شده؛ شواهد Houston از gloss مکانیکی همان صفحه",
+    "۲۴ آیتم medium فهرست اولویت داوری — صفر آیتم low",
+    "بخش C (۴۸ پرسش باز) عمداً بدون کلید — هرگز نمره‌دهی قطعی نمی‌شود",
+    "کلید مشتق تا داوری مالک و فرمان صریح، به db نمی‌رود (A5-rw1 ⛔)"
+  ],
+  "nextStep": "داوری مالک روی کلید مشتق (اولویت: ۲۴ آیتم medium) — بدون داوری، هیچ مصداق نمره‌دهی قطعی نیست"
+}
