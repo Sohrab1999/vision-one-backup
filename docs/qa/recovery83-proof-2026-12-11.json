@@ -1,0 +1,28 @@
+{
+  "materials": "recovery83-proof",
+  "date": "2026-12-11",
+  "jalali": "۱۴۰۵/۹/۲۰",
+  "hiddenPlatformResetIndex": 44,
+  "family": "rc28/76..82 — همان الگو (چهارمین بازگشت به لنگر کهنهٔ O6 `193269b`)",
+  "headBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "headAfter": "7aa7f4c171f81205e8998ff594e6e18c68a3b4ae",
+  "remoteMainAtDiscovery": "7aa7f4c171f81205e8998ff594e6e18c68a3b4ae",
+  "behind": 345,
+  "aheadLocalOnly": 0,
+  "porcelainAtDiscovery": 770,
+  "porcelainBreakdown": "694 untracked + 76 M — همان الگوی خانواده (tracked مفقود + mode-only/محتوایی-کهنه)",
+  "method": [
+    "git ls-remote backup → remote main 7aa7f4c = مبدأ حقیقت (نوک = ثبت اثبات A5-rw1 — وضعیت پایان نشست پیشین)",
+    "git fetch backup + merge-base HEAD remote → ANCESTOR-YES (merge-base == HEAD ⇒ ff-معادل · صفر بازنویسی تاریخچه · صفر commit محلی-یگانه · rev-list backup/main..HEAD = 0)",
+    "f077889 و 06e2b43 و 7aa7f4c همگی در تاریخچهٔ ریموت (merge-base --is-ancestor f077889 backup/main = YES) — محتوای A4-W2 و A5-rw1 کامل در ریموت",
+    "db بایت‌سطح: git hash-object db/custom.db == git rev-parse remote:db/custom.db ⇒ 301654c4fff2f128ce38945a995b20f3bbe40b0c == 301654c4fff2f128ce38945a995b20f3bbe40b0c (6,283,264B — صفر drift)",
+    "پیشا-شواهد: /home/z/r83/pre-restore/ [full-diff.patch (~4MB) · diffstat.txt · porcelain-before.txt (770 سطر) · custom.db کپی · db.sha256 · head-before.txt] — sandbox-local، gitignored",
+    "git reset --hard 7aa7f4c171f81205e8998ff594e6e18c68a3b4ae",
+    "پس‌راستی‌آزمایی: HEAD == remote بایت‌به‌بیت · porcelain = ۱ (فقط PDF پیوست تازهٔ مالک iiu-adv — untracked مورد انتظار · صفر فایل tracked تغییر) · هوک post-commit sha256 ee679bc1b642db0f… live==tracked (کپی بایت‌به‌بیت scripts/git-hooks/post-commit — tracked از ۲۰۲۶-۱۱-۰۲ کامیت 12788df)"
+  ],
+  "lossAssertion": "صفر تلفات — صفر commit محلی-یگانه (ANCESTOR-YES) — صفر drift db — آخرین commit ریموت 7aa7f4c = ثبت اثبات گام A5-rw1 که عین وضعیت پایان نشست پیشین است (پس از f077889: 06e2b43 محتوایی A5 + 7aa7f4c ثبت-اثبات A5)",
+  "hookNote": "ثبت صادقانه: اثبات‌های rc80..rc82 هوک زندهٔ آن لحظه را 48f8f0d2… ضبط کرده بودند؛ نسخهٔ tracked ریپو همیشه ee679bc1… بوده (تنها کامیت 12788df — 2026-11-02). پسا-reset: زنده == tracked == ee679bc1… (سازگاری درونی در HEAD — دوتکلیفی تاریخی خارج از دامنهٔ این بازیابی؛ هیچ تغییری روی فایل هوک اعمال نشد)",
+  "lessonLearned": "ششمین اجرای موفق قرارداد SNAPSHOT پس از ریست پنهان (خانوادهٔ ۷۶..۸۳) — چهارمین بازگشت به لنگر O6؛ ادعاهای حافظهٔ نشست هرگز ملاک نبوده‌اند؛ ریموت + ls-remote + db hash ملاک اقدام — ریست چهل‌وچهارم پلتفرم با صفرتلفاتی کامل بسته شد",
+  "discoveredAt": "2026-12-11 — آغاز گام A0-iiu-adv نقشه راه کتاب ۲۱م (فرمان مالک «حالا نقشه راه اینو بنویس» trace 1a266c3cbd16d025)",
+  "hook": { "postCommitSha256": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71", "liveEqualsTracked": true }
+}
