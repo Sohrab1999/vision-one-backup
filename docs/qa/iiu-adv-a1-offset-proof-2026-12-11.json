@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-11T22:09:14.518Z",
+  "book": "iiu-adv",
+  "pdfSha256": "717b1992f9b536ee91da5a9b84853ba4c6339a9c8929d9ade0b386f1aaf7e6b0",
+  "roadmapClause": "§۳ نقشهٔ iiu-adv — تثبیت نهایی آفست در پروب A1 با لنگرهای اضافه (عین الگوی آفست‌های مستقل TYV)",
+  "a0Candidate": {
+    "offset": "+3 (چاپی N = PDF N+3)",
+    "contract": "footer = pdf − 3",
+    "anchorsFromA0": [
+      "PDF7→4",
+      "PDF8→5",
+      "PDF9→6",
+      "PDF10→7",
+      "PDF129→Key/126",
+      "PDF165→Index/162"
+    ]
+  },
+  "a1Probe": {
+    "probePages": [
+      9,
+      10,
+      67,
+      129,
+      131,
+      164,
+      165,
+      186,
+      187,
+      188
+    ],
+    "allConsistent": true
+  },
+  "fullSweepConfirmation": {
+    "modeDelta": -3,
+    "contract": "footer = pdf -3",
+    "footerChecked": 183,
+    "footerNull": [
+      {
+        "pdfPage": 1,
+        "kind": "cover"
+      },
+      {
+        "pdfPage": 2,
+        "kind": "cover"
+      },
+      {
+        "pdfPage": 3,
+        "kind": "front-matter"
+      },
+      {
+        "pdfPage": 4,
+        "kind": "toc"
+      },
+      {
+        "pdfPage": 174,
+        "kind": "index"
+      },
+      {
+        "pdfPage": 189,
+        "kind": "back-cover"
+      }
+    ],
+    "footerMismatchCount": 0,
+    "deltaHistogram": {
+      "-3": 183
+    }
+  },
+  "unitFormula": {
+    "formula": "Unit N → PDF (7+2N)..(8+2N)",
+    "unitsComplete": "60/60",
+    "unitIssuesCount": 0
+  },
+  "boundaries": {
+    "unit1": [
+      "PDF9",
+      "PDF10"
+    ],
+    "unit60": [
+      "PDF127",
+      "PDF128"
+    ],
+    "key": [
+      "PDF129",
+      "PDF163"
+    ],
+    "keyPages": 35,
+    "phonemic": "PDF164 (footer 161)",
+    "index": [
+      "PDF165",
+      "PDF188"
+    ],
+    "indexPages": 24,
+    "backCover": "PDF189 (footer null — جلد عقب)"
+  },
+  "tailBehavior": {
+    "pdf186": 183,
+    "pdf187": 184,
+    "pdf188": 185,
+    "pdf189": "null (back-cover)",
+    "note": "دم کتاب ثبت شد — Index تا چاپی ۱۸۵ (PDF 188) ادامه دارد؛ PDF 189 جلد عقب بدون فوتر"
+  },
+  "verdict": "آفست +۳ تثبیت شد — footer = pdf−3 در ۱۸۳ صفحهٔ دارای فوتر با صفر مغایرت؛ ۶ صفحهٔ footer=null ساختاری [PDF1,2 جلد · PDF3 کپی‌رایت · PDF4 TOC-opening · PDF174 Index-continuation · PDF189 جلد عقب]"
+}
