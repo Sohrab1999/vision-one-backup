@@ -1,0 +1,41 @@
+{
+  "materials": "rw1-a4-proof",
+  "step": "A4-W1 + G4 materials",
+  "date": "2026-12-11",
+  "jalali": "۱۴۰۵/۹/۲۰",
+  "ownerCommand": { "trace": "1a264ead5d395769", "vote": "بهترین تصمیم رو بگیر و ادامه بده / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام پایداری ۱۰بندی]", "arbitration": "رأی کلی داوری A3 = تأیید کلی کلید مشتق در وضعیت ارائه‌شده (سند تصمیم)" },
+  "preGate": { "recovery": 82, "proof": "docs/qa/recovery82-proof-2026-12-11.json", "headStart": "afa13bd7aa02793a4258ceab40725fa956d046d6", "zeroLoss": true },
+  "w1": {
+    "script": "scripts/rw1-a4-translate.mjs",
+    "contract": "rw1-a4-fa-v1",
+    "population": { "fieldSegments": 825, "uniqueStrings": 689, "uniqueChars": 144582, "fieldChars": 152832 },
+    "batches": 35,
+    "coverage": { "translatedUnique": 689, "translatedField": 825, "missing": 0, "formalStatus": "A4-FA-NEW-complete" },
+    "varianceFound": "دستور Discussion در r02 در کتاب چاپی موجود نیست (ص۱۶ — کپچر A1 page-016 — instruction:\"\" در پارس A2) ⇒ assert ۱۴۳ مصداق دستور",
+    "zeroProductChanges": true
+  },
+  "quality": {
+    "sampleJudged": { "n": 247, "N": 689, "n0": 384, "seed": 20261211, "method": "stratified kind×length + finite-population", "pass": 213, "fail": 34, "failRate": 0.1377, "stopLine": 0.25, "exceeded": false, "report": "docs/qa/rw1-a4-fa-sample-2026-12-11.json" },
+    "mechanicalDetectors": {
+      "untranslatedUnique": 206, "untranslatedField": 275, "untranslatedRateUnique": 0.299,
+      "cjkContaminated": 20, "blankAdded": 0, "blankLost": 0, "blankIntegrity": "100%",
+      "legitimateLatin": ["O3", "CH4", "CO2", "SF6"],
+      "headersUntranslated": 10,
+      "honestNote": "داور GLM روی رشته‌های کوتاه صبور بود؛ آشکارساز مکانیکی حکم قطعی — نرخ مؤثر جمعیت ≈ ۳۲.۸٪ > هم‌ارز خط توقف ⇒ توقف گیت‌دار و ارائهٔ سیاستی به مالک"
+    },
+    "byKindFail": { "rcB": 25, "preQ": 5, "passage": 2, "rcC": 1, "supplemental": 1 }
+  },
+  "g4": { "materials": "docs/qa/rw1-a4-g4-materials-2026-12-11.md", "executorRecommendation": "گزینهٔ ① — موج اصلاح هدفمند W2 + نمونه‌گیری مجدد seed جدید (عین G4-TYV-①) — اجرا فقط پس از رأی مالک" },
+  "standingGates": "A5-rw1 ⛔ · FA-REVIEWED · G5 باز · A6/G6 · G3 ③⑥ · U1 refund ⛔ · R13/R6/R8/R9 ⛔ · O2 · R21 فقط تغییر مسیر مالک",
+  "artifacts": {
+    "docs/qa/rw1-a3-arbitration-decision-2026-12-11.md": "ec382e678755beb6",
+    "docs/qa/rw1-a4-translation-plan-2026-12-11.md": "e4cd6e635ae41cb3",
+    "docs/qa/rw1-a4-fa-2026-12-11.json": "efcaba8c2335de9a",
+    "docs/qa/rw1-a4-fa-sample-2026-12-11.json": "19f1a6b6605429e5",
+    "docs/qa/rw1-a4-g4-materials-2026-12-11.md": "feb5cbd2acfddea9",
+    "scripts/rw1-a4-translate.mjs": "9f12b48d684468ca",
+    "scripts/rw1-a4-sample.mjs": "3370e2da43b0ed1f",
+    "docs/qa/recovery82-proof-2026-12-11.json": "e37e7394de6f8f3e"
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر — تا رأی G4 هیچ W2/سیم‌کشی/seed انجام نمی‌شود — داوری نمونه ماشینی است نه انسانی"
+}

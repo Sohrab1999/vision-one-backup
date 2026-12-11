@@ -1,0 +1,25 @@
+{
+  "materials": "recovery82-proof",
+  "date": "2026-12-11",
+  "jalali": "۱۴۰۵/۹/۲۰",
+  "hiddenPlatformResetIndex": 43,
+  "family": "rc28/76..81 — همان الگو",
+  "headBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "headAfter": "afa13bd7aa02793a4258ceab40725fa956d046d6",
+  "remoteMainAtDiscovery": "afa13bd7aa02793a4258ceab40725fa956d046d6",
+  "behind": 339,
+  "aheadLocalOnly": 0,
+  "porcelainAtDiscovery": 731,
+  "method": [
+    "git ls-remote backup → remote main afa13bd = مبدأ حقیقت",
+    "git fetch backup + merge-base HEAD remote → ANCESTOR-YES (merge-base == HEAD ⇒ ff-معادل · صفر بازنویسی تاریخچه · صفر commit محلی-یگانه)",
+    "db بایت‌سطح: git hash-object db/custom.db == git rev-parse remote:db/custom.db ⇒ c52e0390267d4bef1c56d8833343b4f37476a897 == c52e0390267d4bef1c56d8833343b4f37476a897 (صفر drift)",
+    "پیشا-شواهد: /home/z/r82/pre-restore/ [porcelain-pre.txt (731 سطر) · custom.db.pre · diffstat] — sandbox-local، gitignored",
+    "git reset --hard afa13bd7aa02793a4258ceab40725fa956d046d6",
+    "پس‌راستی‌آزمایی: porcelain 0/0 · HEAD == remote بایت‌به‌بیت · hook post-commit sha1 48f8f0d2f1577cf2a20450e1498669cf8b9d4b8a live==tracked"
+  ],
+  "lossAssertion": "صفر تلفات — صفر commit محلی-یگانه (ANCESTOR-YES) — صفر drift db — آخرین commit ریموت = ثبت اثبات گام A3-rw1 (4b361bc content + e0154df…) که عین وضعیت پایان نشست پیشین است",
+  "lessonLearned": "پنجمین اجرای موفق قرارداد SNAPSHOT پس از ریست پنهان (خانوادهٔ ۷۶..۸۲) — ادعاهای حافظهٔ نشست هرگز ملاک نبوده‌اند؛ ریموت + ls-remote + db hash ملاک اقدام — ریست چهل‌وسوم پلتفرم با صفرتلفاتی کامل بسته شد",
+  "discoveredAt": "2026-12-11 — آغاز گام داوری A3 + A4 (فرمان مالک trace 1a264ead5d395769)",
+  "hook": { "postCommitSha1": "48f8f0d2f1577cf2a20450e1498669cf8b9d4b8a", "liveEqualsTracked": true }
+}
