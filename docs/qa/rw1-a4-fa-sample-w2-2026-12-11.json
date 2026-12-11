@@ -1,0 +1,3006 @@
+{
+  "materials": "rw1-a4-fa-sample",
+  "step": "A4-W2",
+  "date": "2026-12-11",
+  "jalali": "۱۴۰۵/۹/۲۰",
+  "plan": "docs/qa/rw1-a4-translation-plan-2026-12-11.md",
+  "arbitration": "docs/qa/rw1-a3-arbitration-decision-2026-12-11.md",
+  "ownerCommand": {
+    "trace": "1a264ead5d395769",
+    "vote": "بهترین تصمیم رو بگیر و ادامه بده / گام بعدی رو شروع کن"
+  },
+  "g4Decision": {
+    "trace": "1a265437bf0198fd",
+    "vote": "موافقم با پیشنهادهای مجری",
+    "decision": "docs/qa/rw1-g4-decision-2026-12-11.md",
+    "resampledSeed": "seed جدید عین گزینهٔ ① مصوب"
+  },
+  "script": "scripts/rw1-a4-sample.mjs (tracked)",
+  "reproduce": "bun scripts/rw1-a4-sample.mjs --seed 20261212 --step A4-W2 --out docs/qa/rw1-a4-fa-sample-w2-2026-12-11.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261212 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت — داوری ماشینی، نه داوری انسانی",
+  "population": {
+    "N": 689,
+    "n": 247,
+    "n0Formula": "n = n₀/(1+(n₀−1)/N)",
+    "fanoutNote": "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
+    "strata": [
+      {
+        "key": "rcA|short",
+        "count": 60,
+        "sampled": 22
+      },
+      {
+        "key": "rcC|short",
+        "count": 24,
+        "sampled": 9
+      },
+      {
+        "key": "rcB|short",
+        "count": 308,
+        "sampled": 111
+      },
+      {
+        "key": "preQ|short",
+        "count": 43,
+        "sampled": 16
+      },
+      {
+        "key": "passage|long",
+        "count": 24,
+        "sampled": 9
+      },
+      {
+        "key": "rcC|medium",
+        "count": 24,
+        "sampled": 9
+      },
+      {
+        "key": "header|short",
+        "count": 10,
+        "sampled": 4
+      },
+      {
+        "key": "instruction|short",
+        "count": 4,
+        "sampled": 1
+      },
+      {
+        "key": "disc|short",
+        "count": 14,
+        "sampled": 5
+      },
+      {
+        "key": "rcA|medium",
+        "count": 36,
+        "sampled": 12
+      },
+      {
+        "key": "preQ|medium",
+        "count": 29,
+        "sampled": 10
+      },
+      {
+        "key": "disc|medium",
+        "count": 34,
+        "sampled": 12
+      },
+      {
+        "key": "rcB|medium",
+        "count": 46,
+        "sampled": 16
+      },
+      {
+        "key": "instruction|medium",
+        "count": 9,
+        "sampled": 3
+      },
+      {
+        "key": "supplemental|long",
+        "count": 24,
+        "sampled": 8
+      }
+    ]
+  },
+  "results": {
+    "judgedCount": 247,
+    "unjudgedCount": 0,
+    "passCount": 238,
+    "failCount": 9,
+    "failRate": 0.0364,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": false,
+      "action": "زیر خط توقف — مواد G4 با توصیهٔ مجری"
+    },
+    "byKind": {
+      "rcA": {
+        "total": 34,
+        "fail": 3
+      },
+      "rcC": {
+        "total": 18,
+        "fail": 0
+      },
+      "rcB": {
+        "total": 127,
+        "fail": 4
+      },
+      "preQ": {
+        "total": 26,
+        "fail": 0
+      },
+      "passage": {
+        "total": 9,
+        "fail": 0
+      },
+      "header": {
+        "total": 4,
+        "fail": 0
+      },
+      "instruction": {
+        "total": 4,
+        "fail": 0
+      },
+      "disc": {
+        "total": 17,
+        "fail": 1
+      },
+      "supplemental": {
+        "total": 8,
+        "fail": 1
+      }
+    },
+    "byLen": {
+      "short": {
+        "total": 168,
+        "fail": 6
+      },
+      "long": {
+        "total": 17,
+        "fail": 1
+      },
+      "medium": {
+        "total": 62,
+        "fail": 2
+      }
+    },
+    "failsDetail": [
+      {
+        "id": "RW1A4S-010",
+        "gk": "10ecb36e",
+        "kind": "rcA",
+        "reason": "ترجمه نادرست شانس دارند"
+      },
+      {
+        "id": "RW1A4S-017",
+        "gk": "8cd94d48",
+        "kind": "rcA",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "RW1A4S-020",
+        "gk": "66b8e2f8",
+        "kind": "rcA",
+        "reason": "حذف نام GI"
+      },
+      {
+        "id": "RW1A4S-108",
+        "gk": "0d2bda32",
+        "kind": "rcB",
+        "reason": "جمله غیرطبیعی و دستوری"
+      },
+      {
+        "id": "RW1A4S-128",
+        "gk": "ccd926fd",
+        "kind": "rcB",
+        "reason": "کلمهٔ رایج حذف شده"
+      },
+      {
+        "id": "RW1A4S-138",
+        "gk": "f646db43",
+        "kind": "rcB",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "RW1A4S-218",
+        "gk": "b2f33976",
+        "kind": "disc",
+        "reason": "انحراف معنایی در ترجمه"
+      },
+      {
+        "id": "RW1A4S-224",
+        "gk": "7bc169ac",
+        "kind": "rcB",
+        "reason": "جمله ناقص و گمراه‌کننده"
+      },
+      {
+        "id": "RW1A4S-244",
+        "gk": "1e7bb3de",
+        "kind": "supplemental",
+        "reason": "اشتباه در معنای نژاد برتر"
+      }
+    ]
+  },
+  "w2Comparison": {
+    "prevStep": "A4-W1",
+    "prevFailCount": 34,
+    "prevFailRate": 0.1377,
+    "prevFailGksRejudgedThisRun": [
+      {
+        "id": "RW1A4S-029",
+        "gk": "2d4db511",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-041",
+        "gk": "af056ddf",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-044",
+        "gk": "690e1899",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-060",
+        "gk": "41df5a0f",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-095",
+        "gk": "d7816100",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-103",
+        "gk": "3340161a",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-104",
+        "gk": "1fbd5dae",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-148",
+        "gk": "23ab2832",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-151",
+        "gk": "53aca527",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-154",
+        "gk": "7aee4432",
+        "verdict": "pass"
+      },
+      {
+        "id": "RW1A4S-224",
+        "gk": "7bc169ac",
+        "verdict": "fail"
+      }
+    ]
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، پذیرش نهایی مالک را جایگزین نمی‌کند — A5 سیم‌کشی/seed فقط با فرمان صریح مالک",
+  "sample": [
+    {
+      "id": "RW1A4S-001",
+      "gk": "3085d740",
+      "en": "Bribery is bad in all cultures.",
+      "fa": "رشوه در همه فرهنگ‌ها بد است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-002",
+      "gk": "2059a91a",
+      "en": "Only very skilled people can measure BMI.",
+      "fa": "فقط افراد بسیار ماهر می‌توانند BMI را اندازه‌گیری کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-003",
+      "gk": "70c1a409",
+      "en": "Barak is an African name for “blessed.”",
+      "fa": "«باراک» یک نام آفریقایی به معنی «برکت‌یافته» است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-004",
+      "gk": "044fe460",
+      "en": "Sommers wrote a book about boys in high school.",
+      "fa": "سامرز کتابی درباره پسران در دبیرستان نوشت.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-005",
+      "gk": "729e7d8a",
+      "en": "Both studies in this reading used surveys to collect data.",
+      "fa": "هر دو مطالعه در این متن خواندنی برای جمع‌آوری داده از نظرسنجی استفاده کردند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-006",
+      "gk": "e7d0b5c1",
+      "en": "There are rules against cheating in sports.",
+      "fa": "قوانینی علیه تقلب در ورزش وجود دارد.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-007",
+      "gk": "43d05f2f",
+      "en": "Gamers are not thought to be like normal people.",
+      "fa": "گیمرها مانند افراد عادی به نظر نمی‌رسند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-008",
+      "gk": "ac1d337c",
+      "en": "There are different types of headaches.",
+      "fa": "انواع مختلف سردرد وجود دارد.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-009",
+      "gk": "8e6b6ed1",
+      "en": "Bounty hunters hunt so they can get the reward money.",
+      "fa": "شکارچیان جایزه‌ای برای اینکه می‌توانند پول جایزه را دریافت کنند شکار می‌کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-010",
+      "gk": "10ecb36e",
+      "en": "None of the non-believers think four-leaf clovers are lucky.",
+      "fa": "هیچ یک از غیرباورندگان فکر نمی‌کنند چهاربرگ‌ها شانس دارند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست شانس دارند"
+    },
+    {
+      "id": "RW1A4S-011",
+      "gk": "be86f52e",
+      "en": "The majority of people said they do not believe in bad luck.",
+      "fa": "اکثر افراد گفتند که به بد شانس باور ندارند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-012",
+      "gk": "09b8b058",
+      "en": "Giving a gift is always bribery.",
+      "fa": "دادن هدیه همیشه رشوه است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-013",
+      "gk": "169e1a90",
+      "en": "Bounty hunters may travel to do their jobs.",
+      "fa": "شکارچیان جایزه ممکن است برای انجام کارشان سفر کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-014",
+      "gk": "d53dcb90",
+      "en": "It is bad luck to climb a ladder.",
+      "fa": "پله رفتن بد شانس است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-015",
+      "gk": "b8ad1764",
+      "en": "An American was the first man in space.",
+      "fa": "یک آمریکایی اولین انسان در فضا بود.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-016",
+      "gk": "2152c128",
+      "en": "The most popular way of determining body fat is by weight.",
+      "fa": "محبوب‌ترین روش برای تعیین چربی بدن از طریق وزن است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-017",
+      "gk": "8cd94d48",
+      "en": "Few people thought that breaking a mirror was bad luck.",
+      "fa": "بسیاری از افراد فکر نمی‌کردند شکستن آینه بد شانس است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "RW1A4S-018",
+      "gk": "3b59ddde",
+      "en": "More men play video games than women.",
+      "fa": "مردان بیش از زنان بازی‌های ویدیویی بازی می‌کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-019",
+      "gk": "9f0f81be",
+      "en": "Men need to go to college to get a job with a good salary.",
+      "fa": "مردان برای به دست آوردن شغلی با حقوق خوب باید به دانشگاه بروند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-020",
+      "gk": "66b8e2f8",
+      "en": "Gi is only located in our brain.",
+      "fa": "فقط در مغز ما قرار دارد.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "حذف نام GI"
+    },
+    {
+      "id": "RW1A4S-021",
+      "gk": "9fec7fe8",
+      "en": "King had no children at the time of this speech.",
+      "fa": "پادشاه در زمان این سخرانی فرزندی نداشت.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-022",
+      "gk": "ec0b0955",
+      "en": "The adventure tours appeal to everyone.",
+      "fa": "تورهای ماجراجویی برای همه جذاب است.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-023",
+      "gk": "3be5a852",
+      "en": "Why did the space race occur?",
+      "fa": "چرا رقابت فضایی رخ داد؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-024",
+      "gk": "51398228",
+      "en": "Why do people think that gamers play computer games?",
+      "fa": "چرا افراد فکر می‌کنند گیمرها بازی‌های کامپیوتری را بازی می‌کنند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-025",
+      "gk": "a869df32",
+      "en": "Why did Anita open up her first Body Shop cosmetics store?",
+      "fa": "آنیتا چرا اولین فروشگاه لوازم آرایشی Body Shop خود را باز کرد؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-026",
+      "gk": "a59e2bed",
+      "en": "When do people give “grease payments”?",
+      "fa": "مردم چه زمانی «پرداخت‌های چرب» می‌دهند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-027",
+      "gk": "fd66f45a",
+      "en": "How is a company’s financial performance measured?",
+      "fa": "عملکرد مالی یک شرکت چگونه اندازه‌گیری می‌شود؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-028",
+      "gk": "978ded1f",
+      "en": "What ways have schools tried to increase male enrollment?",
+      "fa": "مدارس چه راه‌هایی را برای افزایش پذیرش مردان امتحان کرده‌اند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-029",
+      "gk": "2d4db511",
+      "en": "What did the Kyoto Protocol call for?",
+      "fa": "پروتکل کیوتو چه چیزی را خواستار بود؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-030",
+      "gk": "ec7a6030",
+      "en": "When can’t bounty hunters go after criminals?",
+      "fa": "چه زمانی شکارچیان جایزه نمی‌توانند مجرمان را دنبال کنند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-031",
+      "gk": "9b07df9b",
+      "en": "Today, why do most executions happen in the southern states?",
+      "fa": "امروزه چرا بیشتر اعدام‌ها در ایالت‌های جنوبی اتفاق می‌افتد؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-032",
+      "gk": "d1009c25",
+      "en": "Executions were a kind of entertainment.",
+      "fa": "اعدام‌ها نوعی سرگرمی بودند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-033",
+      "gk": "62ea8d6e",
+      "en": "What is NOT a possible cause of a primary headache?",
+      "fa": "کدام مورد علت احتمالی سردرد اولیه نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-034",
+      "gk": "bd4a85f1",
+      "en": "Not many people believe in it.",
+      "fa": "بسیاری از افراد به آن باور ندارند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-035",
+      "gk": "b356436c",
+      "en": "Which is NOT an outcome of mass extinction of life on earth?",
+      "fa": "کدام یک یک پیامد انقراض جمعی زندگی روی زمین نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-036",
+      "gk": "3629f24f",
+      "en": "Southern states",
+      "fa": "ایالت‌های جنوبی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-037",
+      "gk": "abfc136e",
+      "en": "The US never had any space accidents.",
+      "fa": "آمریکا هرگز هیچ حادثه‌ای در فضا نداشته است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-038",
+      "gk": "5ba87702",
+      "en": "The fight for equal rights has been won.",
+      "fa": "مبارزه برای حقوق برابر به پایان رسیده است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-039",
+      "gk": "553a0886",
+      "en": "85 percent",
+      "fa": "هشتاد و پنج درصد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-040",
+      "gk": "763e6b0e",
+      "en": "Cosmetics should be made from all-natural ingredients.",
+      "fa": "لوازم آرایشی باید از تمام مواد طبیعی ساخته شوند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-041",
+      "gk": "af056ddf",
+      "en": "Elderly people",
+      "fa": "افراد مسن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-042",
+      "gk": "66c4ed5e",
+      "en": "A nineteen-year-old, female, college student",
+      "fa": "یک دختر نوزده ساله، دانشجوی کالج",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-043",
+      "gk": "65c294fd",
+      "en": "An idea about gamers that is often too simple",
+      "fa": "ایده‌ای درباره گیمرها که اغلب بیش از حد ساده است",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-044",
+      "gk": "690e1899",
+      "en": "Breast and waist size",
+      "fa": "اندازه سینه و کمر",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-045",
+      "gk": "b6d50a39",
+      "en": "To save money for the state",
+      "fa": "برای پس‌انداز کردن پول برای دولت",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-046",
+      "gk": "4cb26d9f",
+      "en": "How aspirin stops migraines",
+      "fa": "چگونه آسپرین سردردهای میگرنی را متوقف می‌کند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-047",
+      "gk": "f3cd4632",
+      "en": "Three",
+      "fa": "سه",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-048",
+      "gk": "7ee90a31",
+      "en": "She waits for her husband to stop her from leaving.",
+      "fa": "او منتظر است همسرش از او برای ترک کردن جلوگیری کند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-049",
+      "gk": "4aef49c1",
+      "en": "Which is true about the US and the Kyoto Protocol?",
+      "fa": "کدام مورد درباره ایالات متحده و پروتکل کیوتو درست است؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-050",
+      "gk": "62248a36",
+      "en": "Hitting another player on purpose to hurt the player",
+      "fa": "زدن به بازیکن دیگر عمدی برای آسیب زدن به بازیکن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-051",
+      "gk": "a7c5b032",
+      "en": "Stereotyping against males in high school",
+      "fa": "کلیشه‌سازی علیه پسران در دبیرستان",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-052",
+      "gk": "6e40323b",
+      "en": "They are very big.",
+      "fa": "آن‌ها خیلی بزرگ هستند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-053",
+      "gk": "a2b1f2a3",
+      "en": "Liberty",
+      "fa": "آزادی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-054",
+      "gk": "d27a452c",
+      "en": "Kissing under mistletoe",
+      "fa": "در زیر علف خوشه‌ای بوسیدن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-055",
+      "gk": "5799cf36",
+      "en": "Gi is our soul.",
+      "fa": "جی روح ماست.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-056",
+      "gk": "2739b910",
+      "en": "Cheating that is easily noticed",
+      "fa": "کلاهبرداری که به راحتی قابل تشخیص است",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-057",
+      "gk": "8d3f5cdd",
+      "en": "Cheating normally used to break rules",
+      "fa": "کلاهبرداری معمولاً برای شکستن قوانین استفاده می‌شد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-058",
+      "gk": "2e18e78c",
+      "en": "SF6",
+      "fa": "SF6",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-059",
+      "gk": "974d855b",
+      "en": "O3",
+      "fa": "O3",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-060",
+      "gk": "41df5a0f",
+      "en": "Very muscular people",
+      "fa": "افراد بسیار عضلانی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-061",
+      "gk": "b58b5a8c",
+      "en": "One",
+      "fa": "یک",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-062",
+      "gk": "4d703830",
+      "en": "How drugs can stop parts of the brain from reacting",
+      "fa": "چگونه داروها می‌توانند از واکنش بخش‌هایی از مغز جلوگیری کنند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-063",
+      "gk": "b1ffb4c0",
+      "en": "South America",
+      "fa": "آمریکای جنوبی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-064",
+      "gk": "b6a68115",
+      "en": "Why are NEAs more dangerous to us?",
+      "fa": "چرا اجرام نزدیک به زمین (NEA) خطرناک‌تر هستند؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-065",
+      "gk": "399595dc",
+      "en": "We have had an ice age.",
+      "fa": "ما یک عصر یخبندان داشته‌ایم.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-066",
+      "gk": "4f1392e0",
+      "en": "How could a NEA have caused the extinction of the dinosaurs?",
+      "fa": "یک NEA چگونه می‌توانست منقرض شدن دایناسورها را باعث شود؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-067",
+      "gk": "8061a28b",
+      "en": "To help companies make business decisions",
+      "fa": "برای کمک به شرکت‌ها برای تصمیم‌گیری‌های تجاری",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-068",
+      "gk": "38ed81fc",
+      "en": "Fortune’s Global Most Admired",
+      "fa": "فورتونز گلوبال مست ادمایر",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-069",
+      "gk": "b58bb32e",
+      "en": "An idea about gamers that is wrong",
+      "fa": "یک ایده غلط درباره گیمرها",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-070",
+      "gk": "3030e8ec",
+      "en": "Fish",
+      "fa": "ماهی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-071",
+      "gk": "e0474b00",
+      "en": "The fight for equal rights should begin.",
+      "fa": "مبارزه برای حقوق برابر باید آغاز شود.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-072",
+      "gk": "ab3abd5a",
+      "en": "Powder from tree roots",
+      "fa": "پودر ریشه درختان",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-073",
+      "gk": "83f9f587",
+      "en": "On an island",
+      "fa": "روی یک جزیره",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-074",
+      "gk": "970daa69",
+      "en": "Some gift given after the deal has been completed",
+      "fa": "هدیه‌ای که پس از انجام معامله داده می‌شود",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-075",
+      "gk": "35478d83",
+      "en": "75 percent",
+      "fa": "۷۵ درصد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-076",
+      "gk": "194cbbdc",
+      "en": "An idea about gamers that is good to have",
+      "fa": "ایده‌ای درباره گیمرها که خوب است داشته باشیم",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-077",
+      "gk": "2f2997f0",
+      "en": "Everybody cheats, and there is nothing we can do to stop it.",
+      "fa": "همه تقلب می‌کنند، و هیچ کاری نمی‌توانیم برای جلوگیری از آن انجام دهیم.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-078",
+      "gk": "c12fdfbe",
+      "en": "It is full of gases that are not good to breathe.",
+      "fa": "پر از گازهایی است که تنفس آن‌ها خوب نیست.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-079",
+      "gk": "161514b5",
+      "en": "Which of these greenhouse gases is NOT produced naturally?",
+      "fa": "کدام یک از این گازهای گلخانه‌ای به طور طبیعی تولید نمی‌شود؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-080",
+      "gk": "bb0e2a1b",
+      "en": "Desiree’s sister",
+      "fa": "خواهر دزیره",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-081",
+      "gk": "c0697023",
+      "en": "52 percent",
+      "fa": "۵۲ درصد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-082",
+      "gk": "443f4308",
+      "en": "The South",
+      "fa": "جنوب",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-083",
+      "gk": "ee6ded27",
+      "en": "Which is NOT a right mentioned in the reading passage?",
+      "fa": "کدام یک حق ذکر شده در متن خواندنی نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-084",
+      "gk": "7b4ae46b",
+      "en": "business leaders",
+      "fa": "رهبران کسب‌وکار",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-085",
+      "gk": "3c3439fb",
+      "en": "The US is a strong supporter of the Kyoto Protocol.",
+      "fa": "ایالات متحده حامی قوی پروتکل کیوتو است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-086",
+      "gk": "c7a5313c",
+      "en": "The US because they landed on the moon",
+      "fa": "آمریکا، چون روی ماه فرود آمدند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-087",
+      "gk": "617b5772",
+      "en": "Cheating on him with another man",
+      "fa": "خیانت به او با مرد دیگری",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-088",
+      "gk": "d3686b3b",
+      "en": "A survey of customers",
+      "fa": "بررسی نظرسنجی از مشتریان",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-089",
+      "gk": "14dceb1b",
+      "en": "When a criminal committed a minor crime",
+      "fa": "وقتی یک مجرم جرم جزئی مرتکب می‌شد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-090",
+      "gk": "3ac6c1a9",
+      "en": "Houston",
+      "fa": "هیوستون",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-091",
+      "gk": "bad33342",
+      "en": "Stress",
+      "fa": "استرس",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-092",
+      "gk": "c86a624e",
+      "en": "An idea about gamers that is usually true",
+      "fa": "ایده‌ای درباره گیمرها که معمولاً درست است",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-093",
+      "gk": "d30b53ca",
+      "en": "In which list is General Electric usually a top company?",
+      "fa": "در کدام فهرست جنرال الکتریک معمولاً یکی از شرکت‌های برتر است؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-094",
+      "gk": "fcf29f6c",
+      "en": "Japan",
+      "fa": "ژاپن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-095",
+      "gk": "d7816100",
+      "en": "How the brain develops in childhood",
+      "fa": "چگونه مغز در کودکی رشد می‌کند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-096",
+      "gk": "eede5042",
+      "en": "Mosaic",
+      "fa": "موزائیک",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-097",
+      "gk": "d52abd65",
+      "en": "Which of the following is NOT an Internet-based technology?",
+      "fa": "کدام یک از موارد زیر یک فناوری مبتنی بر اینترنت نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-098",
+      "gk": "fc76add9",
+      "en": "World Wide Web",
+      "fa": "وب جهانی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-099",
+      "gk": "75f8c0e6",
+      "en": "The money given to the court",
+      "fa": "پولی که به دادگاه داده می‌شود",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-100",
+      "gk": "b63f4929",
+      "en": "The fight for equal rights must continue.",
+      "fa": "مبارزه برای حقوق برابر باید ادامه یابد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-101",
+      "gk": "ce11195a",
+      "en": "It looks at the progress girls have made.",
+      "fa": "به پیشرفت‌های دختران نگاه می‌کند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-102",
+      "gk": "bd6683cc",
+      "en": "The first computer virus probably appeared in ____.",
+      "fa": "اولین ویروس کامپیوتر احتمالاً در ____ ظاهر شد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-103",
+      "gk": "3340161a",
+      "en": "They are smaller and faster.",
+      "fa": "آن‌ها کوچکتر و سریعتر هستند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-104",
+      "gk": "1fbd5dae",
+      "en": "We have experienced it recently.",
+      "fa": "ما اخیراً آن را تجربه کرده‌ایم.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-105",
+      "gk": "066bc80f",
+      "en": "What is known about gi?",
+      "fa": "چیزی دربارهٔ gi می‌دانیم؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-106",
+      "gk": "a7fb8380",
+      "en": "There is evidence in space.",
+      "fa": "شواهدی در فضا وجود دارد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-107",
+      "gk": "8833a4b5",
+      "en": "Fortune’s Global 500",
+      "fa": "فورتونز گلوبال ۵۰۰",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-108",
+      "gk": "0d2bda32",
+      "en": "By causing the climate to become very cold",
+      "fa": "با باعث شدن آب و هوا بسیار سرد شدن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "جمله غیرطبیعی و دستوری"
+    },
+    {
+      "id": "RW1A4S-109",
+      "gk": "9c3b5d66",
+      "en": "What is the main idea of this reading concerning bribery?",
+      "fa": "ایده اصلی این متن خواندنی در مورد رشوه‌خواری چیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-110",
+      "gk": "ca2507d5",
+      "en": "The money bounty hunters collect",
+      "fa": "پولی که شکارچیان جایزه جمع می‌کنند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-111",
+      "gk": "e9b26391",
+      "en": "It is based on the individual’s body.",
+      "fa": "این بر اساس بدنِ فرد است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-112",
+      "gk": "7cf82c97",
+      "en": "Which is NOT an example of normative cheating?",
+      "fa": "کدام مورد مثالی از تقلب معیار نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-113",
+      "gk": "458ba42e",
+      "en": "Living in Kenya taught him many valuable life lessons.",
+      "fa": "زندگی در کنیا به او درس‌های زندگی ارزشمند زیادی آموخت.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-114",
+      "gk": "93d6e146",
+      "en": "Average people",
+      "fa": "افراد عادی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-115",
+      "gk": "bac0d1db",
+      "en": "It is of limited use.",
+      "fa": "کاربرد محدودی دارد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-116",
+      "gk": "5b48c790",
+      "en": "mammal",
+      "fa": "پستاندار",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-117",
+      "gk": "563a631a",
+      "en": "Petition",
+      "fa": "درخواست",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-118",
+      "gk": "9fd3652f",
+      "en": "Males lack mentors in high school",
+      "fa": "پسران در دبیرستان مربی ندارند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-119",
+      "gk": "276a0479",
+      "en": "While living in the same village in Kenya",
+      "fa": "در حالی که در یک روستای کنیا با هم زندگی می‌کردند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-120",
+      "gk": "cb7d4f90",
+      "en": "The law in different states",
+      "fa": "قانون در ایالت‌های مختلف",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-121",
+      "gk": "e49975e2",
+      "en": "They are exciting.",
+      "fa": "آن‌ها هیجان‌انگیز هستند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-122",
+      "gk": "e725cc2a",
+      "en": "Natural disasters",
+      "fa": "بلایای طبیعی",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-123",
+      "gk": "6fc9a0d6",
+      "en": "We can’t easily find them to destroy.",
+      "fa": "ما به راحتی نمی‌توانیم آنها را پیدا کنیم تا از بین ببریم.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-124",
+      "gk": "28e5f360",
+      "en": "They get better marks than the females.",
+      "fa": "آن‌ها نمرات بهتری نسبت به زنان می‌گیرند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-125",
+      "gk": "462a5293",
+      "en": "Cheating by changing the rules",
+      "fa": "کلاهبرداری با تغییر قوانین",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-126",
+      "gk": "920de9fd",
+      "en": "Breast and hip size",
+      "fa": "اندازه پستان و باسن",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-127",
+      "gk": "d9ccaf64",
+      "en": "The US does not plan to follow the Protocol.",
+      "fa": "ایالات متحده قصد پیروی از پروتکل را ندارد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-128",
+      "gk": "ccd926fd",
+      "en": "Bribery is not common in Thailand.",
+      "fa": "رشوه در رایج نیست.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "کلمهٔ رایج حذف شده"
+    },
+    {
+      "id": "RW1A4S-129",
+      "gk": "d54ce6f6",
+      "en": "It focuses on boys.",
+      "fa": "این بر پسران متمرکز است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-130",
+      "gk": "967ce367",
+      "en": "India",
+      "fa": "هند",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-131",
+      "gk": "87a73970",
+      "en": "the early 90s",
+      "fa": "اوایل دههٔ ۹۰",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-132",
+      "gk": "498fb8e7",
+      "en": "To raise awareness about hepatitis C",
+      "fa": "برای افزایش آگاهی دربارهٔ هپاتیت C",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-133",
+      "gk": "92796292",
+      "en": "To keep innocent people from dying",
+      "fa": "برای جلوگیری از مرگ افراد بی‌گناه",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-134",
+      "gk": "2e22eb38",
+      "en": "A song that lifted people’s spirits",
+      "fa": "آهنگی که روحیهٔ مردم را بالا برد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-135",
+      "gk": "dcec62ad",
+      "en": "When do the police use bounty hunters?",
+      "fa": "پلیس چه زمانی از شکارچیان جایزه‌ب استفاده می‌کند؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-136",
+      "gk": "6e37872d",
+      "en": "Threatening to leave him",
+      "fa": "تهدید به ترک کردن او",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-137",
+      "gk": "7765f1ee",
+      "en": "CO2",
+      "fa": "CO2",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-138",
+      "gk": "f646db43",
+      "en": "They cause less trouble than the females.",
+      "fa": "آن‌ها زودتر از دختران در دردسر می‌افتند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "RW1A4S-139",
+      "gk": "f122b820",
+      "en": "the late 70s",
+      "fa": "اواخر دههٔ ۷۰",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-140",
+      "gk": "6c41b0d4",
+      "en": "There should be fair trade with third-world countries.",
+      "fa": "باید تجارت منصفانه با کشورهای جهان سوم وجود داشته باشد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-141",
+      "gk": "e60a1b4e",
+      "en": "Government programs can solve all social problems.",
+      "fa": "برنامه‌های دولتی می‌توانند تمام مشکلات اجتماعی را حل کنند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-142",
+      "gk": "edbf4983",
+      "en": "What is the main idea of this reading?",
+      "fa": "ایده اصلی این متن چیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-143",
+      "gk": "d911ad01",
+      "en": "What are some health problems caused by too much body fat?",
+      "fa": "بعضی از مشکلاتی که چربی بیش از حد بدن ایجاد می‌کند چیست؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-144",
+      "gk": "1c6fc88d",
+      "en": "How do you think companies are rated?",
+      "fa": "فکر می‌کنی شرکت‌ها چگونه ارزیابی می‌شوند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-145",
+      "gk": "c842c4f3",
+      "en": "What do you think most gamers have in common?",
+      "fa": "فکر می‌کنی اکثر گیمرها چه چیزهایی با هم مشترک دارند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-146",
+      "gk": "ff6c2289",
+      "en": "What is Martin Luther King, Jr. famous for?",
+      "fa": "مارتین لوتر کینگ، جونیور به خاطر چه مشهور است؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-147",
+      "gk": "c8c303fd",
+      "en": "Who was the first man to walk on the moon?",
+      "fa": "اولین کسی که روی ماه قدم گذاشت چه کسی بود؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-148",
+      "gk": "23ab2832",
+      "en": "Why did the dinosaurs all die out?",
+      "fa": "چرا همه دایناسورها منقرض شدند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-149",
+      "gk": "f7ba1bd6",
+      "en": "Do you follow or believe any of these superstitions?",
+      "fa": "آیا شما این خرافات را دنبال می‌کنید یا به آن‌ها باور دارید؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-150",
+      "gk": "13adf52a",
+      "en": "How do you think professional athletes cheat?",
+      "fa": "فکر می‌کنی ورزشکاران حرفه‌ای چگونه تقلب می‌کنند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-151",
+      "gk": "53aca527",
+      "en": "Which sports are the most violent?",
+      "fa": "کدام ورزش‌ها خشونت‌آمیزترین هستند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-152",
+      "gk": "768e5667",
+      "en": "How can you tell if someone is unhealthily fat?",
+      "fa": "چگونه می‌توان تشخیص داد که کسی به طرز ناسالمی چاق است؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-153",
+      "gk": "19dd19de",
+      "en": "What country was the first man in space from?",
+      "fa": "اولین فضانورد از کدام کشور بود؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-154",
+      "gk": "7aee4432",
+      "en": "In the past, how were multiracial people treated by society?",
+      "fa": "در گذشته، افراد چندنژاد چگونه توسط جامعه مورد رفتار قرار می‌گرفتند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-155",
+      "gk": "3395cc4f",
+      "en": "During which decade were computers first used in homes?",
+      "fa": "در کدهه کامپیوترها برای اولین بار در خانه‌ها استفاده شدند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-156",
+      "gk": "1b4c3c3b",
+      "en": "What have you heard about “Bigfoot”?",
+      "fa": "چیزهایی درباره «یتی» شنیده‌ای؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-157",
+      "gk": "4b0004e1",
+      "en": "How can meditation or acupuncture help people?",
+      "fa": "مراقبه یا آکوپانچور چگونه می‌توانند به مردم کمک کنند؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-158",
+      "gk": "34ed2d9d",
+      "en": "When you get headaches, what do you do?",
+      "fa": "وقتی سردرد می‌گیری، چه کار می‌کنی؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-159",
+      "gk": "525a72a9",
+      "en": "Native American and Canadian Indian tribes have passed down stories going back thousands of years about giant ape-men living in the forests of the western United States and Canada. They called these creatures Sasquatch, Yerin, or Mountain Devils. Regardless of the name, the descriptions of these animals are usually the same. The Bigfoot is usually described as being very tall, well over two meters. It is covered in thick, dark hair and usually gives off a bad odor. The Bigfoot’s body is usually very muscular and ape-like, yet it walks upright and has a face more similar to that of humans than of apes. For the most part, these creatures appear not to be violent or aggressive. Bigfoot sightings are usually of lone, or single, creatures, but there have been reports of people seeing groups, or families, of Bigfoot. People in other countries also tell stories of similar ape-men. In the Himalayas, a mountain range in Nepal, people call these creatures Yeti, or Abominable Snowmen. The Africans call them Ngoloko, and the Chinese tell stories of the Gin-Sung, or bearman. Though sightings have been reported for centuries, is there any scientific evidence for the existence of these creatures? Some say yes, and others say no. Dr. Grover Krantz, a physical anthropologist at the University of Oregon, believes that Bigfoot may be a type of creature known as a Gigantopithecus. A Gigantopithecus is an animal that lived in Asia over 300,000 years ago and looked like a mix between an ape and a very large man. Dr. Krantz believes that these animals, which lived long before humans, may have migrated from Asia and decided to settle in the heavily wooded area of the Pacific Northwest, where food was plentiful. Is it possible that creatures like these could have survived for so many years unknown to humans? Cryptozoologists compare the case of Bigfoot to that of the coelacanth. The coelacanth is a type of fish that was believed to have gone extinct over 70,000,000 years ago, but this fish has been discovered to be still living off the coast of South Africa. Cryptozoologists believe that the animals that we now call Bigfoot have been able to survive by living in an area that people, until recently, have seldom gone. There are, however, some questions that science has been unable to answer. For example, why have no dead Bigfoot bodies ever been discovered? And where is the physical proof of their existence? Bigfoot researchers point out that it is unusual to find the dead remains of any animal in the forest. Most of the time, they say, other animals eat the remains soon after death; this may be the case for Bigfoot, too. Many skeptics, people who do not believe in Bigfoot, say that the video and photographs of Bigfoot are really pictures of people wearing an ape costume. They also believe that the Bigfoot footprints are really the footprints of a bear, or footprints made by tricksters trying to fool scientists. It is possible that we may never know the truth about these animals. If they have avoided being seen for the last several thousand years, then maybe they will stay hidden for another several thousand. Or it may be that as we humans go deeper and deeper into the forests of Northwest America and Canada, we may finally come face to face with the elusive Bigfoot.",
+      "fa": "قبایل بومی آمریکایی و هندی کانادا داستان‌هایی را به ارث گذاشته‌اند که به هزاران سال پیش برمی‌گردد دربارهٔ میمون‌انسان‌های غول‌پیکر که در جنگل‌های غرب ایالات متحده و کانادا زندگی می‌کردند. آن‌ها این موجودات را ساسکوچ، یِرین یا شیاطیر کوهستانی می‌نامیدند. صرف‌نظر از نام، توصیف این جانوران معمولاً یکسان است. بیگ‌فوت معمولاً توصیف می‌شود که بسیار بلند قد است، بسیار بیشتر از دو متر. بدن او پوشیده از موی ضخیم و تیره است و معمولاً بوی بدی می‌دهد. بدن بیگ‌فوت معمولاً بسیار عضلانی و شبیه به میمون است، اما راه رفتنش راست‌پا است و چهره‌اش بیشتر شبیه به انسان‌ها تا میمون‌هاست. بیشتر اوقات، به نظر می‌رسد این موجودات خشن یا تهاجمی نیستند. مشاهدات بیگ‌فوت معمولاً دربارهٔ موجودات تنها، یا تک‌تک، است، اما گزارش‌هایی وجود دارد که مردم گروه‌ها، یا خانواده‌های، بیگ‌فوت را دیده‌اند. مردم کشورهای دیگر هم داستان‌هایی دربارهٔ میمون‌انسان‌های مشابه تعریف می‌کنند. در هیمالیا، یک رشته‌کوه در نپال، مردم این موجودات را یتی، یا مردان برفی هولناک، می‌نامند. آفریقایی‌ها آن‌ها را نگولوکو می‌نامند و چینی‌ها داستان‌هایی دربارهٔ جین-سانگ، یا مرد خرس، تعریف می‌کنند. اگرچه مشاهدات قرن‌هاست گزارش شده، آیا شواهد علمی برای وجود این موجودات وجود دارد؟ بعضی می‌گویند بله و بعضی دیگر می‌گویند نه. دکتر گراور کرانتز، یک انسان‌شناس فیزیکال در دانشگاه اورگان، معتقد است که بیگ‌فوت ممکن است نوعی موجود به نام گیگانتوپیتکوس باشد. گیگانتوپیتکوس نوعی حیوان است که بیش از ۳۰۰۰۰۰ سال پیش در آسیا زندگی می‌کرد و شبیه ترکیبی از میمون و یک ان بسیار بزرگ بود. دکتر کرانتز معتقد است این حیوانات که قبل از انسان‌ها زندگی می‌کردند، ممکن است از آسیا مهاجرت کرده و تصمیم گرفته‌اند در منطقهٔ جنگلی پُر درخت شمال غرب اقیانوس آرام، که غذا فراوان بود، سکنی گزینند. آیا ممکن است این نوع موجودات برای این همه سال ناشناخته برای انسان‌ها زنده مانده باشند؟ کریپتوزوولوژیست‌ها مورد بیگ‌فوت را با مورد سلکانسان مقایسه می‌کنند. سلکانسان نوعی ماهی است که معتقد بودند بیش از ۷۰۰۰۰۰۰۰ سال منقرض شده، اما این ماهی کشف شده است که هنوز در سواحل آفریقای جنوبی زندگی می‌کند. کریپتوزوولوژیست‌ها معتقدند حیواناتی که ما اکنون بیگ‌فوت می‌نامیم، توانسته‌اند در منطقه‌ای زندگی کنند که مردم، تا به امروز، کمتر به آنجا می‌رفتند. با این حال، برخی سؤالات وجود دارد که علم نتوانسته به آن‌ها پاسخ دهد. برای مثال، چرا هیچ جسد بیگ‌فوتی تا به امروز کشف نشده است؟ و شواهد فیزیکی وجودشان کجاست؟ محققان بیگ‌فوت اشاره می‌کنند که پیدا کردن بقایای مرده هر حیوانی در جنگل غیرمعمول است. بیشتر اوقات، می‌گویند، حیوانات دیگر بقایای مرده را به زودی پس از مرخ می‌خورند؛ این ممکن است مورد بیگ‌فوت نیز باشد. بسیاری از شکاکان، افرادی که به بیگ‌فوت باور ندارند، می‌گویند ویدیوها و عکس‌های بیگ‌فوت در واقع تصاویر افرادی هستند که لباس میمون پوشیده‌اند. آن‌ها همچنین معتقدند که آثار پایی بیگ‌فوت در واقع آثار پایی یک خرس است، یا آثاری است که کلاهبرداران برای فریب دادن دانشمندان ساخته‌اند. ممکن است هرگز حقیقت دربارهٔ این حیوانات را ندانیم. اگر آن‌ها برای چندین هزار سال گذشته از دید دور مانده‌اند، شاید برای چندین هزار سال دیگر هم پنهان بمانند. یا ممکن است وقتی ما انسان‌ها عمیق‌تر و عمیق‌تر به جنگل‌های شمال غرب آمریکا و کانادا می‌رویم، در نهایت با بیگ‌فوت فراری روبرو شویم.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-160",
+      "gk": "67584752",
+      "en": "Researchers have collected convincing evidence that people tend to rate beauty in much the same way. Groups even from different cultures do not really show that much difference in judging the main factors of beauty. However, researchers do not agree on whether the factors which influence how most people judge beauty come from genetics (nature) or culture (society). Devendra Singh, a psychologist at the University of Texas at Austin, conducted an experiment in 1993 to find out if different men found different female body shapes attractive. Dr. Singh gave drawings of different female body shapes to a variety of men and asked them to choose the most attractive body shape. Even though men came from a wide range of cultural backgrounds, they all tended to rate the “hourglass” body shape as the most attractive. In fact, Dr. Singh found that any woman whose waist is 70 percent as wide as her hips is judged as attractive by most men no matter how big the woman is overall. Body shape, not weight, seemed to be viewed as the critical factor for attractiveness by men in this survey. Dr. Singh explained this result from the perspective of evolution. Women who develop an hourglass shape have a relatively higher level of estrogen, a female hormone, than women who do not have this body shape. Because estrogen levels also influence fertility, men may subconsciously view a woman with an hourglass figure as a good candidate for producing children. Therefore, according to Dr. Singh, the men who choose these types of women have the potential for having more children. Over time, evolution would favor men who have inherited genes from their fathers which influence the selection of this type of “fertile” woman. Douglas Yu, a biologist at Imperial College in London, disagrees with Dr. Singh’s hypothesis. Dr. Yu thinks that culture, especially culture developed through exposure to mass entertainment and advertising, has had the largest influence on how men judge beauty. In order to test his theory, Dr. Yu traveled to southeast Peru to interview men in an isolated community far from the reach of modern television, movies, and magazines. Through his own survey, Dr. Yu found that the men in this isolated community preferred heavier women with a wider waist than the body shape preferred by the men in Dr. Singh’s study. Because this small community has lived apart from western mass communication, their own culture has not been influenced by outside standards of beauty. In order to check the reliability of his study, Dr. Yu surveyed two other groups of men from this same community. However, the second and third groups surveyed by Dr. Yu had more exposure to western entertainment and advertising. The results of these later surveys showed that as men from this isolated community came into contact with western movies and magazines, their standards of beauty began to change more toward the western standard of beauty. Dr. Yu concluded from these findings that even if evolution played a part in men’s selection of mates, cultural influences are more powerful in the end and work faster in changing men’s standards. With both satellite communication and the Internet flooding every corner of the world with images and information from almost every culture, it is becoming harder and harder to find isolated communities. Soon it may be impossible to prove which side is correct in the genetics versus culture debate simply because there will be no uninfluenced groups left to ask.",
+      "fa": "پژوهشگران شواهد متقاعدکننده‌ای گردآوری کرده‌اند که نشان می‌دهد افراد تمایل دارند زیبایی را به شیوه‌ای بسیار مشابه ارزیابی کنند. گروه‌ها حتی از فرهنگ‌های مختلف واقعاً تفاوت چندانی در ارزیابی عوامل اصلی زیبایی نشان نمی‌دهند. با این حال، پژوهشگران بر سر این که عواملی که بر نحوه ارزیابی زیبایی توسط بیشتر افراد تأثیر می‌گذارند از ژنتیک (طبیعت) می‌آیند یا فرهنگ (جامعه) توافق ندارند. Devendra Singh، روانشناس دانشگاه تگزاس در آستین، در سال ۱۹۹۳ آزمایشی را برای یافتن این که آیا مردان مختلف، شکل‌های مختلف بدن زن را جذاب می‌دانند، انجام داد. دکتر Singh طرح‌های مختلفی از شکل‌های بدن زن را به مردان متنوعی داد و از آن‌ها خواست جذاب‌ترین شکل بدن را انتخاب کنند. حتی اگر مردان از طیف گسترده‌ای از پیشینه‌های فرهنگی می‌آمدند، همه تمایل داشتند شکل بدن «شکم‌کش» را به عنوان جذاب‌ترین شکل بدن ارزیابی کنند. در واقع، دکتر Singh کشف کرد که هر زنی که کمر او ۷۰ درصد از عرض بافتنش کمتر است، توسط بیشتر مردان به عنوان جذاب ارزیابی می‌شود، صرف‌نظر از اینکه زن در کل چقدر بزرگ است. شکل بدن، نه وزن، به نظر می‌رسد در این نظرسنجی عامل حیاتی برای جذابیت توسط مردان بوده است. دکتر Singh این نتیجه را از منظر تکامل توضیح داد. زنانی که شکل شکم‌کش را توسعه می‌دهند، سطح بالاتری از استروژن، یک هورمون زنانه، نسبت به زنانی که این شکل بدن را ندارند، دارند. زیرا سطح استروژن بر باروری نیز تأثیر می‌گذارد، مردان ممکن است ناخودآگاه زنی با شکل شکم‌کش را به عنوان یک گزینه مناسب برای تولید فرزند ببینند. بنابراین، به گفته دکتر Singh، مردانی که این نوع زنان را انتخاب می‌کنند، پتانسیل بیشتری برای داشتن فرزند دارند. به مرور زمان، تکامل به نفع مردانی خواهد بود که ژن‌های ارثی از پدران خود را دارند که بر انتخاب این نوع زنان «بارور» تأثیر می‌گذارد. Douglas Yu، زیست‌شناس دانشگاه امپریال در لندن، با فرضیه دکتر Singh مخالف است. دکتر Yu معتقد است فرهنگ، به ویژه فرهنگی که از طریق در معرض قرار گرفتن سرگرمی‌ها و تبلیغات جمعی شکل گرفته، بیشترین تأثیر را بر نحوه ارزیابی زیبایی توسط مردان داشته است. برای آزمودن نظریه خود، دکتر Yu به جنوب شرقی پرو سفر کرد تا با مردان در یک جامعه ایزوله که دسترسی به تلویزیون، فیلم‌ها و مجلات مدرن را نداشت، مصاحبه کند. از طریق نظرسنجی خود، دکتر Yu کشف کرد که مردان در این جامعه ایزوله زنان چاق‌تر با کمر پهن‌تری را ترجیح می‌دادند نسبت به شکل بدنی که توسط مردان در مطالعه دکتر Singh ترجیح داده می‌شد. از آنجایی که این جامعه کوچک به دور از ارتباطات جمعی غربی زندگی کرده است، فرهنگ خودشان تحت تأثیر استانداردهای خارجی زیبایی قرار نگرفته است. برای بررسی قابلیت اطمینان مطالعه خود، دکتر Yu دو گروه دیگر مردان از همین جامعه را مورد بررسی قرار داد. با این حال، گروه دوم و سوم که توسط دکتر Yu مورد بررسی قرار گرفتند، در معرض بیشتری سرگرمی‌ها و تبلیغات غربی قرار داشتند. نتایج این نظرسنجی‌های بعدی نشان داد که مردان این جامعه ایزوله با فیلم‌ها و مجلات غربی در تماس قرار گرفتند، استانداردهای زیبایی آن‌ها بیشتر به سمت استاندارد زیبایی غربی تغییر کرد. دکتر Yu از یافته‌های خود نتیجه گرفت که حتی اگر تکامل در انتخاب شریک زندگی توسط مردان نقشی داشته باشد، تأثیرات فرهنگی در نهایت قدرتمندتر هستند و سریع‌تر در تغییر استانداردهای مردان عمل می‌کنند. با ارتباطات ماهواره‌ای و اینترنت که هر گوشه جهان را با تصاویر و اطلاعات از تقریباً هر فرهنگی پر می‌کنند، یافتن جوامع ایزوله به مرور سخت‌تر و سخت‌تر می‌شود. به زودی ممکن است ثابت کردن اینکه کدام طرف در بحث ژنتیک در مقابل فرهنگ درست است، غیرممکن شود، زیرا گروه‌های تحت تأثیر قرار نگرفته‌ای برای پرسیدن باقی نخواهند ماند.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-161",
+      "gk": "05e30c68",
+      "en": "As sunlight shines on the Earth, solar radiation is absorbed and then radiated back into space as thermal radiation (heat). However, some of this heat is trapped by gases in the atmosphere. The trapped heat increases the temperature of the Earth’s surface and atmosphere. The process is similar to the way a greenhouse is kept warm. The Earth’s natural levels of water vapor and other gases produce this greenhouse effect, making life on Earth possible. However, some scientists are now predicting that higher levels of certain greenhouse gases are causing temperatures to rise beyond natural limits. Since the beginning of the industrial age, carbon dioxide (CO2) has been building up in the Earth’s atmosphere as a result of the burning of fossil fuels (coal, oil, natural gas). CO2 is considered the major cause of global warming on Earth. Other natural greenhouse gases include water vapor, methane (CH4), nitrous oxide (N2O), and ozone (O3). Additionally, several man-made gases are also thought to contribute to the greenhouse effect, namely chlorofluorocarbons (CFCs), hydrochlorofluorocarbons (HCFCs), and sulfur hexafluoride (SF6). Researchers have estimated that the atmospheric concentration of CO2 has increased by at least 30 percent since the 1800s. Industrial processes have also led to a 145 percent increase in CH4, and 15 percent increase in N2O in the atmosphere. The buildup of these gases is believed to be the major cause of higher than normal average global temperatures in recent years. Consequences of such global warming could include higher sea levels, the spread of deserts in areas around the Earth’s equator, and the drying up of fresh water sources. In December 1997, at a United Nations summit on global warming in Kyoto, Japan, representatives from over 150 nations adopted a treaty to limit emissions of CO2, CH4, N2O, HFCs, and SF6. The so-called Kyoto Protocol called for reducing emissions to at least 5 percent below 1990 levels of these gases by 2012. The Protocol was signed by 38 industrialized countries attending the summit. Developing nations attending the summit were not required to adhere to the guidelines of the Protocol. The 15 EU nations at the summit agreed to further reduce emissions to 8 percent, the US to 7 percent, and Japan to 6 percent below the 1990 levels. The US officially signed the Protocol on November 12, 1998, but the US president then did not send it to the Senate to officially approve the treaty because he knew there was little hope for its approval at that time. When the next president took office in 2000, the new administration openly opposed the Protocol. The Bush administration claimed the standards set in the Protocol were unfair to developed countries. Australia also rejected the Kyoto Protocol on the basis that the UN predictions of industrial growth (and thus future greenhouse emissions) were improbable. Even with the predictions of the Protocol called into question, many countries continued to push for its approval. In July 2001, delegates met again in Bonn, Germany, to discuss the Protocol. At the Bonn meeting, the delegates agreed, despite opposition from US representatives, on setting guidelines and timetables for achieving the reductions set in the Kyoto Protocol. The following year, at the World Summit on Sustainable Development in Johannesburg, South Africa, Russia indicated it would soon officially approve the Kyoto Protocol. However, in late 2003, Russia said it needed to further study the Protocol’s requirements and predictions before signing. Without Russia’s approval, there seems little chance the Kyoto Protocol will ever be completely ratified.",
+      "fa": "همانطور که نور خورشید به زمین می‌تابد، تابش خورشیدی جذب شده و سپس به عنوان تابش گرمایی (گرما) به فضا بازتاب می‌شود. با این حال، بخشی از این گرما توسط گازهای جو زمین گیر می‌افتد. گرماگیر شده، دمای سطح و جو زمین را افزایش می‌دهد. این فرآیند شبیه به روشی است که یک گلخانه گرم نگه داشته می‌شود. سطوح طبیعی بخار آب و سایر گازهای زمین این اثر گلخانه‌ای را ایجاد می‌کنند که زندگی روی زمین را ممکن می‌سازد. با این حال، برخی از دانشمندان اکنون پیش‌بینی می‌کنند که سطوح بالاتر برخی گازهای گلخانه‌ای باعث افزایش دما فراتر از حد طبیعی می‌شود. از آغاز دوران صنعتی، دی‌اکسید کربن (CO2) در اثر سوختن سوخت‌های فسیلی (زغال سنگ، نفت، گاز طبیعی) در جو زمین تجمع یافته است. CO2 عامل اصلی گرمایش جهانی در زمین محسوب می‌شود. سایر گازهای گلخانه‌ای طبیعی شامل بخار آب، متان (CH4)، اکسید نیتروز (N2O) و ازون (O3) هستند. علاوه بر این، چندین گاز ساخته دستبشر نیز در اثر گرمایش گلخانه‌ای نقش دارند، یعنی کلروفلوروکربن‌ها (CFCها)، هیدروکلروفلوروکربن‌ها (HCFCها) و هگزافلوئورید گوگرد (SF6). محققان تخمین زده‌اند که غلظت جوی CO2 از قرن ۱۸۰۰ حداقل ۳۰ درصد افزایش یافته است. فرآیندهای صنعتی نیز منجر به افزایش ۱۴۵ درصدی CH4 و ۱۵ درصدی N2O در جو شده است. تجمع این گازها عامل اصلی افزایش دمای متوسط جهانی غیرعادی در سال‌های اخیر تلقی می‌شود. پیامدهای چنین گرمایش جهانی می‌تواند شامل افزایش سطح دریاها، گسترش بیابان‌ها در مناطق اطراف خط استوا و خشک شدن منابع آب شیرین باشد. در دسامبر ۱۹۹۷، در یک اجلاس سازمان ملل متحد در مورد گرمایش جهانی در کیوتو، ژاپن، نمایندگان بیش از ۱۵۰ کشور یک معاهده برای محدود کردن انتشار CO2، CH4، N2O، HFCها و SF6 را پذیرفتند. آنچه پروتکل کیوتو نامیده می‌شد، کاهش انتشار این گازها را تا حداقل ۵ درصد زیر سطح سال ۱۹۹۰ تا سال ۲۰۱۲ خواستار بود. پروتکل توسط ۳۸ کشور صنعتی حاضر در اجلاس امضا شد. کشورهای در حال توسعه حاضر در اجلاس ملزم به رعایت دستورالعمل‌های پروتکل نبودند. ۱۵ کشور اتحادیه اروپا در اجلاس موافقت کردند که انتشار را ۸ درصد، ایالات متحده ۷ درصد و ژاپن ۶ درصد زیر سطح سال ۱۹۹۰ کاهش دهند. ایالات متحده در ۱۲ نوامبر ۱۹۹۸ پروتکل را به طور رسمی امضا کرد، اما رئیس‌جمهور وقت آن را برای تصویب نهایی به سنفر ارسال نکرد زیرا می‌دانست که در آن زمان امید چندانی به تصویب آن وجود ندارد. وقتی رئیس‌جمهور بعدی در سال ۲۰۰۰ به قدرت رسید، دولت جدید به طور علنی با پروتکل مخالفت کرد. دولت بوش مدعی بود که استانداردهای تعیین شده در پروتکل برای کشورهای توسعه‌یافته ناعادلانه است. استرالیا نیز بر اساس این که پیش‌بینی‌های سازمان ملل متحد در مورد رشد صنعتی (و در نتیجه انتشار آینده گازهای گلخانه‌ای) غیرمحتمل بود، پروتکل کیوتو را رد کرد. حتی با وجود اینکه پیش‌بینی‌های پروتکل مورد تردید قرار گرفت، بسیاری از کشورها برای تصویب آن ادامه دادند. در ژوئیه ۲۰۰۱، نمایندگان دوباره در بون، آلمان ملاقات کردند تا در مورد پروتکل بحث کنند. در اجلاس بون، نمایندگان با وجود مخالفت نمایندگان آمریکایی، بر تعیین دستورالعمل‌ها و زمان‌بندی برای دستیابی به کاهش‌های تعیین شده در پروتکل کیوتو توافق کردند. سال بعد، در اجلاس جهانی توسعه پایدار در ژوهانسبورگ، آفریقای جنوبی، روسیه اعلام کرد که به زودی پروتکل کیوتو را به طور رسمی تصویب خواهد کرد. با این حال، اواخر سال ۲۰۰۳، روسیه گفت که قبل از امضا کردن، باید الزامات و پیش‌بینی‌های پروتکل را بیشتر مطالعه کند. بدون تصویب روسیه، به نظر می‌رسد شانسی برای تصویب کامل پروتکل کیوتو وجود ندارد.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-162",
+      "gk": "83fd690b",
+      "en": "Headaches are a big problem. But they are not just a problem for the person suffering from the headache. They are a problem for society as well. Each year, millions of people suffer from severe headaches that keep them from doing their jobs. In fact, according to one estimate, headaches cost individuals and businesses more than $50 billion each year! This is one of the reasons research into headaches has become a worldwide effort. Although he did not know much about how headaches work, Hippocrates was the first doctor to find a way to treat them. Before 400 B.C., Hippocrates discovered that the bark from willow trees was useful in treating pain. He made a white powder from the tree’s bark and gave it to his patients. Hippocrates did not know it, but he was actually prescribing a natural chemical in willow bark called salicin. When a person eats salicin, the chemical is changed inside his or her body into salicylic acid. It turns out that salicylic acid is good for stopping pain, including headache pain, but it is bad for a person’s stomach. In the 1800s, a chemist in Germany changed the acid’s form a little to make it easier for people to take. This new form of the chemical was called acetylsalicylic acid, commonly known as aspirin today. Aspirin was used throughout most of the 1900s to treat headaches, but doctors had little idea about what really caused headaches. When doctors know the cause of a disease, they can find better ways to treat it. Therefore, as medical technology developed, doctors began to use the technology to learn more about the human brain and about headaches. Currently, doctors classify headaches into two general types: primary and secondary. A primary headache is a condition suffered as only the headache itself. On the other hand, a secondary headache is one caused by another condition. For example, someone who catches the flu may suffer from headaches along with other symptoms of the illness. Flu headaches are thus secondary headaches. For primary headaches, doctors have determined three possible causes. One kind of primary headache is caused by stress. Doctors usually call headaches of this kind tension headaches. Such headaches are characteristically felt on both sides of the head as a dull, steady pain. Another kind of primary headache is the migraine headache. Doctors believe this headache is caused by reduced flow of blood to certain parts of the brain. A migraine sufferer usually feels intense pain on one side of the head. The sufferer also becomes sensitive to light and noise. If the migraine is severe, the sufferer may vomit repeatedly. The third kind of primary headache is known as the cluster headache. Cluster headaches typically occur around the same time each day for weeks or months at a time. The person suffering from this kind of headache usually feels pain on one side of her or his head, and the pain is centered around one of the person’s eyes. Doctors do not know much at present about cluster headaches, but they seem more common among men and could be related to alcohol or other things that affect a person’s blood flow. Using computers and more advanced medical equipment, doctors continue to learn more about what happens in the brain before and during headaches. Especially in the case of migraines, some doctors believe they have found the part of the brain that sets off the reaction for severe attacks. With this new insight into brain processes, doctors hope new ways will be discovered to disable headaches before they begin.",
+      "fa": "سردردها یک مشکل بزرگ هستند. اما این مشکل فقط برای شخصی که از سردرد رنج می‌برد نیست، بلکه برای جامعه نیز هست. هر سال، میلیون‌ها نفر از سردردهای شدید رنج می‌برند که مانع انجام کارشان می‌شود. در واقع، برآوردی نشان می‌دهد که سردردها سالانه بیش از ۵۰۰ میلیارد دلار برای افراد و کسب‌وکارها هزینه دارند. این یکی از دلایل است که تحقیقات درباره سردردها به یک تلاش جهانی تبدیل شده است. هرچند او زیاد درباره نحوه عملکرد سردردها نمی‌دانست، اما Hippocrates اولین پزشکی بود که راهی برای درمان آن‌ها پیدا کرد. قبل از سال ۴۰۰ پیش از میلاد، Hippocrates کشف کرد که پوست درختان بید در درد درمانی مفید است. او یک پودر سفید از پخت این درخت ساخت و به بیماران خود داد. Hippocrates نمی‌دانست که در واقع او یک ماده شیمیایی طبیعی به نام سالیسین را که در پوست بید وجود دارد، تجویز می‌کند. وقتی شخصی سالیسین مصرف می‌کند، این ماده شیمیایی در بدن او به اسید سالیسیلیک تبدیل می‌شود. معلوم شد اسید سالیسیلیک برای قطع درد، از جمله درد سردرد، خوب است اما برای معدهٔ فرد مضر است. در قرن ۱۸۰۰، یک شیمی‌دان در آلمان شکل اسید را کمی تغییر داد تا برای افراد مصرف آن راحت‌تر شود. این شکل جدید از ماده شیمیایی اسید استیل‌سالیسلیک نام گرفت که امروزه به نام آسپرین شناخته می‌شود. آسپرین در بیشتر قرن ۲۰ برای درمان سردردها استفاده می‌شد، اما پزشکان ایده‌ای درباره علت واقعی سردردها نداشتند. وقتی پزشکان علت یک بیماری را می‌دانند، می‌توانند راه‌های بهتری برای درمان آن پیدا کنند. بنابراین، با توسعه فناوری پزشکی، پزشکان شروع به استفاده از این فناوری برای یادگیری بیشتر درباره مغز انسان و سردردها کردند. در حال حاضر، پزشکان سردردها را به دو نوع عمومی تقسیم می‌کنند: اولیه و ثانویه. سردرد اولیه به این معناست که فقط خود سردرد وجود دارد و عامل دیگری نیست. از سوی دیگر، سردرد ثانویه نوعی است که توسط یک عامل دیگر ایجاد می‌شود. برای مثال، کسی که آنفلوآنزا می‌گیرد ممکن است به همراه سایر علائم بیماری از سردرد رنج ببرد. بنابراین، سردردهای ناشی از آنفلوآنزا، سردردهای ثانویه محسوب می‌شوند. در مورد سردردهای اولیه، پزشکان سه علت احتمالی را تعیین کرده‌اند. یکی از انواع سردردهای اولیه ناشی از استرس است. پزشکان معمولاً به این نوع سردردها، سردردهای تنشی می‌گویند. این نوع سردرد معمولاً به صورت درد مبهم و مداوم در هر دو طرف سر احساس می‌شود. نوع دیگر سردرد اولیه، سردرد میگرنی است. پزشکان معتقدند این نوع سردرد ناشی از کاهش جریان خون به برخی از قسمت‌های مغز است. مبتلایان به میگرن معمولاً درد شدیدی در یک طرف سر احساس می‌کنند. مبتلایان همچنین به نور و صدا حساس می‌شوند. اگر میگرن شدید باشد، مبتلایان ممکن است به طور مکرر استفراغ کنند. سومین نوع سردرد اولیه که به آن سردرد خوشه‌ای می‌گویند. سردردهای خوشه‌ای معمولاً در یک ساعت مشخص از هر روز برای هفته‌ها یا ماه‌ها متوالی رخ می‌دهند. فرد مبتلا به این نوع سردرد معمولاً درد را در یک طرف سر احساس می‌کند و درد حول یکی از چشمان او متمرکز است. در حال حاضر پزشکان اطلاعات زیادی درباره سردردهای خوشه‌ای ندارند، اما این نوع سردرد در میان مردان شایع‌تر به نظر می‌رسد و می‌تواند با الکل یا سایر عوامل مرتبط باشد که بر جریان خون فرد تأثیر می‌گذارند. با استفاده از کامپیوترها و تجهیزات پزشکی پیشرفته‌تر، پزشکان به طور مداوم بیشتر درباره آنچه قبل و حین سردرد در مغز اتفاق می‌افتد، یاد می‌گیرند. به‌ویژه در مورد میگرن، برخی پزشکان معتقدند که بخشی از مغز را که باعث بروز واکنش برای حملات شدید می‌شود، پیدا کرده‌اند. با این بینش جدید در مورد فرآیندهای مغزی، پزشکان امیدوارند راه‌های جدیدی برای جلوگیری از بروز سردردها قبل از شروع آن‌ها کشف شود.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-163",
+      "gk": "3d70d252",
+      "en": "How many students drop out of high school in the United States? Nobody seems to know with certainty, but statistics indicate it might be a lot more than most people think. Recent studies have found that only about 75 percent of all high school freshmen receive a high school diploma and that in the fifty largest US cities, the number falls to 52 percent–barely more than half. Previous studies had shown that 85 percent of all high school students graduated. The US now has the highest dropout rate of all industrialized countries. It is estimated that more than 1 million students drop out of high school every year, or 7,000 each school day. According to one study, America is the only industrialized nation in which children are less likely to graduate from high school than their parents. The rising dropout rate has alarmed both educators and economists. In this age of advanced technology, education is more important than ever. To get a good job, workers need to know how to read. They must be able to quickly calculate complex math problems. High school dropouts hurt not only themselves but also the American economy. They hinder America’s ability to compete against the rest of the world. A worker without a high school diploma earns an estimated $300,000 less in his or her lifetime than a high school graduate. A dropout has less spending money to help the economy and less to pay the government in the form of taxes. Because the government collects less tax money, it cannot pay as much to retired people who have worked hard their entire lives. One report estimated that high school dropouts in one recent school year will cost the US almost $330 billion. In addition, dropouts are more likely to get into trouble. They often rely on government welfare programs, which are funded by American taxpayers. Studies have shown that as much as 75 percent of all prisoners in the United States, for example, did not finish high school. Several cities have formed programs to help high school dropouts. In try to convince these students to give school another try. More than 5,000 city dropouts have returned to the classroom since the program started in 2004. In Virginia, a private business has donated money to open two non-traditional schools for high school students who are struggling in conventional schools and are likely to drop out. And in Washington, D.C., a private welfare agency has started a program to help dropouts learn job skills. Now there is a new national campaign to reduce American dropout rates. A group called the Promise Alliance is giving money to several states. It wants each state to develop a plan for increasing its graduation rates. Alliance leaders hope that all fifty states will have a plan in place by the year 2010. The campaign is funded by both businesses and philanthropic organizations. It aims to unite government and business leaders with parents and educators. “The key is to start working together,” said Marguerite Kondracke, president and CEO of Promise Alliance. “We need to recognize that by working together, we can make enormous strides to ensure that our children succeed.”",
+      "fa": "چند دانش‌آموز از دبیرستان در ایالات متحده کنار گذاشته می‌شوند؟ به نظر می‌رسد هیچ‌کس با قطعیت نمی‌داند، اما آمار نشان می‌دهد ممکن است بسیار بیشتر از چیزی باشد که بیشتر مردم فکر می‌کنند. مطالعات اخیر نشان داده‌اند که تنها حدود ۷۵ درصد از همهٔ دانش‌آموزان سال اول دبیرستان دیپلم دبیرستان می‌گیرند و در پنجاه شهر بزرگ آمریکا، این عدد به ۵۲ درصد کاهش می‌یابد — که کمی بیشتر از نیمی است. مطالعات قبلی نشان داده بودند که ۸۵ درصد از همهٔ دانش‌آموزان دبیرستان فارغ‌التحصیل می‌شوند. اکنون آمریکا بالاترین نرخ ترک تحصیل را در میان تمام کشورهای صنعتی دارد. تخمین زده می‌شود که هر سال بیش از ۱ میلیون دانش‌آموز دبیرستان را ترک می‌کنند، یا به عبارتی ۷,۰۰۰ نفر در هر روز تحصیلی. مطابق یک مطالعه، آمریکا تنها کشوری صنعتی است که در آن کودکان کمتر از والدینشان احتمال دارد از دبیرستان فارغ‌التحصیل شوند. نرخ رو به رشد ترک تحصیل هر دو معلم و اقتصاددانان را نگران کرده است. در این عصر فناوری پیشرفته، آموزش از هر زمان مهم‌تر است. برای پیدا کردن یک شغل خوب، کارگران باید بدانند چگونه بخوانند. آن‌ها باید بتوانند مسائل پیچیدهٔ ریاضی را به سرعت محاسبه کنند. دانش‌آموزانی که دبیرستان را ترک می‌کنند نه تنها خودشان را بلکه اقتصاد آمریکا نیز آسیب می‌زنند. آن‌ها توانایی رقابت آمریکا با بقیهٔ جهان را مختل می‌کنند. یک کارگر بدون دیپلم دبیرستان در طول زندگی‌اش تخمیناً ۳۰۰,۰۰۰ دلار کمتر از یک فارغ‌التحصیل دبیرستان درآمد دارد. یک فرد ترک‌کننده تحصیل پول کمتری برای خرج کردن و کمک به اقتصاد و پول کمتری برای پرداخت به دولت به صورت مالیات دارد. از آنجایی که دولت پول مالیات کمتری جمع‌آوری می‌کند، نمی‌تواند به اندازهٔ قبل به افراد بازنشسته‌ای که تمام عمرشان سخت کار کرده‌اند، پرداخت کند. یک گزارش تخمین زده است که دانش‌آموزان ترک‌کننده تحصیل در یک سال تحصیلی اخیر به آمریکا حدود ۳۳۰ میلیارد دلار هزینه تحمیل خواهند کرد. علاوه بر این، افراد ترک‌کننده تحصیل بیشتر احتمال دارد در دردسر بیفتند. آن‌ها اغلب به برنامه‌های حمایتی دولتی متکی هستند که توسط مالیات‌دهندگان آمریکایی تأمین می‌شوند. مطالعات نشان داده‌اند که تا ۷۵ درصد از تمام زندانیان در ایالات متحده، برای مثال، دبیرستان را تمام نکرده‌اند. چند شهر برنامه‌هایی را برای کمک به دانش‌آموزانی که دبیرستان را ترک کرده‌اند، تشکیل داده‌اند. آن‌ها تلاش می‌کنند این دانش‌آموزان را قانع کنند که دوباره مدرسه را امتحان کنند. از زمان شروع این برنامه در سال ۲۰۰۴، بیش از ۵,۰۰۰ دانش‌آموز شهر به کلاس برگشته‌اند. در ویرجینیا، یک کسب‌وکار خصوصی پولی اهدا کرده تا دو مدرسه غیرسنتی برای دانش‌آموزان دبیرستانی که در مدارس سنتی با مشکل مواجه هستند و احتمال ترک تحصیل دارند، باز کند. و واشنگتن دی.سی.، یک سازمان خیریه خصوصی برنامه‌ای را برای کمک به دانش‌آموزان ترک‌کننده تحصیل برای یادگیری مهارت‌های شغلی شروع کرده است. اکنون یک کمپین ملی جدید برای کاهش نرخ ترک تحصیل در آمریکا وجود دارد. گروهی به نام «پیمان» به چند ایالت پول داده است. این گروه می‌خواهد هر ایالتی طرحی برای افزایش نرخ فارغ‌التحصیلی خود تهیه کند. رهبران اتحاد امیدوارند که تا سال ۲۰۱۰ همهٔ پنجاه ایالت طرحی در این زمینه داشته باشند. این کمپین توسط کسب‌وکارها و سازمان‌های خیریه تأمین می‌شود. هدف آن متحد کردن رهبران دولت و کسب‌وکار با والدین و معلمان است. «کلید این است که شروع به کار کنیم»، مارگریت کندراکی، رئیس و مدیر عامل اجرایی پیمان، گفت. «ما باید به این واقعیت پی ببریم که با کار کردن با هم می‌توانیم قدم‌های بزرگی برداریم تا اطمینان حاصل کنیم که فرزندان ما موفق می‌شوند.»",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-164",
+      "gk": "cb6f1d35",
+      "en": "Desiree sat in her room, one hot afternoon. The baby lay asleep upon her own great mahogany bed. One of La Blanche’s little quadroon boys stood fanning the child. Desiree’s eyes had been fixed absently and sadly upon the baby. She looked from her child to the boy who stood beside him and back again “Ah!” The blood turned like ice in her veins, and a clammy moisture gathered upon her face. She stayed motionless, with her gaze riveted upon her child and her face the picture of fright. Presently, her husband entered the room and without noticing her, went to a table and began to search among some papers. “Armand,” she called to him. But he did not notice. “Armand,” she said again. Then she rose and tottered toward him. “Armand,” she panted once more, clutching his arm, “look at our child. What does it mean? Tell me.” “It means,” he answered lightly, “that the child is not white; it means that you are not white.” When she could hold a pen in her hand, she sent a despairing letter to Madame Valmonde. “My mother, they tell me I am not white. For God’s sake, tell them it is not true. I will die. I must die. I cannot be so unhappy and live.” The answer that came was brief: “My own Desiree: Come home to Valmonde, back to your mother who loves you. Come with your child.” When the letter reached Desiree, she went with it to her husband’s study, and laid it open upon the desk before which he sat. He said nothing. “Shall I go, Armand?” she asked in tones sharp with agonized suspense. “Yes, go.” “Do you want me to go?” “Yes, I want you to go.” She turned away like one stunned by a blow and walked slowly toward the door, hoping he would call her back. “Good-bye, Armand,” she moaned. He did not answer her. Desiree went in search of her child. Zandrine was pacing the gallery with it. She took the little one from the nurse’s arms and, descending the steps, walked away. Desiree had not changed the thin white dress nor the slippers which she wore. She did not take the broad road which led to the far-off plantation of Valmonde. She walked across a deserted field, where the stubble bruised her tender feet and tore her thin gown to shreds. She disappeared among the reeds and willows that grew thick along the banks; and she did not come back again. Some weeks later there was a curious scene enacted at L’Abri. In the center of the backyard was a great bonfire. Armand Aubigny sat in the wide hallway that commanded a view of the spectacle; and it was he who dealt out to a half dozen negroes the material which kept this fire ablaze. The last thing to go was a tiny bundle of letters that Desiree had sent to him during the days of their espousal. There was the remnant of one back in the drawer from which he took them. But it was not Desiree’s; it was part of an old letter from his mother to his father. He read it. She was thanking God for the blessing of her husband’s love: “But above all,” she wrote, “I thank the good God for having so arranged our lives that our dear Armand will never know that his mother belongs to the race that is cursed with the brand of slavery.”",
+      "fa": "دزیره یک بعدازظهر گرم در اتاق خود نشسته بود. نوزادش بر روی تخت ماهونی بزرگ خودش در خواب بود. یکی از پسرهای کوچکِ کوارتون لا بلانش ایستاده بود و با فن کودک را خنک می‌کرد. چشمان دزیره به طور غافلگیرانه و غمگین به کودک خیره شده بود. او از کودکش به پسر کنارش و دوباره برگشت «آه!» خون در رگهایش مثل یخ سرد شد و رطوبت چسبناکی روی صورتش جمع شد. او بی‌حرکت ایستاد، با چشمانی که به کودکش گره خورده بود و صورتی که پر از هراس بود. به‌زودی، شوهرش وارد اتاق شد و بدون توجه به او، به یک میز رفت و میان چند برگه شروع به جستجو کرد. «آرمان،» او به او فریاد زد. اما او توجه نکرد. «آرمان،» او دوباره گفت. سپس او برخاست و به سمتش لنگ زد. «آرمان،» او یک بار دیگر نفس زد، در حالی که بازویش را می‌فشرد، «به کودکمان نگاه کن. این یعنی چی؟ به من بگو.» «این یعنی،» او سبک‌دلانه پاسخ داد، «که کودک سفیدپوست نیست؛ این یعنی تو سفیدپوست نیستی.» وقتی توانست قلمی در دست بگیرد، نامه‌ای ناامیدانه برای والموند مادام فرستاد. «مادر من، به من می‌گویند که من سفیدپوست نیستم. برای خدا، بهشان بگو که این دروغ نیست. من خواهم مرد. باید بمیرم. نمی‌توانم اینقدر ناکارآمد زندگی کنم.» پاسخی که رسید کوتاه بود: «دزیره خودم: به والموند بازگرد، به سمت مادری که تو را دوست دارد. با کودکت بیا.» وقتی نامه به دزیره رسید، آن را به اتاق مطالعه شوهرش برد و روی میزی که او پشت آن نشسته بود، گشود. او هیچ نگفت. «باید بروم، آرمان؟» او با صدایی که از عذاب انتظار تیز بود، پرسید. «بله، برو.» «تو می‌خواهی من بروم؟» «بله، می‌خواهم تو بروی.» او مثل کسی که با سیلی به غش افتاده بود، برگشت و به آرامی به سمت در راه افتاد، امیدوار بود که او را صدا بزند. «خداحافظ، آرمان،» او ناله کرد. او به او پاسخ نداد. دزیره به دنبال کودکش رفت. زاندرین در گالری با او قدم می‌زد. او کودک کوچک را از دست پرستار گرفت و از پله‌ها پایین آمد و راه افتاد. دزیره لباس سفید نازک و کفش‌هایش را عوض نکرده بود. او جاده پهن را که به مزرعه دوردوالموند منتهی می‌شد، نرفت. او از یک مزارع متروکه عبور کرد، که ساقه‌های خشک پایهای لطیف او را کوبید و لباس نازکش را به تکه‌های ریز پاره کرد. او در میان نی‌ها و بیدهایی که ضلوف رودخانه ضخیم رشد کرده بودند، ناپدید شد و دیگر بازنگشت. چند هفته بعد صحنه‌ای جالب در لابری به نمایش درآمد. در مرکز حیاط پشتی آتش‌سوزی بزرگ برپا شده بود. آرمان اوبینی روی راهروی وسیعی که دیدی از این صحنه داشت، نشسته بود؛ و او بود که به نصفه دزیران سیاه‌پوستان مواد لازم را می‌داد که این آتش را شعله‌ور نگه می‌داشت. آخر چیزی که سوخت، بسته‌ای کوچک از نامه‌هایی بود که دزیره برای او در روزهای نامزدی‌شان فرستاده بود. چیزی از یکی از نامه‌ها در کشو باقی مانده بود که او را از آنجا بیرون آورد. اما آن متعلق به دزیره نبود؛ بخشی از یک نامه قدیمی از مادرش به پدرش بود. او آن را خواند. او برای برکت عشق شوهرش به خدا شکر می‌کرد: «اما از همه مهم‌تر،» او نوشته بود، «خداوند را برای این شکر می‌کنم که زندگی‌های ما را این‌گونه چیده است که پسر عزیز ما آرمان هرگز نخواهد دانست که مادرش متعلق به نژادی است که با علامت برده‌داری نفرین شده است.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-165",
+      "gk": "d57a0f08",
+      "en": "In almost any magazine or newspaper in England, you can find advertisements for adventure tours to exotic places. These exciting tours can be bicycling, hiking, or even motorcycle trips across deserts, over mountains, and around live volcanoes! Many of these tours are for charity, which makes them more interesting to some people. One advertisement offers people a “Bike Ride to Hell and Back,” a 400-kilometer bicycle tour across the lava fields of Iceland. The advertisement says that the tour is like a ride across the face of the moon. The organization that sets up this tour is advertising for people who can give time and effort to raising money for a good cause. For their hard work, these people will also be able to take the holiday of a lifetime. The first thing that people have to do is sign up for the tour. The number of people who can go on each tour is limited, and many tours fill up fast. Those who sign up then have to pay a deposit in order to hold their space on the tour. People cannot get their deposit back later if they change their mind, so they had better be sure they really want to go. The deposit is usually between £150-250 (US $200-375). Next, each person must raise a minimum amount of money for the charity. This money could be anywhere between £1,500-2,500 (US$2,000-3,500). In order to raise this much money, some people send letters to friends and relatives asking for help. Other people have big parties where all of the guests must pay to come to the party. One farmer even divided up his field into one meter squares to raise money. People could buy one square of the field for £1 each. Then the farmer let his cow walk across the field. Whoever bought the square where the cow dropped its first “cow patty” won a prize. Surprisingly, the majority of people who go on the adventure tours end up collecting more than the minimum money that the charity asks for. Some people see a problem with this system of raising money for charities. They think that it is wrong for part of the money that people collect to be used to pay for someone’s holiday. However, charities try to keep the overall cost of the tours low so that at least 60 or 70 percent of the money which is raised goes to the charity. One charity said, “We expect to make an average profit of £50,000 per trip.” This charity typically runs between ten to fifteen tours each year. Do people really want to spend their holiday doing something like bicycling for 400 kilometers when they could be resting on a beach? These tours are not for everybody. But the people who sign up for them all agree that it is a great experience. After hiking across the Namib Desert, a young construction worker from London cried as he hugged all of the other people who had been on the tour with him. Everyone cried. Most of them never thought that they could take part in an adventure like that. They had not only finished a difficult hike, but they had done it for someone else, for the charity.",
+      "fa": "در تقریباً هر مجله یا روزنامه‌ای در انگلیس، می‌توانی آگهی‌های تورهای ماجراجویی به مکان‌های خارجی پیدا کنی. این تورهای هیجان‌انگیز می‌توانند دوچرخه‌سواری، پیاده‌روی یا حتی سفر با موتورسیکلت از دل بیابان‌ها، از روی کوه‌ها و دور آتشفشان‌های فعال باشد! بسیاری از این تورها برای خیریه هستند، که برای برخی افراد جذاب‌ترشان می‌کند. یک آگهی، یک «دوچرخه‌سواری به جهنم و بازگشت» را پیشنهاد می‌دهد؛ تور ۴۰۰ کیلومتری دوچرخه‌سواری از میدان‌های گدازه‌ای ایسلند. در این آگهی آمده که این تور مانند سواری روی صورت ماه است. سازمانی که این تور را ترتیب می‌دهد، برای افرادی که حاضرند وقت و تلاش خود را برای جمع‌آوری پول برای یک هدف خوب صرف کنند، آگهی می‌دهد. به خاطر زحمت زیاد این افراد، آن‌ها همچنین می‌توانند تعطیلات عمرشان را تجربه کنند. اولین کاری که افراد باید انجام دهند ثبت‌نام برای تور است. تعداد افرادی که می‌توانند در هر تور شرکت کنند محدود است و بسیاری از تورها به سرعت پر می‌شوند. افرادی که ثبت‌نام می‌کنند باید سپرده‌ای بپردازند تا جای خود را در تور حفظ کنند. افراد اگر بعداً نظرشان را تغییر دهند، نمی‌توانند سپرده خود را پس بگیرند، بنابراین بهتر است مطمئن باشند که واقعاً می‌خواهند بروند. سپرده معمولاً بین ۱۵۰-۲۵۰ پوند (۲۰۰-۳۷۵ دلار آمریکا) است. بعد از آن، هر فرد باید مبلغ حداقلی را برای خیریه جمع‌آوری کند. این مبلغ می‌تواند هر مقدار بین ۱,۵۰۰-۲,۵۰۰ پوند (۲,۰۰۰-۳,۵۰۰ دلار آمریکا) باشد. برای جمع‌آوری این مقدار پول، برخی افراد نامه‌هایی به دوستان و اقوام می‌فرستند و از آن‌ها کمک می‌خواهند. دیگران مهمانی‌های بزرگی برپا می‌کنند که تمام مهمان‌ها باید برای شرکت در مهمانی پول بپردازند. یک کشاورز حتی مزرعه‌اش را به مربع‌های یک متری تقسیم کرد تا پول جمع‌آوری کند. افراد می‌توانستند هر مربع از مزرعه را با قیمت ۱ پوند بخرند. سپس کشاورز به گاوش اجازه داد از روی مزرعه عبور کند. هر کسی که مربعی را که گاو اولین «کوئک» خود را روی آن می‌انداخت، خریده بود، برنده یک جایزه می‌شد. شگفت‌انگیز است که اکثر افرادی که در تورهای ماجراجویی شرکت می‌کنند در نهایت پول بیشتری از حداقل مورد نظر خیریه جمع‌آوری می‌کنند. برخی افراد با این سیستم جمع‌آوری پول برای خیریه‌ها مشکل می‌بینند. آن‌ها فکر می‌کنند استفاده از بخشی از پولی که افراد جمع‌آوری می‌کنند برای پرداخت تعطیلات کسی اشتباه است. با این حال، خیریه‌ها سعی می‌کنند هزینهٔ کلی تورها را پایین نگه دارند تا حداقل ۶۰ یا ۷۰ درصد از پول جمع‌آوری شده به خیریه برسد. یک خیریه گفت: «ما انتظار داریم در هر سفر به طور میانگین سود ۵۰,۰۰۰ پوندی داشته باشیم.» این خیریه معمولاً هر سال بین ده تا پانزده تور برگزار می‌کند. آیا مردم واقعاً می‌خواهند تعطیلاتشان را کاری مانند دوچرخه‌سواری به مسافت ۴۰۰ کیلومتر انجام دهند در حالی که می‌توانستند در ساحل استراحت کنند؟ این تورها برای همه مناسب نیستند. اما افرادی که برای آن‌ها ثبت‌نام می‌کنند همگی موافق هستند که تجربه‌ای عالی است. پس از پیاده‌روی از بیابان نامیب، یک کارگر ساختمانی جوان از لندن وقتی همهٔ افرادی که همراهش در تور بوده بود را در آغوش گرفت، گریه کرد. همه گریه کردند. بیشتر آن‌ها هرگز فکر نمی‌کردند که بتوانند در چنین ماجراجویی‌ای شرکت کنند. آن‌ها فقط یک پیاده‌روی سخت را به پایان نرسانده بودند، بلکه آن را برای دیگری، برای خیریه، انجام داده بودند.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-166",
+      "gk": "137bcbb0",
+      "en": "Almost everyone knows about the Internet. More than a billion people around the world are now online. The Internet is a powerful tool for information and communication. The basic concept of the Internet was first thought of in the early 1960s. It began as a military research network, designed to be decentralized or spread out over many locations. If one location was attacked, the military could communicate from another location. The first small network went online in 1969. It connected four universities in the United States. This network was very successful from the beginning. Scientists could now share information about their research. In 1972, email was invented and quickly became the most popular application. By the end of that year, the network connected many universities and government research centers. The general public became aware of the network in the late 70s. A new version allowed anyone to get online. People from all over the world joined online groups to talk about thousands of different subjects. The term Internet was used for the first time in 1982. New technology had created a common language for the network computers. The Internet was now recognized as an international network. This was also at the time when privacy and security started becoming important issues. Hackers and viruses began to emerge. In 1990, the original military network went offline, and a year later the World Wide Web was born. The World Wide Web is in fact a browser for the within information on the net. With the introduction of the World Wide Web, the development of the Internet accelerated at a rapid pace. The first computer code of the web was created in 1991 allowing programmers to combine words, pictures, and sounds on web pages. In the early nineties, the first search engine, Gopher, and the first web browser, Mosaic, were developed, allowing easier and simpler access to the Net. Traffic on the Internet started growing at an annual rate of approximately 340,000 percent. At the end of the 1990s, Internet2 was born. Internet2 uses fiber optic cables to link together a consortium of hundreds of high-speed networks around the world. Instead of connecting to the Internet solely through telephone lines, people could now connect in a wide variety of ways, including via satellite. These new methods have more data carrying capacity, or bandwidth, than telephone lines. This made the Internet faster and able to convey much more information. People could soon watch TV shows and movies online. In the future, people will not need a computer to access the Internet. The browser will become a platform for the Web. Information will no longer need to be stored in a computer hard drive. Instead, it will be stored in places around the world. People can retrieve it through cell phones, music players, and other portable devices. This is called “cloud computing,” because it seems as if information floats down from the sky. A 2008 study said that the Internet will continue to grow. By 2020, a low-cost global network will allow people even in remote areas to have Internet access. English will remain the primary Net language, but other languages, especially Mandarin, will increase. Also, a segment of society will refuse to use the Net and live without modern technology.",
+      "fa": "تقریباً همه با اینترنت آشنا هستند. بیش از یک میلیارد نفر در سراسر جهان اکنون به آن متصل هستند. اینترنت یک ابزار قدرتمند برای اطلاعات و ارتباطات است. مفهوم اولیه اینترنت در اوایل دهه ۱۹۶۰ برای اولین بار مطرح شد. این شبکه ابتدا به عنوان یک شبکه تحقیقاتی نظامی آغاز شد که برای غیرمتمرکز بودن یا پراکندگی در بسیاری از مکان‌ها طراحی شده بود. اگر یکی از این مکان‌ها مورد حمله قرار می‌گرفت، ارتش می‌توانست از مکان دیگری ارتباط برقرار کند. اولین شبکه کوچک در سال ۱۹۶۹ به آنلاین رفت. این شبکه چهار دانشگاه در ایالات متحده را به هم متصل می‌کرد. این شبکه از ابتدا بسیار موفق بود. دانشمندان اکنون می‌توانستند اطلاعات مربوط به تحقیقات خود را به اشتراک بگذارند. در سال ۱۹۷۲، ایمیل اختراع شد و به سرعت محبوب‌ترین برنامه کاربردی شد. تا پایان آن سال، شبکه بسیاری از دانشگاه‌ها و مراکز تحقیقات دولتی را به هم متصل کرده بود. عموم مردم در اواخر دهه ۷۰ با این شبکه آشنا شدند. یک نسخه جدید به هر اجازه می‌داد به آنلاین بیاید. مردم از سراسر جهان به گروه‌های آنلاین پیوستند تا در مورد هزاران موضوع مختلف صحبت کنند. اصطلاح اینترنت برای اولین بار در سال ۱۹۸۲ استفاده شد. فناوری جدید یک زبان مشترک برای کامپیوترهای شبکه ایجاد کرده بود. اینترنت اکنون به عنوان یک بین‌المللی شبکه شناخته می‌شد. این همچنین زمانی بود که حریم خصوصی و امنیت به مسائل مهمی تبدیل شدند. هکرها و ویروس‌ها شروع به ظهور کردند. در سال ۱۹۹۰، شبکه نظامی اصلی آفلاین شد و یک سال بعد وب جهان گسترده متولد شد. وب جهان گسترده در واقع مرورگری برای اطلاعات درون شبکه است. با معرفی وب جهان گسترده، توسعه اینترنت با سرعت شتابان تسریع یافت. اولین کد کامپیوتر وب در سال ۱۹۹۱ ایجاد شد که به برنامه‌نویسان اجازه می‌داد کلمات، تصاویر و صداها را در صفحات وب ترکیب کنند. در اوایل دهه ۹۰، اولین موتور جستجو، گوفر، و اولین مرورگر وب، موزائیک، توسعه یافتند که دسترسی آسان‌تر و ساده‌تر به شبکه را امکان‌پذیر می‌کردند. ترافیک اینترنت رشد سالانه تقریباً ۳۴۰,۰۰۰ درصدی را آغاز کرد. در پایان دهه ۱۹۹۰، اینترنت۲ متولد شد. اینترنت۲ از کابل‌های فیبر نوری برای اتصال یک کنسرسیوم از صدها شبکه پرسرعت در سراسر جهان استفاده می‌کند. به جای اتصال به اینترنت فقط از طریق خطوط تلفن، مردم اکنون می‌توانند به روش‌های متنوعی متصل شوند، از جمله از طریق ماهواره. این روش‌های جدید ظرفیت انتقال داده بیشتری، یا پهنای باند، نسبت به خطوط تلفن دارند. این اینترنت را سریع‌تر و قادر به انتقال اطلاعات بسیار بیشتر کرد. مردم به زودی می‌توانند برنامه‌های تلویزیونی و فیلم‌ها را به صورت آنلاین تماشا کنند. در آینده، مردم برای دسترسی به اینترنت به کامپیوتر نیاز نخواهند داشت. مرورگر به یک پلتفرم برای وب تبدیل خواهد شد. دیگر نیازی به ذخیره اطلاعات در هارد دیسک کامپیوتر نیست. در عوض، این اطلاعات در مکان‌های مختلف در سراسر جهان ذخیره می‌شود. مردم می‌توانند از طریق تلفن‌های همراه، پخش‌کننده‌های موسیقی و سایر دستگاه‌های قابل حمل آن را بازیابی کنند. این «محاسبات ابری» نامیده می‌شود، زیرا گویی اطلاعات از آسمان پایین می‌آیند. یک مطالعه در سال ۲۰۰۸ گفت که اینترنت همچنان رشد خواهد کرد. تا سال ۲۰۲۰، یک شبکه جهانی کم‌هزینه به مردم حتی در مناطق دورافتاده اجازه دسترسی به اینترنت را می‌دهد. انگلیسی به عنوان زبان اصلی شبکه باقی خواهد ماند، اما سایر زبان‌ها، به‌ویژه چینی ماندارین، افزایش خواهند یافت. همچنین، بخشی از جامعه استفاده از شبکه را رد خواهند کرد و بدون فناوری مدرن زندگی خواهند کرد.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-167",
+      "gk": "2ab72eeb",
+      "en": "To be obese means to have too much fat on the body. Obese people are not just overweight. Such people are likely to suffer health problems because of their weight. The precise cause of obesity is not clear. However, it is clear that obesity is a problem in most countries. One study estimated that about 55 percent of people in the United States are obese. People need to understand what obesity is and how to tell if they themselves are obese so that they can change their condition. An obese person does not have to look extremely fat. Even people who seem only slightly overweight can actually be considered obese. If a person has a certain amount of fat on their body, then their health might be in danger. This amount of fat is usually thought to be 40 percent of the body’s total composition. Finding a person’s exact fat percentage is troublesome. Most people still rely on their weight measurement to tell them if they are overweight or obese. There are problems with this method, however. There are recommended weights for different ages. In addition, weight alone says nothing about a person’s percentage of body fat, which is most important. People have different body types, which can make weight measurements unreliable. For instance, athletes usually have more muscle mass than other people. Muscle weighs more than fat. Therefore, an athlete may weigh more than their recommended weight, but this does not mean they are not healthy. A more accurate measurement of body fat is needed. Probably the most popular method of determining body fat today is the Body Mass Index (BMI). BMI is a person’s weight (in kilograms) divided by the square of his or her height (in meters). For men, a BMI of 24 to 27 is normal. For women, it is 23 to 26. A BMI of 30 or more means a excessively person is obese. Many experts feel that BMI is a reliable way to determine if a person’s weight is unhealthy. However, others feel that BMI is too general to be really useful. The numbers come from comparisons of large groups of people. It is not related to an individual’s body composition. BMI says nothing about a person’s actual percentage of body fat. There are many different ways that BMI can be affected by body shape and size. Muscular people may show a high BMI, even though they are perfectly healthy. Some people have higher bone density than others, which increases their weight. In some cases, those who have very low body fat and are also not muscular can have a BMI that is too high. BMI is also unreliable for children and the elderly. Even supporters of BMI think that it should not be used for people under eighteen or over seventy years old. Despite these criticisms, there are strong positive aspects of BMI. The main one is that it is very simple. The measurement can be performed easily. It does not take special knowledge or equipment. Though BMI is a general measurement, it still gives useful information. At least, it can suggest that there might be a problem. Furthermore, some studies have shown that people with higher BMI numbers have a higher risk of health problems. It takes only a minute to get a BMI number, but the results can be very important to a person’s life.",
+      "fa": "چاق بودن به معنای داشتن چربی زیاد در بدن است. افراد چاق فقط اضافه وزن ندارند. چنین افرادی به دلیل وزن خود احتمال ابتلا به مشکلات سلامتی را دارند. علت دقیق چاقی مشخص نیست. با این حال، مشخص است که چاقی در بیشتر کشورها یک مشکل است. یک مطالعه تخمین زده است که حدود ۵۵ درصد مردم در ایالات متحده چاق هستند. مردم باید بدانند که چاقی چیست و چگونه تشخیص دهند که خودشان چاق هستند تا بتوانند شرایط خود را تغییر دهند. یک فرد چاق لزوماً باید بسیار چرب به نظر برسد. حتی افرادی که فقط کمی اضافه وزن به نظر می‌رسند می‌توانند در واقع چاق در نظر گرفته شوند. اگر یک مقدار مشخص چربی در بدن او داشته باشد، ممکن است سلامتی‌اش در خطر باشد. این مقدار چربی معمولاً ۴۰ درصد از ترکیب کلی بدن در نظر گرفته می‌شود. پیدا کردن درصد دقیق چربی یک فرد مشکل است. اکثر مردم هنوز به اندازهٔ وزن خود برای اینکه بفهمند اضافه وزن یا چاق هستند، متکی هستند. با این حال، مشکلاتی با این روش وجود دارد. وزن‌های توصیه شده برای سنین مختلف وجود دارد. علاوه بر این، وزن به تنهایی هیچ‌چیز در مورد درصد چربی بدن یک person نمی‌گوید، که مهم‌ترین است. افراد انواع مختلفی از ساختار بدن دارند که می‌تواند اندازه‌گیری وزن را غیرقابل اعتبار کند. برای مثال، ورزشکاران معمولاً توده عضلانی بیشتری از دیگران دارند. عضله از چربی سنگین‌تر است. بنابراین، یک ورزشکار ممکن است بیشتر از وزن توصیه شده وزن داشته باشد، اما این به این معنی نیست که سالم نیستند. یک اندازه‌گیری دقیق‌تر از چربی بدن مورد نیاز است. احتمالاً محبوب‌ترین روش تعیین چربی بدن امروز شاخص توده بدن (BMI) است. BMI وزن یک person (به کیلوگرم) بر حرب مجذور قد او (به متر) است. برای مردان، BMI 24 تا 27 طبیعی است. برای زنان، 23 تا 26 است. BMI 30 یا بیشتر به معنای چاقی بیش از حد است. بسیاری از متخصصان احساس می‌کنند که BMI یک راه قابل اعتماد برای تعیین اینکه آوزن یک person ناسالم است، است. با این حال، دیگران احساس می‌کنند که BMI آنقدر کلی است که واقعاً مفید باشد. اعداد از مقایسهٔ گروه‌های بزرگ مردم به دست می‌آیند. این به ترکیب بدن یک فرد مرتبط نیست. BMI هیچ‌چیز در مورد درصد واقعی چربی بدن یک person نمی‌گوید. روش‌های مختلفی وجود دارد که BMI می‌تواند توسط شکل و اندازهٔ بدن تأثیر بگذارد. افراد عضلانی ممکن است BMI بالایی نشان دهند، حتی اگر کاملاً سالم باشند. برخی افراد تراکم استخوانی بیشتری از دیگران دارند که وزن آن‌ها را افزایش می‌دهد. در برخی موارد، افرادی که چربی بدن بسیار کم دارند و همچنین عضلانی نیستند می‌توانند BMI بالایی داشته باشند. BMI برای کودکان و سالمندان نیز غیرقابل اعتبار است. حتی حامیان BMI معتقدند که نباید برای افراد زیر هجده سال یا بالای هفتاد سال استفاده شود. despite این انتقادات، جنبه‌های مثبت قوی BMI وجود دارد. مهم‌ترین آن این است که بسیار ساده است. اندازه‌گیری به راحتی قابل انجام است. دانش یا تجهیزات خاصی نیاز ندارد. اگرچه BMI یک اندازه‌گیری کلی است، اما همچنان اطلاعات مفیدی ارائه می‌دهد. حداقل، می‌تواند نشان دهد که ممکن است مشکلی وجود داشته باشد. علاوه بر این، برخی مطالعات نشان داده‌اند که افراد با شماره‌های BMI بالاتر، خطر بیشتری برای مشکلات سلامتی دارند. فقط یک طول می‌برد تا شمارهٔ BMI به دست آید، اما نتایج می‌تواند بسیار مهم برای زندگی یک person باشد.",
+      "kind": "passage",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-168",
+      "gk": "1bcd1ee8",
+      "en": "Why have some universities had legal problems with their recruiting policies?",
+      "fa": "چرا برخی دانشگاه‌ها با سیاست‌های استخدامی خود مشکلات قانونی داشته‌اند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-169",
+      "gk": "668203ae",
+      "en": "How has normative cheating made its way into high school sports?",
+      "fa": "تقلب معیار چگونه به ورزش‌های دبیرستان راه پیدا کرده است؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-170",
+      "gk": "68644b51",
+      "en": "Why did the Soviets begin to abandon the idea of going to the moon in 1968?",
+      "fa": "چرا شوروی‌ها در سال ۱۹۶۸ شروع به ترک ایده رفتن به ماه کردند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-171",
+      "gk": "f713349f",
+      "en": "What is primarily responsible for the increase in cheating in sports?",
+      "fa": "چه چیزی عمدتاً مسئول افزایش تقلب در ورزش‌هاست؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-172",
+      "gk": "42edf55f",
+      "en": "Why are many scientists interested in finding out about headaches?",
+      "fa": "چرا بسیاری از دانشمندان علاقه‌مند به یافتن اطلاعات درباره سردردها هستند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-173",
+      "gk": "cc648682",
+      "en": "Why is it dangerous for gamers to think video games are the real world?",
+      "fa": "چرا برای بازیکنان خطرناک است که فکر کنند بازی‌های ویدیویی دنیای واقعی هستند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-174",
+      "gk": "441c2b4e",
+      "en": "What is probably most important for a company when company rankings are made?",
+      "fa": "چه چیزی احتمالاً برای یک شرکت هنگام تهیه رتبه‌بندی شرکت‌ها مهم‌تر است؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-175",
+      "gk": "55b23d3d",
+      "en": "What was shocking about the letter from Armand’s mother to Armand’s father?",
+      "fa": "چه چیزی در نامه مادر آرموند به پدر آرموند تکان‌دهنده بود؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-176",
+      "gk": "72462164",
+      "en": "How is a secondary headache different from a primary headache?",
+      "fa": "سردردهای ثانویه چگونه از سردردهای اولیه متفاوت هستند؟",
+      "kind": "rcC",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-177",
+      "gk": "70fe4b3c",
+      "en": "Pre-Reading Questions",
+      "fa": "پرسش‌های پیش از مطالعه",
+      "kind": "header",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-178",
+      "gk": "12b71c3e",
+      "en": "Summary",
+      "fa": "خلاصه",
+      "kind": "header",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-179",
+      "gk": "04c1e6e7",
+      "en": "Reading Comprehension",
+      "fa": "درک مطلب",
+      "kind": "header",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-180",
+      "gk": "d9d65573",
+      "en": "Vocabulary Preview",
+      "fa": "پیش‌نمونهٔ واژگان",
+      "kind": "header",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-181",
+      "gk": "44a17e4b",
+      "en": "Discuss the following questions.",
+      "fa": "در مورد سؤالات زیر بحث کنید.",
+      "kind": "instruction",
+      "fanout": 23,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-182",
+      "gk": "03e066ce",
+      "en": "Would you like to go into space? Why or why not?",
+      "fa": "می‌خواهی به فضا بروی؟ چرا یا چرا نه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-183",
+      "gk": "7c6e4da8",
+      "en": "What reasons did the south use to justify having slaves?",
+      "fa": "جنوب چه دلایلی برای توجیه داشتن بردگان استفاده کرد؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-184",
+      "gk": "68f1a004",
+      "en": "What other kinds of hoaxes have you heard about?",
+      "fa": "چه نوع دیگری از فریبکاری شنیده‌ای؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-185",
+      "gk": "8f0288f6",
+      "en": "Have you ever helped a charity? How?",
+      "fa": "شما تا به حال به یک خیریه کمک کرده‌اید؟ چگونه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-186",
+      "gk": "637b6c80",
+      "en": "Do you believe in gi? Why or why not?",
+      "fa": "آیا به «چی» (Gi) باور دارید؟ چرا یا چرا نه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-187",
+      "gk": "249f20cf",
+      "en": "The first treatment for headaches was prescribed over 2,000 years ago.",
+      "fa": "اولین درمان برای سردردها بیش از ۲۰۰۰ سال پیش تجویز شد.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-188",
+      "gk": "7011bbce",
+      "en": "The charities set no limit on the number of people who can go on each tour, so some tours get very crowded.",
+      "fa": "خیرفروش‌ها محدودیتی برای تعداد افرادی که می‌توانند در هر تور شرکت کنند تعیین نمی‌کنند، بنابراین برخی تورها بسیار شلوغ می‌شوند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-189",
+      "gk": "d3810f7f",
+      "en": "A higher percentage of bird species face extinction than coniferous trees.",
+      "fa": "درصد بالاتری از گونه‌های پرنده در معرض انقراض هستند تا درختان مخروطی.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-190",
+      "gk": "4198c9b9",
+      "en": "Desiree and Armand had a loving relationship before the baby was born.",
+      "fa": "دزیره و آرموند قبل از به دنیا آمدن نوزاد رابطه‌ای عاشقانه داشتند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-191",
+      "gk": "624a43db",
+      "en": "When this speech was made, Blacks had equal rights so they were “free at last.”",
+      "fa": "وقتی این سخنرانی بیان شد، سیاه‌پوستان حقوق برابری داشتند و بنابراین «آزاد بودند».",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-192",
+      "gk": "6d31a037",
+      "en": "Her husband’s dream was to open an eco-friendly cosmetics store.",
+      "fa": "رویای همسرش باز کردن فروشگاه لوازم آرایشی دوست‌دار محیط زیست بود.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-193",
+      "gk": "c71d7cb1",
+      "en": "The majority of prisoners in the US did not finish high school.",
+      "fa": "اکثر زندانیان در آمریکا دبیرستان را به پایان نرساندند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-194",
+      "gk": "c19d5193",
+      "en": "The space race involved many countries from all over the world.",
+      "fa": "رقابت فضایی شامل کشورهای زیادی از سراسر جهان بود.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-195",
+      "gk": "2ece14eb",
+      "en": "Using gi, people may be healthier, more relaxed, or more powerful.",
+      "fa": "با استفاده از gi، افراد ممکن است سالم‌تر، آرام‌تر یا قدرتمندتر باشند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-196",
+      "gk": "6211270d",
+      "en": "Many gamers always play games as a way to enjoy time with friends.",
+      "fa": "بازیکنان زیادی همیشه برای لذت بردن از وقت با دوستان بازی می‌کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-197",
+      "gk": "44628bcd",
+      "en": "King said that violence is only necessary when others use violence.",
+      "fa": "کینگ گفت که خشونت فقط زمانی لازم است که دیگران از خشونت استفاده کنند.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-198",
+      "gk": "0804093c",
+      "en": "Desiree’s Mom asked her to bring her baby and come home to Valmonde.",
+      "fa": "مادر دزیره از او خواست که نوزادش را بیاورد و به والماند بازگردد.",
+      "kind": "rcA",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-199",
+      "gk": "94bd1bf1",
+      "en": "Was the original use of the Internet for business or some other purpose?",
+      "fa": "استفاده اصلی از اینترنت برای تجارت یا برای برخی دیگر از اهداف بود؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-200",
+      "gk": "b0ae1ee3",
+      "en": "What are some reasons why a student may drop out of high school?",
+      "fa": "بعضی از دلایلی که ممکن است یک دانشجو از دبیرستان ترک کند چیست؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-201",
+      "gk": "1d1f5425",
+      "en": "When was the last time a large rock from space or an asteroid hit Earth?",
+      "fa": "آخرین بار چه زمانی یک سنگ بزرگ از فضا یا یک سیارک به زمین برخورد کرد؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-202",
+      "gk": "f56b2796",
+      "en": "What happens when people don’t understand each other’s cultural differences?",
+      "fa": "وقتی افراد تفاوت‌های فرهنگی یکدیگر را درک نمی‌کنند چه اتفاقی می‌افتد؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-203",
+      "gk": "7e562b9a",
+      "en": "What happens to criminals who escape to other countries or cities?",
+      "fa": "به مجرمانی که به کشورها یا شهرهای دیگر فرار می‌کنند چه می‌شود؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-204",
+      "gk": "67a88867",
+      "en": "Do you think that humans are in danger of becoming extinct? Why or why not?",
+      "fa": "آیا فکر می‌کنید انسان‌ها در خطر انقراض هستند؟ چرا یا چرا نه؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-205",
+      "gk": "6d68bd51",
+      "en": "Have you ever gotten money for returning something that was lost?",
+      "fa": "آیا تا به حال برای پس دادن چیزی که گم شده پول گرفته‌اید؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-206",
+      "gk": "b32bb5f1",
+      "en": "Do you think that strange creatures like the Loch Ness monster exist? Why or why not?",
+      "fa": "آیا فکر می‌کنید موجودات عجیب و غریفی مانند هیولا دریاچه لوخ نس وجود دارند؟ چرا یا چرا نه؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-207",
+      "gk": "d36d7238",
+      "en": "Why do you think that you notice that part of a person first?",
+      "fa": "فکر می‌کنید چرا ابتدا آن قسمت از یک شخص را متوجه می‌شوید؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-208",
+      "gk": "85acc6e9",
+      "en": "In the past, which crimes could bring the death penalty in the United States?",
+      "fa": "در گذشته، چه جنایت‌هایی می‌توانست مجازات اعدام را در ایالات متحده به همراه داشته باشد؟",
+      "kind": "preQ",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-209",
+      "gk": "a4a00657",
+      "en": "The reading says that the “hourglass” body shape for women is preferred by men. What type of body shape for men do you think is preferred by women? Why?",
+      "fa": "متن می‌گوید که بدن «شکل شناسه ساعت» برای زنان توسط مردان ترجیح داده می‌شود. شما فکر می‌کنید چه نوع شکل بدنی برای مردان توسط زنان ترجیح داده می‌شود؟ چرا؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-210",
+      "gk": "4b75fd4e",
+      "en": "Think of an example of a misleading statistic that an individual or organization has used. What was the purpose of them doing so?",
+      "fa": "مثالی از یک آمار گمراه‌کننده که یک فرد یا سازمان استفاده کرده است را در نظر بگیرید. هدف آن‌ها از انجام این کار چه بود؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-211",
+      "gk": "b61b4941",
+      "en": "In what ways do you think people are treated unfairly in society today because of their gender? What can be done to improve their situation?",
+      "fa": "به نظر شما در چه راه‌هایی افراد امروز به دلیل جنسیت خود ناعادلانه در جامعه درمانده می‌شوند؟ چه کاری می‌توان برای بهبود وضعیت آن‌ها انجام داد؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-212",
+      "gk": "a37f1aa1",
+      "en": "What are some possible solutions to reducing the threat of asteroids?",
+      "fa": "چه راه‌های ممکن برای کاهش تهدید سیارک‌ها وجود دارد؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-213",
+      "gk": "0c72f11a",
+      "en": "If you were a government head, would you approve the Kyoto Protocol? Why or why not?",
+      "fa": "اگر شما یک رئیس دولت بودید، پروتکل کیوتو را تأیید می‌کردید؟ چرا یا چرا نه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-214",
+      "gk": "46f69d5b",
+      "en": "Was your last headache a primary or secondary headache? How did you treat it?",
+      "fa": "آخرین سردرد شما یک سردرد اولیه یا ثانویه بود؟ چگونه آن را درمان کردید؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-215",
+      "gk": "5c59d36c",
+      "en": "Some say that mandatory drug testing is a violation of a person’s right to privacy. Do you agree or disagree?",
+      "fa": "برخی می‌گویند که آزمایش اجباری مواد مخدر نقض حق حریم خصوصی یک فرد است. آیا موافق یا مخالفید؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-216",
+      "gk": "7761bf72",
+      "en": "Should all students be required to take English test preparation classes or should it be the student and the parents’ choice? Why?",
+      "fa": "آیا همه دانش‌آموزان باید کلاس‌های آماده‌سازی برای آزمون انگلیسی را بگذرانند یا باید انتخاب با دانش‌آموز و والدین باشد؟ چرا؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-217",
+      "gk": "67e441f5",
+      "en": "Do you agree with how Fortune and Business Week rank companies? Why or why not?",
+      "fa": "آیا با نحوه رتبه‌بندی شرکت‌ها توسط Fortune و Business Week موافقید؟ چرا یا چرا نه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-218",
+      "gk": "b2f33976",
+      "en": "In what ways do you think people are treated unfairly in society today because of their ethnicity? What can be done to improve their situation?",
+      "fa": "به نظر شما، امروزه به چه دلایلی افراد به دلیل قومیت خود در جامعه ناعادلانه رفتار می‌شوند؟ چه کاری می‌توان برای بهبود وضعیت آن‌ها انجام داد؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی در ترجمه"
+    },
+    {
+      "id": "RW1A4S-219",
+      "gk": "e33356ec",
+      "en": "Should a company be punished for false advertising? Why or why not?",
+      "fa": "آیا یک شرکت باید به دلیل تبلیغات نادرست مجازات شود؟ چرا یا چرا نه؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-220",
+      "gk": "58a02f55",
+      "en": "Do you think bounty hunting is a dangerous, exciting or difficult job? Why?",
+      "fa": "آیا فکر می‌کنید شکارچی‌گری یک شغل خطرناک، هیجان‌انگیز یا دشوار است؟ چرا؟",
+      "kind": "disc",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-221",
+      "gk": "539f5553",
+      "en": "Which of these good-luck traditions was most commonly followed by non-believers?",
+      "fa": "کدام یک از این سنت‌های خوش‌شانس بیشتر توسط غیرباورندگان دنبال می‌شد؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-222",
+      "gk": "cc88357d",
+      "en": "An expensive necklace given to guarantee products of high quality",
+      "fa": "یک گردنبند گران‌قیمت که برای تضمین محصولات با کیفیت بالا داده می‌شود",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-223",
+      "gk": "5433502a",
+      "en": "Fortune’s Most Admired Company ranking is based on what survey?",
+      "fa": "رتبه‌بندی شرکت‌های بیشتر تحسین‌شده فورتون بر اساس چه نظرسنجی است؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-224",
+      "gk": "7bc169ac",
+      "en": "What was probably the main reason why the Soviet Union lost the space race? program died.",
+      "fa": "احتمالاً اصلی‌ترین دلیل شکست اتحاد جماهیر شوروی در رقابت فضایی چی بود؟ برنامه از کار افتاد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و گمراه‌کننده"
+    },
+    {
+      "id": "RW1A4S-225",
+      "gk": "f9c7d0e9",
+      "en": "In the song “My Country, ‘Tis of Thee,” what is the “land where my fathers died”?",
+      "fa": "در آهنگ «کشور من، این سرود توست»، «سرزمینی که پدرانم در آن جان باختند» کجاست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-226",
+      "gk": "05de9f61",
+      "en": "Which is NOT a reason suggested for the decline in the number of men in colleges?",
+      "fa": "کدام یک دلیل پیشنهادی برای کاهش تعداد مردان در دانشگاه‌ها نیست؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-227",
+      "gk": "72851e07",
+      "en": "Their space program was a secret, so it couldn’t improve quickly.",
+      "fa": "برنامه فضایی آن‌ها یک راز بود، بنابراین نمی‌توانست به سرعت بهبود یابد.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-228",
+      "gk": "a6a5e831",
+      "en": "What did the men in Dr. Singh’s survey rate more important than weight?",
+      "fa": "مردان مورد بررسی در نظرسنجی دکتر سینگ چه چیزی را از وزن مهم‌تر ارزیابی کردند؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-229",
+      "gk": "3c67c70b",
+      "en": "What does Desiree do immediately after Armand tells her to go?",
+      "fa": "دزیره بلافاصله بعد از اینکه آرمان به او گفت برود چه کاری انجام می‌دهد؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-230",
+      "gk": "d842af4b",
+      "en": "The pride of America’s greatness lies in the strength of its military.",
+      "fa": "غرور برتری آمریکا در بزرگی قدرت نظامی آن نهفته است.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-231",
+      "gk": "a967dd6b",
+      "en": "Which of the following groups was NOT mentioned in the new campaign of working together?",
+      "fa": "کدام یک از گروه‌های زیر در کمپین جدید کار کردن با هم ذکر نشد؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-232",
+      "gk": "1be0ea0d",
+      "en": "The mayor of which city visits homes of dropouts to persuade them to go back to school?",
+      "fa": "شهردار کدام شهر از خانه‌های ترک‌تحصیلی‌ها دیدن می‌کند تا آن‌ها را قانع کند به مدرسه بازگردند؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-233",
+      "gk": "b2016512",
+      "en": "Which was a reason for the use of the death penalty during the early 1700s?",
+      "fa": "کدام یک از دلایل استفاده از مجازات اعدام در اوایل قرن هجدهم بود؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-234",
+      "gk": "3cd3e3d9",
+      "en": "The US congress has asked the president to approve the Protocol.",
+      "fa": "کنگره آمریکا از رئیس‌جمهور خواسته است که پروتکل را تأیید کند.",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-235",
+      "gk": "581dcd94",
+      "en": "What will doctors likely study to treat migraines in the future?",
+      "fa": "در آینده پزشکان احتمالاً چه چیزی را برای درمان میگرن مطالعه خواهند کرد؟",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-236",
+      "gk": "a401d893",
+      "en": "The Soviet Union because it sent up the first satellite and the first man in",
+      "fa": "اتحاد جماهیر شوروی زیرا اولین ماهواره و اولین انسان را به فضا فرستاد",
+      "kind": "rcB",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-237",
+      "gk": "370b3094",
+      "en": "Fill in the blanks with the phrases from the list. Use each phrase only once.",
+      "fa": "جاهای خالی را با عبارات از لیست پر کنید. هر عبارت را فقط یک بار استفاده کنید.",
+      "kind": "instruction",
+      "fanout": 5,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-238",
+      "gk": "749e88f1",
+      "en": "Fill in the blanks in the table with the phrases below according to the category they belong to. Use each phrase only once.",
+      "fa": "جاهای خالی در جدول را با عبارات زیر بر اساس دسته‌بندی مربوط به آن‌ها پر کنید. هر عبارت را فقط یک بار استفاده کنید.",
+      "kind": "instruction",
+      "fanout": 2,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-239",
+      "gk": "a88bb438",
+      "en": "Fill in the blanks with phrases from the list. Use each phrase only once.",
+      "fa": "جاهای خالی را با عبارات از لیست پر کنید. هر عبارت را فقط یک بار استفاده کنید.",
+      "kind": "instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-240",
+      "gk": "fe07cf0e",
+      "en": "Aspirin may work well for fighting minor headaches, but it may not be the best choice for dealing with migraines. Doctors have found that after treating a migraine sufferer with aspirin, the next migraine attack becomes stronger. Therefore, doctors have searched for other ways to treat migraines. From brain research, doctors have learned that certain cells in parts of the brain release proteins during a migraine attack. By using a drug which acts like the natural chemical serotonin in the brain, the cells can be stopped from releasing protein. This has the effect of blocking the migraine. Now drug companies are producing even better products developed from this idea. However, the most effective of these drugs must be taken as liquid and put directly into the bloodstream. The drug is not yet available as a pill. The above example is only one kind of medicine doctors have found useful in fighting migraines. It also turns out that drugs used to fight depression work well to relieve migraines. And surprisingly, some migraine sufferers claim Botox has proven helpful for them. (Botox is a chemical injected into the face for the purpose of removing wrinkles.) Not all migraine sufferers are turning to medicine for help with their problem. Some of them use alternative remedies to fight migraines. For example, many people use yoga or meditation to relieve stress and reduce the number of migraines they suffer. And in some cases, people know that certain foods or fluorescent lights trigger their migraines. These people simply try to avoid things that set off migraine attacks.",
+      "fa": "آسپرین ممکن است برای مبارزه با سردردهای جزئی مؤثر باشد، اما ممکن است بهترین گزینه برای درمان سردردهای میگرانی نباشد. پزشکان متوجه شده‌اند که پس از درمان یک مبتلا به میگران با آسپرین، حمله بعدی میگران قوی‌تر می‌شود. بنابراین، پزشکان به دنبال راه‌های دیگری برای درمان میگران هستند. از طریق تحقیقات مغزی، پزشکان متوجه شده‌اند که سلول‌های خاصی در بخش‌هایی از مغز در طول حمله میگران پروتئین آزاد می‌کنند. با استفاده از دارویی که مانند شیمیایی طبیعی سروتونین در مغز عمل می‌کند، می‌توان از آزاد شدن پروتئین توسط سلول‌ها جلوگیری کرد. این کار باعث مسدود کردن میگران می‌شود. اکنون شرکت‌های دارویی محصولات بهتری را که بر اساس این ایده توسعه یافته‌اند، تولید می‌کنند. با این حال، مؤثرترین این داروها باید به صورت مایع مصرف شده و مستقیماً به جو تزریق شوند. این دارو هنوز به صورت قرص در دسترس نیست. مثال بالا فقط یکی از انواع داروهایی است که پزشکان برای مبارزه با میگران مفید یافته‌اند. همچنین turns out (به نظر می‌رسد) که داروهای مورد استفاده برای مبارزه با افسردگی برای تسکین میگران مؤثر هستند. و شگفت‌انگیزتر اینکه، برخی از مبتلایان به میگران ادعا می‌کنند که بوتوکس برای آن‌ها مفید بوده است. (بوتوکس یک ماده شیمیایی است که برای از بین بردن چین و چروک صورت تزریق می‌شود.) همه مبتلایان به میگران برای کمک به مشکل خود به دارو روی نمی‌آورند. برخی از آن‌ها از درمان‌های جایگزین برای مبارزه با میگران استفاده می‌کنند. برای مثال، بسیاری از افراد از یوگا یا مدیتیشن برای کاهش استرس و کاهش تعداد میگران‌هایشان استفاده می‌کنند. و در برخی موارد، افراد می‌دانند که غذاهای خاص یا نورهای فلوئورسنت باعث میگران آن‌ها می‌شود. این افراد سعی می‌کنند فقط از چیزهایی که باعث شروع حملات میگران می‌شوند، دوری کنند.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-241",
+      "gk": "b088b764",
+      "en": "Sixty-five million years later, the extinction of the dinosaurs remains a great mystery. Scientists think that dinosaurs existed on Earth for almost 200 million years. How could these great beasts, some of which weighed thousands of pounds and stood 100 feet tall, suddenly disappear? The most popular theory is that dinosaurs were killed off when an asteroid crashed into southern Mexico. The asteroid’s collision caused earthquakes, fires, and tidal waves. Volcanoes erupted, spewing poisonous gases into the sky and lowering the oxygen level in the oceans. Plants died, removing the food source for plant-eating dinosaurs. As these dinosaurs died, there was no food for meat-eating dinosaurs. In a short period of time, the dinosaurs were gone, and the first mammals began to appear. Many scientists note that, while the asteroid had a major impact, the Earth’s climate had already begun to change. The planet was cooling, and the colder temperatures were likely killing plants. Some scientists claim that mammals already on Earth before the asteroid might have facilitated the extinction by eating dinosaur eggs. We may never know for certain what caused the extinction of dinosaurs. But it was most likely the result of a combination of the asteroid, colder climates, disease, and egg-stealing mammals rather than the single event of the asteroid hitting the Earth.",
+      "fa": "شصت و پنج میلیون سال بعد، انقراض دایناسورها همچنان یک معمای بزرگ است. دانشمندان معتقدند که دایناسورها برای تقریباً ۲۰۰ میلیون سال روی زمین وجود داشته‌اند. چگونه این جانوران بزرگ، برخی از که هزاران پوند وزن داشتند و ۱۰۰ پا قد داشتند، ناگهان ناپدید شدند؟ محبوب‌ترین نظریه این است که دایناسورها زمانی که یک سیارک به مکزیک جنوبی برخورد کرد، نابود شدند. برخورد سیارک باعث زمین‌لرزه، آتش‌سوزی و امواج سونامی شد. آتشفشان‌ها فوران کردند، گازهای سمی را به آسمان پراکنده کردند و سطح اکسیژن در اقیانوس‌ها را کاهش دادند. گیاهان مردند، منبع غذایی برای دایناسورهای گیاهخوار را حذف کردند. همانطور که این دایناسورها مردند، غذایی برای دایناسورهای گوشتخوار باقی نماند. در یک دوره زمانی کوتاه، دایناسورها رفتند و اولیه‌ترین پستانداران شروع به ظاهر شدن کردند. بسیاری از دانشمندان خاطرنشان می‌کنند که در حالی که سیارک تأثیر عمده‌ای داشت، آب و هوای زمین از قبل شروع به تغییر کرده بود. سیاره در حال خنک شدن بود و دماهای سردتر احتمالاً در حال کشتن گیاهان بود. برخی از دانشمندان ادعا می‌کنند که پستاندارانی که قبل از سیارک روی زمین بودند ممکن است با خوردن تخم‌های دایناسور انقراض را تسهیل کرده باشند. ما هرگز ممکن است با قطعیت بدانیم چه چیع باعث انقراض دایناسورها شد. اما احتمالاً نتیجه ترکیبی از سیارک، آب و هوای سرد‌تر، بیماری و پستانداران تخم‌دزد بود، نه رویداد واحدی از برخورد سیارک با زمین.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-242",
+      "gk": "ea294a52",
+      "en": "There are lots of people in the United States who give donations to charities just because they believe strongly in what the charity is doing. However, what some of these people don’t realize is that all of the donations they make to these charities can help them save money on their taxes each year, too! The average American pays about 33 percent of her or his yearly income in taxes, so any way to save money on the taxes a person has to pay each year is a welcomed benefit. And these donations to charities are not limited to cash only. If a person donates an old stereo or clothes, the estimated value of these items can help lower a person’s taxes as long as they get a receipt from the charity. Other than the usual small items that people usually give to charities, big things can help charities make money, too. For example, if you have a really old car that you want to get rid of, a car dealer might only offer you a few hundred dollars for it. A charity might be able to match what the car dealer would give you, and then the charity can fix up the car and sell it at an auction. The charity gets needed funds from selling the car, and you get a break on your taxes for the value of the car when the charity took it! Other things that people don’t often think of as possible donations to charities include computers, stocks, and even land.",
+      "fa": "در ایالات متحده افراد زیادی وجود دارند که به خیریه‌ها کمک مالی می‌کنند فقط به این دلیل که به شدت با آنچه خیریه انجام می‌باورد، موافق هستند. با این حال، برخی از این افراد متوجه نیستند که تمام کمک‌های مالی که به این خیریه‌ها می‌کنند می‌تواند به آن‌ها کمک کند سالانه در مالیات‌های خود صرفه‌جویی کنند! آمریکایی متوسط حدود ۳۳ درصد از درآمد سالانه خود را به عنوان مالیات می‌پردازد، بنابراین هر راهی برای صرفه‌جویی در مالیاتی که یک شخص باید سالانه بپردازد، یک مزیت استقبال‌شده است. و این کمک‌های مالی به خیریه‌ها محدود به نقدی نیست. اگر شخصی یک استریوی قدیمی یا لباس اهدا کند، ارزش تخمینی این موارد می‌تواند مالیات یک شخص را کاهش دهد تا زمانی که رسیدی از خیریه دریافت کند. علاوه بر موارد کوچک معمولی که مردم معمولاً به خیریه‌ها می‌دهند، چیزهای بزرگ هم می‌تواند به خیریه‌ها کمک کند پول درآورند. برای مثال، اگر شما ماشین بسیار قدیمی دارید که می‌خواهید آن را دور بریزید، یک فروشنده ماشین ممکن است فقط چند صد دلار برای آن پیشنهاد دهد. یک خیریه ممکن است بتواند با آنچه فروشنده ماشین به شما پیشنهاد می‌دهد برابری کند، و سپس خیریه می‌تواند ماشین را تعمیر کرده و در یک حراجی بفروشد. خیریه از فروش ماشین به پول مورد نیاز خود دست می‌یابد، و شما از تخفیف مالیاتی برای ارزش ماشین زمانی که خیریه آن را گرفت، برخوردار می‌شوید! چیزهای دیگری که مردم اغلب به عنوان کمک‌های مالی ممکن به خیریه‌ها در نظر نمی‌گیرند شامل کامپیوترها، سهام و حتی زمین است.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-243",
+      "gk": "a0694262",
+      "en": "According to the Kyoto Protocol, various nations agreed to cut their emissions of greenhouse gases below emission levels in 1990. Developing nations such as China and India are exempt from meeting the standards set by the Protocol. In order for the treaty to go into effect, 55 countries representing 55 percent of the emissions by industrialized countries must ratify it. More than 100 countries have already ratified the Protocol, but all of these countries only represent 43 percent of the emission levels from 1990. The way the plan works is that industries first set a limit, or cap, on emission levels for the industry. Industries such as oil and gas producers, generating plants, and industrial plants would all take part in establishing the limits. Once the treaty is in effect, companies that produce emissions below the cap level can “sell” their unused level to other companies. New industries that would produce emissions must then buy or trade with existing industries to keep the national emissions within limits. Supporters of the Kyoto Protocol were hopeful that Russia would ratify the agreement in 2003. However, Russia decided to postpone its ratification. One of the reasons Russia was originally interested in signing the Protocol was that they were already well below 1990 emission levels. This meant if they took part in the agreement, they would have plenty of credits to sell. However, since the US is not participating, Russia is hesitant to sign the agreement. With the absence of the US, there appears to be less of a market for the Russian emissions credits.",
+      "fa": "بر اساس پروتکل کیوتو، کشورهای مختلف متعهد به کاهش انتشار گازهای گلخانه‌ای خود زیر سطح انتشار سال ۱۹۹۰ شدند. کشورهای در حال توسعه مانند چین و هند از رعایت استانداردهای تعیین‌شده توسط پروتکل معاف هستند. برای اینکه این معاهله به اجرا درآید، ۵۵ کشور که ۵۵ درصد از انتشار کشورهای صنعتی را نمایندگی می‌کنند باید آن را تصویب کنند. بیش از ۱۰۰ کشور پروتکل را تصویب کرده‌اند، اما این کشورها فقط ۴۳ درصد از سطح انتشار سال ۱۹۹۰ را شامل می‌شوند. نحوه عملکرد این طرح این است که صنایع ابتدا یک حد یا سقف برای سطح انتشار خود تعیین می‌کنند. صنایعی مانند تولیدکنندگان نفت و گاز، نیروگاه‌ها و کارخانه‌های صنعتی همگی در تعیین این محدوده‌ها مشارکت خواهند داشت. پس از اجرای معاهله، شرکت‌هایی که انتشار زیر سطح سقف دارند می‌توانند سطح استفاده‌نشده خود را به شرکت‌های دیگر «بفروشند». صنایع جدید که قرار است انتشار ایجاد کنند باید از صنایع موجود خرید یا مبادله انجام دهند تا انتشار ملی در محدوده تعیین‌شده باقی بماند. حامیان پروتکل کیوتو امیدوار بودند که روسیه در سال ۲۰۰۳ این توافقنامه را تصویب کند. با این حال، روسیه تصمیم به به تعویق انداختن تصویب آن گرفت. یکی از دلایل اولیه علاقه روسیه به امضای پروتکل این بود که از سطح انتشار سال ۱۹۹۰ بسیار پایین‌تر بود. این یعنی اگر در این توافقنامه مشارکت می‌کرد، اعتبار زیادی برای فروش داشت. با این حال، از آنجایی که ایالات متحده مشارکت نمی‌کند، روسیه در امضای این توافقنامه مردد است. غیبت ایالات متحده، به نظر می‌رسد بازار کمتری را برای اعتبار‌های انتشار روسیه ایجاد کرده است.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-244",
+      "gk": "1e7bb3de",
+      "en": "Desiree’s Baby was one of Kate Chopin’s (1851-1904) first and most famous short stories. In this story, Chopin explores the theme of race more strongly than in any of her other works. Desiree is married to Armand, who owns a plantation and many African-American slaves that work on it. This was typical in the southern United States at that time. Black people were brought to America, primarily from Africa, as slaves and consequently bought and sold like property. White people viewed African-Americans as an inferior race, and it was shameful for a white person to have “mixed blood,” as would result from having parents of unequal races. This explains Desiree’s concern after realizing that her son had black characteristics. When Armand told Desiree that “the child is not white” and that “you are not white,” he was referring to more than skin color. He meant that his wife and child were inferior and were no longer acceptable to him. This rejection was more than Desiree could bear, and she felt it was better to die than to live in such disgrace. When she walked away, the bushes tore her white gown, symbolizing that she was no longer a white person. When Armand discovered the baby’s mixed blood came not through Desiree but through his own mother, he had already lost his wife and son, and his life was destroyed. One critic noted that Armand was as much a slave to his racial views as the real slaves that he controlled. “No real distinction based on color can be made between slave and master.”",
+      "fa": "«دزیره ببی» یکی از اولین و مشهورترین داستان‌های کوتاه کیت شاپین (۱۸۵۱-۱۹۰۴) بود. در این داستان، شاپین به‌قدری قوی‌تر از هر اثر دیگری‌اش، موضوع نژاد را بررسی می‌کند. دزیره با آرمان ازدواج می‌کند که مالک یک مزرعه و بسیاری از بردگان سیاه‌پوست آمریکایی هستند که در آن کار می‌کنند. این در آن زمان در جنوب ایالات متحده معمول بود. سیاه‌پستان به آمریکا، عمدتاً از آفریقا، به عنوان بردگان آورده شدند و در نتیجه مانند اموال خرید و فروش می‌شدند. سفیدپستان سیاه‌پستان را نژاد برتر نمی‌دانستند و برای یک سفیدپوست داشتن «خون ترکیبی» شرم‌آور بود، چرا که نتیجه داشتن والدینی از نژادهای نابرابر بود. این موضوع توضیح می‌دهد که چرا دزیره نگران شد پس از اینکه فهمید پسرش ویژگی‌های سیاه‌پوستی دارد. وقتی آرمان به دزیره گفت «کودک سفید نیست» و «تو سفید نیستی»، منظورش بیشتر از رنگ پوست بود. او می‌خواست که همسر و فرزندش برتر نیستند و دیگر برای او قابل قبول نیستند. این طرد شدن بیشتر از آن بود که دزیره تحمل کند و او احساس کرد بهتر است بمیرد تا در چنین خجالت زندگی کند. وقتی او رفت، بوته‌ها ردای سفیدش را پاره کردند که نماد آن بود که دیگر او یک سفیدپوست نیست. وقتی آرمان کشف کرد که خون ترکیب کودک از طریق دزیره، بلکه از طریق مادر خودش است، او همسر و فرزندش را از دست داده بود و زندگی‌اش نابود شده بود. یکی از منتقدان نوشت که آرمان به اندازه بردگانی که کنترل می‌کرد، بر دیدگاه‌های نژادی‌اش اسیر بود. «تمایز واقعی مبتنی بر رنگ بین برد و صاحب‌نقش قابل انجام نیست.»",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "اشتباه در معنای نژاد برتر"
+    },
+    {
+      "id": "RW1A4S-245",
+      "gk": "b6e8d243",
+      "en": "Different kinds of NEAs can produce different kinds of damage. The kind of damage depends first on the size and speed of the asteroid. However, it also depends on where the asteroid hits. An asteroid that hits the ocean will have a very different effect than one that strikes the land. An asteroid that hits the water would produce the most destruction. While an asteroid hitting land would cause damage in only one place, an ocean strike would cause a tsunami (a giant wave). This could severely damage or destroy cities close to the ocean over a very large area. Seventy percent of the Earth is covered by oceans, so an ocean impact is more likely. If a large asteroid struck the middle of the Atlantic Ocean, the tsunami could destroy cities on the east coast of North and South America, as well as western cities of Europe and Africa. Such an asteroid would only have to be about forty to sixty meters wide. An asteroid strike on land would be destructive in a concentrated way. It would take an object of about seventy-five meters wide to destroy a city. This would not include all parts of the city, and suburbs might not be damaged so severely. To destroy an entire urban area would take an asteroid of around 160 meters. A 700 meter asteroid could destroy a small country. However, a one or two kilometer asteroid strike would be deadly enough to kill millions of people, simply by the dust and vapor it would throw into the atmosphere.",
+      "fa": "انواع مختلفی از اجرام نزدیک به زمین (NEA) می‌توانند انواع مختلفی از خسارت ایجاد کنند. نوع خسابت بسته به اندازه و سرعت سیارک اولین بار مشخص می‌شود. اما این موضوع همچنین به محل برخورد سیارک بستگی دارد. سیارکی که به اقیانوس برخورد تأثیری بسیار متفاوت از سیارکی که به خشکی برخورد می‌کند خواهد داشت. سیارکی که به آب برخورد کند ویرانگرترین تخریب را ایجاد خواهد کرد. در حالی که برخورد سیارک به خشکی فقط در یک مکان خسارت ایجاد می‌کند، برخورد به اقیانوس یک سونامی (امواج غول‌پیکر) ایجاد خواهد کرد. این می‌تواند شهرهای نزدیک به اقیانوس را در یک منطقه بسیار وسیع به شدت آسیب بزند یا تخریب کند. هفتاد درصد زمین توسط اقیانوس‌ها پوشانده شده است، بنابراین برخورد به اقیانوم محتمل‌تر است. اگر یک سیارک بزرگ در وسط اقیانوس اطلس برخورد کند، سونامی می‌تواند شهرهای ساحل شرقی آمریکای شمالی و جنوبی، همچنین شهرهای غربی اروپا و آفریقا را تخریب کند. چنین سیارکی فقط باید حدود چهل تا شصت متر عرض داشته باشد. برخورد سیارک به خشکی به صورت متمرکز ویرانگر خواهد بود. برای تخریب یک شهر به یک جسم حدود هفتاد و پنج متر عرض نیاز است. این شامل تمام بخش‌های شهر نخواهد بود و حومه‌ها ممکن است به اندازه شهر آسیب نبینند. برای تخریب یک منطقه شهری کامل به یک سیارک حدود ۱۶۰ متر نیاز است. یک سیارک ۷۰۰ متری می‌تواند یک کشور کوچک را تخریب کند. با این حال، برخورد یک سیارک یک یا دو کیلومتری مرگبار خواهد بود و به تنهایی به دلیل گرد و غباری که در جو پرتاب می‌کند، می‌تواند میلیون‌ها نفر را بکشد.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-246",
+      "gk": "98d19def",
+      "en": "Malcolm X was born in Nebraska on May 19, 1925. His real name was Malcolm Little. Malcolm’s father died when he was thirteen. A few years later, he started a life of crime. He was arrested for stealing in 1945 and spent seven years in prison. In prison, he educated himself by reading books. At the urging of two of his brothers, he joined the Nation of Islam. After leaving prison, he became a minister for the Nation of Islam and then an important leader in the AfricanAmerican civil rights movement. He took the last name “X” to symbolize his true, unknown African name. Malcolm X had a different philosophy than Martin Luther King. While King wanted black people and white people to live together peacefully, Malcolm X at first claimed that black people were superior to white people and should live separately from them. Also, while King urged equal civil rights for black people and white people, Malcolm X emphasized equal human rights. “Human rights are something you were born with,” he said. He saw the struggle for equality as being international and wanted to affect worldwide change at the United Nations. While King stressed non-violence, Malcolm X said that black people should be able to protect themselves “by whatever means necessary”–– including weapons. Later in his life, Malcolm X no longer called white people a race of “devils.” He continued, however, to encourage African-Americans to have pride in their heritage, and he continued to advocate violence, if necessary. Malcolm X was shot to death while giving a speech in New York on Feb. 21, 1965.",
+      "fa": "مالکوم ایکس در نبراسکا در ۱۹ مه ۱۹۲۵ متولد شد. نام واقعی او مالکوم لیتل بود. پدر مالکوم وقتی او سیزده ساله بود درگذشت. چند سال بعد، او زندگی مجرمانه‌ای را آغاز کرد. او در سال ۱۹۴۵ به اتهام سرقت دستگیر شد و هفت سال در زندان گذراند. در زندان، او خودش با خواندن کتاب‌ها آموزش دید. تحت تأکید دو برادرش، به ملّت اسلام پیوست. پس از ترک زندان، او به یک روحانی برای ملّت اسلام تبدیل شد و سپس به یک رهبر مهم در جنبش حقوق مدنی آمریکایی-آفریقایی تبدیل شد. او نام خانوادگی «ایکس» را برای نمادن نام واقعی و ناشناس آفریقایی خود انتخاب کرد. مالکوم ایکس فلسفه‌ای متفاوت با مارتین لوتر کینگ داشت. در حالی که کینگ می‌خواست سیاه‌پوستان و سفیدپوستان با هم به صورت مسالمت‌آمیز زندگی کنند، مالکوم ایکس در ابتدا مدعی بود که سیاه‌پوستان بر سفیدپوستان برتری دارند و باید از آن‌ها جدا زندگی کنند. همچنین، در حالی که کینگ حقوق مدنی برابر برای سیاه‌پوستان و سفیدپوستان را خواستار می‌شد، مالکوم ایکس بر حقوق بشر برابر تأکید می‌کرد. «حقوق بشر چیزی است که با آن متولد می‌شوید،» او گفت. او مبارزه برای برابری را بین‌المللی می‌دید و می‌خواست تغییر جهانی را در سازمان ملل متحد ایجاد کند. در حالی که کینگ بر بی‌خشونت تأکید می‌کرد، مالکوم ایکس گفت که سیاه‌پوستان باید بتوانند خود را «به هر وسیله‌ای لازم» محافظت کنند –– شامل سلاح. در اواخر زندگی مالکوم ایکس دیگر سفیدپوستان را نژاد «شیاطین» نمی‌نامید. او با این حال، همچنان به آمریکایی‌های آفریقایی‌تبار تشویق می‌کرد تا به میراث خود افتخار کنند و همچنان به خشونت، در صورت لزوم، ادامه می‌داد. مالکوم ایکس در ۲۱ فوریه ۱۹۶۵ در حالی که در نیویورک سخنرانی می‌کرد، به ضرب گلوله کشته شد.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "RW1A4S-247",
+      "gk": "08518287",
+      "en": "Is Bigfoot dead? The answer is “yes” according to the family of Ray L. Wallace, who died November 26th, 2002 in Seattle, Washington. After the death of his father, Michael Wallace told a story that surprised many people who have been trying to solve the Bigfoot mystery. He claimed that his father thought of the idea of a Bigfoot creature; though he did not make the name, Bigfoot, he developed it as a practical joke to make money. According to Michael, Ray Wallace asked a friend to make a pair of 16-inch (40 cm) footprints out of wood. He then used these footprints for making fake Bigfoot tracks around the woods near his house. Mr. Wallace would use these footprints to support stories about Bigfoot that he would tell to newspapers. Some of these stories were quite strange. He once told a newspaper reporter, “Bigfooted creatures are people, they speak a language.” Mr. Wallace then used these stories to make money. He made tape recordings of strange sounds that he said were “Bigfoot conversations” and sold the tapes to tourists along with Bigfoot photos, posters, and pieces of animal hair that he said came from Bigfoot. Though his family claims that Bigfoot died with Ray Wallace, others are not so sure. Scientist Jeff Meldrum, a professor at Idaho State University, does not believe that Bigfoot was imaginary. Professor Meldrum claims to have copies of over forty footprints that he says belong to a very large, unknown creature, which he believes is Bigfoot.",
+      "fa": "آیا یتی مرده است؟ پاسخ «بله» است، طبق خانواده Ray L. Wallace که در ۲۶ نوامبر ۲۰۰۲ در سیاتل، واشنگتن درگذشت. پس از مرگ پدرش، Michael Wallace داستانی روایت کرد که بسیاری از افرادی که در حال حل رمز و راز یتی بودند را شگفت‌زده کرد. او مدعی شد که پدرش ایده موجود یتی را مطرح کرد؛ اگرچه نام «یتی» را او نیافته بود، آن را به عنوان یک شوخی عملی برای پول درآوردن توسعه داد. طبق گفته Michael، Ray Wallace از یک دوست خواست تا جفت پایی ۱۶ اینچی (۴۰ سانتی‌متر) از چوب بسازد. او سپس از این پاها برای ساخت آثار جعلی یتی در جنگل‌های نزدیک خانه‌اش استفاده کرد. آقای Wallace از این آثار برای حمایت از داستان‌های خود درباره یتی که برای روزنامه‌ها تعریف می‌کرد، استفاده می‌کرد. برخی از این داستان‌ها بسیار عجیب بودند. او یک بار به یک روزنامه‌نگار گفت: «موجودات پابه‌زن، انسان هستند، آن‌ها زبان صحبت می‌کنند.» آقای Wallace سپس از این داستان‌ها برای پول درآوردن استفاده کرد. او ضبط‌های صوتی از صداهای عجیبی تهیه کرد که گفت «گفتگوی یتی» هستند و این نوارها را به همراه عکس‌های یتی، پوسترها و تکه‌های موی حیوانی که گفت از یتی به دست آمده است، به توریست‌ها می‌فروخت. اگرچه خانواده‌اش مدعی است که یتی با Ray Wallace مرده، دیگران این‌گونه مطمئن نیستند. دانشمند Jeff Meldrum، استاد دانشگاه ایالتی آیداهو، معتقد نیست که یتی خیالی است. استاد Meldrum مدعی است که نسخه‌های بیش از چهل پا دارد که می‌گوید متعلق به موجود بسیار بزرگی و ناشناسی است که معتقد است همان یتی است.",
+      "kind": "supplemental",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    }
+  ]
+}

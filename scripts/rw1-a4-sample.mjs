@@ -14,13 +14,20 @@
 import ZAI from "z-ai-web-dev-sdk";
 import { readFileSync, writeFileSync } from "node:fs";
 
+// پارامترهای CLI (پسا-G4: نمونه‌گیری مجدد seed جدید — سند تصمیم docs/qa/rw1-g4-decision-2026-12-11.md §۲-۳)
+// پیش‌فرض = رفتار W1 (بازتولید‌پذیری عین اجرای ثبت‌شدهٔ ۲۰۲۶۱۲۱۱)
+const argv = process.argv.slice(2);
+const arg = (name, def) => { const i = argv.indexOf(`--${name}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : def; };
+
 const SRC = "docs/qa/rw1-a4-fa-2026-12-11.json";
-const OUT = "docs/qa/rw1-a4-fa-sample-2026-12-11.json";
+const OUT = arg("out", "docs/qa/rw1-a4-fa-sample-2026-12-11.json");
 const N0 = 384;
-const SEED = 20261211;
+const SEED = Number(arg("seed", "20261211"));
+const STEP = arg("step", "A4-W1");
 const FAIL_RATE_STOP = 0.25;
 const JUDGE_CHAR_BUDGET = 9000;
 const JUDGE_MAX_ROWS = 20;
+const CKPT = `/tmp/rw1-a4-judge-checkpoint-${STEP}.json`;
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -122,7 +129,6 @@ ${JSON.stringify(payload)}`;
 
 const zai = await ZAI.create();
 const verdicts = new Map();
-const CKPT = "/tmp/rw1-a4-judge-checkpoint.json";
 try { for (const [id, v] of Object.entries(JSON.parse(readFileSync(CKPT, "utf8")))) verdicts.set(id, v); console.log(`resumed ${verdicts.size} judge verdicts from checkpoint`); } catch { /* fresh */ }
 const saveCkpt = () => writeFileSync(CKPT, JSON.stringify(Object.fromEntries(verdicts)));
 
@@ -170,17 +176,23 @@ for (const x of judged) {
   const m = (o, key) => { o[key] ??= { total: 0, fail: 0 }; o[key].total++; if (x.verdict === "fail") o[key].fail++; };
   m(byKind, x.kind); m(byLen, x.lengthBand);
 }
+const prevSample = (() => { try {
+  const p = JSON.parse(readFileSync("docs/qa/rw1-a4-fa-sample-2026-12-11.json", "utf8"));
+  const prevFails = new Set((p.results?.failsDetail ?? []).map((f) => f.gk));
+  return { step: p.step, failCount: p.results?.failCount ?? null, failRate: p.results?.failRate ?? null, prevFailGks: prevFails };
+} catch { return null; } })();
 const report = {
   materials: "rw1-a4-fa-sample",
-  step: "A4-W1",
+  step: STEP,
   date: "2026-12-11",
   jalali: "۱۴۰۵/۹/۲۰",
   plan: "docs/qa/rw1-a4-translation-plan-2026-12-11.md",
   arbitration: "docs/qa/rw1-a3-arbitration-decision-2026-12-11.md",
   ownerCommand: { trace: "1a264ead5d395769", vote: "بهترین تصمیم رو بگیر و ادامه بده / گام بعدی رو شروع کن" },
+  g4Decision: STEP === "A4-W2" ? { trace: "1a265437bf0198fd", vote: "موافقم با پیشنهادهای مجری", decision: "docs/qa/rw1-g4-decision-2026-12-11.md", resampledSeed: "seed جدید عین گزینهٔ ① مصوب" } : undefined,
   script: "scripts/rw1-a4-sample.mjs (tracked)",
-  reproduce: "bun scripts/rw1-a4-sample.mjs",
-  method: "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261211 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت — داوری ماشینی، نه داوری انسانی",
+  reproduce: `bun scripts/rw1-a4-sample.mjs --seed ${SEED} --step ${STEP} --out ${OUT}`,
+  method: `stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed ${SEED} — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت — داوری ماشینی، نه داوری انسانی`,
   population: {
     N, n, n0Formula: "n = n₀/(1+(n₀−1)/N)", fanoutNote: "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
     strata: [...strata.entries()].map(([key, items]) => ({ key, count: items.length, sampled: alloc.find((a) => a.key === key)?.base ?? 0 })),
@@ -195,9 +207,13 @@ const report = {
     byKind, byLen,
     failsDetail: fails.map((f) => ({ id: f.id, gk: f.gk, kind: f.kind, reason: f.reason })),
   },
-  law: "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4 را جایگزین نمی‌کند — تا رأی G4 هیچ موج اصلاح/سیم‌کشی/seed انجام نمی‌شود",
+  w2Comparison: prevSample && STEP === "A4-W2" ? {
+    prevStep: prevSample.step, prevFailCount: prevSample.failCount, prevFailRate: prevSample.failRate,
+    prevFailGksRejudgedThisRun: sample.filter((x) => prevSample.prevFailGks.has(x.gk)).map((x) => ({ id: x.id, gk: x.gk, verdict: verdicts.get(x.id)?.verdict ?? "unjudged" })),
+  } : undefined,
+  law: STEP === "A4-W2" ? "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، پذیرش نهایی مالک را جایگزین نمی‌کند — A5 سیم‌کشی/seed فقط با فرمان صریح مالک" : "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4 را جایگزین نمی‌کند — تا رأی G4 هیچ موج اصلاح/سیم‌کشی/seed انجام نمی‌شود",
   sample: judged,
 };
 writeFileSync(OUT, JSON.stringify(report, null, 2) + "\n");
-console.log(`A4-W1 sampling done: ${judgedCount}/${sample.length} judged — fail ${fails.length} (${(failRate * 100).toFixed(1)}%) — stop rule ${failRate > FAIL_RATE_STOP ? "EXCEEDED" : "not exceeded"}`);
+console.log(`${STEP} sampling done: ${judgedCount}/${sample.length} judged — fail ${fails.length} (${(failRate * 100).toFixed(1)}%) — stop rule ${failRate > FAIL_RATE_STOP ? "EXCEEDED" : "not exceeded"}`);
 if (unjudged) { console.log(`unjudged ${unjudged} — re-run to complete (checkpoint resumed)`); process.exitCode = 2; }

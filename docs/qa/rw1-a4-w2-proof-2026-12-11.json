@@ -1,0 +1,152 @@
+{
+  "materials": "rw1-a4-w2-proof",
+  "step": "A4-W2",
+  "date": "2026-12-11",
+  "jalali": "۱۴۰۵/۹/۲۰",
+  "ownerVote": {
+    "trace": "1a265437bf0198fd",
+    "vote": "موافقم با پیشنهادهای مجری",
+    "decision": "docs/qa/rw1-g4-decision-2026-12-11.md"
+  },
+  "preWave": {
+    "unique": 689,
+    "untranslated": 0,
+    "cjk": 0,
+    "sampleFails": 34,
+    "failKinds": {
+      "rcC": 1,
+      "rcB": 25,
+      "preQ": 5,
+      "passage": 2,
+      "supplemental": 1
+    },
+    "unionUnique": 0,
+    "unionFieldFanout": 0
+  },
+  "execution": {
+    "script": "scripts/rw1-a4-w2-repair.mjs",
+    "batches": 0,
+    "batchMax": 15,
+    "promptRule": "ترجمهٔ فارسی اجباری — برگرداندن انگلیسی ممنوع جز فرمول‌های فهرست مجاز",
+    "blankFormMechanical": {
+      "fixed": 0,
+      "keys": [],
+      "method": "بازگردانی الگوی دقیق `__` EN در FA — بدون API"
+    }
+  },
+  "postWave": {
+    "untranslated": 0,
+    "mixedRemnant": 0,
+    "cjk": 0,
+    "blankParityBroken": 0,
+    "missingCoverage": 0,
+    "coverageUnique": 689,
+    "coverageSegments": 825,
+    "enByteDrift": 0
+  },
+  "pass": true,
+  "stuckCount": 0,
+  "law": "کلاس FA-NEW — FA-REVIEWED صفر — پذیرش نهایی فقط با داوری انسانی مالک — A5 ⛔ فقط فرمان صریح — دامنهٔ OUT verbatim دست‌خوردهٔ صفر (FORBIDDEN guard بازتولید درون اسکریپت)",
+  "manualRepairs": [
+    {
+      "gk": "a4a00657",
+      "kind": "disc (r05)",
+      "method": "فراخوان مستقیم تک‌قطعه‌ای موفق — prompt تک‌زبانه",
+      "result": "پاک"
+    },
+    {
+      "gk": "abc4df18",
+      "kind": "passage (r16 — ۳۳۲۰ نویسه)",
+      "method": "ترجمهٔ دو-نیمه در مرز جمله (۱۵۰۴+۱۸۱۵) + حذف مکانیکی عبارت چینی تکراری «在西伯利亚» (برابر «(سیبری)» بلافاصله بعدش)",
+      "result": "پاک — ۳۳۰۸ نویسه"
+    },
+    {
+      "gk": "b32bb5f1",
+      "kind": "preQ.2 (r02)",
+      "method": "مکانیکی lookalike: о U+043E→و · х U+0445→خ («لوخ نس» — آوانگاری دقیق Loch Ness) — ۴ فراخوان API قبلی ۵۰۰/RESET",
+      "result": "پاک"
+    },
+    {
+      "gk": "83fd690b",
+      "kind": "passage (r06 — ۳۵۲۷ نویسه — ۷۶٪ لاتین: ترجمهٔ نیمه‌کارهٔ W1 خارج از نمونهٔ W1)",
+      "method": "ترجمهٔ دو-نیمه + اسپلایس مستند تک‌جملهٔ انگلیسی-مانده [Turns out that salicylic acid…] با تراز اصطلاح همان سند (اسید سالیسیلیک/معده — تایپوی خروجی GLM اصلاح شد)",
+      "result": "پاک — فقط Hippocrates (نام خاص مجاز)"
+    },
+    {
+      "gk": "a0694262",
+      "kind": "supp (r10)",
+      "method": "مکانیکی: پروتokol→پروتکل (۲ مورد)",
+      "result": "پاک"
+    },
+    {
+      "gk": "05e30c68",
+      "kind": "passage (r10)",
+      "method": "مکانیکی: پروتokol→پروتکل (۱ مورد)",
+      "result": "پاک"
+    },
+    {
+      "gk": "b088b764",
+      "kind": "supp (r09)",
+      "method": "مکانیکی: سunami→سونامی",
+      "result": "پاک"
+    },
+    {
+      "gk": "ccd3b22b",
+      "kind": "rcB (r09)",
+      "method": "API تک‌قطعه‌ای + اصلاح تایپوی GLM (حیوت→حیوان)",
+      "result": "پاک — «نوع کدام حیوان، نیل پرچ است؟»"
+    },
+    {
+      "gk": "5df5ccf5",
+      "kind": "supp (r21)",
+      "method": "مکانیکی: کosmos→کازموس · فinalists→فینالیست‌ها",
+      "result": "پاک"
+    },
+    {
+      "gk": "32a6a217",
+      "kind": "passage (r15)",
+      "method": "مکانیکی: گagarin→گاگارین · جان اف. kennedy→جان اف. کندی — Vokshod/Explorer 1 نگه داشته شد (نام مأموریت — عین املای کتاب — مجاز قاعدهٔ ۳)",
+      "result": "پاک"
+    },
+    {
+      "gk": "fc586003",
+      "kind": "passage (r12)",
+      "method": "مکانیکی: جایزه‌بgger→جایزه‌بگیر (۸ مورد) · یک person→یک فرد",
+      "result": "پاک"
+    }
+  ],
+  "finalSample": {
+    "report": "docs/qa/rw1-a4-fa-sample-w2-2026-12-11.json",
+    "seed": 20261212,
+    "judged": 247,
+    "pass": 238,
+    "fail": 9,
+    "failRate": 0.0364,
+    "stopLine": 0.25,
+    "stopExceeded": false,
+    "prevW1FailsRejudged": "۱۰/۱۱ pass (۷bc169ac هنوز مردود داوری)",
+    "passageFails": "0/9",
+    "journey": {
+      "w1": "34/247 = 13.8%",
+      "w2Runs": [
+        "15 = 6.1% (بین‌راه)",
+        "11 = 4.5%",
+        "9 = 3.6% قطعی"
+      ],
+      "judgeVarianceNote": "نوسان ±۲ مورد بین اجراهای هم-seed = نویز ذاتی داوری ماشین روی موارد مرزی — ثبت صادقانه"
+    }
+  },
+  "finalIndependentCensus": {
+    "untranslatedCmp": 0,
+    "mixedRemnantOver50pct": 0,
+    "foreignScriptAllRanges": 0,
+    "midWordLatinJoinsRemaining": "۱۸ فرم یکتا — همگی مشروع (نام‌خاص + ویرگول فارسی · مخفف + پسوند جمع · نام برند/مأموریت)",
+    "blankParityBroken": 0,
+    "w2MarkedUnique": 257,
+    "uniqueTotal": 689,
+    "segmentsTotal": 825,
+    "segmentSyncDrift": 0,
+    "enByteDrift": 0,
+    "coverage": "689/689 یکتا + 825/825 فیلد"
+  }
+}
