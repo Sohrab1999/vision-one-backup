@@ -12,6 +12,7 @@ import { faNum } from "@/lib/class-store";
 import { stripPrintedExerciseNumber } from "@/lib/display-text";
 import { SpeakButton } from "./speak-button";
 import { ClickableEnText } from "./word-lookup";
+import { Rw1ReadingsLibrary } from "./rw1-reader";
 import { useBook, useBookData } from "@/lib/book-context";
 import type { Reading, ReadingExercise, Conversation } from "@/data/types";
 
@@ -437,7 +438,10 @@ function ConversationCard({ conversation }: { conversation: Conversation }) {
 }
 
 export function TextsView() {
+  const { bookId } = useBook();
   const [tab, setTab] = useState<"readings" | "conversations">("readings");
+  // کتاب بیستم (A5-rw1): رندر اختصاصی بلوک‌های چاپی عین رأی‌های G2 — ریدر اختصاصی rw1
+  if (bookId === "rw1") return <Rw1ReadingsLibrary />;
   return (
     <div className="space-y-4">
       <div className="mx-auto flex w-fit rounded-xl border bg-card p-1">

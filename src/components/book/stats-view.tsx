@@ -709,7 +709,7 @@ export function StatsView({ onNavigate }: { onNavigate?: (v: ViewId) => void }) 
                             {m.text}
                           </p>
                           <p className="mt-1 text-[10.5px] text-muted-foreground">
-                            {m.category === "grammar" ? "گرامر" : "واژگان"} — پاسخ درست:{" "}
+                            {m.category === "grammar" ? "گرامر" : m.category === "reading" ? "درک مطلب" : "واژگان"} — پاسخ درست:{" "}
                             <span dir="ltr" className="font-en font-bold text-primary">
                               {m.options[m.answer]}
                             </span>

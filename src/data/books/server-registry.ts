@@ -32,6 +32,8 @@ const LOADERS: Record<BookId, () => Promise<BookData | null>> = {
   "tyv-elem": () => import("../tyv-elem").then((m) => m.TYV_ELEM_BOOK),
   "tyv-pri": () => import("../tyv-pri").then((m) => m.TYV_PRI_BOOK),
   "tyv-upp": () => import("../tyv-upp").then((m) => m.TYV_UPP_BOOK),
+  // کتاب بیستم قفسه — Reading for the Real World 1 (فاز A5-rw1 — خارج از سری TYV)
+  rw1: () => import("../reading-rw1/book").then((m) => m.RW1_BOOK_DATA),
 };
 
 /** دادهٔ کامل یک جزوه — فقط سمت سرور (لایهٔ سرویس) بارگذاری می‌شود */

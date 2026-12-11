@@ -567,7 +567,7 @@ export function QuizGame({ lessonFilter }: { lessonFilter?: number }) {
             i + 1,
             esc(q.text),
             esc(q.options[q.answer] ?? ""),
-            q.category === "grammar" ? "گرامر" : "واژگان",
+            q.category === "grammar" ? "گرامر" : q.category === "reading" ? "درک مطلب" : "واژگان",
             esc(q.scope),
             esc(q.level),
           ].join(","),

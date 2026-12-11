@@ -202,6 +202,16 @@ export const BOOKS: BookMeta[] = [
     emoji: "🗂️",
     available: true,
   },
+  {
+    id: "rw1",
+    title: "Reading for the Real World 1",
+    gradeLabel: "ریدینگ آکادمیک — Compass",
+    author: "Casey Malarcher & Andrea Janzen & Adam Worcester",
+    tagline: "۱۲ یونیت · ۲۴ ریدینگ با ترجمهٔ ماشینی FA-NEW و آزمون درک مطلب با کلید مشتق (ورود فاز A5 — کتاب بیستم)",
+    color: "rose",
+    emoji: "🌍",
+    available: true,
+  },
 ];
 
 /**
@@ -210,7 +220,7 @@ export const BOOKS: BookMeta[] = [
  * ⚠️ با هر تغییر محتوایی در src/data/<book>/ باید یک واحد افزایش یابد تا کش‌ها
  * (HTTP immutable + ردیف‌های ایندکس db) باطل شوند.
  */
-export const BOOKS_DATA_VERSION = 1;
+export const BOOKS_DATA_VERSION = 2;
 
 // ─── بارگذارهای تنبل هر جزوه — به server-registry.ts منتقل شد (R19) ───
 // (مرجع تاریخی برای جست‌وجو: git log — LOADERS در R19 از این فایل بیرون رفت)

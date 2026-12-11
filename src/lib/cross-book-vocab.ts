@@ -62,7 +62,7 @@ const GRADE_RANK: Partial<Record<BookId, number>> = {
 };
 
 /** ترتیب پایدار کتاب‌های بی‌پایه — همیشه بعد از کتاب‌های مدرسه‌ای */
-const UNGRADED_ORDER: BookId[] = ["collocations", "hill-intro", "hill-elem", "hill-inter", "hill-adv", "viu-elem", "viu-preint", "viu-upper", "viu-advanced", "tyv-biz", "tyv-elem", "tyv-pri", "tyv-upp"];
+const UNGRADED_ORDER: BookId[] = ["collocations", "hill-intro", "hill-elem", "hill-inter", "hill-adv", "viu-elem", "viu-preint", "viu-upper", "viu-advanced", "tyv-biz", "tyv-elem", "tyv-pri", "tyv-upp", "rw1"];
 
 /** رتبهٔ نزدیکی: هرچه کمتر، نزدیک‌تر. کتاب‌های بی‌پایه همیشه بعد از مدرسه‌ای‌ها (۱۰۰+) */
 export function proximityRank(active: BookId, other: BookId): number {

@@ -583,6 +583,11 @@ export const SENTENCE_LOADERS: Record<BookId, SentenceLoader> = {
     readings: () => import("../data/tyv-upp/readings"),
     meta: () => import("../data/tyv-upp/book-meta"),
   }),
+  // کتاب بیستم — ریدینگ آکادمیک Compass (پاراگراف passage دو-زبانه — D7 خودکار)
+  rw1: readingsOnlyLoader("rw1", {
+    readings: () => import("../data/reading-rw1/readings-fa").then((m) => ({ READING_LIST: m.RW1_READING_LIST })),
+    meta: () => import("../data/reading-rw1/book-meta").then((m) => ({ CHAPTERS: m.CHAPTERS })),
+  }),
 };
 
 const indexCache = new Map<BookId, SentenceIndex>();

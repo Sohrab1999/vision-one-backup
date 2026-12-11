@@ -52,6 +52,7 @@ const GRADE_LABELS: Record<Exclude<BookId, "vision-one">, string> = {
   "tyv-elem": "Test Your English Vocabulary in Use — Elementary (McCarthy & O'Dell — Cambridge — کتاب تست مقدماتی سری TYV)",
   "tyv-pri": "Test Your English Vocabulary in Use — pre-intermediate & intermediate (Stuart Redman & Ruth Gairns — Cambridge — کتاب تست نیمه‌متوسط و متوسط سری TYV)",
   "tyv-upp": "Test Your English Vocabulary in Use — upper-intermediate (McCarthy & O'Dell — Cambridge — کتاب تست فوق‌متوسط سری TYV)",
+  rw1: "Reading for the Real World 1 — Second Edition (Malarcher & Janzen & Worcester — Compass Publishing — ریدینگ آکادمیک — کتاب بیستم قفسه)",
 };
 
 /**

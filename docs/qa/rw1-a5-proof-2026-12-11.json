@@ -1,0 +1,157 @@
+{
+  "id": "rw1-a5-proof",
+  "date": "2026-12-11",
+  "gate": "A5-rw1",
+  "authorization": {
+    "ownerMessage": "«\\پدیرش موافقم ائامه بده» — بازنویسی استاندارد: «پذیرش — موافقم — ادامه بده»",
+    "trace": "1a265b0b6d13d02d",
+    "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+    "channel": "zai-web",
+    "decisionDoc": "docs/qa/rw1-a5-decision-2026-12-11.md",
+    "mapping": "پذیرش+موافقم = رأی کلی پذیرش گزارش پسا-موج A4-W2 در وضعیت ارائه‌شده؛ ادامه بده = فرمان صریح شروع A5-rw1 (عین گرامر رأی مستند G1/G2/A3/G4)",
+    "roadmapRow": "A5 ورود به قفسه = رجیستری + جلد + فعال‌سازی + seed در صورت رأی A3-کلیددار (§۴ نقشهٔ rw1)",
+    "seedCondition": "A3 ✅ CLOSED کامل (گزینهٔ ۲ trace 1a2623ad02c59de5 + داوری کلی trace 1a264ead5d395769) ⇒ شرط رأی A3-کلیددار برقرار"
+  },
+  "build": {
+    "generator": "scripts/rw1-a5-build.mjs (بازتولیدپذیر — fail-closed)",
+    "contract": "rw1-a5-wired-v1",
+    "inputs": [
+      "src/data/reading-rw1/readings/rw1-r01..24.json (A2 verbatim — دست‌نخورده — فقط خواندن)",
+      "docs/qa/rw1-a4-fa-2026-12-11.json (کش A4 پسا-W2)",
+      "docs/qa/rw1-a3-derived-key-2026-12-10.json (کلید مشتق ۱۶۸ آیتمی)"
+    ],
+    "outputs": [
+      "src/data/reading-rw1/wired/rw1-r01..24.json (۲۴ یونیت — EN verbatim + لایهٔ fa)",
+      "src/data/reading-rw1/quiz-seed.ts (۱۶۸ QuizQuestionSeed)"
+    ],
+    "assertsPassed": [
+      "۸۲۵/۸۲۵ سگمنت fa مصرف شد (پوشش کامل)",
+      "EN byte-match هر سگمنت با مبدأ A2 (صفر drift)",
+      "EN verbatim بازتولید بایت‌به‌بایت در هر یونیت (JSON deep-equal)",
+      "کلیدهای لایهٔ fa فقط whitelist [headers, instr, preQ, rcA, rcB, rcC, disc, passage, supp] — صفر نشت OUT",
+      "۱۰ سرتیتر بلوک از کلیدهای سراسری hdr|",
+      "۱۶۸/۱۶۸ آیتم کلید مصرف شد — duplicate=صفر",
+      "A=۹۶ (True/False دوگزینه‌ای) + B=۷۲ (چهارگزینه‌ای) — answer در بازه",
+      "گزینه‌های تکراری صفر در MCQ",
+      "بخش C (۴۸ پرسش باز) هرگز seed نشد — قرارداد A3 پابرجا"
+    ],
+    "lessonSemantics": "lesson = یونیت ۱..۱۲ (هم‌تراز chapterId/lessonFilter نمای فصل) — اندیس ریدینگ در scope («ریدینگ N — درک مطلب بخش …») — توزیع db: ۱۴×۱۲ = ۱۶۸"
+  },
+  "wiring": {
+    "modified": [
+      "src/data/books/types.ts (BookId + rw1 — بیستم؛ BookData.rw1Units? — typed Rw1WiredUnit)",
+      "src/data/books/registry.ts (BookMeta rw1: rose/🌍/available — BOOKS_DATA_VERSION 1→2)",
+      "src/data/books/server-registry.ts (LOADERS rw1 → reading-rw1/book)",
+      "src/app/api/_lib/book.ts (GRADE_LABELS rw1 — Record exhaustive)",
+      "src/lib/cross-book-vocab.ts (UNGRADED_ORDER + rw1)",
+      "src/lib/word-in-context.ts (SENTENCE_LOADERS rw1 — readingsOnlyLoader — D7)",
+      "src/data/types.ts (QuizQuestionSeed.category + \"reading\")",
+      "src/components/book/games/quiz/constants.ts (CATEGORY_OPTIONS + فقط درک مطلب)",
+      "src/components/book/games/quiz/index.tsx (برچسب CSV سه‌حالته)",
+      "src/components/book/games/quiz/question-card.tsx (نشان کارت سه‌حالته — درک مطلب)",
+      "src/components/book/quiz-game.tsx (۲ برچسب سه‌حالته)",
+      "src/components/book/stats-view.tsx (برچسب دفتر خطاها سه‌حالته)",
+      "src/components/book/games/snakes-ladders-game.tsx (برچسب سه‌حالته)",
+      "src/components/book/texts-view.tsx (dispatch TextsView → Rw1ReadingsLibrary برای rw1)",
+      "src/components/book/chapter-view.tsx (ReadingsOfLesson → Rw1ReadingCard برای rw1)",
+      "src/components/book/app-footer.tsx (attribution Compass + افشای FA-NEW/کلید مشتق/O2)"
+    ],
+    "new": [
+      "src/data/reading-rw1/wired-types.ts (Rw1FaLayer/Rw1WiredUnit)",
+      "src/data/reading-rw1/readings-fa.ts (۲۴ یونیت + RW1_READING_LIST مسطح)",
+      "src/data/reading-rw1/book-meta.ts (BOOK_INFO + ۱۲ فصل یونیت — الگوی hill/tyv)",
+      "src/data/reading-rw1/book.ts (RW1_BOOK_DATA — satisfies BookData)",
+      "src/data/reading-rw1/quiz-seed.ts (مولد — ویرایش دستی ممنوع)",
+      "src/data/reading-rw1/wired/rw1-r01..24.json (۲۴)",
+      "src/components/book/rw1-reader.tsx (ریدر اختصاصی — رأی‌های G2)",
+      "prisma/seed-rw1.ts (افزایشی idempotent — دامنهٔ book=rw1)",
+      "scripts/rw1-a5-build.mjs (مولد بازتولیدپذیر)",
+      "docs/qa/rw1-a5-decision-2026-12-11.md",
+      "docs/qa/rw1-a5-proof-2026-12-11.json"
+    ],
+    "untouched": [
+      "src/data/reading-rw1/readings/*.json (لایهٔ A2 verbatim — صفر تغییر)",
+      "src/data/reading-rw1/types.ts (قرارداد A2 — صفر تغییر)",
+      "src/data/reading-rw1/index.ts (رجیستری A2 — صفر تغییر — UNWIRED comment همچنان صادق: این فایل import نشده)",
+      "prisma/schema.prisma (صفر تغییر Schema — db:push لازم نشد)",
+      "docs/qa/rw1-a4-fa-2026-12-11.json (کش A4 فقط-خواندن)",
+      "docs/qa/rw1-a3-derived-key-2026-12-10.json (کلید فقط-خواندن)",
+      "هوک post-commit (live==tracked)"
+    ]
+  },
+  "seed": {
+    "script": "prisma/seed-rw1.ts (الگوی افزایشی seed-viu-r1-additive — کلید idempotency lesson|text|scope)",
+    "backup": {
+      "file": "db/backups/custom-2026-12-11-155211.db",
+      "sha256": "68268ebf…",
+      "bytes": 6086656,
+      "integrity": "ok",
+      "tables": 19
+    },
+    "before": {
+      "grade-7": 232, "grade-8": 228, "grade-9": 230, "grade-11": 204, "grade-12": 155,
+      "hill-intro": 157, "hill-elem": 169, "hill-inter": 182, "hill-adv": 175,
+      "viu-elem": 669, "viu-preint": 1176, "viu-upper": 1027, "viu-advanced": 327,
+      "tyv-biz": 453, "tyv-elem": 170, "tyv-pri": 568, "tyv-upp": 287, "vision-one": 530
+    },
+    "inserted": 168,
+    "after": { "allOtherBooks": "بایت‌به‌بیت == before (اسکریپت scope-violation دارد و ۰ drift گزارش کرد)", "rw1": 168 },
+    "distribution": {
+      "byCategory": { "reading": 168 },
+      "byLesson": "۱۴ سؤال × ۱۲ یونیت (A=۸ · B=۶ در هر یونیت)",
+      "byLevel": { "استاندارد": 168 },
+      "optionsShape": "A: [\"True\",\"False\"] (۹۶) · B: چهارگزینه‌ای بدون پیشوند حرف (۷۲)",
+      "explanation": "کلید مشتق مجری (اطمینان: بالا/متوسط) — ارجاع passage خطوط با ارقام فارسی + نقل‌قول قطعی‌ساز + «تأیید کلی مالک ۲۰۲۶-۱۲-۱۱ · اصلاح موردی باز» + یادداشت اطمینان برای ۲۴ آیتم medium"
+    },
+    "sectionC": "۴۸ پرسش باز بخش C عمداً غایب — هرگز نمره‌دهی قطعی نمی‌شود (قرارداد A3)"
+  },
+  "verification": {
+    "lint": "bun run lint = صفر خطا/صفر هشدار",
+    "tsc": "bunx tsc --noEmit = ۵ خطای پایهٔ پیشا-موجود [۳× searchIndexCache در api/search (کلاینت stale) · SURVIVE_BOSS_EVERY در fps/survive (کد مرده) · react-hook-form در ui/form] — **دلتا = صفر** (صفر خطای جدید از A5)",
+    "probes": [
+      { "endpoint": "GET /", "result": "200" },
+      { "endpoint": "GET /api/questions?book=rw1&meta=1", "result": "200 — {total:168, byLevel:{استاندارد:168}, byCategory:{reading:168}}" },
+      { "endpoint": "GET /api/book-data/rw1?v=2", "result": "200 — 964,797B (info + 12 chapters + 24 readings + 24 rw1Units + quiz.seed 168)" },
+      { "endpoint": "GET /api/questions?book=rw1&category=reading&lesson=1&count=10", "result": "200 — سؤال با scope/answer/options صحیح" },
+      { "endpoint": "GET /api/questions?book=tyv-biz&count=2 (رگرسیون)", "result": "200 — pool 453 پایدار" }
+    ],
+    "browser": {
+      "tool": "agent-browser (headless Chrome — localhost:3000)",
+      "flow": [
+        "قفسه: کارت rw1 (کتاب بیستم) دیده شد و کلیک → /b/rw1 — snapshot: button «ورود به Reading for the Real World 1»",
+        "جلد کتاب: hero با نشان ISBN/© + برچسب «ترجمهٔ ماشینی FA-NEW» + بانک ۱۶۸ تست — اسکرین‌شات smoke-02",
+        "فهرست مطالب: ۱۲ کارت یونیت (Strange & Unusual … Business & Economics) — smoke-03/04",
+        "نمای فصل یونیت ۱: تب «ریدینگ» → کارت American Superstitions با تمام بلوک‌های چاپی به ترتیب چاپ [پرسش‌های پیش از مطالعه · پیش‌نمونهٔ واژگان (verbatim badge) · متن اصلی (EN+FA دو-ستونه + Track ۱ + واژه‌نامهٔ حاشیه‌ای verbatim + «نمایش خطوط passage») · درک مطلب بخش الف/ب/پ (fa + «بدون کلید — عین قرارداد A3») · خلاصه (fill-in: باکس عبارت‌ها) · توسعه واژگان (verbatim) · بحث] — smoke-06",
+        "زیر-تب مطالعه تکمیلی (رأی ⑤ G2): کلیک «مطالعه تکمیلی — Track ۲» → متن supplemental با fa — smoke-07",
+        "نمای تفصیلی خطوط (رأی ③ G2): کلیک toggle → خطوط شماره‌دار با ارقام فارسی — بازتأیید eval",
+        "تب تمرین درس: پنل تنظیم با چیپ جدید «فقط درک مطلب» + شروع آزمون → سؤال ۱ از ۱۰ با نشان «درک مطلب» + «سطح: استاندارد» + scope «ریدینگ ۱ — درک مطلب بخش A/B» — smoke-08/10",
+        "نمای متن‌ها: ۱۲ چیپ یونیت + کلید «نمایش ترجمه» (خاموش/روشن — fa حذف/بازگشت، EN پایدار) — smoke-11",
+        "فوتر: بلوک attribution Compass (ISBN 978-1-59966-420-0 · © 2009) + افشای FA-NEW/کلید مشتق/O2 — smoke-09/debug",
+        "رگرسیون: /b/tyv-biz رندر سالم (آزمون تعاملی موجود) — smoke-12 · GET / = 200"
+      ],
+      "screenshots": [
+        "docs/qa/rw1-a5-smoke-01-shelf-20books.png",
+        "docs/qa/rw1-a5-smoke-02-book-home.png",
+        "docs/qa/rw1-a5-smoke-03-state.png",
+        "docs/qa/rw1-a5-smoke-04-state.png",
+        "docs/qa/rw1-a5-smoke-05-reading-tab.png",
+        "docs/qa/rw1-a5-smoke-06-reading-blocks.png",
+        "docs/qa/rw1-a5-smoke-07-supp-lines.png",
+        "docs/qa/rw1-a5-smoke-08-quiz-setup.png",
+        "docs/qa/rw1-a5-smoke-09-quiz-panel.png",
+        "docs/qa/rw1-a5-smoke-10-quiz-question.png",
+        "docs/qa/rw1-a5-smoke-11-texts-view.png",
+        "docs/qa/rw1-a5-smoke-12-tyv-regression.png"
+      ],
+      "console": "خطاهای next-auth CLIENT_FETCH_ERROR فقط در بازهٔ سقوط محیطی dev-server (بازشروع شد) — hydration warning الگوی پیشا-موجود (next-themes) — صفر خطای مرتبط با rw1"
+    },
+    "stabilityIncident": "ثبت صادقانه: dev-server دو بار در حین نشست ساکت سقوط کرد (بازشروع موفق ×۲ — 503 گذرا در بین‌خوابی) — الگوی سقوط: کامپایل مجدد سنگین پس از ویرایش‌های متوالی ماژول‌های دادهٔ بزرگ؛ پسا-بازشروع همهٔ پروب‌ها سبز"
+  },
+  "classDiscipline": {
+    "faClass": "FA-NEW — دکمهٔ «نمایش ترجمه» + برچسب «ترجمهٔ ماشینی FA-NEW» روی جلد و فوتر — FA-REVIEWED = صفر پابرجا",
+    "verbatimOut": "VP/VE (محتوا+دستور) · glosses · عناوین یونیت/ریدینگ/Supplemental · محتوای سه واریانت Summary — badge «verbatim — عین کتاب» روی VP/VE",
+    "keyHonesty": "کلید مشتق مجری با تأیید کلی مالک — نه کلید چاپی — در explanation هر سؤال و فوتر افشا — پروتکل اصلاح موردی همیشه باز",
+    "o2": "صفر دانلود صوت/تصویر — Trackها فقط متادیتا — روخوانی با TTS اپ",
+    "standingGatesUntouched": ["FA-REVIEWED=صفر", "G5 باز (مرور مجری بر قفسه/تست/مطالعه)", "A6/G6", "G3 ③⑥", "U1 refund ⛔", "R13/R6/R8/R9 ⛔", "O2", "R21"]
+  }
+}

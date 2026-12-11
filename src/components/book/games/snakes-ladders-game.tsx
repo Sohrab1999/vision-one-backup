@@ -1371,7 +1371,7 @@ export function SnakesLaddersGame() {
                   {q.level}
                 </Badge>
                 <Badge variant="secondary" className="text-[10px]">
-                  {q.category === "vocabulary" ? "واژگان" : "گرامر"}
+                  {q.category === "grammar" ? "گرامر" : q.category === "reading" ? "درک مطلب" : "واژگان"}
                 </Badge>
               </div>
 

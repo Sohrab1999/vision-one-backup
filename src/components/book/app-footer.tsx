@@ -151,6 +151,26 @@ export function AppFooter() {
                 کلیدهای چاپی عین متن کتاب و بدون ترجمه‌اند.
               </p>
             </div>
+
+            {/* attribution کتاب rw1 — فاز A5-rw1 (فقط همین بخش — عین O4)
+                هویت چاپی عین شناسنامهٔ A0 نقشهٔ راه rw1 — صفر ادعای خارج از اسکن */}
+            <div className="rounded-xl border bg-background/60 p-3">
+              <p className="font-bold text-foreground/75">مجموعهٔ Reading for the Real World — انتشارات Compass Publishing</p>
+              <ul className="mt-1 space-y-1.5">
+                <li dir="ltr" className="text-left font-en">
+                  Reading for the Real World 1 (Second Edition) · Casey Malarcher &amp; Andrea Janzen &amp; Adam Worcester ·
+                  ISBN 978-1-59966-420-0 · © Compass Publishing 2009
+                </li>
+              </ul>
+              <p className="mt-1.5">
+                محتوای این کتاب صرفاً به‌صورت پردازش شخصی در همین وب‌اپ مالک به‌کار رفته است؛ ترجمهٔ فارسی فیلدهای مجاز
+                (متن، دستورها، سرتیترها و پرسش‌ها) تولید ماشینی است (کلاس FA-NEW) و بازخوانی انسانی نشده است —
+                Vocabulary Preview/Extension، واژه‌نامهٔ حاشیه‌ای و عناوین عین متن کتاب و بدون ترجمه‌اند؛ کلید بخش‌های
+                درست/نادرست و چهارگزینه‌ای کلید مشتق‌شده با تأیید کلی مالک است (کلید چاپی در کتاب موجود نیست) و
+                پروتکل اصلاح موردی همیشه باز است؛ فایل صوتی Trackها موجود نیست — روخوانی با TTS همین اپ جایگزین
+                می‌شود و هیچ صوت/تصویری دانلود نشده است.
+              </p>
+            </div>
           </div>
         </div>
       </div>

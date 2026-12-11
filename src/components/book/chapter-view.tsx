@@ -20,6 +20,7 @@ import { VocabCardGrid } from "./vocab-card-grid";
 import { GrammarLibrary } from "./grammar-library";
 import { QuizGame } from "./games/quiz";
 import { ReadingCard, ConversationsList } from "./texts-view";
+import { Rw1ReadingCard } from "./rw1-reader";
 import { cn } from "@/lib/utils";
 import type { ViewId } from "./app-header";
 import { NAV_LABEL_PRACTICE, NAV_LABEL_QUIZ } from "./app-header";
@@ -134,6 +135,18 @@ export function ChapterView({
 
 function ReadingsOfLesson({ lesson }: { lesson: number }) {
   const data = useBookData();
+  // کتاب بیستم (A5-rw1): رندر کامل بلوک‌های چاپی یونیت عین رأی‌های G2 — نه فقط passage مسطح
+  if (data.rw1Units && data.rw1Units.length > 0) {
+    return (
+      <>
+        {data.rw1Units
+          .filter((u) => u.unit === lesson)
+          .map((u) => (
+            <Rw1ReadingCard key={u.id} unit={u} />
+          ))}
+      </>
+    );
+  }
   return (
     <>
       {data.readings

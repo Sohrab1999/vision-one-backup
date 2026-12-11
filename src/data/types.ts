@@ -16,8 +16,8 @@ export interface VocabWord {
 }
 
 export interface QuizQuestionSeed {
-  /** "grammar" | "vocabulary" */
-  category: "grammar" | "vocabulary";
+  /** "grammar" | "vocabulary" | "reading" — reading = درک مطلب (فقط rw1 — A5-rw1) */
+  category: "grammar" | "vocabulary" | "reading";
   /** 0 = جمع‌بندی کل کتاب, 1..4 = شماره درس */
   lesson: number;
   /** بخش/محدوده سؤال، مثلاً "جمع‌بندی درس ۱ تا ۴" یا "درس اول" */

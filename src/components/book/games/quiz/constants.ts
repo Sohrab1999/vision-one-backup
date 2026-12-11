@@ -6,6 +6,7 @@ export const CATEGORY_OPTIONS = [
   { value: "all", label: "همه سؤال‌ها" },
   { value: "grammar", label: "فقط گرامر" },
   { value: "vocabulary", label: "فقط واژگان" },
+  { value: "reading", label: "فقط درک مطلب" }, // فقط rw1 (A5-rw1) — برای سایر کتاب‌ها نتیجهٔ خالی
 ];
 
 export const LEVEL_OPTIONS = [

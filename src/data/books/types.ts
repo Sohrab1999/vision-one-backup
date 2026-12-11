@@ -14,6 +14,7 @@ import type {
   BookInfo,
   GrammarLesson,
 } from "../types";
+import type { Rw1WiredUnit } from "../reading-rw1/wired-types";
 
 /** شناسه یکتای هر جزوه — افزودن جزوه جدید = افزودن عضو جدید به این union */
 export type BookId =
@@ -35,7 +36,8 @@ export type BookId =
   | "tyv-biz" // Test Your Business Vocabulary in Use — Bethell & Aspinall (فاز A5 سری TYV — کتاب تست)
   | "tyv-elem" // Test Your English Vocabulary in Use — Elementary (فاز A5 سری TYV — کتاب تست)
   | "tyv-pri" // Test Your English Vocabulary in Use — Pre-int & Int (فاز A5 سری TYV — کتاب تست)
-  | "tyv-upp"; // Test Your English Vocabulary in Use — Upper-int (فاز A5 سری TYV — کتاب تست)
+  | "tyv-upp" // Test Your English Vocabulary in Use — Upper-int (فاز A5 سری TYV — کتاب تست)
+  | "rw1"; // Reading for the Real World 1 — Malarcher & Janzen & Worcester (فاز A5-rw1 — کتاب بیستم قفسه — خارج از سری TYV)
 
 /** نام‌های مجاز برای بخش‌های scoped در localStorage (پیشرفت مخصوص هر کتاب) */
 export const SCOPED_STORE_NAMES = [
@@ -98,6 +100,9 @@ export interface BookData {
   /** R3-e (گیت STEP 6): حس‌های چاپی شماره‌دار (فقط کتاب‌هایی که مدخل نمونهٔ دیکشنری چاپی دارند —
    *  فعلاً viu-upper p.12 و viu-preint p.8) — اختیاری؛ بلوک فقط‌خواندنی پاپ‌آپ واژه */
   senses?: WordSenseRow[];
+  /** A5-rw1 — یونیت‌های کامل سیم‌کشی‌شده کتاب بیستم (بلوک‌های چاپی + لایهٔ fa — قرارداد rw1-a5-wired-v1)
+   *  — رندر اختصاصی rw1-reader عین رأی‌های G2؛ سایر کتاب‌ها این فیلد را ندارند */
+  rw1Units?: Rw1WiredUnit[];
 }
 
 /** رنگ‌های مجاز کارت جلد — بدون آبی/ایندیگو */

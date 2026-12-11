@@ -194,7 +194,7 @@ export function QuestionCard({
               سطح: {current.level}
             </Badge>
             <Badge variant="secondary" className="text-[11px]">
-              {current.category === "grammar" ? "گرامر" : "واژگان"}
+              {current.category === "grammar" ? "گرامر" : current.category === "reading" ? "درک مطلب" : "واژگان"}
             </Badge>
             {timed > 0 && mode !== "daily" && mode !== "weekly" && (
               <Badge variant="outline" className="gap-1 border-amber-500/40 text-[10.5px] text-amber-600 dark:text-amber-400">
