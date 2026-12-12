@@ -100,3 +100,88 @@ export interface IiuAdvBookIndex {
     entriesWithoutHeadwordContext: number;
   };
 }
+
+// ─── لایهٔ کلید A3 — پارس مکانیکی کلید چاپی درون‌کتابی 126..160 (scripts/iiu-adv-a3-key-parse.mjs) ───
+// UNWIRED (A5 ⛔) — قراردادهای نمره‌دهی = رأی مالک روی بستهٔ A3 — تا رأی هیچ seed نمره‌دهی.
+
+/** یک آیتم کلید — ردهٔ مکانیکی + متن عین کپچر (فیلدهای enum-مانند عمداً string — هم‌الگوی IiuAdvBlock.kind برای سازگاری import JSON) */
+export interface IiuAdvKeyItem {
+  /** شمارهٔ آیتم (1..T) */
+  no: number;
+  /** ردهٔ مکانیکی — دامنه: letter | trueFalse | short | marked | crossword */
+  kind: string;
+  /** فقط ردهٔ letter — حرف گزینهٔ چاپی */
+  letter?: string;
+  /** فقط ردهٔ trueFalse — دامنه: True | False */
+  verdict?: string;
+  /** فقط ردهٔ trueFalse — جملهٔ توضیح verbatim (در صورت وجود) */
+  explanation?: string | null;
+  /** ردهٔ letter: متن پس از «x)» · short: متن پاسخ · marked: متن کامل قطعه · crossword: واژهٔ جدول */
+  answer?: string | null;
+  /** فقط ردهٔ marked — spanهای نشانه‌گذاری bold (دو ستاره) و underline (دو زیرخط) همان قطعه */
+  spans?: { mark: string; text: string }[]; // دامنهٔ mark: bold | underline
+  /** فقط ردهٔ crossword — دامنه: across | down | null */
+  direction?: string | null;
+  /** قطعهٔ خام verbatim */
+  raw: string;
+}
+
+/** استخراج مشتق یک entry — صفر ساختارِ ساختگی؛ هر شکست اعتبارسنجی ⇒ verbatimOnly */
+export interface IiuAdvKeyDerived {
+  /** دامنه: letterChoice | trueFalse | shortAnswer | markedAnswer | inlineMarked | crossword | mixed | plain | verbatimOnly */
+  scheme: string;
+  items: IiuAdvKeyItem[] | null;
+  /** فقط inlineMarked — spanهای پاسخ در متن روان */
+  spans: { mark: string; text: string }[] | null; // دامنهٔ mark: bold | underline
+  /** یادداشت‌های مکانیکی صادقانه (فاز استخراج · خطوط بدون شماره · شکست‌ها) */
+  notes: string[];
+}
+
+/** یک entry کلید (هر برچسب تمرین می‌تواند entry اصلی + افزودنی possible-answers داشته باشد) */
+export interface IiuAdvKeyEntry {
+  /** برچسب پایه «N.M» */
+  exercise: string;
+  /** برچسب عین کپچر (ممکن است پسوند داشته باشد) */
+  labelRaw: string;
+  /** پسوند برچسب مانند «(possible answers)» — حفظ verbatim */
+  labelSuffix: string | null;
+  /** answer | table (کلاس A2-H3 — ۵۰.۲) */
+  captureKind: string;
+  /** فقط برای بلوک‌های ادغامی Unit N — مبدأ ادغام */
+  mergedOrigin: { pdfPage: number; blockLabel: string } | null;
+  sourcePdfPages: number[];
+  /** یادداشت‌های note قبل از entry (مانند «*Possible answers:*») — verbatim */
+  precedingNotes: string[];
+  /** title کپچر در صورت وجود (مانند «Possible answers:» در 42.4 یا سرصفحهٔ title-carried 17.1) */
+  titleRaw: string | null;
+  /** خطوط verbatim — شامل continuationهای پیوسته */
+  lines: string[];
+  derived: IiuAdvKeyDerived | null;
+}
+
+/** بخش Follow-up کلید هر یونیت — جنس possible-answers/مرجع — کاندید رأی قرارداد */
+export interface IiuAdvKeyFollowUp {
+  unit: number;
+  labelRaw: string;
+  /** answer | note */
+  captureKind: string;
+  titleRaw: string | null;
+  sourcePdfPages: number[];
+  lines: string[];
+}
+
+/** لایهٔ کلید یک یونیت — lazy-chunk هم‌الگوی units */
+export interface IiuAdvKeyUnit {
+  /** دامنه: "iiu-adv" */
+  book: string;
+  note: string;
+  unit: number;
+  entries: IiuAdvKeyEntry[];
+  followUps: IiuAdvKeyFollowUp[];
+  stats: {
+    entries: number;
+    followUps: number;
+    itemsTotal: number;
+    schemes: Record<string, number>;
+  };
+}

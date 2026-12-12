@@ -1,0 +1,40 @@
+{
+  "doc": "اثبات بازیابی ۸۵ — ریست پنهان ۴۶م (صفرتلفاتی)",
+  "date": "2026-12-12",
+  "mission": "گام A3-iiu-adv (کلید/نمره) پس از رأی G2 مالک — trace 1a26c6dfdcfb37e1",
+  "incident": {
+    "discoveredAt": "2026-12-12 22:46 UTC — آغاز نشست A3-iiu-adv (پس از push نشست A2 در 14:43)",
+    "what": "دایرکتوری .git محلی دوباره به checkpoint کهنه بازگشته بود (HEAD = 193269b — 2026-11-08 — دورهٔ ثبت O6 — لنگر O6) درحالی‌که working tree حاوی کل کارهای دی‌ماه بود (خروجی‌های A2: src/data/iiu-adv/ ×۶۴ فایل + اسناد G1/A2) — درخت کاری ۷۱۲ untracked + ۷۶ M در برابر اندیس کهنه + ۳٬۱۵۷ فایل tracked-مفقود (۱٬۲۶۸٬۲۱۱ سطر) در برابر سر ریموت",
+    "detection": "git rev-parse HEAD = 193269b (2026-11-08) درحالی‌که docs/qa/iiu-adv-a2-g2-gate-package-2026-12-12.md و src/data/iiu-adv/units ×۶۰ روی دیسک موجود بودند — ناسازگاری آشکار",
+    "classification": "ریست پنهان ۴۶م — پنجمین بازگشت به لنگر O6 193269b — عین الگوی بازیابی‌های ۸۰/۸۱/۸۲/۸۳/۸۴ ثبت‌شده (خانوادهٔ rc28/76..84)"
+  },
+  "recovery": {
+    "step1_remoteInventory": "git ls-remote backup → backup/main = 8a2e15bced005913e95e32c345bba24379c4cde2 (ثبت اثبات گام A2-iiu-adv — 2026-12-12 14:44:13 +0000) — مبدأ حقیقت",
+    "step2_fetch": "git fetch backup — غیرمخرب — صفر تغییر فایل",
+    "step3_ancestorProof": "git merge-base --is-ancestor HEAD backup/main → ANCESTOR-YES · git rev-list backup/main..HEAD --count = 0 — صفر کامیت محلی-یگانه · صفر بازنویسی تاریخچه",
+    "step4_dbByteProof": "git hash-object db/custom.db = 301654c4fff2f128ce38945a995b20f3bbe40b0c == git rev-parse backup/main:db/custom.db — صفر drift (بایت‌به‌بیت)",
+    "step5_hookProof": "sha256(.git/hooks/post-commit) == sha256(scripts/git-hooks/post-commit) == ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71 — هوک زنده == tracked",
+    "step6_preEvidence": "شواهد پیشا-بازیابی در /home/z/r85/pre-restore/ [porcelain-before.txt (۷۸۸ سطر) · head-before.txt · diffstat.txt (۲۰۱KB — ۳٬۱۵۷ فایل · ۱٬۲۶۸٬۲۱۱ حذف · صفر افزودن) · full-diff.patch.gz (۵۰٫۷MB) · custom.db کپی · db.sha256] — sandbox-local",
+    "step7_pointerAdvance": "git reset --hard 8a2e15bced005913e95e32c345bba24379c4cde2 — عین پروتکل بازیابی ۸۳ (ANCESTOR-YES ⇒ صفرتلفاتی) — ۳٬۲۳۳ فایل به‌روزشده به درخت ریموت — untrackedها دست‌نخورده",
+    "postState": {
+      "head": "8a2e15bced005913e95e32c345bba24379c4cde2",
+      "headEqualsRemoteTip": true,
+      "statusEntries": 0,
+      "cleanTree": true,
+      "a2OutputsVerified": "src/data/iiu-adv/ [types.ts + units ×۶۰ + book-index.json + index.ts + key ×۶۰ (پس از A3)] · docs/qa/iiu-adv-* همه حاضر"
+    }
+  },
+  "zeroLossProof": {
+    "argument": "① همهٔ پیشرفت تأییدشده در ریموت موجود بود (backup/main = 8a2e15b = ثبت اثبات A2-iiu-adv — نوک کار نشست پیشین) ② ANCESTOR-YES + rev-list=0: هیچ کامیت محلیِ بیرون از ریموت وجود نداشت ③ diff پیشا-بازیابی صفر افزودن (فقط tracked-مفقود) — هیچ محتوای محلی-یگانه‌ای در trackedها نبود ④ ۷۱۲ untracked (از جمله خروجی‌های A2 و اسناد G1/A2) پس از reset --hard دقیقاً به درخت ریموت برابر شدند — porcelain پسا = ۰ ⑤ db بایت‌به‌بیت == ریموت · هوک بایت‌به‌بیت == tracked · db/backups/ شبانهٔ gitignored دست‌نخورده",
+    "acceptanceCriterion": "معیار پذیرش مالک بار دیگر عملاً اثبات شد — اگر sandbox همین لحظه حذف شود، clone از backup/main (8a2e15b) وضعیت کامل را برمی‌گرداند"
+  },
+  "hooks": {
+    "postCommitHook": "سالم (auto-push به backup + نگهبان dev-server :3000) — ee679bc1… live==tracked"
+  },
+  "notes": [
+    "شمارش بازیابی‌ها عین زنجیرهٔ ثبت‌شده: بازیابی ۸۳ = ریست پنهان ۴۴م (iiu-adv A0) · بازیابی ۸۴ = ریست پنهان ۴۵م (iiu-adv G1/A2) · این = بازیابی ۸۵ = ریست پنهان ۴۶م (iiu-adv G2/A3)",
+    "این نخستین بازیابی خانواده است که پیشا-reset با reset --hard اجرا شد (عین پروتکل بازیابی ۸۳)؛ بازیابی ۸۴ با reset --mixed + checkout سه فایل رگرسیون‌یافته بود — هر دو صفرتلفاتی با ANCESTOR-YES",
+    "کشف جانبی ثبت‌شده (خارج از دامنهٔ بازیابی): دو فایل مردهٔ حذف‌شدهٔ R1 (ui/form.tsx · fps/survive.ts) توسط کامیت UUID پلتفرمی cbdf494 (2026-12-10 09:17) به تاریخچه بازگردانده شده‌اند ⇒ tsc فعلی = ۲ خطای پیشا-موجود در همین دو فایل صفر-importer — بازحذف فقط با گام مستقل مجاز (صفر تغییر کد محصول در نشست A3)",
+    "صفر rebase · صفر force-push · صفر بازنویسی تاریخچه — فقط fetch + پیشروی نشانگر به نوک ریموت (ff-معادل)"
+  ]
+}
