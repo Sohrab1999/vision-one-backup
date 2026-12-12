@@ -1,0 +1,756 @@
+{
+  "doc": "گزارش گام A2-iiu-adv — پارس ساختاری مکانیکی صفر-AI از کپچر A1",
+  "date": "2026-12-12",
+  "ownerVote": {
+    "gate": "G1-iiu-adv",
+    "trace": "1a26a91c895bf041",
+    "command": "«وضعیت و گام بعدی مجاز — نقشهٔ iiu-adv: A0 ✅ · A1 ✅ — دروازهٔ فعال: رأی مالک G1 روی مواد docs/qa/iiu-adv-a1-g1-materials-2026-12-11.md … تا رأی شما: صفر پارس/صفر wiring/صفر seed — A5-iiu-adv ⛔ unwired فقط با فرمان صریح. / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها + الزام حیاتی پایداری ۱۰بندی» — trace 1a26a91c895bf041 — رأی G1 (پذیرش کلی با پیشنهادهای مجری — ثبت: docs/qa/iiu-adv-g1-decision-2026-12-12.md)",
+    "registeredIn": "docs/qa/iiu-adv-g1-decision-2026-12-12.md",
+    "axes": {
+      "a1_captureAsA2Base": "ACCEPTED",
+      "a2_authorizeMechanicalParse": "AUTHORIZED (اجراشده در همین گام)",
+      "a3_unclear4": "PRESERVED-VERBATIM (صفر رفع ابهام)",
+      "a4_flagPage2": "ACCEPTED-AS-RECORDED",
+      "a5_deviationsD": "ACCEPTED-AS-DOCUMENTED (صفر اصلاح خاموش)",
+      "a6_bugIncidentAwareness": "ACKNOWLEDGED"
+    }
+  },
+  "unwired": true,
+  "aiCalls": 0,
+  "inputs": {
+    "captureDir": "docs/qa/iiu-adv-capture/a1",
+    "pagesTotal": 189,
+    "censusFile": "docs/qa/iiu-adv-a1-census-2026-12-11.json",
+    "censusSha256": "423c15fdc2bae036aa685aac087bcb2694afb0ec574509918add87771eeb78e1"
+  },
+  "outputs": [
+    {
+      "path": "src/data/iiu-adv/units/iiu-u01.json",
+      "bytes": 7574,
+      "sha256": "2628ef94a87983311bd82eb2e5c3fa75a1cc0731b429dbaef1818b74ac4cc9e8"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u02.json",
+      "bytes": 7595,
+      "sha256": "fa3dba97d2fd014e18d0a13f3dc128c3c56c021843e44c0759e7dc24473d4c59"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u03.json",
+      "bytes": 8228,
+      "sha256": "00294bcacd454c0a0135ba5cfb3e3b0f262ee00e7df9bf56ce3ef60c26c554ae"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u04.json",
+      "bytes": 8004,
+      "sha256": "0cecaee7ef63cf857fb5a5195fd47cbcbbbeb38c224c938ae4761d83b8eaa678"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u05.json",
+      "bytes": 6971,
+      "sha256": "7dae7d2e5133e0035cddf018c1089adad7bdacf3327e835d2d7fdb982998cf88"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u06.json",
+      "bytes": 7062,
+      "sha256": "46bb5aae80f2a5182d860e9f28124b717e880ddc297bc499bfbaf068b035e81a"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u07.json",
+      "bytes": 7458,
+      "sha256": "a261a3d84e95f099c73e1d596b115224526ba7a45ed910421eb0830a102b5024"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u08.json",
+      "bytes": 6858,
+      "sha256": "a54c95b0fad19d3e44a8190c60335491ddff489de99701b24a748991ce2ecad9"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u09.json",
+      "bytes": 8320,
+      "sha256": "01b3f8e7bfb495f8b2cb62e26acf3b829e7e613fa39cd130d3a2b1ae7dfd1f57"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u10.json",
+      "bytes": 7559,
+      "sha256": "e6a50b40ecc63d7a686e5dcfbcb1a133eae2707babb6384c0100ffd250150d26"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u11.json",
+      "bytes": 7743,
+      "sha256": "3c594ffed130f665f7e260ae92e2337329fdef0622080b28e67da3413ad0a82a"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u12.json",
+      "bytes": 7181,
+      "sha256": "c33bd713f4be715863b1f2b395314c17fd0668631cc95d6d75620c3ee3e8cbc8"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u13.json",
+      "bytes": 8202,
+      "sha256": "208dec5473917b38e39282082e7076dd34594495c01857dccceb108e43497cbb"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u14.json",
+      "bytes": 7346,
+      "sha256": "8eebb73589f2a3d5b545a8fdb33cea93f2d6c849ae05629ff1039822530c0fa6"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u15.json",
+      "bytes": 8810,
+      "sha256": "9a928c80b0a6546932d2af0fd7bd4fd6d88197974da474427bbf9168618d5807"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u16.json",
+      "bytes": 10242,
+      "sha256": "027ab9caee1dd6880dce2de36810418e6e7a9b2816a9940e063fb2f9197646c4"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u17.json",
+      "bytes": 7851,
+      "sha256": "3f9c03e2828034d3358c6f6e211b08971527c37eea7dc6a5551020b879aacf6a"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u18.json",
+      "bytes": 6768,
+      "sha256": "8fe85e1934ef571095cdcea1610cd2622cd9decf4b64be1bb1f0f72923fb6179"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u19.json",
+      "bytes": 8076,
+      "sha256": "9a9271045f40e254df38f55a8e4a5df0227b0e6c36573d404f246f5a3f622e2e"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u20.json",
+      "bytes": 8710,
+      "sha256": "54388fa7c3cd54fb42cd611d5cb06e774f83f505d90a069dee549a81d9ec0ea4"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u21.json",
+      "bytes": 6949,
+      "sha256": "3d73e65be55ecbe470f28f0da75d5bc241b4b03c2addff662410a3bc08298cde"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u22.json",
+      "bytes": 6760,
+      "sha256": "bb5748b6e9afc4a8b39a2e20facdde683464e7cf9c93f5faf085a376ef071cfc"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u23.json",
+      "bytes": 7592,
+      "sha256": "a085229cce382134c14e5f46e289e40ed3818fd6e6e1f8124f2d2507d0588468"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u24.json",
+      "bytes": 7582,
+      "sha256": "104284bc5ff758b3b27f891d408158d8672818012414ec054ac7c462ecc15fca"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u25.json",
+      "bytes": 7316,
+      "sha256": "8b47c0805ee0c156bdebb003a2f8d008915a8b3a5c4b56cb011066f6d132c6bf"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u26.json",
+      "bytes": 8296,
+      "sha256": "93f0fa18cb76b27c6c829ef5ab9e75691e4f4e1fe182564bbbe715816e8a90e0"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u27.json",
+      "bytes": 6932,
+      "sha256": "d2939eeb25f7b3da8dc93c4633bdb68e1853d977197c3b53cb7b996abd42daca"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u28.json",
+      "bytes": 8046,
+      "sha256": "5523d43ca47e1e673d0d273d33a35e7096664c4e4e46c152d2eb889d6df9b73e"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u29.json",
+      "bytes": 7747,
+      "sha256": "9606e24d2eb8bbd855e9e15a0f46c9ecb56d15581fe185e81a994c693549be3a"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u30.json",
+      "bytes": 8415,
+      "sha256": "0380da01f25d745f3de0c4201792e6f1f82cc55cf9353fe24b5753193e7d3439"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u31.json",
+      "bytes": 7154,
+      "sha256": "887b4c387786be27723554387a2000482717be78802a98365264ef337667c0f8"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u32.json",
+      "bytes": 6926,
+      "sha256": "21a7b7e4a6db86df4709b1ff8e3716d2a8050e9d84de0614817f17c62a0befb7"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u33.json",
+      "bytes": 7571,
+      "sha256": "b58f7bdbe9db1f681827d10ca967ec5eb156e3971f94a96d000e2c23d8065751"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u34.json",
+      "bytes": 8277,
+      "sha256": "aa731c769cded44bf3c39487385dd14e4a13763f02222a4413fad651f1066f93"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u35.json",
+      "bytes": 8064,
+      "sha256": "e4f56d8d9e88eaa1302fa854702cab333f261ac53dbca3afbc05ad8a35b3c0be"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u36.json",
+      "bytes": 7397,
+      "sha256": "1cd18380a7b200349113cf52cbbed50a93ecba23e529ce9e8a6e04c2e5c2a619"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u37.json",
+      "bytes": 7450,
+      "sha256": "59e0251b3d74b496618f639224addb4594b103147c15300bd6d11e22873d9ee4"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u38.json",
+      "bytes": 7584,
+      "sha256": "26969c19c52875276874c472e2c307c409e48bb981c0eb037b5679788221bfe2"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u39.json",
+      "bytes": 7699,
+      "sha256": "4e9224283d795a1d50ce7ad0f65b59fc3de3bf4dffa0992f039c30db91793d03"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u40.json",
+      "bytes": 8252,
+      "sha256": "82d57f780fc0a3f776e7787b90410245fc0cdb730a571eb6088cac72eabd7ebf"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u41.json",
+      "bytes": 9559,
+      "sha256": "96ea287af2d9cb61ff76faa5f9f9879b167a099daefba7ebfafe2f4b719b0d4e"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u42.json",
+      "bytes": 7269,
+      "sha256": "9b0e2d7c35502c60ef200c5c017331192ca163a25aca2cfc583ce87634fbed07"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u43.json",
+      "bytes": 8665,
+      "sha256": "38405bf6c681ee97ffa13e6a4b74197c0c4430cca2706e4e244889afdce6a21c"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u44.json",
+      "bytes": 8562,
+      "sha256": "453fd17b95fe4c8007272ec8387724db1569e2d526f5e5ec6bdbda8d6e882821"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u45.json",
+      "bytes": 8290,
+      "sha256": "d09f2dfd56bf25bea5fc61e52d6e12230d05daea13780d2ba8f8fc8803f13608"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u46.json",
+      "bytes": 7506,
+      "sha256": "9cd20beff0418ae9cecc0f07381ec4b7412baab1b57e492c34ef2cb8e4751f3c"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u47.json",
+      "bytes": 6751,
+      "sha256": "fd92ceb649ddd7ca0ae139b2c5522e410b53b720b6dd3f6e625c8a032e753af2"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u48.json",
+      "bytes": 7693,
+      "sha256": "cf39af292ae38efbc352f71456c623c16fa612f5621c9814116fb9e71eca89dd"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u49.json",
+      "bytes": 8262,
+      "sha256": "1fc4dbe8c3d401c764aa91644cb2b5370ee75061a7f55b5a56410350392edb9b"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u50.json",
+      "bytes": 7655,
+      "sha256": "ea04af19888eaf2eed0d7659eadb504854b0301bc0cb90a7084f77062b4c616d"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u51.json",
+      "bytes": 7878,
+      "sha256": "582a513b2b33ed12f938ae87842c2db4cf56ef42958c707b8549989b66f2b6b8"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u52.json",
+      "bytes": 6787,
+      "sha256": "5d24e82f8ac7bc4adca8c92830f1210021ad01eafd9aa49f10ebf2a9b4c0fe82"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u53.json",
+      "bytes": 8288,
+      "sha256": "422deb27af977e54ee36dbbfab5b03b034fdb8f42a5763af253f61584f120333"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u54.json",
+      "bytes": 7543,
+      "sha256": "f24487a670c1d4aedab6cdd10922580f180feb31e44ceed744abd94f391acb2b"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u55.json",
+      "bytes": 7820,
+      "sha256": "67fb89e49716b1f856ce228b3b31327e0309c4aeda74cba6ef3c3703bdbf897d"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u56.json",
+      "bytes": 6881,
+      "sha256": "43ae7783bdac4ac8c6e3acb94d8b927c0072e713650391233ce9364235426e37"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u57.json",
+      "bytes": 7343,
+      "sha256": "26dda1567ca32d4c8000ac2d412b99aab0bdb0e8439768dc9b70a4b8dfbc0765"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u58.json",
+      "bytes": 7614,
+      "sha256": "1009522c3c6cc7871604c33e1da804c8d0c3db62d65cf02ede931c4ab70635d5"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u59.json",
+      "bytes": 7376,
+      "sha256": "13fc8d5774e8cfb7ca27ad2ff4edf1816f2d73186698f440d127974f2e7642d1"
+    },
+    {
+      "path": "src/data/iiu-adv/units/iiu-u60.json",
+      "bytes": 7683,
+      "sha256": "d172b8e0b7f0f83b38333dd5625b22c1374d410d1aeaed9aacb4dd022cbfd5a1"
+    },
+    {
+      "path": "src/data/iiu-adv/book-index.json",
+      "bytes": 307969,
+      "sha256": "01b1b938e105e678f947338e0b5d82abc6d3b48c42e30bdd048febcaa275856a"
+    },
+    {
+      "path": "src/data/iiu-adv/index.ts",
+      "bytes": 3531,
+      "sha256": "256b047fa0aa9377087ce4728bf10ead2330a1779270ccbabdd2d946d47daa1a"
+    }
+  ],
+  "crossChecks": {
+    "units": "60/60 (فرمول PDF 7+2N/8+2N — side/unit برابر)",
+    "exerciseBlocks": {
+      "expected": 248,
+      "actual": 248
+    },
+    "exerciseItems": {
+      "expected": 1628,
+      "actual": 1628
+    },
+    "blocksTotal": {
+      "expected": 1206,
+      "actual": 1206
+    },
+    "blockKinds": {
+      "expected": {
+        "other": 21,
+        "paragraph": 133,
+        "section-heading": 192,
+        "table": 35,
+        "error-warning": 8,
+        "exercises-heading": 60,
+        "exercise": 248,
+        "note": 84,
+        "example": 123,
+        "answer": 263,
+        "phonemic-entry": 2,
+        "index-entry": 37
+      },
+      "actual": {
+        "other": 21,
+        "paragraph": 133,
+        "section-heading": 192,
+        "table": 35,
+        "error-warning": 8,
+        "exercises-heading": 60,
+        "exercise": 248,
+        "note": 84,
+        "example": 123,
+        "answer": 263,
+        "phonemic-entry": 2,
+        "index-entry": 37
+      }
+    },
+    "linesTotalCensusBasis": {
+      "expected": 7145,
+      "actual": 7145
+    },
+    "markers": {
+      "expected": {
+        "bold": 1518,
+        "italic": 399,
+        "underline": 415,
+        "unclear": 4
+      },
+      "actual": {
+        "bold": 1518,
+        "italic": 399,
+        "underline": 415,
+        "unclear": 4
+      }
+    },
+    "footerContract": {
+      "rule": "footer = pdf − 3",
+      "footerNullPages": [
+        1,
+        2,
+        3,
+        4,
+        174,
+        189
+      ],
+      "violations": 0
+    },
+    "keyPages": {
+      "pdfRange": [
+        129,
+        163
+      ],
+      "kindOk": 35
+    },
+    "indexPages": {
+      "pdfRange": [
+        165,
+        188
+      ],
+      "kindOk": 24
+    }
+  },
+  "variantTaxonomy": {
+    "note": "سرنخ‌های مکانیکی اعلان‌شده (R6) — غیرمقتدر — کاندید رأی G2؛ صفر برچسب‌سازی قاطع",
+    "rules": [
+      "mcq3",
+      "trueFalse",
+      "underlineTask",
+      "gapFill",
+      "matching",
+      "labeling",
+      "headline",
+      "story",
+      "openEnded"
+    ],
+    "perHintCounts": {
+      "labeling": 2,
+      "story": 4,
+      "underlineTask": 2,
+      "mcq3": 6,
+      "headline": 3,
+      "openEnded": 3,
+      "trueFalse": 7,
+      "matching": 28,
+      "gapFill": 1
+    }
+  },
+  "keyLinkageCensus": {
+    "note": "فقط سرشماری گزارشی — نگاشت کلید→آیتم و قراردادهای نمره‌دهی = گام A3 با رأی مالک — شامل بلوک‌های حامل برچسب تمرین با kind غیر answer",
+    "exerciseLabels": 248,
+    "answerLabelsRaw": 250,
+    "exactMatch": 248,
+    "missingRaw": [],
+    "missingAfterSuffixNormalization": [],
+    "nonAnswerKindKeyLabels": [
+      [
+        "50.2",
+        "table"
+      ]
+    ],
+    "mergedUnitHeaderAnswerBlocks": [
+      {
+        "pdfPage": 131,
+        "label": "Unit 4",
+        "inlineLabels": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4"
+        ]
+      },
+      {
+        "pdfPage": 131,
+        "label": "Unit 5",
+        "inlineLabels": [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4"
+        ]
+      },
+      {
+        "pdfPage": 133,
+        "label": "Unit 8",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 133,
+        "label": "Unit 9",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 134,
+        "label": "Unit 10",
+        "inlineLabels": [
+          "10.1"
+        ]
+      },
+      {
+        "pdfPage": 134,
+        "label": "Unit 11",
+        "inlineLabels": [
+          "11.1"
+        ]
+      },
+      {
+        "pdfPage": 137,
+        "label": "Unit 15",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 137,
+        "label": "Unit 16",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 140,
+        "label": "Unit 20",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 140,
+        "label": "Unit 21",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 144,
+        "label": "Unit 27",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 144,
+        "label": "Unit 28",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 146,
+        "label": "Unit 32",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 146,
+        "label": "Unit 33",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 150,
+        "label": "Unit 38",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 150,
+        "label": "Unit 39",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 153,
+        "label": "Unit 43",
+        "inlineLabels": [
+          "43.1"
+        ]
+      },
+      {
+        "pdfPage": 153,
+        "label": "Unit 44",
+        "inlineLabels": [
+          "44.1"
+        ]
+      },
+      {
+        "pdfPage": 160,
+        "label": "Unit 55",
+        "inlineLabels": []
+      },
+      {
+        "pdfPage": 160,
+        "label": "Unit 56",
+        "inlineLabels": []
+      }
+    ],
+    "answerOnlyLabels": [
+      "Follow-up",
+      "28.1 (possible answers)"
+    ]
+  },
+  "indexParse": {
+    "pdfPages": [
+      165,
+      188
+    ],
+    "indexEntryLines": 2494,
+    "entries": 2157,
+    "headwordMarkers": 337,
+    "tildeEntries": 1313,
+    "entriesWithoutHeadwordContext": 0,
+    "unitRefAnomalies": [
+      {
+        "termRaw": "~ yourself in the foot",
+        "headword": "shoot",
+        "unitsRaw": "166",
+        "units": [
+          166
+        ],
+        "unitsOutOfRange": [
+          166
+        ],
+        "pdfPage": 183
+      }
+    ],
+    "runningHeadLines": 22,
+    "sampleEntries": [
+      {
+        "termRaw": "be taken aback",
+        "headword": null,
+        "unitsRaw": "15",
+        "units": [
+          15
+        ]
+      },
+      {
+        "termRaw": "out and ~",
+        "headword": "about",
+        "unitsRaw": "10",
+        "units": [
+          10
+        ]
+      },
+      {
+        "termRaw": "Tell me ~ it!",
+        "headword": "about",
+        "unitsRaw": "45",
+        "units": [
+          45
+        ]
+      },
+      {
+        "termRaw": "That's ~ the size of it!",
+        "headword": "about",
+        "unitsRaw": "45",
+        "units": [
+          45
+        ]
+      },
+      {
+        "termRaw": "be head and shoulders above sb",
+        "headword": "about",
+        "unitsRaw": "19",
+        "units": [
+          19
+        ]
+      },
+      {
+        "termRaw": "be a chapter of accidents",
+        "headword": "about",
+        "unitsRaw": "38",
+        "units": [
+          38
+        ]
+      },
+      {
+        "termRaw": "a fait accompli",
+        "headword": "about",
+        "unitsRaw": "14",
+        "units": [
+          14
+        ]
+      },
+      {
+        "termRaw": "play your ace/trump card",
+        "headword": "about",
+        "unitsRaw": "20",
+        "units": [
+          20
+        ]
+      }
+    ],
+    "sampleHeadwords": [
+      "about",
+      "ad",
+      "after",
+      "ahead",
+      "all",
+      "answer",
+      "arm",
+      "away",
+      "back",
+      "ball",
+      "bank",
+      "bargain",
+      "battle",
+      "beat",
+      "beg",
+      "behind",
+      "better",
+      "between",
+      "beyond",
+      "big"
+    ]
+  },
+  "unclearMarkers": [
+    {
+      "pdfPage": 89,
+      "blockIndex": 13,
+      "blockKind": "error-warning",
+      "lineIndex": 0,
+      "verbatim": "**On the one hand / On the other hand** do not present two arguments for the same position but are used to present two contrasting ways of looking at the same problem: **On the one hand**, *I find life in the country less stressful than living in the city*. **On the other hand**, *I da [?] miss theatres and cinemas*."
+    },
+    {
+      "pdfPage": 125,
+      "blockIndex": 1,
+      "blockKind": "example",
+      "lineIndex": 0,
+      "verbatim": "The minister of education seems to have **fallen from grace**¹. There are rumours that the pwresident [?] is planning to sack her next week when ..."
+    },
+    {
+      "pdfPage": 165,
+      "blockIndex": 2,
+      "blockKind": "index-entry",
+      "lineIndex": 34,
+      "verbatim": "~~-singing, ~~dancing 51 [?]"
+    },
+    {
+      "pdfPage": 174,
+      "blockIndex": null,
+      "blockKind": "unclassified",
+      "lineIndex": 0,
+      "verbatim": "English Idioms in Use Advanc[?]"
+    }
+  ],
+  "honestDeviations": [
+    {
+      "id": "A2-H1",
+      "note": "رقم «۲٬۵۲۱ خط ورودی Index» در سند مواد G1 §B به هیچ مبنای مکانیکی اعلامی نمی‌رسد: خطوط بلوک index-entry = ۲٬۴۹۴ · تمام خطوط census-basis صفحات 165..188 = ۲٬۵۱۸ · با جلد عقب (PDF 189) = ۲٬۵۴۹ — مغایرت ≤ ۱٫۱٪ — صفر اثر داده‌ای (مبنای A2 = ۲٬۴۹۴ اثبات‌شده) — ثبت صادقانه"
+    },
+    {
+      "id": "A2-H2",
+      "note": "‹[؟]› چهارم در census-basis خط PDF 174 unclassified (سرصفحهٔ «English Idioms in Use Advanc[?]») بود — نه در بلوک‌ها — در book-index.runningHeads verbatim حفظ شد"
+    },
+    {
+      "id": "A2-H4",
+      "note": "یک ارجاع خارج از بازه در Index: «~ yourself in the foot 166» (PDF 183 — احتمال ادغام چاپی/کپچری «16 6» یا خطای چاپی — صفر حدس) — verbatim حفظ + پرچم unitsOutOfRange — رأی G2/بازداوری مالک"
+    },
+    {
+      "id": "A2-H3",
+      "note": "سرشماری اتصال کلید: تطبیق برچسب‌ها ۲۴۸/۲۴۸ (شامل بلوک‌های ادغامی «Unit N» با پیشوند درون‌خطی و پسوندهای « (possible answers)») — کشف variance کپچر: پاسخ ۵۰.۲ به‌صورت بلوک جدول (kind=table · label='50.2' — PDF 157) کپچر شد نه بلوک answer — صفر اصلاح — فهرست کامل در keyLinkageCensus — نگاشت و قرارداد نمره‌دهی = A3 با رأی مالک"
+    }
+  ],
+  "failClosed": {
+    "rule": "هر assert شکسته ⇒ throw — خروجی فقط پس از عبور کامل نوشته می‌شود",
+    "allPassed": true
+  }
+}

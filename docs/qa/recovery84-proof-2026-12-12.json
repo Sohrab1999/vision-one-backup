@@ -1,0 +1,59 @@
+{
+  "doc": "اثبات بازیابی ۸۴ — ریست پنهان ۴۵م (صفرتلفاتی)",
+  "date": "2026-12-12",
+  "mission": "A2-iiu-adv (پارس ساختاری) پس از رأی G1 مالک — trace 1a26a91c895bf041",
+  "incident": {
+    "discoveredAt": "2026-12-12 آغاز نشست A2-iiu-adv",
+    "what": "دایرکتوری .git محلی به checkpoint کهنه بازگشته بود (HEAD = 193269b — 2026-11-08 — دورهٔ ثبت O6) درحالی‌که working tree در وضعیت دی‌ماه بود (۳٬۰۸۴ فایل untracked شامل کل کارهای TYV/RW1/iiu-adv دی‌ماه + فایل‌های tracked دی‌ماه که در برابر اندیس کهنه M نشان می‌دادند)",
+    "detection": "git log -1 نشان داد HEAD=193269b با تاریخ 2026-11-08 18:41:53 +0000 — ناسازگار با وجود فایل‌های 2026-12-11 روی دیسک (docs/qa/iiu-adv-a1-g1-materials-2026-12-11.md و کپچر ۱۸۹ صفحه)",
+    "classification": "ریست پنهان ۴۵م — عین الگوی بازیابی‌های ۸۱/۸۲/۸۳ ثبت‌شده"
+  },
+  "recovery": {
+    "step1_remoteInventory": "git ls-remote backup → backup/main = 7558d4a46daf49250284f30c98730f3cdc369195 (ثبت اثبات گام A1-iiu-adv — 2026-12-11 22:18:38 +0000)",
+    "step2_fetch": "git fetch backup main → 193269b..7558d4a main -> backup/main (غیرمخرب — صفر تغییر فایل)",
+    "step3_ancestorProof": "git merge-base --is-ancestor 193269b FETCH_HEAD → ANCESTOR-YES — تاریخچهٔ محلی کهنه کاملاً زیرمجموعهٔ ریموت ⇒ پیشروی نشانگر صفرتلفاتی",
+    "step4_stashCheck": "git stash list = صفر",
+    "step5_pointerAdvance": "git reset --mixed 7558d4a46daf49250284f30c98730f3cdc369195 — فقط جابه‌جایی نشانگر HEAD/index — صفر تغییر محتوای فایل — صفر حذف",
+    "step6_driftEvaluation": "پس از reset --mixed تنها ۳ فایل tracked با سر ریموت مغایرت داشتند + ۱ مسیر untracked:",
+    "driftedFiles": [
+      {
+        "path": ".gitignore",
+        "nature": "نسخهٔ محلی قانون R15 «db/backups/» را از دست داده بود (رگرسیون sandbox) — نسخهٔ ریموت (canonical) حاوی قانون R15",
+        "action": "git checkout -- .gitignore → برابر سر ریموت"
+      },
+      {
+        "path": "docs/owner-persistence-mandate-2026-11-04.md",
+        "nature": "نسخهٔ محلی §۸..§۱۱ (ابلاغ‌های مجدد هفتم..دهم + تقویت مالک) را از دست داده بود — نسخهٔ ریموت کامل",
+        "action": "git checkout -- docs/owner-persistence-mandate-2026-11-04.md → برابر سر ریموت"
+      },
+      {
+        "path": "db/custom.db",
+        "nature": "نسخهٔ محلی کهنهٔ ~نوامبر (1,253,376B · sha256 068c2b6c… — هم‌مقیاس db نوامبر ثبت‌شده 1,236,992B) در برابر نسخهٔ تأییدشدهٔ دی‌ماه tracked (6,283,264B — پس از seed کتاب بیستم rw1 با ۱۶۸ سؤال) — بکاپ شبانهٔ R15 امروز (custom-2026-12-12-000107.db · 1,216,512B) روی همین نسخهٔ کهنه اجرا شده بود",
+        "action": "git checkout -- db/custom.db → برابر سر ریموت (نسخهٔ دی‌ماه تأییدشده) — صفر دادهٔ دی‌ماه در نسخهٔ کهنهٔ محلی بود (صفرتلفاتی)"
+      },
+      {
+        "path": "db/backups/",
+        "nature": "untracked — پس از بازیابی .gitignore (قانون R15) دوباره gitignored شد — بکاپ‌های محلی شبانه دست‌نخورده ماندند",
+        "action": "هیچ — gitignored پابرجا"
+      }
+    ],
+    "postState": {
+      "head": "7558d4a46daf49250284f30c98730f3cdc369195",
+      "headEqualsRemoteTip": true,
+      "statusEntries": 0,
+      "cleanTree": true
+    }
+  },
+  "zeroLossProof": {
+    "argument": "① همهٔ پیشرفت تأییدشدهٔ دی‌ماه در ریموت موجود بود (backup/main = 7558d4a = اثبات A1-iiu-adv) ② ANCESTOR-YES: هیچ کامیت محلیِ بیرون از ریموت وجود نداشت ③ ۳٬۰۸۴ فایل untracked دی‌ماه در working tree سالم ماندند و پس از reset --mixed دقیقاً به درخت ریموت برابر شدند (صفر تغییر محتوا) ④ سه فایل مغایر، نسخه‌های کهنه‌ترِ همان فایل‌های tracked بودند — نسخهٔ canonical در ریموت سالم ⑤ db/backups/ محلی (بکاپ‌های شبانهٔ gitignored) دست‌نخورده",
+    "acceptanceCriterion": "معیار پذیرش مالک (بازیابی با clone remote) بار دیگر عملاً اثبات شد — اگر sandbox همین لحظه حذف شود، clone از backup/main وضعیت کامل را برمی‌گرداند"
+  },
+  "hooks": {
+    "postCommitHook": "سالم (auto-push به backup + نگهبان dev-server :3000) — در .git/hooks/post-commit بازماندهٔ checkpoint"
+  },
+  "notes": [
+    "سرور dev از 13:51 در حال اجرا بود (نگهبان هوک) — فایل db بازیابی‌شده درجا جایگزین شد؛ GET / در باتری راستی‌آزمایی همین نشست بازآزمون می‌شود",
+    "شمارش بازیابی‌ها عین زنجیرهٔ ثبت‌شده: بازیابی ۸۲ = ریست پنهان ۴۳م (rw1-A3) · بازیابی ۸۳ = ریست پنهان ۴۴م (iiu-adv A0) · این = بازیابی ۸۴ = ریست پنهان ۴۵م",
+    "صفر reset --hard · صفر rebase · صفر force-push · صفر بازنویسی تاریخچه — فقط fetch + پیشروی نشانگر + checkout سه فایل به نسخهٔ canonical ریموت"
+  ]
+}
