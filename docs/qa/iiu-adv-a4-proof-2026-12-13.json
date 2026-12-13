@@ -1,0 +1,123 @@
+{
+ "step": "A4-iiu-adv",
+ "wave": "W1",
+ "date": "2026-12-13",
+ "jalali": "۱۴۰۵/۹/۲۲",
+ "book": "iiu-adv",
+ "ownerCommand": {
+  "trace": "1a26eac0b3b72b8d",
+  "vote": "گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]",
+  "grammar": "پیام مالک بلافاصله زیر وضعیتی ارسال شد که تنها گام بعدی ممکن را صریحاً «A4 — در انتظار فرمان صریح شما» نام‌برده بود — عین گرامر رأی G1 (1a26a91c895bf041) و G2 (1a26c6dfdcfb37e1) و رأی قراردادهای A3 (1a26e8bc0d169dc1) و رأی‌های مستند rw1/TYV"
+ },
+ "arbitration": "منشور §۰ — طراحی مکانیکی دامنه/پروتکل ذیل واگذاری داوری مالک (trace 1a26e8bc0d169dc1) — توسعهٔ دامنه/W2 فقط با رأی G4 مالک",
+ "plan": "docs/qa/iiu-adv-a4-translation-plan-2026-12-13.md",
+ "contract": "iiu-adv-a4-fa-v1 (R1..R10)",
+ "preStep": {
+  "session": "نشست تمیز — بدون ریست پنهان",
+  "headBefore": "b5bd7ee8ba0eefff34389b13d7325071ef18ea18",
+  "headBeforeNote": "== نوک ریموت backup/main (اثبات رأی قراردادهای A3 — push هوک 2026-12-13 08:53) — porcelain 0/0 — db/هوک/کپچرها دست‌خوردهٔ صفر"
+ },
+ "population": {
+  "fieldSegments": 3364,
+  "fieldCharsNormalized": 301377,
+  "fieldCharsRaw": 302479,
+  "uniqueAfterDedup": 3061,
+  "uniqueCharsNormalized": 293829,
+  "uniqueCharsRaw": 294931,
+  "maxPieceLen": 1129,
+  "input": "src/data/iiu-adv/units/iiu-u01..60.json (tracked A2) — صفر PDF/VLM",
+  "failClosedAssert": "PASS (هر دو اجرا — مغایرت خام/نرمال در اجرای نخست توسط آشکارساز fail-closed خودِ اسکریپت کشف و منشور با هر دو عدد اصلاح شد)"
+ },
+ "coverage": {
+  "translated": 3061,
+  "unique": 3061,
+  "missing": 0,
+  "status": "A4-FA-NEW-w1-complete",
+  "execution": "۹ فراخوانی resume-safe هم‌ارز تک‌نشست — ۵۰ دستهٔ 6k ⇒ کاهش بودجه به 3k پس از برش خروجی مدل (ثبت صادقانه R7) + شکست تطبیقی نیم‌ساز + پذیرش جزئی + تلاش تک‌قطعه‌ای",
+  "apiIncidents": "429 متناوب (backoff 45s×attempt) · missing-fa موردی (جبران در راند بعدی) · قطعهٔ لجوار b3fa4a7e با تلاش تک‌قطعه‌ای حل — صفر قطعهٔ رهاشده"
+ },
+ "sweep": {
+  "file": "docs/qa/iiu-adv-a4-sweep-2026-12-13.json",
+  "detectors": {
+   "untranslated": 30,
+   "foreignScript": 25,
+   "foreignScriptByScript": {
+    "cjk": 20,
+    "cyrillic": 5
+   },
+   "mixedRatio": 25,
+   "intraWordLatin": 27
+  },
+  "r10": {
+   "pipeMismatch": "[{'h': '3c9f0d64', 'field': 'u16|ex.16.2.line.0', 'en': 6, 'fa': 5}, {'h': '6a60d745', 'field': 'u16|ex.16.2.line.1', 'en': 6, 'fa': 5}, {'h': '11ed3d54', 'field': 'u17|pres.6.table.line.2', 'en': 2, 'fa': 1}, {'h': '0bacb043', 'field': 'u17|pres.6.table.line.3', 'en': 2, 'fa': 1}, {'h': '6118f3a0', 'field': 'u17|ex.17.3.line.3', 'en': 1, 'fa': 0}, {'h': 'e0b7f6cf', 'field': 'u17|ex.17.3.line.5', 'en': 1, 'fa': 0}, {'h': 'f6e3949c', 'field': 'u25|ex.25.1.line.0', 'en': 1, 'fa': 0}, {'h': '49159b4c', 'field': 'u25|ex.25.1.line.1', 'en': 1, 'fa': 0}, {'h': '07a357b7', 'field': 'u25|ex.25.1.line.2', 'en': 1, 'fa': 0}, {'h': '9756d07f', 'field': 'u25|ex.25.1.line.3', 'en': 1, 'fa': 0}, {'h': 'b2e1fe85', 'field': 'u25|ex.25.1.line.4', 'en': 1, 'fa': 0}, {'h': 'adc6e87c', 'field': 'u25|ex.25.1.line.5', 'en': 1, 'fa': 0}, {'h': 'c1935798', 'field': 'u25|ex.25.1.line.6', 'en': 1, 'fa': 0}, {'h': 'e4314904', 'field': 'u25|ex.25.1.line.7', 'en': 1, 'fa': 0}, {'h': 'ff5cf721', 'field': 'u31|ex.31.4.line.4', 'en': 1, 'fa': 0}, {'h': '69f925ae', 'field': 'u31|ex.31.4.line.7', 'en': 1, 'fa': 0}, {'h': 'ebc08def', 'field': 'u39|pres.2.example.line.0', 'en': 1, 'fa': 0}, {'h': '7fcb0fc6', 'field': 'u39|pres.3.example.line.0', 'en': 1, 'fa': 0}, {'h': '02d8d057', 'field': 'u39|pres.4.example.line.0', 'en': 1, 'fa': 0}, {'h': '1e95dbf0', 'field': 'u39|pres.7.example.line.0', 'en': 2, 'fa': 0}]/353",
+   "optionLetterMismatch": "[{'h': '52babd2a', 'field': 'u06|pres.2.table.line.2', 'en': 1, 'fa': 0}, {'h': '344bbb12', 'field': 'u40|ex.40.3.line.1', 'en': 3, 'fa': 2}, {'h': 'e90b35ed', 'field': 'u40|ex.40.3.line.2', 'en': 3, 'fa': 2}, {'h': 'ec77ed47', 'field': 'u40|ex.40.3.line.3', 'en': 3, 'fa': 2}, {'h': 'f66fe710', 'field': 'u47|ex.47.4.line.2', 'en': 2, 'fa': 1}, {'h': 'ec68c043', 'field': 'u52|pres.2.note.line.0', 'en': 1, 'fa': 0}, {'h': '8da255d2', 'field': 'u56|pres.1.note.line.0', 'en': 1, 'fa': 0}, {'h': 'ee50f79c', 'field': 'u60|pres.5.table.line.5', 'en': 1, 'fa': 0}]/49",
+   "markupBoldMissing": "[{'h': '9863cff5', 'field': 'u08|pres.5.paragraph.line.2', 'en': 2, 'fa': 1}, {'h': '34992bd2', 'field': 'u16|ex.16.4.instruction', 'en': 2, 'fa': 0}, {'h': '4e8822f2', 'field': 'u47|pres.5.example.line.8', 'en': 2, 'fa': 0}, {'h': '09455963', 'field': 'u55|pres.4.table.line.7', 'en': 2, 'fa': 0}]/730",
+   "qmarkLost": "2/2"
+  },
+  "interpretation": "بانک‌واژه/حرف-اول untranslated = کلاس مرزی سیاستی؛ CJK/سیریلیک/intra-word/پایپ/گزینه/bold/‹[؟]› = عیب واقعی کاندید W2"
+ },
+ "sampling": {
+  "file": "docs/qa/iiu-adv-a4-fa-sample-2026-12-13.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261213 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی",
+  "seed": 20261213,
+  "n": 341,
+  "N": 3061,
+  "judged": 341,
+  "unjudged": 0,
+  "pass": 235,
+  "fail": 106,
+  "failRate": 0.3109,
+  "stopRule": {
+   "threshold": 0.25,
+   "exceeded": true,
+   "action": "خط توقف — توقف و گزارش سیاستی به مالک (مواد G4)"
+  },
+  "byKindTop": {
+   "ex.line": {
+    "total": 171,
+    "fail": 79
+   },
+   "pres.example": {
+    "total": 58,
+    "fail": 12
+   },
+   "pres.paragraph": {
+    "total": 26,
+    "fail": 7
+   },
+   "pres.table": {
+    "total": 26,
+    "fail": 5
+   },
+   "pres.section-heading": {
+    "total": 12,
+    "fail": 2
+   }
+  },
+  "sweepOverlap": 14,
+  "honestClassification": "دوکلاسه: عیب واقعی (آسیب جای‌خالی/رجیستر/مکانیک §C) + سخت‌گیری داور ماشین روی بازگویی اصطلاح — فهرست کامل با gk در failsDetail"
+ },
+ "gate": {
+  "g4": "OPEN — مواد رأی: docs/qa/iiu-adv-a4-g4-materials-2026-12-13.md (گزینه‌های ①..④ — پیشنهاد مجری: ① موج اصلاح هدفمند W2)",
+  "haltLine": "فعال شد (۳۱٫۱٪ > ۲۵٪) — W2 پیش از رأی مالک ممنوع — عین الگوی TYV A4-S53 (۲۶٫۸٪ ⇒ توقف ⇒ رأی G4 ⇒ S54)"
+ },
+ "standingGatesUntouched": {
+  "a5IiuAdv": "⛔ unwired — صفر wiring/seed/رجیستری",
+  "faReviewed": 0,
+  "keyLayer": "src/data/iiu-adv/key/ verbatim UNWIRED — صفر تغییر",
+  "outDomain": "unit.title/section/key/index/labels verbatim — fail-closed guard صفر نشت",
+  "registry": "قفسهٔ ۲۰کتابه دست‌نخورده — iiu-adv وارد هیچ رجیستری/db/UI نشده",
+  "productCode": "صفر تغییر src/ کد محصول/API/Schema/db/هوک",
+  "other": "G3 ③⑥ · O2 · U1 refund ⛔ · R13/R6/R8/R9 ⛔ · نقشهٔ rw1 دست‌نخورده (گام بعدی مجاز آن: G5)"
+ },
+ "artifacts": [
+  "docs/qa/iiu-adv-a4-translation-plan-2026-12-13.md",
+  "docs/qa/iiu-adv-a4-fa-2026-12-13.json",
+  "docs/qa/iiu-adv-a4-sweep-2026-12-13.json",
+  "docs/qa/iiu-adv-a4-fa-sample-2026-12-13.json",
+  "docs/qa/iiu-adv-a4-g4-materials-2026-12-13.md",
+  "scripts/iiu-adv-a4-translate.mjs",
+  "scripts/iiu-adv-a4-sample.mjs"
+ ],
+ "law": "پوشش ≠ صحت — کلاس FA-NEW (ترجمهٔ ماشینی GLM) — FA-REVIEWED فقط با داوری انسانی مالک — داوری نمونه، ارجاع G4 را جایگزین نمی‌کند — A5 فقط با فرمان صریح مالک — توکن هرگز چاپ نشد"
+}
