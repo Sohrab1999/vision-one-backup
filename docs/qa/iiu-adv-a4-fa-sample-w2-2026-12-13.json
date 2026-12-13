@@ -1,0 +1,4575 @@
+{
+  "materials": "iiu-adv-a4-fa-sample",
+  "step": "A4-W2",
+  "date": "2026-12-13",
+  "jalali": "۱۴۰۵/۹/۲۲",
+  "plan": "docs/qa/iiu-adv-a4-translation-plan-2026-12-13.md",
+  "arbitration": "واگذاری داوری مالک «ادامه بده و خودت تصمیم بگیر» — trace 1a26e8bc0d169dc1 (رأی قراردادهای A3) + رأی G4 ① (trace 1a26f12801ed5549) برای W2",
+  "ownerCommand": {
+    "trace": "1a26f12801ed5549",
+    "vote": "موافقم — گزینهٔ ① موج اصلاح هدفمند W2 + فرمان شروع گام بعدی",
+    "decision": "docs/qa/iiu-adv-g4-decision-2026-12-13.md"
+  },
+  "script": "scripts/iiu-adv-a4-sample.mjs (tracked)",
+  "reproduce": "bun scripts/iiu-adv-a4-sample.mjs --seed 20261214 --step A4-W2 --out docs/qa/iiu-adv-a4-fa-sample-w2-2026-12-13.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261214 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی",
+  "population": {
+    "N": 3061,
+    "n": 341,
+    "n0Formula": "n = n₀/(1+(n₀−1)/N)",
+    "fanoutNote": "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
+    "strata": [
+      {
+        "key": "ex.line|medium",
+        "count": 1058,
+        "sampled": 118
+      },
+      {
+        "key": "extra.note|long",
+        "count": 14,
+        "sampled": 2
+      },
+      {
+        "key": "pres.table|medium",
+        "count": 149,
+        "sampled": 17
+      },
+      {
+        "key": "pres.example|medium",
+        "count": 301,
+        "sampled": 34
+      },
+      {
+        "key": "pres.section-heading.title|short",
+        "count": 135,
+        "sampled": 16
+      },
+      {
+        "key": "pres.note|medium",
+        "count": 42,
+        "sampled": 5
+      },
+      {
+        "key": "ex.instruction|short",
+        "count": 57,
+        "sampled": 7
+      },
+      {
+        "key": "pres.example|short",
+        "count": 157,
+        "sampled": 18
+      },
+      {
+        "key": "pres.paragraph|short",
+        "count": 30,
+        "sampled": 4
+      },
+      {
+        "key": "pres.paragraph|long",
+        "count": 65,
+        "sampled": 8
+      },
+      {
+        "key": "pres.example|long",
+        "count": 45,
+        "sampled": 6
+      },
+      {
+        "key": "ex.line|short",
+        "count": 449,
+        "sampled": 51
+      },
+      {
+        "key": "pres.paragraph|medium",
+        "count": 123,
+        "sampled": 14
+      },
+      {
+        "key": "pres.example.title|short",
+        "count": 20,
+        "sampled": 3
+      },
+      {
+        "key": "pres.section-heading|medium",
+        "count": 80,
+        "sampled": 9
+      },
+      {
+        "key": "pres.note|short",
+        "count": 56,
+        "sampled": 6
+      },
+      {
+        "key": "pres.table|short",
+        "count": 26,
+        "sampled": 2
+      },
+      {
+        "key": "pres.error-warning|medium",
+        "count": 4,
+        "sampled": 0
+      },
+      {
+        "key": "exh.title|short",
+        "count": 1,
+        "sampled": 0
+      },
+      {
+        "key": "ex.instruction|medium",
+        "count": 51,
+        "sampled": 5
+      },
+      {
+        "key": "ex.line|long",
+        "count": 20,
+        "sampled": 2
+      },
+      {
+        "key": "extra.other.title|short",
+        "count": 1,
+        "sampled": 0
+      },
+      {
+        "key": "extra.other|medium",
+        "count": 2,
+        "sampled": 0
+      },
+      {
+        "key": "extra.other|long",
+        "count": 1,
+        "sampled": 0
+      },
+      {
+        "key": "extra.note|medium",
+        "count": 9,
+        "sampled": 1
+      },
+      {
+        "key": "pres.paragraph.title|short",
+        "count": 3,
+        "sampled": 0
+      },
+      {
+        "key": "pres.error-warning|long",
+        "count": 4,
+        "sampled": 0
+      },
+      {
+        "key": "ex.instruction|long",
+        "count": 1,
+        "sampled": 0
+      },
+      {
+        "key": "pres.section-heading|short",
+        "count": 25,
+        "sampled": 2
+      },
+      {
+        "key": "pres.table|long",
+        "count": 66,
+        "sampled": 7
+      },
+      {
+        "key": "extra.note|short",
+        "count": 3,
+        "sampled": 0
+      },
+      {
+        "key": "pres.note|long",
+        "count": 34,
+        "sampled": 3
+      },
+      {
+        "key": "pres.section-heading.title|medium",
+        "count": 1,
+        "sampled": 0
+      },
+      {
+        "key": "pres.other.title|short",
+        "count": 2,
+        "sampled": 0
+      },
+      {
+        "key": "pres.other|short",
+        "count": 7,
+        "sampled": 0
+      },
+      {
+        "key": "pres.other|long",
+        "count": 2,
+        "sampled": 0
+      },
+      {
+        "key": "pres.section-heading|long",
+        "count": 11,
+        "sampled": 1
+      },
+      {
+        "key": "pres.other|medium",
+        "count": 4,
+        "sampled": 0
+      },
+      {
+        "key": "extra.other|short",
+        "count": 2,
+        "sampled": 0
+      }
+    ]
+  },
+  "results": {
+    "judgedCount": 341,
+    "unjudgedCount": 0,
+    "passCount": 253,
+    "failCount": 88,
+    "failRate": 0.2581,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": true,
+      "action": "خط توقف — توقف و گزارش سیاستی به مالک (مواد G4)"
+    },
+    "byKind": {
+      "ex.line": {
+        "total": 171,
+        "fail": 51
+      },
+      "extra.note": {
+        "total": 3,
+        "fail": 0
+      },
+      "pres.table": {
+        "total": 26,
+        "fail": 4
+      },
+      "pres.example": {
+        "total": 58,
+        "fail": 17
+      },
+      "pres.section-heading.title": {
+        "total": 16,
+        "fail": 2
+      },
+      "pres.note": {
+        "total": 14,
+        "fail": 4
+      },
+      "ex.instruction": {
+        "total": 12,
+        "fail": 1
+      },
+      "pres.paragraph": {
+        "total": 26,
+        "fail": 5
+      },
+      "pres.example.title": {
+        "total": 3,
+        "fail": 0
+      },
+      "pres.section-heading": {
+        "total": 12,
+        "fail": 4
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 203,
+        "fail": 60
+      },
+      "long": {
+        "total": 29,
+        "fail": 6
+      },
+      "short": {
+        "total": 109,
+        "fail": 22
+      }
+    },
+    "failsDetail": [
+      {
+        "id": "IIUA4S-001",
+        "gk": "b3e18b66",
+        "kind": "ex.line",
+        "reason": "اضافه‌نویس غیرمربوط"
+      },
+      {
+        "id": "IIUA4S-004",
+        "gk": "feb12fea",
+        "kind": "ex.line",
+        "reason": "جمله ناقص و نامربوط"
+      },
+      {
+        "id": "IIUA4S-006",
+        "gk": "626d43c3",
+        "kind": "ex.line",
+        "reason": "جمله ناقص و نامربوط"
+      },
+      {
+        "id": "IIUA4S-007",
+        "gk": "dfe54de5",
+        "kind": "ex.line",
+        "reason": "جمله ناقص و نامربوط"
+      },
+      {
+        "id": "IIUA4S-008",
+        "gk": "049b6575",
+        "kind": "ex.line",
+        "reason": "اضافه‌نویس غیرمربوط"
+      },
+      {
+        "id": "IIUA4S-010",
+        "gk": "6562be7c",
+        "kind": "ex.line",
+        "reason": "جمله ناقص و نامربوط"
+      },
+      {
+        "id": "IIUA4S-013",
+        "gk": "ac6a06b8",
+        "kind": "ex.line",
+        "reason": "ترجمه نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-016",
+        "gk": "555af4ab",
+        "kind": "ex.line",
+        "reason": "جمله ناقص و نامربوط"
+      },
+      {
+        "id": "IIUA4S-017",
+        "gk": "e3679d4b",
+        "kind": "ex.line",
+        "reason": "ترجمه نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-025",
+        "gk": "09751ac0",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-028",
+        "gk": "84ae5de3",
+        "kind": "ex.line",
+        "reason": "عدم حفظ ساختار پایپ"
+      },
+      {
+        "id": "IIUA4S-030",
+        "gk": "1c040930",
+        "kind": "ex.line",
+        "reason": "عدم حفظ ساختار bold"
+      },
+      {
+        "id": "IIUA4S-031",
+        "gk": "e0b7f6cf",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-035",
+        "gk": "7ceb5d8b",
+        "kind": "ex.line",
+        "reason": "عدم حفظ ساختار bold"
+      },
+      {
+        "id": "IIUA4S-043",
+        "gk": "a23eb452",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-051",
+        "gk": "c54e4c9e",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-053",
+        "gk": "9283d492",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-058",
+        "gk": "c3293fbe",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-064",
+        "gk": "89477715",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-066",
+        "gk": "12e0a42e",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-071",
+        "gk": "533583e6",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-075",
+        "gk": "955f58c2",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-076",
+        "gk": "2cfbcffb",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-078",
+        "gk": "09c46752",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-082",
+        "gk": "8bdc716a",
+        "kind": "ex.line",
+        "reason": "نام هالیوادو غلط است"
+      },
+      {
+        "id": "IIUA4S-087",
+        "gk": "235d521b",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ ناقص و اشتباه اصطلاح"
+      },
+      {
+        "id": "IIUA4S-089",
+        "gk": "fc810f85",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ ناقص و اشتباه گزینه‌ها"
+      },
+      {
+        "id": "IIUA4S-091",
+        "gk": "b2e1fe85",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ ناقص و اشتباص اصطلاح"
+      },
+      {
+        "id": "IIUA4S-094",
+        "gk": "95a42858",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ ناقص و ناقص"
+      },
+      {
+        "id": "IIUA4S-098",
+        "gk": "bdd2ecd0",
+        "kind": "ex.line",
+        "reason": "ساختار پایپ معکوس شده"
+      },
+      {
+        "id": "IIUA4S-104",
+        "gk": "bf63311c",
+        "kind": "ex.line",
+        "reason": "غیررسمی‌سازی بیش از حد"
+      },
+      {
+        "id": "IIUA4S-105",
+        "gk": "7d94fb28",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-107",
+        "gk": "c1d11b7c",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-108",
+        "gk": "fb730ca3",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-109",
+        "gk": "c7532c66",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-111",
+        "gk": "73a7e8f0",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-112",
+        "gk": "0b63d49a",
+        "kind": "ex.line",
+        "reason": "ساختار شکسته"
+      },
+      {
+        "id": "IIUA4S-114",
+        "gk": "1cfb4a2f",
+        "kind": "ex.line",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-127",
+        "gk": "072e8e25",
+        "kind": "pres.table",
+        "reason": "عدم ترجمه اصطلاح"
+      },
+      {
+        "id": "IIUA4S-134",
+        "gk": "9ef11dd4",
+        "kind": "pres.table",
+        "reason": "ترجمه ناقص و انگلیسی باقی‌مانده"
+      },
+      {
+        "id": "IIUA4S-137",
+        "gk": "05fa8aba",
+        "kind": "pres.table",
+        "reason": "ترجمه نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-140",
+        "gk": "0823b85c",
+        "kind": "pres.example",
+        "reason": "جمله ناقص و گمشده"
+      },
+      {
+        "id": "IIUA4S-143",
+        "gk": "e4a49633",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-146",
+        "gk": "57c2bcbc",
+        "kind": "pres.example",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-149",
+        "gk": "f4c39282",
+        "kind": "pres.example",
+        "reason": "ترجمهٔ نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-150",
+        "gk": "3b506297",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-151",
+        "gk": "dad2d8f6",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-152",
+        "gk": "e8a15ede",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-153",
+        "gk": "f79e35c3",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-157",
+        "gk": "e21258b6",
+        "kind": "pres.example",
+        "reason": "ترجمهٔ تحت‌اللفظی و نادرست"
+      },
+      {
+        "id": "IIUA4S-159",
+        "gk": "74743379",
+        "kind": "pres.example",
+        "reason": "عدم حفظ اصطلاح انگلیسی"
+      },
+      {
+        "id": "IIUA4S-178",
+        "gk": "42599e64",
+        "kind": "pres.section-heading.title",
+        "reason": "ترجمهٔ اشتباه مجازات‌ها به جای مجازات"
+      },
+      {
+        "id": "IIUA4S-184",
+        "gk": "02266539",
+        "kind": "pres.section-heading.title",
+        "reason": "عدم حفظ نشانه‌گذاری"
+      },
+      {
+        "id": "IIUA4S-208",
+        "gk": "995ef4f4",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-210",
+        "gk": "f2d8e78a",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-211",
+        "gk": "1fbf5d91",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-214",
+        "gk": "e570b6ea",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-215",
+        "gk": "2d1c0ec8",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-216",
+        "gk": "44654b5e",
+        "kind": "pres.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-227",
+        "gk": "8fc93168",
+        "kind": "pres.paragraph",
+        "reason": "عدم تبدیل به فارسی"
+      },
+      {
+        "id": "IIUA4S-233",
+        "gk": "949cb613",
+        "kind": "pres.example",
+        "reason": "عدم تبدیل به فارسی"
+      },
+      {
+        "id": "IIUA4S-237",
+        "gk": "d0828338",
+        "kind": "ex.line",
+        "reason": "فارسی غیرطبیعی و ساختار شکسته"
+      },
+      {
+        "id": "IIUA4S-239",
+        "gk": "ed6720f6",
+        "kind": "ex.line",
+        "reason": "ترجمه ناقص و اصطلاح حذف شده"
+      },
+      {
+        "id": "IIUA4S-245",
+        "gk": "9b434616",
+        "kind": "ex.line",
+        "reason": "اضافه شدن متن انگلیسی غیرمرتبط"
+      },
+      {
+        "id": "IIUA4S-254",
+        "gk": "4c63fbc3",
+        "kind": "ex.line",
+        "reason": "ترجمه نادرست و انحراف معنایی"
+      },
+      {
+        "id": "IIUA4S-258",
+        "gk": "653b5551",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-266",
+        "gk": "04ab0497",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-268",
+        "gk": "8643e342",
+        "kind": "ex.line",
+        "reason": "فقدان نشانه‌گذاری bold"
+      },
+      {
+        "id": "IIUA4S-269",
+        "gk": "06f470da",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-273",
+        "gk": "ebeada66",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-277",
+        "gk": "50cde0d3",
+        "kind": "ex.line",
+        "reason": "عدم بولد کردن اصطلاح"
+      },
+      {
+        "id": "IIUA4S-278",
+        "gk": "6128254b",
+        "kind": "ex.line",
+        "reason": "ترجمه نادرست و گمراه‌کننده"
+      },
+      {
+        "id": "IIUA4S-284",
+        "gk": "abd27507",
+        "kind": "ex.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-285",
+        "gk": "d0b4a283",
+        "kind": "ex.line",
+        "reason": "ترجمه نادرست اصطلاح"
+      },
+      {
+        "id": "IIUA4S-287",
+        "gk": "8127b09c",
+        "kind": "pres.paragraph",
+        "reason": "عدم بولد کردن اصطلاح"
+      },
+      {
+        "id": "IIUA4S-296",
+        "gk": "976220e8",
+        "kind": "pres.paragraph",
+        "reason": "انگلیسی حذف نشده"
+      },
+      {
+        "id": "IIUA4S-297",
+        "gk": "c87346d4",
+        "kind": "pres.paragraph",
+        "reason": "شمارش دوم شخص جمع"
+      },
+      {
+        "id": "IIUA4S-298",
+        "gk": "45fa294e",
+        "kind": "pres.paragraph",
+        "reason": "ترجمهٔ معادل نادرست"
+      },
+      {
+        "id": "IIUA4S-304",
+        "gk": "d9af22cf",
+        "kind": "pres.section-heading",
+        "reason": "ترجمهٔ غیرطبیعی"
+      },
+      {
+        "id": "IIUA4S-305",
+        "gk": "5b1b312d",
+        "kind": "pres.section-heading",
+        "reason": "ترجمهٔ غیرطبیعی"
+      },
+      {
+        "id": "IIUA4S-311",
+        "gk": "5de6c258",
+        "kind": "pres.section-heading",
+        "reason": "ترجمهٔ اضافی و نادرست"
+      },
+      {
+        "id": "IIUA4S-312",
+        "gk": "d74c51ba",
+        "kind": "pres.section-heading",
+        "reason": "ترجمهٔ غیرطبیعی"
+      },
+      {
+        "id": "IIUA4S-317",
+        "gk": "72a78154",
+        "kind": "pres.note",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "IIUA4S-325",
+        "gk": "db0443eb",
+        "kind": "ex.instruction",
+        "reason": "فقدان نشانه‌گذاری"
+      },
+      {
+        "id": "IIUA4S-337",
+        "gk": "7a0f68c9",
+        "kind": "pres.table",
+        "reason": "انحراف معنایی در ترجمه اصطلاح"
+      },
+      {
+        "id": "IIUA4S-338",
+        "gk": "c914f075",
+        "kind": "pres.note",
+        "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+      },
+      {
+        "id": "IIUA4S-339",
+        "gk": "375033ed",
+        "kind": "pres.note",
+        "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+      },
+      {
+        "id": "IIUA4S-340",
+        "gk": "4342fa35",
+        "kind": "pres.note",
+        "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+      }
+    ]
+  },
+  "sweepOverlap": {
+    "sweepFile": "docs/qa/iiu-adv-a4-sweep-w2-2026-12-13.json",
+    "sampledFlagged": []
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4 را جایگزین نمی‌کند — کلاس verbatim مجاز مصوب G4 ①-هـ در داوری اعمال شد",
+  "sample": [
+    {
+      "id": "IIUA4S-001",
+      "gk": "b3e18b66",
+      "en": "10 A: Who do you think was behind the plot to bring down the government?",
+      "fa": "10 الف: فکر می‌کنی چه کسی پشت توطئه برای سقوط دولت بود؟ ب: نمی‌دانم، اما مطمئنم کشف خواهیم کرد. چیزی که در آن درگیر است را خواهیم فهمید.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "اضافه‌نویس غیرمربوط"
+    },
+    {
+      "id": "IIUA4S-002",
+      "gk": "b0b05e8d",
+      "en": "6 A friend tells you that they are determined to save up enough money to go travelling, but they don’t know how to do this.",
+      "fa": "6 دوستتان می‌گوید که مصمم است پس‌انداز کافی برای سفر کردن داشته باشد، اما نمی‌داند چطور این کار را انجام دهد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-003",
+      "gk": "64032fb9",
+      "en": "4 Travelling round the world living .......................... of a suitcase can be exciting at first but soon loses its novelty.",
+      "fa": "۴ دور دنیا سفر کردن و زندگی کردن .......................... یک چمدان در ابتدا می‌تواند هیجان‌انگیز باشد اما به‌زودی نوآوری خود را از دست می‌دهد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-004",
+      "gk": "feb12fea",
+      "en": "4 I found it hard to get started with my thesis, my spurs in my new job.",
+      "fa": "4 شروع کار روی پایان‌نامه برایم سخت بود، اما الان **روی آنم**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و نامربوط"
+    },
+    {
+      "id": "IIUA4S-005",
+      "gk": "957b0f5e",
+      "en": "7 They set up one of those social networking websites. It was an instant success and now they're laughing ......................................... .",
+      "fa": "7 یکی از آن وب‌سایت‌های شبکه‌ای اجتماعی را راه‌اندازی کردند. بلافاصله موفق شدند و حالا ......................................... می‌خندند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-006",
+      "gk": "626d43c3",
+      "en": "Lou: No, it's ...................................................... all day.",
+      "fa": "لو: نه، ...................................................... .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و نامربوط"
+    },
+    {
+      "id": "IIUA4S-007",
+      "gk": "dfe54de5",
+      "en": "their working hours. Teaching unions have (6) .................................... a retreat,' said union",
+      "fa": "فراخوانی برای (3) .................................... داده‌اند، و کریس بنکز در یک کنفرانس مطبوعاتی امروزی'",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و نامربوط"
+    },
+    {
+      "id": "IIUA4S-008",
+      "gk": "049b6575",
+      "en": "8 A: He's got himself into a very difficult position now financially.",
+      "fa": "8 الف: او الان به نظر می‌رسد به شدت از نظر مالی در یک موقعیت سخت قرار گرفته است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "اضافه‌نویس غیرمربوط"
+    },
+    {
+      "id": "IIUA4S-009",
+      "gk": "efd42ca2",
+      "en": "4 Management has introduced some face-saving measures in the attempt to make the problems seem less serious.",
+      "fa": "4 مدیریت برخی اقدامات **چهره‌نمایان** را برای به نظر رساندن مشکلات کمتر جدی معرفی کرده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-010",
+      "gk": "6562be7c",
+      "en": "2 We don't know what could happen a year down | a collision course.",
+      "fa": "2 نمی‌دانیم چه ممکن است یک سال دیگر در آینده پیش بیاید | یک مسیر برخورد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و نامربوط"
+    },
+    {
+      "id": "IIUA4S-011",
+      "gk": "cfc70f5d",
+      "en": "1 There's a ............................... difference ............................... economy class and business class when you fly long distance.",
+      "fa": "۱ تفاوت ............................... میان کلاس اقتصادی و کلاس بیزینس هنگام پروازهای دوربرد بسیار ............................... است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-012",
+      "gk": "55493329",
+      "en": "4 If you do that, you'll play a lousy hand. You've had so much bad luck.",
+      "fa": "4 اگر این کار را بکنی، یک دست بد می‌گیری. اینقدر بدشانسی آورده‌ای.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-013",
+      "gk": "ac6a06b8",
+      "en": "3 Of course my idea's a good one! I'm not just a pretty head!",
+      "fa": "3 البته ایده من عالیه! من فقط یه **سر خوش‌تر و زیبا** نیستم!",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-014",
+      "gk": "4bb93317",
+      "en": "8 I'm afraid I scored an own ............................ when I told my boss that I didn't really need a pay rise.",
+      "fa": "8 متاسفانه من یک ............................ به خودی خود زدم وقتی به رئیس گفتم که واقعاً نیاز به افزایش حقوق ندارم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-015",
+      "gk": "f85821f2",
+      "en": "4 In court, the accused said he had never laid his hand on anyone and denied the charges.",
+      "fa": "4 در دادگاه، متهم گفت هرگز **دست به کسی نزده** و اتهامات را رد کرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-016",
+      "gk": "555af4ab",
+      "en": "6 There is a need for more joined-.............................. thinking from our managers.",
+      "fa": "6 نیاز به تفکر بیشتر .............................. از سوی مدیران ما وجود دارد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و نامربوط"
+    },
+    {
+      "id": "IIUA4S-017",
+      "gk": "e3679d4b",
+      "en": "6 Melanie is always the life and limb every day to help others.",
+      "fa": "6 ملانی همیشه **جان و مال** خود را در آن ترافیک به خطر می‌اندازد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-018",
+      "gk": "8259f32f",
+      "en": "6 He sued the newspaper for libel, won his case and took them ......................................... .",
+      "fa": "6 او روزنامه را به اتهام تهمت دادن به دادگاه کشاند، پرونده‌اش را برد و ......................................... گرفت.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-019",
+      "gk": "691dd4c9",
+      "en": "1 Kasia didn't have the heart ........................ refuse to help her little brother.",
+      "fa": "1 کاشیا قلبی برای ........................ کردن کمک به برادر کوچکترش نداشت.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-020",
+      "gk": "4cb5dc95",
+      "en": "1 Barbara Matthews, the British actress, has agreed to take the part if, and it’s a [big / strong / hard] if, she gets the co-star she has requested.",
+      "fa": "1 باربارا متیوز، بازیگر بریتانیایی، پذیرفته است که نقش را بپذیرد، و البته این یک [big / strong / hard] if است، اگر ستارهٔ همبازی‌ای که درخواست کرده را بگیرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-021",
+      "gk": "c1935798",
+      "en": "7 The film was really exciting and kept us on the edge | the show.",
+      "fa": "۷ فیلم واقعاً هیجان‌انگیز بود و ما را **در انتظار** | نمایش نگه داشت.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-022",
+      "gk": "7b1886c9",
+      "en": "bumper | miss | neat | blue | neck | nook | take | tear | there | tidy | wear",
+      "fa": "bumper | miss | neat | blue | neck | nook | take | tear | there | tidy | wear",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-023",
+      "gk": "28322cab",
+      "en": "5 Alex went home early, leaving me .................................. and dry at the party with no one else to talk to.",
+      "fa": "۵ الکس زودتر از موعد به خانه رفت و مرا .................................. و خشک در مهمانی تنها با هیچ کسی برای صحبت کردن باقی گذاشت.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-024",
+      "gk": "f3dfcf08",
+      "en": "3 Receiving a sizeable winddrop from one of our investments allowed us to extend our premises.",
+      "fa": "3 دریافت یک **بادآورد** بزرگ از یکی از سرمایه‌گذاری‌هایمان به ما اجازه داد فضای خود را گسترش دهیم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-025",
+      "gk": "09751ac0",
+      "en": "1 Richard said it was no picnic for someone of his age to get used to a new job. Was it easy or difficult for Richard when he started his new job?",
+      "fa": "۱ ریچارد گفت برای کسی از سن او، عادت کردن به کار جدید **کاری آسوده نبود**. آیا برای ریچارد شروع کار جدید آسان بود یا دشوار؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-026",
+      "gk": "82c97a90",
+      "en": "2 All players must be __confident that they know__ the rules of the game.",
+      "fa": "۲. همهٔ بازیکنان باید __مطمئن باشند که می‌دانند__ قوانین بازی را.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-027",
+      "gk": "6c4c975b",
+      "en": "1 You should think [over / double / twice] before you give anyone your personal details.",
+      "fa": "1 باید قبل از اینکه جزئیات شخصی‌ات را به کسی بدهی، [دوباره / دو بار] فکر کنی.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-028",
+      "gk": "84ae5de3",
+      "en": ".................................................................. a lot earlier.",
+      "fa": ".................................................................. خیلی زودتر از این خانه را ترک می‌کنند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ ساختار پایپ"
+    },
+    {
+      "id": "IIUA4S-029",
+      "gk": "be1c981d",
+      "en": "6 Are you more likely to say 'I don't have the heart to' do something a) pleasant or b) unpleasant?",
+      "fa": "۶ آیا بیشتر احتمال دارد بگویید «من **جرأت ندارم**» کاری را انجام دهم a) که لذت‌بخش است یا b) که ناراحت‌کننده است؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-030",
+      "gk": "1c040930",
+      "en": "3 Tim was smaller than the other judo players, but he __was as successful as anyone else__.",
+      "fa": "3 تیم از دیگران جودوکارها کوچکتر بود، اما او **موفق بود مثل هر دیگری**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ ساختار bold"
+    },
+    {
+      "id": "IIUA4S-031",
+      "gk": "e0b7f6cf",
+      "en": "6 Nothing's happening. Things have come to | a nosedive recently.",
+      "fa": "6 هیچ اتفاقی نمی‌افتد. امور به | یک سقوط ناگهانی اخیراً رسیده‌اند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-032",
+      "gk": "d58325c1",
+      "en": "3 True or false? If someone falls over themselves to do something, it means they have an accident.",
+      "fa": "3 درست یا نادرست؟ اگر کسی برای انجام کاری از خودش فراتر می‌رود، به این معناست که دچار حادثه شده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-033",
+      "gk": "38b8ea3b",
+      "en": "3 I was .................................................. and didn't hear her enter the room.",
+      "fa": "3 من .................................................. بودم و صدای ورود او به اتاق را نشنیدم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-034",
+      "gk": "718b37e6",
+      "en": "2 You are determined that someone will accept your invitation to dinner.",
+      "fa": "۲ مصمم هستی که کسی دعوتت به شام را بپذیرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-035",
+      "gk": "7ceb5d8b",
+      "en": "5 Emma __was behaving towards Jakob in a very affectionate way__ at the barbecue last week.",
+      "fa": "5 اما **در باره جیکوب با طراوت و محبت رفتار می‌کرد** در باربیکیوی هفته گذشته.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ ساختار bold"
+    },
+    {
+      "id": "IIUA4S-036",
+      "gk": "ddef2f2e",
+      "en": "4 Trying to park in town was an absolute [nightfall / nightcap / nightmare] this morning.",
+      "fa": "4 تلاش برای پارک کردن در شهر امروز صبح یک کابوس مطلق بود.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-037",
+      "gk": "074589fa",
+      "en": "3 There are no .................................................... as to how you should behave in circumstances like these.",
+      "fa": "3 .................................................... در مورد اینکه چگونه باید در شرایطی مانند این رفتار کنید وجود ندارد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-038",
+      "gk": "582ed37a",
+      "en": "5 Barry went out to celebrate ......................................................... from his doctor.",
+      "fa": "5 بری برای ......................................................... از پزشکش بیرون رفت تا جشن بگیرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-039",
+      "gk": "523d711c",
+      "en": "5 Jackson was underneath no illusions about how long it would take his business to get established.",
+      "fa": "5 جکسون **هیچ توهمی** نداشت که برای کسب‌وکارش چقدر طول می‌کشد تا تثبیت شود.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-040",
+      "gk": "2d315fd7",
+      "en": "1 Let’s hire Dan. He has a lot of get ............................ and go, and will really inspire the team.",
+      "fa": "۱ بیایان دان را استخدام کنیم. او خیلی get ............................ and go دارد و واقعاً تیم را الهام‌بخش خواهد شد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-041",
+      "gk": "64f10f0f",
+      "en": "B: I know, it's really .................................................. .",
+      "fa": "ب: می‌دانم، واقعاً .................................................. .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-042",
+      "gk": "9497716e",
+      "en": "4 .................................................. , we must give a definition of family law before we can apply it to the case in question.",
+      "fa": "4 .................................................. باید تعریف از حقوق خانواده را قبل از اینکه بتوانیم آن را به مورد مورد نظر اعمال کنیم، ارائه دهیم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-043",
+      "gk": "a23eb452",
+      "en": "his (2) .................................... about government come out (5) .................................... and we are",
+      "fa": "برنامه‌های دولت (2) .................................... را آشکار کردند (5) .................................... و ما مطمئن هستیم که دولت مجبور خواهد شد'",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-044",
+      "gk": "ddf8ba8a",
+      "en": "1 The music festival went on a swing and a lot of money was raised for charity.",
+      "fa": "1 جشنواره موسیقی **روی غلطه رفت** و پول زیادی برای خیریه جمع‌آوری شد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-045",
+      "gk": "12a71a57",
+      "en": "1 I'd like all hands on .................................. for the next few hours, please.",
+      "fa": "۱ من می‌خواهم تمام نیروها برای چند ساعت آینده .................................. در دسترس باشند، لطفاً.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-046",
+      "gk": "fbd12ea0",
+      "en": "3 I got the shock .......................... my life when I switched on the TV and saw my mum being interviewed.",
+      "fa": "3 وقتی تلویزیون را روشن کردم و مادرم در حال مصاحبه دیدم، .......................... زندگی‌ام را متحمل شدم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-047",
+      "gk": "a1314409",
+      "en": "1 If someone is very kind to others, do they have a) a heart of stone or b) a heart of gold?",
+      "fa": "1 اگر کسی با دیگران خیلی مهربان است، آیا a) قلب سنگین دارد یا b) قلب طلا دارد؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-048",
+      "gk": "a0a838d8",
+      "en": "4 She changed jobs and got a golden hello from her new employer.",
+      "fa": "۴ او شغلش را تغییر داد و از کارفرمای جدیدش یک **پاداش خوش‌آمدگویی** دریافت کرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-049",
+      "gk": "63b2895f",
+      "en": "2 After some __initial small problems__, the business began to do well. (TEETHING)",
+      "fa": "2 پس از چند مشکل **اولیه کوچک**، کسب‌وکار شروع به پیشرفت کرد. (TEETHING)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-050",
+      "gk": "860ba3b3",
+      "en": "5 Whenever a new person takes over as manager, they disturb the ................................................., at least to some extent.",
+      "fa": "۵. هر زمان شخص جدیدی مدیریت را بر عهده می‌گیرد، ................................................. را به اندازهٔ حداقل به هم می‌زند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-051",
+      "gk": "c54e4c9e",
+      "en": "1 Dad almost split a blood vessel when I told him I'd driven into his car.",
+      "fa": "1 وقتی به پدرم گفتم که به ماشینش برخورد کرده‌ام، تقریباً از خجالت و خشم منفجر شد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-052",
+      "gk": "cc9c204d",
+      "en": "B: Yes, let's ......................................................... together.",
+      "fa": "ب: آره، بیا ......................................................... .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-053",
+      "gk": "9283d492",
+      "en": "7 There have been problems all week – it's just been a chapter of | the trees.",
+      "fa": "7 تمام هفته مشکلاتی بوده – فقط یک فصل از | درختان بوده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-054",
+      "gk": "cb5eb667",
+      "en": "billions of pounds. And often it's an inside .......................... involving someone working",
+      "fa": "میلیاردها پوند. و اغلب این یک .......................... داخلی است که شامل کسی است که کار می‌کند",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-055",
+      "gk": "10a56855",
+      "en": "2 OK, kids – __that's enough__. I know where you've been hiding my glasses!",
+      "fa": "2 باشه بچه‌ها — __کافی است__. من می‌دانم عینکم را کجا پنهان کرده‌اید!",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-056",
+      "gk": "8db82fb0",
+      "en": "5 Avril, can you help me with this? Two heads ......................................................... .",
+      "fa": "۵ آوریل، می‌توانی در این کار به من کمک کنی؟ دو سر ......................................................... .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-057",
+      "gk": "cc0db7a5",
+      "en": "8 If someone talks about something ad infinitum, they talk about it for a long time.",
+      "fa": "۸. اگر کسی دربارهٔ چیزی **ad infinitum¹¹** (تا بی‌نهایت) صحبت کند، دربارهٔ آن برای مدت طولانی صحبت می‌کند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-058",
+      "gk": "c3293fbe",
+      "en": "Teachers are on the (1) .................................... have instantly agreed to oppose the plans, with",
+      "fa": "معلمان در (1) .................................... فوریاً مخالفت با برنامه‌ها را پذیرفتند و در صورت لزوم به **اعمال اقدامات اعتصابی** اقدام خواهند کرد. 'همه اعضای ما'",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-059",
+      "gk": "f38b0b14",
+      "en": "3 A: He drove off very quickly, didn’t he? B: Yes, he was driving ........................... .",
+      "fa": "3 A: خیلی سریع دور زد، نه؟ B: بله، داشت می‌دوید ........................... .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-060",
+      "gk": "7f841549",
+      "en": "2 Mr Mills has gone right into the hands of his critics by admitting that he made errors in the past.",
+      "fa": "۲ آقای میلز با این که اعتراف کرده در گذشته مرتکب اشتباهاتی شده، مستقیماً به دست منتقدان خود افتاده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-061",
+      "gk": "bc408831",
+      "en": "3 This sentence in your essay is a ................................................. – it’s not logically connected to your previous point.",
+      "fa": "۳. این جمله در مقاله شما یک ................................................. است – از نظر منطقی به نقطهٔ قبلی شما مرتبط نیست.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-062",
+      "gk": "9be4a9a9",
+      "en": "1 __It’s extremely__ noisy here – shall we go somewhere quieter?",
+      "fa": "۱ __خیلی__ اینجا شلوغه – بریم جای آرام‌تری؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-063",
+      "gk": "bbfdbdfd",
+      "en": "3 Learning how to manage your finances is part ......................................................... of becoming an adult.",
+      "fa": "۳ یادگیری مدیریت امور مالی بخشی ......................................................... از شدن یک بزرگسال است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-064",
+      "gk": "89477715",
+      "en": "2 Lena is very nice, but she’s no oil painting. Is Lena pretty?",
+      "fa": "۲ لنا خیلی مهربان است، اما **زیبا نیست**. آیا لنا زیبا است؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-065",
+      "gk": "a751e98a",
+      "en": "6 The new manager is good at __saying things that make her popular__. (GALLERY)",
+      "fa": "6 مدیر جدید در **گفتن چیزهایی که او را محبوب می‌کند** خوب است. (GALLERY)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-066",
+      "gk": "12e0a42e",
+      "en": "B: Well, you often have ........................................................ , especially between sons",
+      "fa": "ب: خب، شما اغلب ........................................................ دارید، به خصوص بین پسران و پدران.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-067",
+      "gk": "6fae3655",
+      "en": "1 Tim: Edward's moving to New York. He said he needs more excitement in his life.",
+      "fa": "1 تیم: ادوارد به نیویورک نقل مکان می‌کند. گفت که در زندگی‌اش هیجان بیشتری نیاز دارد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-068",
+      "gk": "b8516c0b",
+      "en": "6 Which idiom is based on a metaphor relating to a breaking box?",
+      "fa": "6 کدام اصطلاح مبتنی بر استعاره‌ای مربوط به جعبه‌ای شکسته است؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-069",
+      "gk": "a14e2583",
+      "en": "2 Tilly’s father was happy about her plans to marry, but her mother was cool with it.",
+      "fa": "2 پدر تیللی در مورد برنامه‌هایش برای ازدواج خوشحال بود، اما مادرش نسبت به آن بی‌تفاوت بود.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-070",
+      "gk": "2f3d1a9b",
+      "en": "4 'No, banks are on the .......................... all the time, defrauding us and pulling the",
+      "fa": "۴ «نه، بانک‌ها همیشه در حال .......................... هستند، ما را فریب می‌دهند و",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-071",
+      "gk": "533583e6",
+      "en": "7 Sue has no principles when it comes to making money. (GRANDMOTHER)",
+      "fa": "7 sue هیچ اصولی در مورد پیسازی ندارد. (GRANDMOTHER)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-072",
+      "gk": "f7b56790",
+      "en": "8 If a boss likes to run a tight ship, is he/she a) strict or b) relaxed?",
+      "fa": "8 اگر یک مدیر علاقه دارد کشتی را سفت و محکم هدایت کند، آیا او a) سخت‌گیر است یا b) آسوده است؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-073",
+      "gk": "2d3334aa",
+      "en": "3 ............................. cover ............................. darkness",
+      "fa": "3 ............................. cover ............................. darkness",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-074",
+      "gk": "a5c3f0fb",
+      "en": "2 unhappy? 'I feel .............................................. today.'",
+      "fa": "2 ناراحت؟ 'امروز .............................................. احساس می‌کنم.'",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-075",
+      "gk": "955f58c2",
+      "en": "2 Would you give a wide berth to a) something that attracts you or b) something that you do not want to approach?",
+      "fa": "2 از چیزی که a) شما را جذب می‌کند یا b) چیزی که نمی‌خواهید به آن نزدیک شوید، **فاصله می‌گیرید**؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-076",
+      "gk": "2cfbcffb",
+      "en": "3 The company realised that it had to [change / tighten / trim] its sails because of the economic recession.",
+      "fa": "3 شرکت متوجه شد که به خاطر رکود اقتصادی باید **سایه‌بان‌هایش را کوچک کند**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-077",
+      "gk": "09617758",
+      "en": "3 It’ll be to management’s advantage to __come to a compromise with the union__.",
+      "fa": "۳ به نفع مدیریت است که __به یک مصالحه با اتحادیه برسد__.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-078",
+      "gk": "09c46752",
+      "en": "2 I have __a different opinion from__ everyone else in my family about where we should go on holiday.",
+      "fa": "۲ من **نظری متفاوت با** بقیه اعضای خانواده‌ام دارم که کجا در تعطیلات برویم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-079",
+      "gk": "a0d551b8",
+      "en": "2 Our company is planning to .......................... a new marketing campaign in April.",
+      "fa": "۲ شرکت ما در برنامه‌ریزی برای .......................... یک کمپین بازاریابی جدید در آوریل است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-080",
+      "gk": "d208e45c",
+      "en": "6 If you were making good headway with your language studies, would you be a) pleased or b) upset?",
+      "fa": "6 اگر در یادگیری زبان **پیشرفت خوبی** می‌کردید، آیا a) خوشحال می‌شدید یا b) ناامید می‌شدید؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-081",
+      "gk": "b3a5124e",
+      "en": "2 a hard .............................. to crack 6 learn the hard ..............................",
+      "fa": "2 a hard .............................. to crack 6 learn the hard ..............................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-082",
+      "gk": "8bdc716a",
+      "en": "3 Rita Soraz is a) loved by everyone in Hollywood b) hated by everyone in Hollywood c) missed by everyone in Hollywood.",
+      "fa": "3 ریتا سوراز a) توسط همهٔ مردم هالیوود دوست داشته می‌شود b) توسط همهٔ مردم هالیوادو نفرت‌انگیز است c) توسط همهٔ مردم هالیوادو فراموش شده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "نام هالیوادو غلط است"
+    },
+    {
+      "id": "IIUA4S-083",
+      "gk": "1bac96b5",
+      "en": "7 He's trying to be enthusiastic, but you can tell his heart isn't really ........................ it.",
+      "fa": "7 او سعی می‌کند پرانرژی باشد، اما می‌توانی بفهمی قلبش واقعاً ........................ نیست.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-084",
+      "gk": "d2e3ba54",
+      "en": "1 If you oil the wheels of something, you a) make something happen very suddenly b) make it easier for something to happen c) stop something happening.",
+      "fa": "1 اگر چرخ‌های چیزی رو چرب کنی، تو a) باعث می‌شی یه اتفاق خیلی زود بیفته b) باعث می‌شی چیزی راحت‌تر اتفاق بیفته c) باعث می‌شی یه اتفاقی رخ نده.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-085",
+      "gk": "08ede6e6",
+      "en": "5 I have __some time when we could meet__ on Thursday afternoon if that suits you.",
+      "fa": "5 اگر برای شما مناس باشد، در بعدازظهر چهارشنبه __زمانی دارم که می‌توانیم ملاقات کنیم__.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-086",
+      "gk": "00d420b8",
+      "en": "1 She's pregnant. .................................................",
+      "fa": "۱ او باردار است. .................................................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-087",
+      "gk": "235d521b",
+      "en": "7 Harry is a real chip off and blood and gone to join the army.",
+      "fa": "7 هری واقعاً **یک تکه از همان قالب است** و **خون و خویشاوندی**ش به ارتش پیوسته.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ ناقص و اشتباه اصطلاح"
+    },
+    {
+      "id": "IIUA4S-088",
+      "gk": "5619a212",
+      "en": "6 Freda: Did you see who was driving when the accident happened?",
+      "fa": "6 فردا: دیدی کی رانندگی می‌کرد وقتی حادثه اتفاق افتاد؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-089",
+      "gk": "fc810f85",
+      "en": "2 If you do something on autopilot, you do it a) without thinking b) using a computer c) deliberately.",
+      "fa": "2 اگر کاری را بدون فکر کردن انجام دهید، a) بدون فکر کردن b) با استفاده از کامپیوتر c) عمداً انجام می‌دهید.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ ناقص و اشتباه گزینه‌ها"
+    },
+    {
+      "id": "IIUA4S-090",
+      "gk": "b7f46435",
+      "en": "Which binomials do these pictures make you think of? Complete the captions.",
+      "fa": "این دوجمله‌ای‌ها (binomials) را به کدام تصاویر مرتبط می‌دانید؟ عنوان‌ها را کامل کنید.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-091",
+      "gk": "b2e1fe85",
+      "en": "5 The singers were all great, but the young soprano stole | of our seats.",
+      "fa": "۵ خوانندگان همه عالی بودند، اما سوپرانوی جوان **نقش اول** | از صندلی‌های ما را به خود اختصاص داد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ ناقص و اشتباص اصطلاح"
+    },
+    {
+      "id": "IIUA4S-092",
+      "gk": "21c6f716",
+      "en": ".................................................................. .",
+      "fa": ".................................................................. .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-093",
+      "gk": "20baab98",
+      "en": "4 Schools often encourage their students to collect as many ............................ to their bow",
+      "fa": "۴ مدارس اغلب دانشجویان خود را تشویق می‌کنند تا تا حد امکان به تیر و کمان خود ............................ را اضافه کنند",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-094",
+      "gk": "95a42858",
+      "en": "When Sam first went travelling, he really missed his (1) ......................................... , like hot water",
+      "fa": "وقتی سام اولین بار سفر رفت، واقعاً (1) ......................................... هایش را مثل آب گرم",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ ناقص و ناقص"
+    },
+    {
+      "id": "IIUA4S-095",
+      "gk": "a7e1bd35",
+      "en": "2 He's naked. .................................................",
+      "fa": "۲ او برهنه است. .................................................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-096",
+      "gk": "1603a363",
+      "en": "5 Clare felt the shock of her life when she saw the police officer at her door.",
+      "fa": "5 کلر **شوک زندگی‌اش** را وقتی افسر پلیس را در درب خانه‌اش دید، احساس کرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-097",
+      "gk": "eed5a2e7",
+      "en": "3 I need to go shopping. The kids have eaten us out of ............................ and home.",
+      "fa": "3 باید بروم خرید بکنم. بچه‌ها ما را ............................ و خالی کرده‌اند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-098",
+      "gk": "bdd2ecd0",
+      "en": "1 Don’t worry, it’s just __one of those problems where everyone gets upset and then it’s forgotten__ . (STORM)",
+      "fa": "۱ نگران نباش، فقط یکی از آن مشکلات است که همه ناراحت می‌شوند و سپس فراموش می‌شود ____. (STORM)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ساختار پایپ معکوس شده"
+    },
+    {
+      "id": "IIUA4S-099",
+      "gk": "cfca9ad4",
+      "en": "1 Julie was doing a crossword and listening to the radio with half her ear.",
+      "fa": "1 جولیه در حال حل جدول کلمات و گوش دادن به رادیو با نیم گوشش بود.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-100",
+      "gk": "e2839eca",
+      "en": "2 How could you harm your brother? He's your own .......................... and",
+      "fa": "۲ چگونه می‌توانی برادرت را آسیب بزنی؟ او همان .......................... تو است و",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-101",
+      "gk": "741bdf99",
+      "en": "1 I try to __avoid__ the city centre on Saturdays if I possibly can. (BERTH)",
+      "fa": "۱ من در صورت امکان تلاش می‌کنم که مرکز شهر را در روزهای شنبه __اجتناب__ کنم. (BERTH)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-102",
+      "gk": "fafe2349",
+      "en": "5 Children eventually .................................................... that life is not always fair.",
+      "fa": "5 کودکان در نهایت .................................................... می‌آموزند که زندگی همیشه منصفانه نیست.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-103",
+      "gk": "bac8e187",
+      "en": "4 .............................. a hard bargain 8 feel hard .............................. by",
+      "fa": "4 .............................. a hard bargain 8 feel hard .............................. by",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-104",
+      "gk": "bf63311c",
+      "en": "4 A: Her husband is so selfish. he never shares anything, even if he doesn't want it.",
+      "fa": "۴ A: شوهرش خیلی خودخواهه. هیچی باهامون تقسیم نمی‌کنه، حتی اگه خودش نخواد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "غیررسمی‌سازی بیش از حد"
+    },
+    {
+      "id": "IIUA4S-105",
+      "gk": "7d94fb28",
+      "en": "6 My feet and hands were __completely cold__, so I sat in front of the fire, had a bowl of __very hot__ soup and soon felt better.",
+      "fa": "6 پاهای دست‌هایم __کاملاً سرد__ بود، بنابراین روبروی آتش نشستم، یک کاسه __بسیار گرم__ سوختم و به زودی احساس بهتری پیدا کردم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-106",
+      "gk": "36b17b78",
+      "en": "3 You hate meetings and I hate meetings, so that makes ......................................................... .",
+      "fa": "۳ تو جلسات را دوست نداری و من هم جلسات را دوست ندارم، پس ما ......................................................... .",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-107",
+      "gk": "c1d11b7c",
+      "en": "3 My son’s got a real .................................. of adventure. He’s going travelling around the world for a year.",
+      "fa": "3 پسرم واقعاً .................................. ماجراجویی دارد. می‌خواهد یک سال دور دنیا سفر کند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-108",
+      "gk": "fb730ca3",
+      "en": "6 Just .......................... you and me, I'm thinking of applying for a new job.",
+      "fa": "۶ فقط .......................... تو و من، من در حال فکر کردن برای درخواست شغل جدید هستم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-109",
+      "gk": "c7532c66",
+      "en": "8 I'm embarrassed to go to restaurants with him; he eats to a turn.",
+      "fa": "8 با او به رستوران رفتن برایم شرم‌آور است؛ او مثل یک خوک غذا می‌خورد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-110",
+      "gk": "59783570",
+      "en": "4 When you're looking for a new flat, location is __the most important thing to consider__.",
+      "fa": "4 وقتی دنبال آپارتمان جدید می‌گردی، موقعیت مکانی __مهم‌ترین موردی است که باید در نظر بگیری__.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-111",
+      "gk": "73a7e8f0",
+      "en": "2 Suddenly, everything went hayware and there was complete chaos.",
+      "fa": "2 ناگهان، همه‌چیز **بی‌قابلیت** شد و هرج و مرج کامل برقرار شد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-112",
+      "gk": "0b63d49a",
+      "en": "2 Jaime's mother was __very surprised__ by his decision to leave school. (ABACK)",
+      "fa": "۲ مادر خائمه **خیلی متعجب** از تصمیمش برای ترک مدرسه بود. (ABACK)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ساختار شکسته"
+    },
+    {
+      "id": "IIUA4S-113",
+      "gk": "840c15b8",
+      "en": "2 Who has a friend who is only there when things are going well? |",
+      "fa": "2 چه کسی دوستی دارد که فقط وقتی اوضاع خوب است حضور دارد؟ |",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-114",
+      "gk": "1cfb4a2f",
+      "en": "2 He'll never stop causing trouble - a .......................... can't change its spots.",
+      "fa": "۲ هرگز از ایجاد مزاحمت دست برنخواهد داشت - یک .......................... نمی‌تواند لکه‌های خود را تغییر دهد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-115",
+      "gk": "6cd5065d",
+      "en": "4 I’d never share an apartment with her – she’d be the flatmate of hell.",
+      "fa": "4 هرگز با او آپارتمان به اشتراک نمی‌گذارم – او **هم‌اتاقی جهنم** خواهد بود.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-116",
+      "gk": "a82b8504",
+      "en": "4 My friend Roger has stood by me through good times and bad times.",
+      "fa": "4 دوست من راجر در خوبی‌ها و بدی‌ها پشتیبان من بوده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-117",
+      "gk": "f0444676",
+      "en": "3 ............................................... gets my goat.",
+      "fa": "۳ ............................................... عصبانیت مرا برمی‌انگیزد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-118",
+      "gk": "f286b41a",
+      "en": "2 Harry: You've bought another pair of shoes?! How much were they?",
+      "fa": "2 هری: یه جفت کفش دیگه خریدی؟ چقدر بود؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-119",
+      "gk": "75be316f",
+      "en": "Look up *hard* in the Cambridge Idioms Dictionary at http://dictionary.cambridge.org/. Make a note of three other interesting idioms that you find there. Write them down in example sentences.",
+      "fa": "کلمهٔ *hard* را در دیکشنری اصطلاحات کمبریج در آدرس http://dictionary.cambridge.org/ جستجو کنید. سه اصطلاح جالب دیگر که آنجا پیدا می‌کنید یادداشت کنید. آن‌ها را در مثال‌های جمله‌ای بنویسید.",
+      "kind": "extra.note",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-120",
+      "gk": "d0357ad4",
+      "en": "Match the following literal translations to idioms on the opposite page: *cream of the cream, it does not follow, a done deed.* What is the connection between the translation and the way the idiom is used in English?",
+      "fa": "ترجمه‌های تحت‌اللفظی زیر را با اصطلاحات صفحهٔ مقابل مطابقت دهید: *خروارهای طلایی، این دنبال نمی‌شود، یک کار تمام شده.* ارتباط بین ترجمه و نحوهٔ استفاده از اصطلاح در انگلیسی چیست؟",
+      "kind": "extra.note",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-121",
+      "gk": "9417422f",
+      "en": "wild horses couldn't make me | **Wild horses couldn't make me** have a filling at the dentist's without an injection. | I would never",
+      "fa": "wild horses couldn't make me | **اسبان وحشی نمی‌توانستند مرا** وادار کنند تا بدون تزریق دندانپزشکی دندانم را پر کنم. | هرگز",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-122",
+      "gk": "f5550faf",
+      "en": "be / live in a dream world | He's **living in a dream world** if he thinks he'll become a famous pop star. | has unrealistic hopes (usually used in continuous form)",
+      "fa": "در دنیای رویا زندگی کردن | او اگر فکر کند که می‌شود یک ستارهٔ پاپ مشهور، **در دنیای رویا زندگی می‌کند**. | امیدهای غیرواقع‌پندارانه دارد (معمولاً به صورت استمراری به کار می‌رود)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-123",
+      "gk": "e37c6b91",
+      "en": "the game’s up | He’s got away with lying for a long time, but **the game’s up** now. | used to say that someone’s secret activities are known and must now stop",
+      "fa": "بازی تمام است | او مدت‌هاست دروغ گفتن را پشت سر گذاشته، اما حالا **بازی تمام است**. | برای گفتن که فعالیت‌های مخفی کسی شناخته شده و باید متوقف شود",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-124",
+      "gk": "8ed297e0",
+      "en": "pardon my French | He’s such a bloody idiot, **pardon my French**. | apologies for swearing (humorous)",
+      "fa": "ببخشید فرانسه‌ام | او آنقدلر احمق است، **ببخشید فرانسه‌ام**. | عذرخواهی به خاطر فحش دادن (طنز)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-125",
+      "gk": "3051eb41",
+      "en": "(straight) from the horse's mouth | Guess what? Juan is going to work in Moscow! I got it **straight from the horse's mouth**! | from the person concerned",
+      "fa": "(مستقیم) از زبان خودِ شخص | حدس بزنید؟ خوان قرار است مسکو برود! این را **مستقیماً از زبان خودش** شنیدم! | از خودِ شخص ذی‌ربان",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-126",
+      "gk": "2f70af3a",
+      "en": "the silent majority | I don't think their new policy represents the views of **the silent majority**. | large number of people who do not express their opinions publicly",
+      "fa": "اکثریت خاموش | فکر نمی‌کنم سیاست جدیدشان نظرهای **اکثریت خاموش** را نشان دهد. | تعداد زیادی از افرادی که نظراتشان را به صورت عمومی بیان نمی‌کنند",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-127",
+      "gk": "072e8e25",
+      "en": "Although the twins look the same, when you talk to them you realise they're like **chalk and cheese**. | totally different (informal)",
+      "fa": "با اینکه دوقلوها شبیه هم به نظر می‌رسند، وقتی با آن‌ها صحبت می‌کنی متوجه می‌شوی که مثل **chalk and cheese** (آهو و آهو) هستند. | کاملاً متفاوت (غیررسمی)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم ترجمه اصطلاح"
+    },
+    {
+      "id": "IIUA4S-128",
+      "gk": "3a45f473",
+      "en": "receive a windfall | Investors will each **receive a windfall** of $10,000. | get some unexpected money",
+      "fa": "دریافت ناگهانی پول | سرمایه‌گذاران هر کدام **یک مبلغ ناگهانه ۱۰,۰۰۰ دلار دریافت خواهند کرد**. | پولی غیرمنتظره دریافت کردن",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-129",
+      "gk": "a4920c46",
+      "en": "The website www.cheapholidays.org **does exactly what it says on the tin**. | does exactly what it claims to do",
+      "fa": "وب‌سایت www.cheapholidays.org **همان کاری را انجام می‌دهد که روی قوطی آن نوشته شده**. | دقیقاً همان کاری را انجام می‌دهد که ادعا می‌کند انجام می‌دهد",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-130",
+      "gk": "a83ca35d",
+      "en": "Software engineers now have to rethink the design of the *Redray* software that failed to work as planned. |",
+      "fa": "مهندسان نرم‌افزار اکنون باید طراحی نرم‌افزار *ردری* که طبق برنامه کار نکرد را بازبینی کنند. |",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-131",
+      "gk": "a99ee3c3",
+      "en": "**I’ll believe it when I see it.** | I’m doubtful that it will happen.",
+      "fa": "**وقتی ببینم باور می‌کنم**. | شک دارم که اتفاق بیفتد.",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-132",
+      "gk": "94ac547d",
+      "en": "An old flame⁹ makes an appearance this week. Are you ready to settle down or do you want to stay footloose and fancy-free¹⁰ forever?",
+      "fa": "یک **شعله‌ی قدیمی**⁹ این هفته ظاهر می‌شود. آماده‌ای که جا بمانی یا برای همیشه **آزاد و بی‌مسئولیت¹⁰** بمانی؟",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-133",
+      "gk": "0532ea10",
+      "en": "not be your bag | Playing cards **is not my bag.** It's really boring! | is not something I am interested in or like (informal)",
+      "fa": "چیز مورد علاقه‌ات نبودن | بازی ورق **چیز مورد علاقه‌ام نیست**. واقعاً خسته‌کننده است! | چیزی نیست که به آن علاقه داشته باشم یا دوست داشته باشم (غیررسمی)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-134",
+      "gk": "9ef11dd4",
+      "en": "your glad rags | Come on, put **your glad rags** on. I’m going to take you out to dinner. | your best clothes (humorous)",
+      "fa": "your glad rags | بیا، **لباس‌های خوبت رو بپوش**. می‌خوام برات شام بیرون ببرم. | لباس‌های بهترینت (طنزآمیز)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص و انگلیسی باقی‌مانده"
+    },
+    {
+      "id": "IIUA4S-135",
+      "gk": "48ecabf2",
+      "en": "run out of patience | I'm **running out of patience** with these naughty children. | am beginning to feel annoyed",
+      "fa": "صبرم از بین رفتن | من **در حال از دست دادن صبرم** هستم با این بچه‌های شیطنت‌آمیز. | شروع به احساس ناراحتی کرده‌ام",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-136",
+      "gk": "575fb22f",
+      "en": "sleep on it | Don't decide now – **sleep on it** and see how you feel in the morning. | postpone making a decision until after a night's sleep",
+      "fa": "sleep on it | الان تصمیم نگیرید – **روی آن بخوابید** و صبح ببینید چه حسی دارید. | تصمیم‌گیری را تا بعد از یک شب خواب به تعویق اندازید",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-137",
+      "gk": "05fa8aba",
+      "en": "act / play the fool | He’d be a nicer person if he didn’t **play the fool** so much. | behave in a silly way, often to make people laugh",
+      "fa": "act / play the fool | اگر او اینقدر **بازی خنده‌دار** انجام نمی‌داد، شخص بهتری بود. | به شیوه‌ای احمقانه رفتار می‌کند، اغلب برای اینکه مردم بخندند",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-138",
+      "gk": "e6403fe2",
+      "en": "B: I know, but **nothing ventured, nothing gained.** [you need to take risks to achieve something]",
+      "fa": "ب: می‌دانم، ولی **ریسک نکردن، یعنی به دست نیوردن**. [برای به دست آوردن چیزی باید ریسک کنی]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-139",
+      "gk": "51b3bf57",
+      "en": "B: Yes, it's been **her heart's desire** ever since she was three years old.",
+      "fa": "ب: بله، ** آرزوی قلبی‌اش** بوده از زمانی که سه ساله بود.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-140",
+      "gk": "0823b85c",
+      "en": "Mary-Jo: Oh no! Things have really hit **rock bottom²** here if people are",
+      "fa": "مری-جو: اوه نه! چیزها واقعاً به **پایین‌ترین و بدترین سطح²** رسیده‌اند اگر مردم را",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "جمله ناقص و گمشده"
+    },
+    {
+      "id": "IIUA4S-141",
+      "gk": "49f9d1dc",
+      "en": "**Pride comes before a fall.** [if someone is too confident or arrogant, something bad will happen which will show that they are not as good as they think they are]",
+      "fa": "**غرور پیش از سقوط می‌آید.** [اگر کسی خیلی مطمئن یا خودبین باشد، اتفاق بدی می‌افتد که نشان می‌دهد آنقدر خوب نیست که فکر می‌کند]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-142",
+      "gk": "2f2e0f6c",
+      "en": "You’d think it was **monopoly money**, the amount he spent last week. [money that has no value and is used only in games]",
+      "fa": "شاید فکر می‌کنی **پول مونوپولی** است، مبلغی که او هفتهٔ گذشته خرج کرد. [پولی که ارزش واقعی ندارد و فقط در بازی‌ها استفاده می‌شود]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-143",
+      "gk": "e4a49633",
+      "en": "B: That’s true. Nobody **in their right mind** would want that responsibility.",
+      "fa": "ب: این درست است. هیچ‌کس **عاقلانه** نمی‌خواهد آن مسئولیت را به عهده بگیرد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-144",
+      "gk": "c055c503",
+      "en": "It was obvious he was **not long for this world**, but he never lost his sense of humour. [going to die soon]",
+      "fa": "واضح بود که **زود از این دنیا خواهد رفت**، اما هرگز حس شوخ‌طبعی‌اش را از دست نداد. [به زودی خواهد مرد]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-145",
+      "gk": "1d6000da",
+      "en": "A: I'll examine every word in every single document until I find the answer.",
+      "fa": "الف: من هر کلمه را در هر سندی تا زمانی که پاسخ را پیدا کنم، بررسی خواهم کرد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-146",
+      "gk": "57c2bcbc",
+      "en": "I like my economic history class. I’ve enjoyed __getting my teeth into__¹¹ a new subject.",
+      "fa": "به کلاس تاریخ اقتصاد علاقه دارم. از __دندان‌هایم را در یک موضوع جدید گزیده بودن__¹¹ لذت بردم.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-147",
+      "gk": "72fc7a93",
+      "en": "House prices have **fallen through the floor**⁴ in the last six months, leaving many homeowners worrying about how ...",
+      "fa": "قیمت مسکن در شش ماه گذشته **به شدت سقوط کرده⁴**، که بسیاری از صاحبان خانه را نگران کرده است که چگونه ...",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-148",
+      "gk": "c31eefdf",
+      "en": "A: Well, **same difference**. [you admit you were wrong, but think the difference is unimportant]",
+      "fa": "ا: خب، **فرقی نمی‌کنه**. [تو می‌پذیری که اشتباه کرده‌ای، اما فکر می‌کنی تفاوت مهمی نیست]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-149",
+      "gk": "f4c39282",
+      "en": "In a __face-saving__¹⁴ exercise, the minister agreed to meet the demands of the striking firefighters.",
+      "fa": "در یه **عملیات نجات چهره**¹۴، وزیر با خواسته‌های آتش‌نشانان در اعتصاب موافقت کرد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-150",
+      "gk": "3b506297",
+      "en": "B: I’m trying to **cast my mind back**, but I just can’t remember a thing.",
+      "fa": "ب: دارم **ذهنم رو به عقب برمی‌گردونم**، ولی هیچی یادم نمیاد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-151",
+      "gk": "dad2d8f6",
+      "en": "The exciting dishes at the Hantown Food Festival certainly **hit the spot**⁶ with everyone.",
+      "fa": "غذاهای هیجان‌انگیز در جشنواره غذا هانتاون **جای درستی**⁶ برای همه بود.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-152",
+      "gk": "e8a15ede",
+      "en": "• opposites: If you go for cheaper speakers, the sound quality may be a bit **hit and miss**. [sometimes good, sometimes bad (informal)]",
+      "fa": "• ضدّی‌ها: اگر به سوی بلندگوهای ارزان‌تر بروید، کیفیت صدا ممکن است کمی **hit and miss** (گاه خوب،گاه بد) باشد. [گاه خوب،گاه بد (غیررسمی)]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-153",
+      "gk": "f79e35c3",
+      "en": "'I **slogged my guts out*** for years in the water company and never got a pay rise.' [worked very hard or used a lot of effort]",
+      "fa": "'من برای سال‌ها در شرکت آب **خون‌مان را ریختیم** و هیچوقت افزایش حقوقی نگرفتیم.' [بسیار سخت کار کردیم یا از تلاش زیادی استفاده کردیم]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-154",
+      "gk": "c9c1ee43",
+      "en": "⁵ was the centre of attention ¹⁰ agree to anything to avoid problems",
+      "fa": "⁵ مرکز توجه بود ¹⁰ برای اجتناب از مشکلات، هر چیزی را بپذیرد",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-155",
+      "gk": "9663fd31",
+      "en": "Maria: Hi, Tara. You know Kerry’s split up with Matt? Well, **the plot thickens**¹ – she’s going out with James!",
+      "fa": "ماریا: سلام، تارا. می‌دونی کری با مت جدا شده؟ خب، **داستان پیچیده‌تر می‌شه**¹ – با جیمس قرار داره!",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-156",
+      "gk": "a09a9b4b",
+      "en": "B: I know. It's always the way. **C'est la vie** /seɪ.læ'vi:/! [you say this when something happens that you do not like but which you have to accept]",
+      "fa": "ب: می‌دونم. همیشه همینه. **C'est la vie** /seɪ.læ'vi:/! [اینو وقتی می‌گی که چیزی اتفاق می‌فته که دوست نداری ولی باید بپذیری]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-157",
+      "gk": "e21258b6",
+      "en": "It's a dog-eat-dog world in our line of business. [situation where people will do anything to be successful, even if it is harmful to others]",
+      "fa": "در حوزه کسب‌وکار ما دنیای سگ‌ها همدیگر را می‌خورند است. [وضعیتی که افراد برای موفقیت هر کاری می‌کنند، حتی اگر به دیگران آسیب بزند]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ تحت‌اللفظی و نادرست"
+    },
+    {
+      "id": "IIUA4S-158",
+      "gk": "7ff543e3",
+      "en": "Well, if you’re bored with your job, maybe it’s time to **ring the changes**² and look for something new.",
+      "fa": "خب، اگر از کارت خسته شده‌ای، شاید وقت آن است که **تغییر و تحول ایجاد کنی**² و به دنبال چیز جدیدی بگردی.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-159",
+      "gk": "74743379",
+      "en": "B: Yes, he's **shedding crocodile tears** to get popular support.",
+      "fa": "ب: بله، او **shedding crocodile tears** است تا حمایت مردمی بگیرد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم حفظ اصطلاح انگلیسی"
+    },
+    {
+      "id": "IIUA4S-160",
+      "gk": "7340ceb0",
+      "en": "B: **Nice work if you can get it**! [an easy job that you would like to have if you could]",
+      "fa": "ب: **کاری عالیه اگه بتونی به دستش بیاری**! [کاری راحت که اگه می‌تونستی دوست داشتی انجامش بدی]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-161",
+      "gk": "9d9305e1",
+      "en": "A: The last thing Gerard said to his boss when he left the job was that she was a fool!",
+      "fa": "الف: آخرین کلمه جرارد به مدیرش وقتی شغل را ترک کرد این بود که او احمق است!",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-162",
+      "gk": "01026a25",
+      "en": "Dev: Well, I'm sure you'll be able to do that without any problems.",
+      "fa": "دو: خب، مطمئنم که بدون هیچ مشکلی می‌توانی این کار را بکنی.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-163",
+      "gk": "b76871e8",
+      "en": "The **boys in blue**⁸ should recruit more reformed criminals. There’s nothing more effective than a **poacher turned gamekeeper**⁹!",
+      "fa": "**پلیس**⁸ باید مجرمان سابق بیشتری را به کار گیرد. هیچ‌چیز مؤثرتر از یک **شکارچی تبدیل به محافظ حیات‌وحش**⁹ نیست!",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-164",
+      "gk": "0cf3cc9f",
+      "en": "Occasionally, secret documents **fall into the wrong hands**² and national security is threatened. One such case has raised fears ...",
+      "fa": "گاهی اوقات، اسناد محرمانه **در دستان نادرست²** می‌افتد و امنیت ملی تهدید می‌شود. یکی از چنین مواردی نگرانی‌هایی را برانگیخته است ...",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-165",
+      "gk": "520eba1d",
+      "en": "Dave: That singer's ex-wife – you know the one I mean – she **took him to the cleaner's** when they got divorced. He's ruined! [got as much money from him as she could]",
+      "fa": "دی: آن خواننده همسر سابقش – آن را می‌دانم که منظورم کدام است – وقتی طلاق گرفتند **او را تا ته خالی کردند**. او کاملاً نابود شده است! [تمام پول ممکن را از او گرفت]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-166",
+      "gk": "91c998ea",
+      "en": "His lecture was **as dry as dust** and everyone was bored. [extremely boring]",
+      "fa": "سخنرانی او **خشک مثل غبار** بود و همه خسته بودند. [بسیار خسته‌کننده]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-167",
+      "gk": "8f5258e1",
+      "en": "Red County basketball team has been having a very successful season, with six wins in a row.",
+      "fa": "تیم بسکتبال شهرستان قرمز فصل بسیار موفقی داشته و شش پیروزی پشت سر هم را به دست آورده است.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-168",
+      "gk": "a68f4281",
+      "en": "The young player did far better than anyone would have expected in last night's match, scoring three goals to win the game for City.",
+      "fa": "آن بازیکن جوان در مسابقهٔ شب گذشته خیلی بهتر از آنچه انتظار می‌رفت عمل کرد و سه گل زد تا بازی را برای سیتی برنده شود.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-169",
+      "gk": "e45447a3",
+      "en": "Ella: I’ve tried, and they’re **all smiles**⁵. They apologise and say it won’t happen again. It",
+      "fa": "ella: تلاش کرده‌ام، ولی آن‌ها **همه لبخند**⁵ هستند. عذرخواهی می‌کنند و می‌گوند دیگر تکرار نخواهد شد. این",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-170",
+      "gk": "fdcd3147",
+      "en": "The media tend to __point the finger__ at the government for most of the current problems. [accuse of being responsible for]",
+      "fa": "رسانه‌ها تمایل دارند برای بیشتر مشکلات فعلی **انگشت اتهام را به سمت دولت** بگیرند. [متهم کردن به مسئولیت چیزی]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-171",
+      "gk": "39588d79",
+      "en": "The speaker unfortunately looked __like a deer caught in the headlights__ during most of the discussion.",
+      "fa": "بی‌تردید سخنران در بیشتر بحث به‌شکل __گوزنی که نور چراغ‌های جلوی ماشین به چشمش خورده باشد__ به نظر می‌رسید.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-172",
+      "gk": "03e26abc",
+      "en": "Getting the details right",
+      "fa": "به درست بودن جزئیات توجه کنید",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-173",
+      "gk": "86d05004",
+      "en": "Greek mythology",
+      "fa": "اساطیر یونان",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-174",
+      "gk": "6dfd6404",
+      "en": "New conversational fixed expressions",
+      "fa": "عبارات ثابت جدید مکالمه",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-175",
+      "gk": "a3aad1d5",
+      "en": "Idioms in business meetings",
+      "fa": "اصطلاحات در جلسات کسب‌وکار",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-176",
+      "gk": "ce109ca2",
+      "en": "Other science- and technology-based idioms",
+      "fa": "سایر اصطلاحات مبتنی بر علم و فناوری",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-177",
+      "gk": "6283cddd",
+      "en": "Idioms with *life*",
+      "fa": "اصطلاحات با *life*",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-178",
+      "gk": "42599e64",
+      "en": "Metaphors in business news",
+      "fa": "مجازات‌ها در خبرهای تجاری",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمهٔ اشتباه مجازات‌ها به جای مجازات"
+    },
+    {
+      "id": "IIUA4S-179",
+      "gk": "e778309d",
+      "en": "Family relationships",
+      "fa": "روابط خانوادگی",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-180",
+      "gk": "5d174d96",
+      "en": "Financial news",
+      "fa": "اخبار مالی",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-181",
+      "gk": "607ebfce",
+      "en": "Idioms connected with firearms",
+      "fa": "اصطلاحات مرتبط با اسلحه‌های گرم",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-182",
+      "gk": "ea722bd3",
+      "en": "When things go wrong",
+      "fa": "وقتی چیزها به هم می‌ریزد",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-183",
+      "gk": "2e2dde7b",
+      "en": "Idioms and wordplay in advertisements",
+      "fa": "اصطلاحات و بازی‌های کلامی در تبلیغات",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-184",
+      "gk": "02266539",
+      "en": "The Internet",
+      "fa": "• اینترنت",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم حفظ نشانه‌گذاری"
+    },
+    {
+      "id": "IIUA4S-185",
+      "gk": "709644bd",
+      "en": "The head and face",
+      "fa": "سر و صورت",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-186",
+      "gk": "a2ed6a24",
+      "en": "Famous literary characters",
+      "fa": "شخصیت‌های ادبی معروف",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-187",
+      "gk": "ec04bd38",
+      "en": "Idioms",
+      "fa": "اصطلاحات",
+      "kind": "pres.section-heading.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-188",
+      "gk": "26b42aad",
+      "en": "Look out for idioms being used in headlines and advertisements. Make a note of any interesting examples that you find.",
+      "fa": "• به دنبال استفاده از اصطلاحات در تیترها و تبلیغات باشید. هر مثال جالبی که پیدا می‌کنید یادداشت کنید.",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-189",
+      "gk": "a9c52ccd",
+      "en": "² support the official view of the organisation ³ saying the same things in public",
+      "fa": "² دیدگاه رسمی سازمان را پشتیبانی کن ³ در عموم چیزهای یکسانی بگویید",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-190",
+      "gk": "894f9a58",
+      "en": "¹ at all sorts of unusual times ² that’s typical of (informal) ³ in total ⁴ and it wouldn’t bother him",
+      "fa": "¹ در انواع زمان‌های غیرعادی ² این از اوست (غیررسمی) ۳ به طور کامل ۴ و براش مهم نیست",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-191",
+      "gk": "3e009a7d",
+      "en": "⁹ someone whose job involves working against the kind of person they used to be",
+      "fa": "⁹ کسی که شغلش با کسی که قبلاً بوده، مخالف است",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-192",
+      "gk": "c583f4be",
+      "en": "¹ suggests how something might be done in a better way ² makes something more likely to happen ³ causes you to ask a particular question ⁴ started ⁵ let something new start",
+      "fa": "¹ پیشنهاد می‌کند که چگونه می‌توان کاری را بهتر انجام داد ۲ چیزی را محتمل‌تر می‌کند ³ باعث می‌شود که شما یک سوال خاص را بپرسید ⁴ آغاز شد ⁵ اجازه شروع به چیزی جدید بده",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-193",
+      "gk": "d30bbc24",
+      "en": "Correct the mistakes in the idioms.",
+      "fa": "اشتباهات موجود در اصطلاحات را تصحیح کنید.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-194",
+      "gk": "6a10130e",
+      "en": "Complete the crossword.",
+      "fa": "پازل واژگان را کامل کنید.",
+      "kind": "ex.instruction",
+      "fanout": 4,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-195",
+      "gk": "bd25e7e5",
+      "en": "Read these statements and answer the questions.",
+      "fa": "این جملات را بخوانید و به سؤالات پاسخ دهید.",
+      "kind": "ex.instruction",
+      "fanout": 5,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-196",
+      "gk": "2313564c",
+      "en": "Look at A. Complete each idiom with one word.",
+      "fa": "به A نگاه کن. هر اصطلاح را با یک کلمه کامل کن.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-197",
+      "gk": "c4020c27",
+      "en": "Look at A. Correct the mistakes in these idioms.",
+      "fa": "به A نگاه کنید. اشتباهات در این اصطلاحات را تصحیح کنید.",
+      "kind": "ex.instruction",
+      "fanout": 5,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-198",
+      "gk": "cbeca151",
+      "en": "Complete each sentence with an idiom from 30.1.",
+      "fa": "هر جمله را با یک اصطلاح از بخش 30.۱ کامل کنید.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-199",
+      "gk": "3c36fa1b",
+      "en": "Read these comments and answer the questions.",
+      "fa": "این نظرات را بخوانید و به سؤالات پاسخ دهید.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-200",
+      "gk": "145d41de",
+      "en": "Ned: Sounds like they've **outstayed their welcome**⁴!",
+      "fa": "نِد: انگار که **از مهمونیون فرصت گرفتن**⁴!",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-201",
+      "gk": "ad6dd164",
+      "en": "His dramatic performance **sent shivers down my spine**⁵.",
+      "fa": "بازی دراماتیکش **موهای پوستم رو سیخ کرد**⁵.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-202",
+      "gk": "112c324e",
+      "en": "A: Can we touch base next week?",
+      "fa": "الف: می‌توانیم هفته آتی با هم صحبت کنیم؟",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-203",
+      "gk": "380d9516",
+      "en": "Amy: It’s nice to have some **eye candy**³ at work.",
+      "fa": "امی: خوب است که در محیط کار **چشماندازی خوش‌پوش**³ داشته باشیم.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-204",
+      "gk": "70412efd",
+      "en": "*This week only – free gift wrapping at Lennards*",
+      "fa": "*فقط این هفته – بسته‌بندی رایگان هدیه در لِناردها*",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-205",
+      "gk": "f5e6abfe",
+      "en": "Bill: Ten hours and fifteen minutes actually.",
+      "fa": "بیل: ده ساعت و پانزده دقیقه دقیقاً.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-206",
+      "gk": "010b4a55",
+      "en": "sometimes rabbit instead of deer",
+      "fa": "گاهی اوقات به جای گوزن، خرگوش به کار می‌رود",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-207",
+      "gk": "a8d78f47",
+      "en": "The baby’s skin is **as smooth as silk**. [extremely smooth]",
+      "fa": "پوست نوزاد **صیقلی مثل ابریشم** است. [بسیار صیقلی]",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-208",
+      "gk": "995ef4f4",
+      "en": "B: Yes, I’m **bored out of my mind**.",
+      "fa": "ب: آره، **از گریه خسته شده‌ام**.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-209",
+      "gk": "20b3a2b6",
+      "en": "B: I know. It’s been **preying on my mind** all day.",
+      "fa": "ب: میدونم. **تمام روز ذهنم را درگیر کرده**.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-210",
+      "gk": "f2d8e78a",
+      "en": "She was robbed **in broad daylight¹** in the city centre",
+      "fa": "دیروز **در روز روشن¹** در مرکز شهر از او دزدی شد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-211",
+      "gk": "1fbf5d91",
+      "en": "weeks, I don’t think.",
+      "fa": "هفته به دست نمیارم، فکر می‌کنم.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-212",
+      "gk": "8631eb98",
+      "en": "Hello Manami,",
+      "fa": "سلام مانیمی،",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-213",
+      "gk": "32188a79",
+      "en": "A: Thomas was really upset when his team let in an own goal.",
+      "fa": "آ: توماس واقعاً ناراحت بود وقتی تیمش یک گل به خودی زد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-214",
+      "gk": "e570b6ea",
+      "en": "but nobody ever gets caught.",
+      "fa": "مری-جو: خوب، حتی اگر دستگیر هم شوند، برای دادگاه احترامی قائل نیستند. فقط **دروغ‌های آشکار⁴** می‌گویند و آزاد راه می‌روند، یا به **مبلغ ناچیزی⁵** جریمه می‌شوند.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-215",
+      "gk": "2d1c0ec8",
+      "en": "B: Yes, he decided to **fall on his sword**.",
+      "fa": "ب: بله، او تصمیم گرفت **شمشیر را زمین بگذارد**.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-216",
+      "gk": "44654b5e",
+      "en": "B: I agree. Let's just **turn the other cheek**.",
+      "fa": "ب: موافقم. بیایید فقط **گوشه دیگر را بگردیم**.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-217",
+      "gk": "10bd4bb2",
+      "en": "Here are two proverbs which include *fall*:",
+      "fa": "در اینجا دو ضرب‌المثل که *fall* را در بر می‌گیرند، آمده است:",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-218",
+      "gk": "26906708",
+      "en": "Mandy: Did you have a good holiday in New Zealand?",
+      "fa": "ماندی: تعطیلات خوبی در نیوزیلند داشتی؟",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-219",
+      "gk": "d7460b8d",
+      "en": "Simon",
+      "fa": "سیمون",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-220",
+      "gk": "39f7fa71",
+      "en": "Pilar: His behaviour will cause him a lot of trouble.",
+      "fa": "پیلار: رفتارش برایش دردسرهای زیادی به همراه خواهد داشت.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-221",
+      "gk": "cee32864",
+      "en": "Maya: Yes, he’s **digging his own grave**, isn’t he!",
+      "fa": "مایا: بله، **او برای خودش گور می‌کند**، درسته؟",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-222",
+      "gk": "142865d6",
+      "en": "**In the final / last analysis** is used to emphasise that you are talking about what is most important or true in a situation: **In the final analysis**, although this is an innovative idea, it is not one that we can consider.",
+      "fa": "**در تحلیل نهایی** برای تأکید استفاده می‌شود که درباره مهم‌ترین یا واقعی‌ترین چیز در یک موقعیت صحبت می‌کنید: **در تحلیل نهایی**، هرچند این یک ایده نوآورانه است، اما چیزی که می‌توانیم در نظر بگیریم نیست.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-223",
+      "gk": "9334ef8b",
+      "en": "Karl was full of enthusiasm when he started his university course. He worked extremely hard at first but, after a couple of years, he ran out of steam¹ and lost interest in his studies. He spent much more time going to parties and staying out all night than studying, and his tutor worried that he had gone off the rails². But then Karl fell in love with a student in his department. Now, six months down the line³, he is back on track⁴ towards gaining an excellent degree and fulfilling his dreams.",
+      "fa": "کارل هنگام شروع دورهٔ دانشگاهی پر از اشتیاق بود. در ابتدا بسیار سخت کار می‌کرد، اما پس از یک یا دو سال، انرژی¹ خود را از دست داد و به درس‌ها علاقه‌اش را از دست داد. او وقت بسیار بیشتری را به رفتن به مهمانی‌ها و شب‌ماندن بیرون از خانه نسبت به مطالعه اختصاص می‌داد و استاد راهنمایش نگران بود که از مسیر² خارج شده است. اما سپس کارل عاشق دانشجویی در دانشکده‌اش شد. حالا، شش ماه بعد³، او دوباره در مسیر⁴ کسب مدرک عالی و تحقق رویاهایش قرار دارد.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-224",
+      "gk": "ca834b25",
+      "en": "The office party was embarrassing, to **say the least**¹. It all went wrong **from the word go**², when I couldn’t find the venue and was two hours late. I’d only been working at the company for a week, and didn’t really know anybody there, so there was a lot **at stake**³ in terms of getting to know my new colleagues and making a good first impression. I started talking to someone who was, **to put it mildly**⁴, one of the most boring people I’ve ever met, so I escaped quickly and started talking to Alice, who I sit next to at work. I was complaining about the man I’d been talking to and noticed she had gone very quiet. **The penny dropped**⁵ when she said, ‘He’s my husband.’ I later discovered that, **for good measure**⁶, he’s also a director of the company. I can’t believe I dropped such a **clanger**⁷.",
+      "fa": "جشن اداری، **کمترین کاری که می‌توانستم بکنم**¹ این بود که خجالت‌زده باشم. همه چیز **از همان ابتدا**² به هم ریخت، وقتی نتوانستم محل جشن را پیدا کنم و دو ساعت دیر رسیدم. فقط یک هفته در آن شرکت کار می‌کردم و واقعاً کسی را آنجا نمی‌شناختم، پس در مورد آشنایی با همکاران جدیدم و ایجاد یک تأثیر اولیه خوب، **چیز زیادی در میان بود**³. شروع به صحبت با کسی کردم که، **برای گفتن مختصر**۴، از خسته‌کننده‌ترین افرادی بود که تا به حال دیده بودم، پس سریع از آنجا فرار کردم و شروع به صحبت با آلیس کردم که کنارم در کار می‌نشیند. در حالی که از مردی که با او صحبت کرده بودم شکایت می‌کردم، متوجه شدم که او خیلی ساکت شده بود. **سکه از روی سکو افتاد**⁵ وقتی گفت: «او همسر من است.» بعداً کشف کردم که، **برای اینکه کامل باشد**⁶، او همچنین یکی از مدیران شرکت است. نمی‌توانم باور کنم که چنین **گاف بزرگی**⁷ زدم.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-225",
+      "gk": "0655620d",
+      "en": "In this book we focus mainly on idioms which are widely understood throughout the English-speaking world. However, there are many other idioms which are typical of specific English-speaking countries. The idioms in this unit from Scotland and the US are included mainly for interest, but you may hear them if you visit, or watch a film from, one of these countries.",
+      "fa": "در این کتاب عمدتاً بر اصطلاحاتی تمرکز می‌کنیم که در سراسر جهان انگلیسی‌زبان به خوبی درک می‌شوند. با این حال، اصطلاحات دیگری نیز وجود دارند که رایج در کشورهای خاصی از جهان انگلیسی‌زبان هستند. اصطلاحات این یونیت از اسکاتلند و آمریکا عمدتاً برای جلب توجه آورده شده‌اند، اما ممکن است اگر به یکی از این کشورها سفر کنید یا فیلمی از آن‌ها را ببینید، آن‌ها را بشنوید.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-226",
+      "gk": "b5eca62b",
+      "en": "At advanced level, your aim will be not only to understand idioms, but also to use them accurately and appropriately. This book will help you achieve these aims. There are also other resources which you should use too.",
+      "fa": "در سطح پیشرفته، هدف شما فقط درک اصطلاحات نیست، بلکه استفاده دقیق و مناسب از آن‌ها نیز خواهد بود. این کتاب به شما کمک می‌کند تا به این اهداف برسید. منابع دیگری نیز وجود دارند که باید از آن‌ها استفاده کنید.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-227",
+      "gk": "8fc93168",
+      "en": "• To indicate membership of a particular group, e.g. surfers drop in on someone, meaning to get on a wave another surfer is already on. This kind of group-specific idiom is outside the focus of this book.",
+      "fa": "• برای نشان دادن عضویت در یک گروه خاص، مثلاً: *surfers drop in on someone* به معنای رفتن روی موجی است که موج‌سوار دیگری روی آن است. این نوع اصطلاحات خاص گروهی، خارج از تمرکز این کتاب هستند.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم تبدیل به فارسی"
+    },
+    {
+      "id": "IIUA4S-228",
+      "gk": "0a096b3e",
+      "en": "Similes are expressions which compare two things; they always include the words *as* or *like*. You can use similes to make your spoken and written English more colourful and your comparisons more powerful. For example:",
+      "fa": "تشبیهات عباراتی هستند که دو چیز را با هم مقایسه می‌کنند؛ همیشه شامل کلمات *as* یا *like* هستند. می‌توانید از تشبیهات استفاده کنید تا زبان گفتاری و نوشتاری انگلیسی خود را رنگارنگ‌تر و مقایسه‌هایتان قدرتمندتر کنید. برای مثال:",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-229",
+      "gk": "d2654195",
+      "en": "A second negative feature of business language is its use of clichés (certain phrases that are used so often in specific contexts that they lose their originality), for example, have a window (have some time available) or touch base (talk to each other).",
+      "fa": "ویژگی منفی دیگر زبان کسب‌وکار، استفاده از کلیشه‌هاست (عبارات خاصی که در بافتارهای مشخصی آنقدر استفاده می‌شوند که اصالت خود را از دست می‌دهند)، مثلاً have a window (زمانی در اختیار داشته باشی) یا touch base (با هم صحبت کنیم).",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-230",
+      "gk": "96adbac9",
+      "en": "Ned: Poor you! You just need to **take each day as it comes**⁸. We're having a difficult week too. We've got no electricity, so the flat's freezing, and we can't cook or have a hot shower. As you know, I like my **creature comforts**⁹, so I'm finding it really hard. We were lucky last night, though. We went out for a meal and the owner let us have it **on the house**¹⁰ because I once did a favour for him. Anyway, here's my train. See you soon. Bye.",
+      "fa": "نِد: بیچاره تو! فقط باید **هر روز رو با خودش تحمل کنی**⁸. ما هم هفته سختی رو داریم. برق نداریم، پس آپارتمونمون خیلی سرده، و نمی‌تونیم غذا بپزیم یا دوش آب گرم بگیریم. مثل می‌دونی، من به **راحتی‌ها**⁹ عادت دارم، پس واقعاً برام سخت شده. اما دیروزی خوش شانس بودیم. برای شام بیرون اومدیم و صاحب رستوران به ما اجازه داد **رایگان**¹⁰ بخوریم، چون یه روز براش کاری کردم. هر صورت، این قطار منه. به زودی می‌بینمت. خدافظ.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-231",
+      "gk": "0e55fa98",
+      "en": "The cruise ship Ocean Comet offers luxury **beyond** your **wildest dreams**¹. Holiday in style with our exclusive 21-day winter cruises. Go on, **do** yourself **the world of good**² and book now at cometcruiser.com.",
+      "fa": "کشتی مسافربری اقیانوس دنباله، تجملات **فراتر** از **بالاترین رویاهای** شما¹ را ارائه می‌دهد. با تورهای زمستانی ۲۱ روزه انحصاری خود با شکوه تعطیلاتی را تجربه کنید. بروید، **به** خودتان **نفعی فوق‌العاده**² ببخشید و همین حالا در cometcruiser.com رزرو کنید.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-232",
+      "gk": "2e69ffac",
+      "en": "A recently published Ministry of Education document **points the way**¹ to more teaching of languages at primary schools. This document **sets the stage**² for radical changes in language teaching. However this **begs the question**³ as to how enough teachers will be found to teach second languages to young learners. Some changes in teacher training are about to be **set in motion**⁴, and it is hoped that these will **open the door to**⁵ more successful language teaching.",
+      "fa": "یک سند تازه منتشر شده از وزارت آموزش و پرورش **مسیر روشنی**¹ را برای آموزش بیشتر زبان‌ها در مدارس ابتدایی ترسیم می‌کند. این سند **زمینه را فراهم می‌کند**² برای تغییرات بنیادین در آموزش زبان. با این حال این موضوع **مسئله را مطرح می‌کند**³ که چگونه معلمان کافی برای آموزش زبان‌های دوم به زبان‌آموزان جوان پیدا خواهند شد. برخی تغییرات در آموزش معلمان در حال **آغاز شدن**⁴ هستند و امید است که این تغییرات **درهای موفقیت‌آمیزتر در آموزش زبان را باز کنند**⁵.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-233",
+      "gk": "949cb613",
+      "en": "More travel agents will **go belly up**⁴* if the economic recession continues. Two major operators have already **gone to the wall**⁵: Worldex **went bust**⁶* in February, and Overglobe closed in April.",
+      "fa": "'اگر رکود اقتصادی ادامه یابد، آژانس‌های مسافرتی بیشتری **فروخواهند پاشید**⁴*. دو شرکت بزرگ دیگر **ورشکسته شده‌اند**⁵: ورلدکس **ورشکسته شد**⁶* در فوریه، و اورگلوب در آوریل تعطیل شد.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم تبدیل به فارسی"
+    },
+    {
+      "id": "IIUA4S-234",
+      "gk": "e16077e0",
+      "en": "They’re too quick to **throw the book at**² people. Why should someone **do a stretch**³ for a minor offence? **Doing time**⁴ just makes people more likely to commit another crime when they’re released.",
+      "fa": "آن‌ها خیلی سریع **مجرم رو با تمام قوا مجازات می‌کنن**². چرا باید کسی بخاطر یک جرم جزئی **زندان بره**³؟ **زندان رفتن**⁴ فقط باعث می‌شه وقتی آزاد می‌شن، احتمال ارتکاب جرم دیگه بیشتر بشه.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-235",
+      "gk": "1e95dbf0",
+      "en": "The **war-torn country**¹ of Vorinland has been further **plunged into chaos**² by a series of cross-border raids from the Sornak Republic, which took place **under cover of darkness**³ last night. A number of **bloody confrontations**⁴ | have resulted in warehouses near the border being **engulfed in flames**⁵. The situation has brought an end to the **uneasy peace**⁶ which the two countries had been experiencing for the last few weeks. The immediate motive for the raids is as yet | **shrouded in mystery**⁷, but one theory is that it was **a last-ditch attempt**⁸ to sabotage the peace negotiations currently underway. The international community has appealed for calm.",
+      "fa": "کشور **درگیر جنگ**¹ ویرلند بیشتر **به هرج و مرج فروبرده**² شده است که این امر ناشی از سری حملات مرزی از جمهوری سورناک بوده که **در پوشش تاریکی**³ در شب گذشته رخ داده است. تعدادی **مواجهه‌های خونین**⁴ | منجر به این شده که انبارهای نزدیک مرز **در آتش فرو رفته**⁵ باشند. این وضعیت به پایان **صلح شکننده**⁶ که دو کشور در هفته‌های اخیر تجربه می‌کردند، خاتمه بخشیده است. انگیزهٔ فوری برای این حملات تاکنون | **در پرده‌ای از اسرار**⁷ قرار دارد، اما یکی از این است که این **آخرین تلاش**⁸ برای sabote کردن مذاکرات صلحی است که در حال حاضر در جریان است. جامعهٔ بین‌المللی خواستار آرامش شده است.",
+      "kind": "pres.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-236",
+      "gk": "050b0470",
+      "en": "Rewrite each sentence using the word in brackets.",
+      "fa": "هر جمله را با استفاده از کلمه داخل پرانتز بازنویسی کن.",
+      "kind": "ex.line",
+      "fanout": 5,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-237",
+      "gk": "d0828338",
+      "en": "on the hoof square meal creature comforts go out on the town",
+      "fa": "روی پای خود وعده غذای کامل راحتی‌های فیزیکی شب را در شهر سپری کردن",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "فارسی غیرطبیعی و ساختار شکسته"
+    },
+    {
+      "id": "IIUA4S-238",
+      "gk": "b382309a",
+      "en": "1 The prize is a luxury weekend in a London hotel. (SPARED)",
+      "fa": "1 جایزه یک آخر هفته لوکس در یک هتل لندن است. (SPARED)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-239",
+      "gk": "ed6720f6",
+      "en": "2 It's a long journey, but we're making good — wake.",
+      "fa": "۲ این سفر طولانی است، ولی ما **پیشرفت خوبی داریم**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص و اصطلاح حذف شده"
+    },
+    {
+      "id": "IIUA4S-240",
+      "gk": "b623141d",
+      "en": "'The ..................",
+      "fa": "' ..................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-241",
+      "gk": "0685c3ea",
+      "en": "2 fighting | hot",
+      "fa": "2 fighting | hot",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-242",
+      "gk": "3ad1fab5",
+      "en": "5 Headline writers always use idioms in their correct form.",
+      "fa": "5. نویسندگان تیترها همیشه اصطلاحات را به شکل صحیح آن‌ها به کار می‌برند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-243",
+      "gk": "4efd90c1",
+      "en": "2 A: Things are pretty hard for you at the moment, I guess.",
+      "fa": "۲ A: فکر می‌کنم الان برات خیلی سخت پیش می‌ره.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-244",
+      "gk": "0a9065ad",
+      "en": "6 Her mouth felt as dry ........................... a glove.",
+      "fa": "6 دهانش خشک شده بود ........................... یک دستکش.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-245",
+      "gk": "9b434616",
+      "en": "3 People say that academics live in | ivory towers.",
+      "fa": "۳ مردم می‌گویند اساتید دانشگاه در برج‌های عاج زندگی می‌کنند | a storm in a teacup.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "اضافه شدن متن انگلیسی غیرمرتبط"
+    },
+    {
+      "id": "IIUA4S-246",
+      "gk": "632d8c42",
+      "en": "6 When do we say that it is easy to be wise?",
+      "fa": "6 می‌گوییم چه زمانی حکیم شدن آسان است؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-247",
+      "gk": "35e92db3",
+      "en": "1 __Walk carefully__ on the ice - it's very slippery.",
+      "fa": "1 __روی یخ با احتیاط راه برو__ - خیلی لغزنده است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-248",
+      "gk": "bf93e5ce",
+      "en": "Down",
+      "fa": "عمودی",
+      "kind": "ex.line",
+      "fanout": 4,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-249",
+      "gk": "43758c23",
+      "en": "6 A: He ended the relationship by email, not text message.",
+      "fa": "۶ الف: رابطه را با ایمیل، نه پیامک، به پایان رساند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-250",
+      "gk": "807c5778",
+      "en": "2 My sister is such a happy and easy-going person. (LUCKY)",
+      "fa": "2 خواهرم چنین شخصی شاد و راحت‌دلی است. (LUCKY)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-251",
+      "gk": "0adfaf9f",
+      "en": "1 Tom and Rosa have been __arguing all the time__ recently.",
+      "fa": "1 تام و رزا اخیراً **مدام با هم در حال بحث بودن**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-252",
+      "gk": "321761a8",
+      "en": "4 TV has a bad effect on family life.",
+      "fa": "۴ تلویزیون تأثیر بدی بر زندگی خانوادگی دارد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-253",
+      "gk": "95a3507b",
+      "en": "4 A: I don't think we should take any risks or experiment.",
+      "fa": "4 الف: فکر نمی‌کنم هیچ ریسکی بپذیریم یا آزمایش کنیم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-254",
+      "gk": "4c63fbc3",
+      "en": "2 Negotiating that important deal makes me high.",
+      "fa": "2 مذاکرهٔ آن معامله مهم باعث می‌شود احساس کنم برنده شده‌ام.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست و انحراف معنایی"
+    },
+    {
+      "id": "IIUA4S-255",
+      "gk": "04ef3880",
+      "en": "4 SITTING ON THE FENCE a local drama club",
+      "fa": "4 فنس‌نشینی یک باشگاه نمایشی محلی",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-256",
+      "gk": "8bf34cf8",
+      "en": "6 All her sisters are __extremely poor__.",
+      "fa": "6 همه خواهرهایش **فقر شدید** دارن.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-257",
+      "gk": "c72867f2",
+      "en": "8 A: How is your father feeling after his operation?",
+      "fa": "8 الف: پدرت بعد از عملش احساس چطور دارد؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-258",
+      "gk": "653b5551",
+      "en": "2 The teacher __was very critical of__ my essay. (PICKED)",
+      "fa": "2 معلم **بسیار نکوهشگرایانه** دربارهٔ مقالهٔ من صحبت کرد. (PICKED)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-259",
+      "gk": "1f67eb38",
+      "en": "3 A: Jake loves meeting new people and trying new things.",
+      "fa": "۳ الف: جیک ملاقات افراد جدید و امتحان کردن چیزهای جدید را دوست دارد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-260",
+      "gk": "35a0eb3f",
+      "en": "When do you next have a **window**, Sandra?",
+      "fa": "شما بعداً چه زمانی **زمان** دارید، ساندرا؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-261",
+      "gk": "6a71f913",
+      "en": "3 A: It's unlike Naomi to be so badly dressed, isn't it?",
+      "fa": "3 A: برای نومی عجیبه که این‌قدر بد پوشیده باشه، نه؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-262",
+      "gk": "dbbbf2db",
+      "en": "3 __Initially__, the project seemed quite simple.",
+      "fa": "3 **در ابتدا**، پروژه به نظر خیلی ساده می‌آمد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-263",
+      "gk": "79e9ae8f",
+      "en": "3 leave no stone ..........................",
+      "fa": "۳ هیچ سنگی را .......................... نگذار",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-264",
+      "gk": "6a89add6",
+      "en": "7 know your place | literary",
+      "fa": "7 جایگاه خود را بدان | ادبی",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-265",
+      "gk": "9f661a78",
+      "en": "7 I keep dropping things today - I'm so clumsy. (THUMBS)",
+      "fa": "7 امروز مدام چیزها را می‌اندازم — آنقدم دست‌پاچه‌ام. (THUMBS)",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-266",
+      "gk": "04ab0497",
+      "en": "5 She was just a twinkle in her run in the family.",
+      "fa": "5 او فقط یک **چشم‌چشمک در چشمان پدرش بود** وقتی به دنیا آمد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-267",
+      "gk": "53d2b8ea",
+      "en": "What does the speaker want to find out?",
+      "fa": "گفتارکننده چه چیلی را می‌خواهد بداند؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-268",
+      "gk": "8643e342",
+      "en": "2 A: Paul looks just like George Clooney, doesn't he?",
+      "fa": "2 A: پول دقیقاً مثل جرج کلونی به نظر می‌رسه، نه؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "فقدان نشانه‌گذاری bold"
+    },
+    {
+      "id": "IIUA4S-269",
+      "gk": "06f470da",
+      "en": "5 Joe: Were you able to forget about the exam today?",
+      "fa": "5 جو: امروز نتونستی امتحان رو فراموش کنی؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-270",
+      "gk": "054bf5e1",
+      "en": "2 She's pretty, clever and nice for the bargain.",
+      "fa": "2 او زیبا، باهوش و **علاوه بر آن** مهربان است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-271",
+      "gk": "92788bb2",
+      "en": "1 Men are better drivers than women.",
+      "fa": "۱ مردان راننده‌های بهتری نسبت به زنان هستند.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-272",
+      "gk": "72979d05",
+      "en": "3 first and ........................",
+      "fa": "3 first and ........................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-273",
+      "gk": "ebeada66",
+      "en": "2 I found myself in a ridiculous | a storm in a teacup.",
+      "fa": "۲ خود را در موقعیتی بامزه و بی‌معنا پیدا کردم | دو سر سکه.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-274",
+      "gk": "8e950f56",
+      "en": "B: Don't worry - I'm nearly ready.",
+      "fa": "ب: نگران نباش - تقریباً آماده‌ام.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-275",
+      "gk": "3f7ce171",
+      "en": "3 talking about someone who has a lot of money? |",
+      "fa": "۳ در مورد کسی صحبت می‌کند که پول زیادی دارد؟ |",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-276",
+      "gk": "4ff67f91",
+      "en": "5 curl your lip | taboo",
+      "fa": "5 لبخند زشت بزن | تابو",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-277",
+      "gk": "50cde0d3",
+      "en": "3 ‘The chattering classes’ means very talkative people.",
+      "fa": "۳ 'طبقات حرف‌زن' به آدمی خیلی گپ‌زن اشاره داره.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم بولد کردن اصطلاح"
+    },
+    {
+      "id": "IIUA4S-278",
+      "gk": "6128254b",
+      "en": "second-class grass silent chattering",
+      "fa": "دوم‌رده علف خاموش حرف‌زن",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست و گمراه‌کننده"
+    },
+    {
+      "id": "IIUA4S-279",
+      "gk": "e48ef4b1",
+      "en": "8 I think you were rather rude to her, to tell it mildly.",
+      "fa": "8 فکر می‌کنم تو نسبت به او خیلی تند بودی، **با احتیاط** بگویم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-280",
+      "gk": "56b8e006",
+      "en": "Who is talking about ... | name",
+      "fa": "کدامیک در مورد ... صحبت می‌کند؟ | نام",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-281",
+      "gk": "28f82883",
+      "en": "5 Winning the prize has gone to Lucia’s head.",
+      "fa": "5 برنده شدن جایزه به سر لوسیا **رفته است**.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-282",
+      "gk": "c4a84b34",
+      "en": "2 Which two idioms are metaphors based on flying?",
+      "fa": "2 کدام دو اصطلاح استعاره‌های مبتنی بر پرواز هستند؟",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-283",
+      "gk": "9ebe1f5a",
+      "en": "6 play ...........................",
+      "fa": "6 play ...........................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-284",
+      "gk": "abd27507",
+      "en": "9 A: Anything wrong? You've been looking miserable all day!",
+      "fa": "9 الف: مشکلی هست؟ امروزه تمام روز خوشحال به نظر نمی‌رسی!",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-285",
+      "gk": "d0b4a283",
+      "en": "4 That old car is so dangerous; it's the dead trap.",
+      "fa": "4 آن ماشین قدیمی آنقدر خطرناک است؛ این مرگ‌باری است.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست اصطلاح"
+    },
+    {
+      "id": "IIUA4S-286",
+      "gk": "e56b961c",
+      "en": "5 dicing ............................",
+      "fa": "5 dicing ............................",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-287",
+      "gk": "8127b09c",
+      "en": "I can’t believe my boss said that! I’ve **half a mind** to just walk out of the office and never come back.",
+      "fa": "باور نمی‌کنم رئیسم این حرف را زده! **نیم‌ذهن** دارم فقط از دفتر خارج شوم و هرگز برنگردم.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم بولد کردن اصطلاح"
+    },
+    {
+      "id": "IIUA4S-288",
+      "gk": "cf30b8b7",
+      "en": "She’s a woman **after my own heart**. [having the same opinions or interests as me]",
+      "fa": "او زنی **هم‌دل من است**. [دارای همان نظرات یا علایق من]",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-289",
+      "gk": "cf2bba74",
+      "en": "The store is **fresh out of** tomatoes. [has just finished or sold all its supply]",
+      "fa": "فروشگاه **تازه تمام** گوجه‌فرنگی شده. [همین‌طور تمام یا فروخته شده است]",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-290",
+      "gk": "1818f435",
+      "en": "The comedian's performance at the Variety Show **went down like** a lead balloon. [people did not like it at all]",
+      "fa": "اجرای کمدین در شو واریتی **بسیار بد پذیرفته شد**. [اصلاً دوست نداشتند]",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-291",
+      "gk": "71f346fc",
+      "en": "We arrived safe and **sound** [safely]. (binomial. **See Unit 10 for more binomials**.)",
+      "fa": "ما سالم و **سلامت** [به‌سلامتی] رسیدیم. (دوگانه. **برای دوگانه‌های بیشتر به یونیت ۱۰ مراجعه کنید**.)",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-292",
+      "gk": "1dabf9df",
+      "en": "A problem at work this week will turn out to be a **hard nut to crack**⁴.",
+      "fa": "مشکلی در محل کار این هفته **یک مغز متفکر**⁴ خواهد شد.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-293",
+      "gk": "7e5ff752",
+      "en": "Nina: Yeah. The critics in the Sunday papers certainly **did a hatchet job on**⁴ it.",
+      "fa": "نینا: آره. منتقدان روزنامه‌های یکشنبه قطعاً **یک نقد تند و بی‌رحمانه**⁴ رویش نوشتن.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-294",
+      "gk": "cf077a1e",
+      "en": "The four people are all agreeing in an informal way with the man in the centre.",
+      "fa": "چهار نفر به صورت غیررسمی با مرد وسط موافقت می‌کنند.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-295",
+      "gk": "ec4470a8",
+      "en": "If you pay for something yourself, you pay for it **out of your own pocket**, NOT out of your own ~~wallet~~.",
+      "fa": "اگر چیزی را خودتان بپردازید، آن را **از جیب خود** می‌پردازید، نه از جیب ~~~~.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-296",
+      "gk": "976220e8",
+      "en": "Nina: Mind you, I could never write a short story, let alone a novel.",
+      "fa": "نینا: البته من هرگز نمی‌تونستم داستان کوتاه بنویسم، نه اینکه رمان!",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انگلیسی حذف نشده"
+    },
+    {
+      "id": "IIUA4S-297",
+      "gk": "c87346d4",
+      "en": "You can often hear and use these fixed statements in everyday conversation.",
+      "fa": "می‌توانی این عبارات ثابت را در مکالمات روزمره زیاد بشنوی و استفاده کنی.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "شمارش دوم شخص جمع"
+    },
+    {
+      "id": "IIUA4S-298",
+      "gk": "45fa294e",
+      "en": "The director said that she is **under no illusions** about how difficult it will be for the company to survive. [understands the truth]",
+      "fa": "مدیر گفت که او **هیچ توهمی** ندارد که برای شرکت زنده ماندن چقدر دشوار خواهد بود. [حقیقت را درک می‌کند]",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ معادل نادرست"
+    },
+    {
+      "id": "IIUA4S-299",
+      "gk": "3200ab1b",
+      "en": "Read this phone conversation between Lou and Mary-Jo and note the idioms.",
+      "fa": "این مکالمه تلفنی بین لو و مری-جو را بخوانید و اصطلاحاتش را یادداشت کنید.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-300",
+      "gk": "1d1dc961",
+      "en": "The new prime minister is trying to project a **squeaky-clean** image of herself.",
+      "fa": "نخست‌وزیر جدید در تلاش است تا **تمیز و بی‌نقص** بودن خود را به نمایش بگذارد.",
+      "kind": "pres.paragraph",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-301",
+      "gk": "8a1d3a00",
+      "en": "PM FIGHTING FOR HIS POLITICAL LIFE³",
+      "fa": "نخست‌وزیر برای **جان سیاسی خود** می‌جنگد",
+      "kind": "pres.example.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-302",
+      "gk": "8c290e7c",
+      "en": "SALES TAX – PM **BEATS A RETREAT**",
+      "fa": "مالیات بر فروش – نخست‌وزیر **عقب‌نشینی می‌کند**",
+      "kind": "pres.example.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-303",
+      "gk": "42f39407",
+      "en": "VENCO STAY **AHEAD OF THE GAME**⁶",
+      "fa": "ونکو **از رقبا جلوتر**⁶ می‌ماند",
+      "kind": "pres.example.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-304",
+      "gk": "d9af22cf",
+      "en": "Gina: The new album by Mariah Carey is absolutely amazing! Just fantastic!",
+      "fa": "جینا: آلبوم جدید ماریا کری واقعاً شگفت‌انگیزه! فقط فوق‌العاده!",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ غیرطبیعی"
+    },
+    {
+      "id": "IIUA4S-305",
+      "gk": "5b1b312d",
+      "en": "B: Oh yes. That's **as dead as a dodo**⁴. They stopped publishing it about a year ago.",
+      "fa": "B: آها بله. آن **مرده و منقرض شده⁴** است. حدود یک سال پیش دیگر آن را منتشر نکردند.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ غیرطبیعی"
+    },
+    {
+      "id": "IIUA4S-306",
+      "gk": "a81dbc18",
+      "en": "Very few people supported her. You **could count them on the fingers of one hand**. [they were very small in number]",
+      "fa": "بسیلی از او حمایت نکردند. **می‌توانستید آن‌ها را با انگشت یک دست بشمارید**. [تعدادشان بسیار کم بود]",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-307",
+      "gk": "3c3a81ba",
+      "en": "Read these problem page letters and note the informal idioms in the responses.",
+      "fa": "این نامه‌های صفحهٔ مشکلات را بخوانید و اصطلاحات غیررسمی را در پاسخ‌ها علامت بزنید.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-308",
+      "gk": "dfb85159",
+      "en": "A: I tried to buy *Zoom* magazine today but couldn't get it anywhere.",
+      "fa": "A: امروز سعی کردم مجله *Zoom* را بخرم اما نتوانستم آن را هیچ‌جا پیدا کنم.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-309",
+      "gk": "64421172",
+      "en": "1 show that they are angry or have no respect (informal) 2 have positive and negative effects 3 knows a lot about (informal) 4 two different aspects of the same problem",
+      "fa": "۱ نشان می‌دهند که عصبانی هستند یا احترام قائل نیستند (غیررسمی) ۲ تأثیرات مثبت و منفی دارند ۳ زیاد می‌داند (غیررسمی) ۴ دو جنبهٔ مختلف یک مسئله",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-310",
+      "gk": "6777de44",
+      "en": "If you just **sit on your hands**, you do nothing about a problem that needs to be solved.",
+      "fa": "اگر فقط **دست روی دست** می‌گذاری، یعنی هیچ کاری برای حل مشکلی که نیاز به راه‌حل دارد انجام نمی‌دهی.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-311",
+      "gk": "5de6c258",
+      "en": "Government investment has **oiled the wheels**³ of economic development in the poorer regions.",
+      "fa": "سرمایه‌گذاری دولت **چرخ‌ها را روغن‌کاری کرده**³ توسعه اقتصادی در مناطق فقیرتر را تسهیل کرده است.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ اضافی و نادرست"
+    },
+    {
+      "id": "IIUA4S-312",
+      "gk": "d74c51ba",
+      "en": "Archie: Yes, but we want to do it properly. In some ways, the old system we had worked fine – you know what they say, 'If it **ain't broke, don't fix it**⁶?'",
+      "fa": "آرچی: بله، اما ما می‌خواهیم آن را به درستی انجام دهیم. در برخی جهات، سیستم قدیمی که داشتیم خوب کار می‌کرد – همانطور که می‌گویند، 'اگر **خراب نیست، آن را تعمیر نکن**۶؟'",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمهٔ غیرطبیعی"
+    },
+    {
+      "id": "IIUA4S-313",
+      "gk": "492745e3",
+      "en": "⁷ secretly; illegally",
+      "fa": "⁷ مخفیانه؛ غیرقانونی",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-314",
+      "gk": "052b8b91",
+      "en": "¹ in serious difficulty",
+      "fa": "در وضعیت دشواری",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-315",
+      "gk": "7b0ae83e",
+      "en": "³ an unexpected and very surprising event",
+      "fa": "³ رویدادی غیرمنتظره و بسیار شگفت‌انگیز",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-316",
+      "gk": "3f07c514",
+      "en": "³ arrange an election in a dishonest way",
+      "fa": "³ انتخابات رو به صورت غیرعادلانه و تقلبی ترتیب دادن",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-317",
+      "gk": "72a78154",
+      "en": "⁵ tricking us",
+      "fa": "⁵ ما رو فریاد داده بود",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "IIUA4S-318",
+      "gk": "1c208f03",
+      "en": "⁴ spending time in prison (informal)",
+      "fa": "⁴ گذراندن زمان در زندان (غیررسمی)",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-319",
+      "gk": "fd26b456",
+      "en": "name of salon | explanation",
+      "fa": "نام سالن | توضیح",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-320",
+      "gk": "a60458c1",
+      "en": "*person or place* | *explanation*",
+      "fa": "*شخص یا مکان* | *توضیح*",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-321",
+      "gk": "c01b293f",
+      "en": "Read the beginning of this story and label the type of formulaic language used in the words in bold. Use the information in A to help you.",
+      "fa": "ابتدای این داستان را بخوانید و نوع زبان قالبی مورد استفاده در واژه‌های bold را مشخص کنید. از اطلاعات بخش A برای کمک به خود استفاده کنید.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-322",
+      "gk": "8826d412",
+      "en": "Read the headlines. Are the statements below true or false? If they are false, say why.",
+      "fa": "تیترها را بخوانید. آیا گزاره‌های زیر درست یا نادرست هستند؟ اگر نادرست هستند، بگویید چرا.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-323",
+      "gk": "522c4756",
+      "en": "Read this letter to a problem page. Are these sentences true or false? If the answer is false, say why.",
+      "fa": "این نامه را از ستون مشکلات بخوانید. آیا این جملات درست یا نادرست هستند؟ اگر پاسخ نادرست است، بگویید چرا.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-324",
+      "gk": "9595e515",
+      "en": "Rewrite the __underlined part__ of each sentence using an idiom from 20.1.",
+      "fa": "بخش خط‌دار __underlined part__ هر جمله را با استفاده از یک اصطلاح از 20.1 بازنویسی کنید.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-325",
+      "gk": "db0443eb",
+      "en": "Replace the __underlined__ part of each sentence with an idiom.",
+      "fa": "بخش __زیرخط‌کشیده__ هر جمله را با یک اصطلاح جایگزین کنید.",
+      "kind": "ex.instruction",
+      "fanout": 3,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "فقدان نشانه‌گذاری"
+    },
+    {
+      "id": "IIUA4S-326",
+      "gk": "e26084f7",
+      "en": "A memory stick with sensitive information on it is missing. We don't want it to fall into .............................. ....................................... . Can you all check your desks, please? It's vital that we find it.",
+      "fa": "یک فلش حافظه با اطلاعات حساس گم شده. نمی‌خوایم .............................. ....................................... بیفته. می‌تونید همه دسکتاپ‌هاتون رو چک کنید، لطفاً؟ خیلی مهمه که اون رو پیدا کنیم.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-327",
+      "gk": "7bf8db27",
+      "en": "balloon, she has come up (2) ....................... with her second play, now showing at West Theatre. The dramatic plot went down a (3) ....................... with the first-night audience. I thought it would be a (4) ....................... for disaster casting the young Bill Catlin as an old man, but I was proved wrong. Catlin is (5) ....................... a roll at the moment; his last play also delighted critics.",
+      "fa": "بالون افتاد، اما با نمایش دومش (2) ....................... آمده است که اکنون در تئاتر غرب به نمایش درآمده است. طرح دراماتیک با مخاطبان شب اول مانند یک (3) ....................... مواجه شد. فکر می‌کردم بازی کردن بیل کاتلین جوان در نقش یک پیرمرد یک (4) ....................... برای فاجعه خواهد بود، اما اشتباه کردم. کاتلین در حال حاضر (5) ....................... یک غلتک است؛ نمایش قبلی او نیز منتقدان را خوشحال کرد.",
+      "kind": "ex.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-328",
+      "gk": "439971f2",
+      "en": "Look at the business news on an English-language business newspaper website, e.g. *The Financial Times*, www.ft.com. Make a note of any idioms that you find there.",
+      "fa": "اخبار کسب‌وکار را در وبسایت یک روزنامه تجاری انگلیسی، مثلاً *The Financial Times*، www.ft.com را ببینید. هر اصطلاحی که پیدا می‌کنید یادداشت کنید.",
+      "kind": "extra.note",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-329",
+      "gk": "c583fd09",
+      "en": "WITH⁵ DEBT",
+      "fa": "بدهی⁵ مواجه شد",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-330",
+      "gk": "ff148f50",
+      "en": "If someone is **at death's door**, they are nearly dead.",
+      "fa": "اگر کسی **at death's door** باشد، در آستانهٔ مرگ است.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-331",
+      "gk": "2a76803d",
+      "en": "Their relationship was ruined by **the green-eyed monster**. | jealousy | Iago: O, beware, my lord, of jealousy; It is the green-eyed monster which doth mock / The meat it feeds on. *(Othello)*",
+      "fa": "رابطه‌شان توسط **هیولا سبزچشم** از بین رفت. | حسادت | ایاگو: ای خدای من، از حسادت بپرهیز؛ هیولا سبزچشمی است که به طعام می‌خندد که روی آن می‌خورد. *(اتلو)*",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-332",
+      "gk": "91c6ed34",
+      "en": "You and a good friend go back a long way¹, but friendship doesn't always last forever. Be careful what you say this week, or you may find that your old friend won't even give you the time of day².",
+      "fa": "شما و یک دوست خوب با هم رابطهٔ طولانی‌مدتی¹ دارید، اما دوستی همیشه پایدار نمی‌ماند. این هفته مراقب سخنان خود باشید، در غیر این صورت ممکن است کشف کنید که دوست قدیمی‌تان حتی لحظه‌ای هم برایتان وقت نمی‌گذارد².",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-333",
+      "gk": "91e17c00",
+      "en": "CHESS COMPUTER BEATEN BY HUMAN – DESIGNERS **ARE BACK TO SQUARE ONE** | have to work on a plan from the beginning again because a previous attempt failed and the progress made was wasted. (A chess board has 64 *squares* on it.)",
+      "fa": "کامپیوت شطرنج توسط انسان شکست داده شد – طراحان **مجبور به بازگشت به نقطه شروع هستند** | مجبور هستند روی یک طرح از ابتدا کار کنند زیرا تلاش قبلی ناموفق بود و پیشرفت به‌وجودآمده هدر رفته است. (یک صفحه شطرنج ۶۴ *خانه* دارد.)",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-334",
+      "gk": "23ba5747",
+      "en": "**ARIES** Someone asks you to take on a big responsibility, but be careful: it may become **an albatross around your neck**¹. | **LEO** You have decided you need a new challenge. Why not **go the whole hog**⁵: sell your house, leave town and travel the world?",
+      "fa": "**حمل** کسی از شما می‌خواهد مسئولیت بزرگی را به عهده بگیرید، اما مراقب باشید: ممکن است به **بار گنهایتان**¹ تبدیل شود. | **اسد** تصمیم گرفته‌اید که چالش جدیدی نیاز دارید. چرا **تمام راه را بروید**⁵: خانه‌تان را بفروشید، شهر را ترک کنید و جهانگردی کنید؟",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-335",
+      "gk": "9e736827",
+      "en": "Try not to show that **your heart isn't in**² your work this week. You may find that things soon start to improve. | **Your heart is in your boots**⁶ when you think of all the work you have to do today, but just get on with it. Once you get started, you may even enjoy it.",
+      "fa": "سعی نکن نشان دهی که **قلبت در کارت نیست**². ممکن است زود متوجه شوی که اوضاع بهتر می‌شود. | وقتی به تمام کاری که امروز باید انجام دهی فکر می‌کنی، **قلبت به پا می‌افتد**⁶، اما همین کار را شروع کن. یک‌بار که شروع کردی، حتی ممکن است از آن لذت ببری.",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-336",
+      "gk": "ff34c86e",
+      "en": "My boyfriend is chatting to girls he doesn't know online, and I'm jealous. Should I chat to strangers online too so he can see how I feel? | My best friend is getting married next month, and I can't decide what to wear. Everything I try on looks terrible. What should I do?",
+      "fa": "دوست‌پسرم با دخترایی که نمی‌شنم آنلاین حرف می‌زنه، و من حسودم. آیا منم با غریبه‌ها آنلاین حرف بزنم تا ببینه چه احساسی دارم؟ | بهترین دوستم ماه دیگه ازدواج می‌کنه، و نمی‌دونم چی بپوشم. هر چی امتحان می‌کنم زشت به نظر می‌رسه. چیکار کنم؟",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "IIUA4S-337",
+      "gk": "7a0f68c9",
+      "en": "the (men in) grey suits | **The men in grey suits** have a lot to do if they are to win back public confidence in our banking system. | people in business or politics with a lot of influence or power, although they are not well known to the public",
+      "fa": "مردان خاکستری (در کت و شلوار) | **مردان خاکستری** اگر بخواهند اعتماد عمومی به سیستم بانکی ما را دوباره به دست آورند، کار زیادی پیش رو دارند. | افراد تجاری یا سیاسی با نفوذ و قدرت زیاد، هرچند که برای عموم مردم شناخته‌شده نیستند",
+      "kind": "pres.table",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی در ترجمه اصطلاح"
+    },
+    {
+      "id": "IIUA4S-338",
+      "gk": "c914f075",
+      "en": "¹ come clean means 'tell the truth', usually about something bad that has been kept secret; the Dustbattler 206 *cleans* carpets ² a smart move is a wise or clever action; removal companies help people *move* to a new home ³ said if you think it is a good idea to do something immediately; a *present* is a gift",
+      "fa": "¹ رویاهایتان را فاش کردن یعنی 'حقیقت را بگویید'، معمولاً دربارهٔ چیزی بد که مخفی مانده است؛ Dustbattler 206 *شوینده* فرش‌هاست ² یک حرکت هوشمندانه یک اقدام باهوش یا زیرک است؛ شرکت‌های باربری به مردم کمک می‌کنند برای *جابجی* به خانهٔ جدید بروند ³ گفته می‌شود اگر فکر می‌کنید انجام فوری کاری ایدهٔ خوبی است؛ یک *هدیه* یک کادو است",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+    },
+    {
+      "id": "IIUA4S-339",
+      "gk": "375033ed",
+      "en": "1 we have the same opinion about a situation 2 you can hurt that person in the same way they hurt you 3 both people are responsible for the bad situation 4 are very similar in character 5 it is better to have two people trying to solve the same problem 6 it's better that two people should be alone",
+      "fa": "۱ ما دربارهٔ یک موقعیت یک‌نظریم ۲ تو می‌تونی اون شخص رو به همون شکلی که بهت آسیب زده، آسیب بزنی ۳ هر دوی افراد مسئول وضعیت بد هستن ۴ در شخصیت خیلی شبیه هم هستن ۵ بهتره دو نفر تلاش کنن مشکلات رو حل کنن ۶ بهتره دو نفر با هم تنها باشن",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+    },
+    {
+      "id": "IIUA4S-340",
+      "gk": "4342fa35",
+      "en": "¹ make your feelings obvious ² you are not interested in ³ in your true, most secret thoughts ⁴ don't let your feelings stop you ⁵ don't be anxious or afraid ⁶ you feel unhappy ⁷ be kind",
+      "fa": "¹ احساساتت را آشکار کن ② به آن علاقه نداری ③ در افکار واقعی و محرمانه‌ات ۴ اجازه نده احساساتت تو را بازدارد ⑤ نگران یا نترس نباش ⑥ ناراحت احساس می‌کنی ۷ مهربان باش",
+      "kind": "pres.note",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم تطابق ساختار و نشانه‌گذاری"
+    },
+    {
+      "id": "IIUA4S-341",
+      "gk": "7a785c21",
+      "en": "Bob: Have you seen this newspaper article? It seems like all **the movers and shakers**¹ were at the president's post-election party. All those people who helped him **win by a landslide**².",
+      "fa": "باب: این مقاله روزنامه را دیده‌ای؟ به نظر می‌رسد همه **صاحبان قدرت و نفوذ**¹ در مهمانی پس از انتخابات رئیس‌جمهور حضور داشته‌اند. همه آن افرادی که به او کمک کردند تا **با پیروزی قاطع**² برنده شود.",
+      "kind": "pres.section-heading",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    }
+  ]
+}
