@@ -1,0 +1,43 @@
+{
+  "doc": "اثبات بازیابی ۸۷ — ریست پنهان ۴۸م (صفرتلفاتی)",
+  "date": "2026-12-14",
+  "mission": "ادامهٔ فرمان مالک پسا-G4/W2 «گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]» trace 1a26f12801ed5549 — گام پایداری/به‌روزرسانی نقشه راه — صفر تغییر محصول",
+  "incident": {
+    "discoveredAt": "2026-12-14 ~07:55 UTC+8 — آغاز نشست پسا-W2 (پس از push ثبت-اثبات G4/W2 در 2026-12-13 17:20:45 +0000)",
+    "what": "دایرکتوری .git محلی بار دیگر به checkpoint کهنه بازگشته بود (HEAD = 193269b — 2026-11-08 — لنگر O6 — هفتمین بازگشت) درحالی‌که working tree عمدتاً وضعیت ۲۰۲۶-۱۲-۱۳ بود: ۷۳ فایل modified در برابر اندیس کهنه + ۳٬۲۴۰ فایل untracked (پس از بسط پوشه‌ها) — سه فایل استثناً کهنه دقیقاً برابر بلاب‌های 193269b بودند [db/custom.db = d9bb7790 · .gitignore = ecdc517b · docs/owner-persistence-mandate-2026-11-04.md = 2851d4a8 — هش-به-هش اثبات‌شده] + ۴ فایل فقط-mode",
+    "detection": "سربرگ SNAPSHOT ادعای «SHA کامیت محتوایی این گام = 2835e40» داشت اما `git cat-file -t 2835e40` محلی fatal داد (آبجکت محلی ناموجود) — در حالی که `git ls-remote backup main` = d2653ce (ثبت-اثبات G4/W2) — ناسازگاری آشکار سربرگ/آبجکت/ریموت",
+    "classification": "ریست پنهان ۴۸م — هفتمین بازگشت به لنگر O6 193269b — عین الگوی بازیابی‌های ۸۳/۸۴/۸۵/۸۶ (خانوادهٔ rc28/76..87)"
+  },
+  "recovery": {
+    "step1_remoteInventory": "git ls-remote backup main → d2653cec3390fe3734ca364f65f8d155608ea890 (ثبت اثبات گام G4-iiu-adv رأی ① + موج W2 — 2026-12-13) — مبدأ حقیقت",
+    "step2_fetch": "git fetch backup main → «193269b..d2653ce main -> backup/main» — غیرمخرب — صفر تغییر فایل",
+    "step3_ancestorProof": "git merge-base --is-ancestor 193269b backup/main → ANCESTOR-YES (exit 0) — صفر کامیت محلیِ بیرون از ریموت · صفر بازنویسی تاریخچه",
+    "step4_dbByteProof": "db/custom.db محلی پیشا-بازیابی = 1,236,992B / sha256-۸حرفی `20df56a5` / hash-object `d9bb7790` == بلاب دقیق db در 193269b (کهنه — O6-era — برخلاف بازیابی ۸۶ که db جزئی-بازیابی‌شده بود) ≠ ریموت = 6,283,264B / `301654c4` — کپی بیمه‌ای پیشا-reset: `db/backups/pre-recovery87-db-2026-12-14.db` + `.sha256` (gitignored — پابرجای محلی) — نسخهٔ معتبر = db ریموت (داده‌های Nov-9..Dec-13 درون آن حفظ شده)",
+    "step5_hookProof": "sha256(.git/hooks/post-commit) == sha256(scripts/git-hooks/post-commit) == ee679bc1b642db0f… (پیشا و پسا یکسان) — هوک زنده (auto-push + نگهبان dev-server) == tracked",
+    "step6_preEvidence": "شواهد پیشا-بازیابی در /home/z/r87/pre-restore/ [porcelain-before.txt · head-before.txt · diffstat.txt (۳٬۲۴۲ فایل · ۱ افزودن · ۱٬۳۴۶٬۰۹۷ حذف در برابر ریموت — عمدتاً توهم untracked-invisible) · untracked-compare.txt] — sandbox-local",
+    "step6b_untrackedHashProof": "مقایسهٔ هش-به-هش هر ۳٬۲۴۰ فایل untracked با درخت نوک ریموت: **۳٬۲۳۵ SAME (بایت‌به‌بیت یکسان) · ۰ DIFF · ۵ NOTINREMOTE** [تنها پنج فایل بکاپ شبانهٔ db/backups/ (backup-log.json · custom-2026-12-10/12/13/14) — gitignored پس از بازگشت .gitignore ریموت — پابرجای محلی عمدی]",
+    "step7_pointerAdvance": "git reset --hard backup/main (d2653ce) — عین پروتکل بازیابی ۸۳/۸۵/۸۶ (ANCESTOR-YES ⇒ صفرتلفاتی) — ۳٬۳۱۵ فایل به درخت ریموت بازگشت — سه فایل کهنه [.gitignore با بلاک R15 · db ۶٫۲۸MB · mandate با ابلاغ‌های مجدد] از ریموت بازگردانی شدند (محتوای کهنهٔ آن‌ها از قبل هش-اثبات‌شده == بلاب‌های 193269b — صفر محتوای یگانه)",
+    "postState": {
+      "head": "d2653cec3390fe3734ca364f65f8d155608ea890",
+      "headEqualsRemoteTip": true,
+      "statusEntries": 0,
+      "cleanTree": true,
+      "dbVerified": "db/custom.db پسا-reset hash-object `301654c4` == `git rev-parse backup/main:db/custom.db` بایت‌به‌بیت",
+      "outputsVerified": "src/data/iiu-adv/ [types.ts + units ×۶۰ + key ×۶۰ + book-index.json + index.ts] · docs/qa/iiu-adv-* (شامل سند رأی G4 · اثبات/گزارش/مواد پسا-W2) همه حاضر == ریموت",
+      "health": "curl /api/health پسا-بازیابی → {\"ok\":true, checks:[db-ok …]} — سرور زنده با db بازیابی‌شده"
+    }
+  },
+  "zeroLossProof": {
+    "argument": "① همهٔ پیشرفت تأییدشده در ریموت موجود بود (backup/main = d2653ce = ثبت-اثبات G4/W2 — نوک کار نشست پیشین) ② ANCESTOR-YES: هیچ کامیت محلیِ بیرون از ریموت وجود نداشت — صفر بازنویسی تاریخچه ③ هر ۳٬۲۳۵ فایل untracked هم‌مسیر ریموت هش-به-هش بایت‌به‌بیت یکسان بودند (۳٬۲۳۵ SAME / ۰ DIFF) — پنج NOTINREMOTE فقط بکاپ‌های شبانهٔ gitignored ④ سه فایل کهنهٔ محلی هش-اثبات‌شده == بلاب‌های 193269b (در تاریخچهٔ git محفوظ — صفر محتوای یگانه) + کپی بیمه‌ای db ⑤ db کهنه با کپی بیمه‌ای حفظ شد و پسا-reset db == ریموت بایت‌به‌بیت ⑥ db/backups/ شبانه (۵ فایل) دست‌نخورده",
+    "acceptanceCriterion": "معیار پذیرش مالک بار دیگر عملاً اثبات شد — اگر sandbox همین لحظه حذف شود، clone از backup/main (d2653ce) وضعیت کامل G1..G4/W1/W2 را برمی‌گرداند — ۵۴مین اثبات معیار پذیرش با شواهد قابل‌بررسی"
+  },
+  "hooks": {
+    "postCommitHook": "سالم (auto-push به backup + نگهبان dev-server :3000) — ee679bc1… live==tracked"
+  },
+  "notes": [
+    "شمارش بازیابی‌ها عین زنجیرهٔ ثبت‌شده: بازیابی ۸۵ = ریست پنهان ۴۶م · بازیابی ۸۶ = ریست پنهان ۴۷م · این = بازیابی ۸۷ = ریست پنهان ۴۸م — هفتمین بازگشت به لنگر O6 193269b",
+    "پروتکل عین بازیابی ۸۶: fetch + ANCESTOR-YES + هش-به-هش کامل untracked + کپی بیمه‌ای db + reset --hard به نوک ریموت (ff-معادل) — صفر rebase · صفر force-push · صفر بازنویسی تاریخچه",
+    "تفاوت صادقانه با بازیابی ۸۶: ① db محلی این‌بار دقیقاً بلاب کهنهٔ 193269b بود (نه نسخهٔ جزئی-بازیابی‌شده) ② کشف حادثه از ناسازگاری ادعای سربرگ SNAPSHOT با نبود آبجکت محلی (به‌جای porcelain) ③ ادعای سربرگ ۲۰۱مین (کامیت 2835e40) پسا-بازیابی درست از آب درآمد — آبجکت روی ریموت موجود بود",
+    "صفر تغییر کد محصول/داده/AS در کل بازیابی — بازیابی صرفاً زیرساختی است؛ پس از آن، این گام فقط مستندات/ثبت پایداری را اضافه می‌کند و دروازهٔ پسا-W2 (رأی مالک) را باز نگه می‌دارد"
+  ]
+}
