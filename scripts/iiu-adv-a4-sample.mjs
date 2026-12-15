@@ -199,13 +199,17 @@ const sweepOverlap = (() => {
 const report = {
   materials: "iiu-adv-a4-fa-sample",
   step: STEP,
-  date: "2026-12-13",
-  jalali: "۱۴۰۵/۹/۲۲",
+  date: STEP === "A4-W3" ? "2026-12-15" : "2026-12-13",
+  jalali: STEP === "A4-W3" ? "۱۴۰۵/۹/۲۴" : "۱۴۰۵/۹/۲۲",
   plan: "docs/qa/iiu-adv-a4-translation-plan-2026-12-13.md",
-  arbitration: "واگذاری داوری مالک «ادامه بده و خودت تصمیم بگیر» — trace 1a26e8bc0d169dc1 (رأی قراردادهای A3) + رأی G4 ① (trace 1a26f12801ed5549) برای W2",
-  ownerCommand: STEP === "A4-W2"
-    ? { trace: "1a26f12801ed5549", vote: "موافقم — گزینهٔ ① موج اصلاح هدفمند W2 + فرمان شروع گام بعدی", decision: "docs/qa/iiu-adv-g4-decision-2026-12-13.md" }
-    : { trace: "1a26eac0b3b72b8d", vote: "گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]" },
+  arbitration: STEP === "A4-W3"
+    ? "واگذاری داوری مالک «ادامه بده و خودت تصمیم بگیر» — trace 1a26e8bc0d169dc1 (رأی قراردادهای A3) + رأی پسا-W2 ① (trace 1a2788a6ed72a171) برای W3"
+    : "واگذاری داوری مالک «ادامه بده و خودت تصمیم بگیر» — trace 1a26e8bc0d169dc1 (رأی قراردادهای A3) + رأی G4 ① (trace 1a26f12801ed5549) برای W2",
+  ownerCommand: STEP === "A4-W3"
+    ? { trace: "1a2788a6ed72a171", vote: "گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی] — رأی پسا-W2 = گزینهٔ ① موج W3 هدفمند", decision: "docs/qa/iiu-adv-w2-post-decision-2026-12-15.md" }
+    : STEP === "A4-W2"
+      ? { trace: "1a26f12801ed5549", vote: "موافقم — گزینهٔ ① موج اصلاح هدفمند W2 + فرمان شروع گام بعدی", decision: "docs/qa/iiu-adv-g4-decision-2026-12-13.md" }
+      : { trace: "1a26eac0b3b72b8d", vote: "گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]" },
   script: "scripts/iiu-adv-a4-sample.mjs (tracked)",
   reproduce: `bun scripts/iiu-adv-a4-sample.mjs --seed ${SEED} --step ${STEP} --out ${OUT}`,
   method: `stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed ${SEED} — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی`,

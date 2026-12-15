@@ -1,0 +1,67 @@
+{
+  "book": "iiu-adv",
+  "step": "recovery-88 (ریست پنهان ۴۹م — هشتمین بازگشت به لنگر O6 193269b)",
+  "date": "2026-12-15",
+  "jalali": "۱۴۰۵/۹/۲۴",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "channel": "zai-web",
+  "trace": "1a2788a6ed72a171",
+  "protocol": "عین بازیابی ۸۳/۸۴/۸۵/۸۶/۸۷ — fetch + ANCESTOR-YES + اثبات هش-به-هش کامل + کپی بیمه‌ای db + reset --hard backup/main",
+  "incident": {
+    "discovery": "پیشا-گام رأی پسا-W2: .git محلی به checkpoint کهنه بازگشته بود — HEAD = 193269b76cf46f9dcb210c71953bd1614c4dc45f (لنگر O6 — 2026-11-08) — درحالی‌که سربرگ ۲۰۲مین SNAPSHOT و کامیت ثبت اثبات بازیابی ۸۷ وضعیت نوک ریموت را 3a273263b64a1cebd4707d306d9a6cf755c0df8f ثبت کرده بودند",
+    "workingTreeState": "۵٬۷۵۷ فایل non-ignored — عین تعداد درخت نوک ریموت",
+    "porcelainBefore": { "modified": 76, "untracked": 735, "total": 811 },
+    "sideEffectOnNightlyBackup": "حادثهٔ جانبی ثبت صادقانه: بکاپ شبانهٔ ۲۰۲۶-۱۲-۱۵ 08:00+08:00 (custom-2026-12-15-000126.db — 1,216,512B — sha256 c245e5ee… — tables=18) با BACKUP-OK اجرا شده بود اما فایل آن و ردیف لاگش در همان rollback سندباکس پاک شد — backup-log.json پسا-rollback فقط ردیف ۲۰۲۶-۱۲-۱۴ را دارد — هر دو بکاپ شبانهٔ ۱۲-۱۴/۱۲-۱۵ روی db کهنهٔ سندباکس گرفته شده بودند نه db مرجع ۶٫۲۸MB؛ db مرجع به‌صورت blob tracked روی ریموت محفوظ است (301654c4)"
+  },
+  "preRecovery": {
+    "headLocal": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteTipBeforeFetch": "3a273263b64a1cebd4707d306d9a6cf755c0df8f",
+    "remote": "backup → https://github.com/Sohrab1999/vision-one-backup.git",
+    "ancestorCheck": "ANCESTOR-YES — 193269b جدِ نوک ریموت (merge-base --is-ancestor PASS) — صفر کامیت محلی-یگانه — صفر بازنویسی تاریخچه",
+    "lineageCheck": "b53fa88 (کامیت محتوایی سربرگ ۲۰۲مین) جدِ 3a27326 (ثبت اثبات §۱۰-۷) — زنجیرهٔ ریموت سالم",
+    "dbLocalStale": { "bytes": 1253376, "sha256": "068c2b6cf85fc580554c2ee0f7052f2f9c46d0bdcf936353b32093b39b1b8db0", "note": "عین db کهنهٔ مستند در بازیابی ۸۶ (068c2b6c — ۱٬۲۵۳٬۳۷۶B)" },
+    "dbRemote": { "blob": "301654c4fff2f128ce38945a995b20f3bbe40b0c", "bytes": 6283264 },
+    "stash": "خالی",
+    "hook": { "live": ".git/hooks/post-commit sha256 ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71", "tracked": "scripts/git-hooks/post-commit blob d53307a0a8adaf163e1d3255306f8d5a71fba81b — sha256 محتوای tracked == live (PASS)" }
+  },
+  "hashToHashProof": {
+    "method": "git hash-object تک‌تک ۵٬۷۵۷ فایل non-ignored working tree در برابر درخت نوک ریموت (تجزیهٔ z-safe بایت‌به‌بیت)",
+    "total": 5757,
+    "same": 5756,
+    "diff": 1,
+    "notinremote": 0,
+    "readfail": 0,
+    "missingFromWorktree": 0,
+    "diffDetail": [{ "path": "db/custom.db", "note": "db کهنهٔ سندباکس (068c2b6c — ۱٬۲۵۳٬۳۷۶B) در برابر db مرجع ریموت (blob 301654c4 — ۶٬۲۸۳٬۲۶۴B) — کپی بیمه‌ای پیشا-reset حفظ شد" }],
+    "evidenceDir": "/home/z/r88/pre-restore/ (sandbox-local): remote-tree.txt · remote-tree-z.txt · worktree-files.txt · worktree-files-z.txt · hash-proof.txt · hash-proof.json · w3-fails-88.txt"
+  },
+  "insurance": {
+    "dbCopy": "db/backups/pre-recovery88-db-2026-12-15.db",
+    "dbCopySha256": "068c2b6cf85fc580554c2ee0f7052f2f9c46d0bdcf936353b32093b39b1b8db0",
+    "dbCopyNote": "== بایت‌به‌بیت db کهنهٔ پیشا-reset (gitignored — پابرجای محلی)"
+  },
+  "reset": {
+    "command": "git reset --hard backup/main",
+    "filesUpdated": 3316,
+    "postHead": "3a273263b64a1cebd4707d306d9a6cf755c0df8f"
+  },
+  "postRecovery": {
+    "headEqualsRemote": "PASS — git rev-parse HEAD == git ls-remote backup refs/heads/main بایت‌به‌بیت (3a273263b64a1cebd4707d306d9a6cf755c0df8f)",
+    "porcelain": "0/0 — درخت پاک",
+    "db": { "bytes": 6283264, "sha256": "30f0dd23b564e35ce94491c02ae51fd59c33430e2074cd2587b4de14c9cd76c9", "equalsRemoteBlob": "PASS — sha256(git cat-file blob 301654c4) == sha256(db/custom.db) == مقدار مستند بازیابی ۸۶/۸۷ (30f0dd23)" },
+    "hookLiveEqualsTracked": "PASS (ee679bc1…)",
+    "health": "PASS — /api/health = {ok:true, srs-interval-monotonic, xp-level-boundaries, db-ok, duel-service} — چهار چک سبز",
+    "contentLoss": "صفر — هش-به-هش اثبات کرد working tree عین نوک ریموت بود؛ تنها db کهنهٔ سندباکس با نسخهٔ مرجع ریموت جایگزین شد (کپی بیمه‌ای محفوظ)"
+  },
+  "lostInfoDisclosure": [
+    "بکاپ شبانهٔ ۲۰۲۶-۱۲-۱۵ (c245e5ee… / 1,216,512B) و ردیف لاگ آن در rollback سندباکس پاک شدند — فقط در ترنسکریپت همین مکالمه گزارش شده‌اند؛ روی db کهنه بودند و db مرجع از clone ریموت بازیابی‌پذیر است — عین الزام ۸ مالک (شناسایی صریح اطلاعات غیرقابل‌ثبت + روش بازیابی)",
+    "شواهد پیشا-بازیابی در /home/z/r88/pre-restore/ sandbox-local است (عین الگوی r85/r86/r87) — محتوای اثبات‌کنندهٔ اصلی (هش-به-هش) در همین JSON ثبت شده و از clone بازتولیدپذیر است"
+  ],
+  "gates": { "a5": "⛔ unwired تا فرمان صریح مالک", "faReviewed": 0, "shelfRegistry": "دست‌خوردهٔ صفر (۲۰کتابه)", "standing": "G3 ③⑥ · O2 · U1 refund ⛔ · R13/R6/R8/R9 ⛔ · rw1 دست‌خورده (گام بعدی مجاز آن: G5)" },
+  "zeroLossProof": {
+    "commitsLost": 0,
+    "filesLost": 0,
+    "dataLost": "صفر — db پسا-reset == blob مرجع ریموت بایت‌به‌بیت",
+    "note": "پنجاه‌ونهمین اثبات معیار پذیرش مالک با شواهد قابل‌بررسی — صفر تغییر کد محصول/داده/AS در خود بازیابی"
+  }
+}
