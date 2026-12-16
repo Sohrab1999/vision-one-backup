@@ -13,6 +13,7 @@ import { stripPrintedExerciseNumber } from "@/lib/display-text";
 import { SpeakButton } from "./speak-button";
 import { ClickableEnText } from "./word-lookup";
 import { Rw1ReadingsLibrary } from "./rw1-reader";
+import { IiuAdvReadingsLibrary } from "./iiu-adv-reader";
 import { useBook, useBookData } from "@/lib/book-context";
 import type { Reading, ReadingExercise, Conversation } from "@/data/types";
 
@@ -440,6 +441,8 @@ function ConversationCard({ conversation }: { conversation: Conversation }) {
 export function TextsView() {
   const { bookId } = useBook();
   const [tab, setTab] = useState<"readings" | "conversations">("readings");
+  // کتاب بیست‌ویکم (A5-iiu-adv): رندر اختصاصی یونیت‌های دولصفه‌ای + کلید چاپی عین قراردادهای A3
+  if (bookId === "iiu-adv") return <IiuAdvReadingsLibrary />;
   // کتاب بیستم (A5-rw1): رندر اختصاصی بلوک‌های چاپی عین رأی‌های G2 — ریدر اختصاصی rw1
   if (bookId === "rw1") return <Rw1ReadingsLibrary />;
   return (

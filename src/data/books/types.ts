@@ -15,6 +15,7 @@ import type {
   GrammarLesson,
 } from "../types";
 import type { Rw1WiredUnit } from "../reading-rw1/wired-types";
+import type { IiuAdvWiredUnit } from "../iiu-adv/wired-types";
 
 /** شناسه یکتای هر جزوه — افزودن جزوه جدید = افزودن عضو جدید به این union */
 export type BookId =
@@ -37,7 +38,8 @@ export type BookId =
   | "tyv-elem" // Test Your English Vocabulary in Use — Elementary (فاز A5 سری TYV — کتاب تست)
   | "tyv-pri" // Test Your English Vocabulary in Use — Pre-int & Int (فاز A5 سری TYV — کتاب تست)
   | "tyv-upp" // Test Your English Vocabulary in Use — Upper-int (فاز A5 سری TYV — کتاب تست)
-  | "rw1"; // Reading for the Real World 1 — Malarcher & Janzen & Worcester (فاز A5-rw1 — کتاب بیستم قفسه — خارج از سری TYV)
+  | "rw1" // Reading for the Real World 1 — Malarcher & Janzen & Worcester (فاز A5-rw1 — کتاب بیستم قفسه — خارج از سری TYV)
+  | "iiu-adv"; // English Idioms in Use Advanced — O'Dell & McCarthy (فاز A5-iiu-adv — کتاب بیست‌ویکم قفسه)
 
 /** نام‌های مجاز برای بخش‌های scoped در localStorage (پیشرفت مخصوص هر کتاب) */
 export const SCOPED_STORE_NAMES = [
@@ -103,6 +105,9 @@ export interface BookData {
   /** A5-rw1 — یونیت‌های کامل سیم‌کشی‌شده کتاب بیستم (بلوک‌های چاپی + لایهٔ fa — قرارداد rw1-a5-wired-v1)
    *  — رندر اختصاصی rw1-reader عین رأی‌های G2؛ سایر کتاب‌ها این فیلد را ندارند */
   rw1Units?: Rw1WiredUnit[];
+  /** A5-iiu-adv — یونیت‌های کامل سیم‌کشی‌شده کتاب بیست‌ویکم (بلوک‌های چاپی + لایهٔ fa + کلید چاپی verbatim — قرارداد iiu-adv-a5-wired-v1)
+   *  — رندر اختصاصی iiu-adv-reader؛ سایر کتاب‌ها این فیلد را ندارند */
+  iiuUnits?: IiuAdvWiredUnit[];
 }
 
 /** رنگ‌های مجاز کارت جلد — بدون آبی/ایندیگو */

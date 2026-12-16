@@ -588,6 +588,11 @@ export const SENTENCE_LOADERS: Record<BookId, SentenceLoader> = {
     readings: () => import("../data/reading-rw1/readings-fa").then((m) => ({ READING_LIST: m.RW1_READING_LIST })),
     meta: () => import("../data/reading-rw1/book-meta").then((m) => ({ CHAPTERS: m.CHAPTERS })),
   }),
+  // کتاب بیست‌ویکم — اصطلاحات Cambridge (خطوط بلوک‌های ارائه دو-زبانه — D7 خودکار)
+  "iiu-adv": readingsOnlyLoader("iiu-adv", {
+    readings: () => import("../data/iiu-adv/readings-fa").then((m) => ({ READING_LIST: m.IIU_ADV_READING_LIST })),
+    meta: () => import("../data/iiu-adv/book-meta").then((m) => ({ CHAPTERS: m.CHAPTERS })),
+  }),
 };
 
 const indexCache = new Map<BookId, SentenceIndex>();

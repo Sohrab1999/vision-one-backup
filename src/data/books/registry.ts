@@ -212,6 +212,16 @@ export const BOOKS: BookMeta[] = [
     emoji: "🌍",
     available: true,
   },
+  {
+    id: "iiu-adv",
+    title: "English Idioms in Use Advanced",
+    gradeLabel: "اصطلاحات — Cambridge",
+    author: "Felicity O'Dell & Michael McCarthy",
+    tagline: "۶۰ یونیت · ~۱٬۰۰۰ اصطلاح با ترجمهٔ ماشینی FA-NEW، کلید چاپی خودسنجی و آزمون واژگان (ورود فاز A5 — کتاب بیست‌ویکم)",
+    color: "violet",
+    emoji: "💡",
+    available: true,
+  },
 ];
 
 /**
@@ -220,7 +230,7 @@ export const BOOKS: BookMeta[] = [
  * ⚠️ با هر تغییر محتوایی در src/data/<book>/ باید یک واحد افزایش یابد تا کش‌ها
  * (HTTP immutable + ردیف‌های ایندکس db) باطل شوند.
  */
-export const BOOKS_DATA_VERSION = 2;
+export const BOOKS_DATA_VERSION = 3;
 
 // ─── بارگذارهای تنبل هر جزوه — به server-registry.ts منتقل شد (R19) ───
 // (مرجع تاریخی برای جست‌وجو: git log — LOADERS در R19 از این فایل بیرون رفت)

@@ -171,6 +171,25 @@ export function AppFooter() {
                 می‌شود و هیچ صوت/تصویری دانلود نشده است.
               </p>
             </div>
+
+            {/* attribution کتاب iiu-adv — فاز A5-iiu-adv (فقط همین بخش — عین O4)
+                هویت چاپی عین شناسنامهٔ §۱ نقشهٔ راه iiu-adv — صفر ادعای خارج از اسکن */}
+            <div className="rounded-xl border bg-background/60 p-3">
+              <p className="font-bold text-foreground/75">مجموعهٔ English Idioms in Use — انتشارات Cambridge University Press</p>
+              <ul className="mt-1 space-y-1.5">
+                <li dir="ltr" className="text-left font-en">
+                  English Idioms in Use — Advanced · Felicity O&apos;Dell &amp; Michael McCarthy ·
+                  ISBN 978-0-521-74429-4 (Paperback) · © Cambridge University Press 2010
+                </li>
+              </ul>
+              <p className="mt-1.5">
+                محتوای این کتاب صرفاً به‌صورت پردازش شخصی در همین وب‌اپ مالک به‌کار رفته است؛ ترجمهٔ فارسی فیلدهای مجاز
+                (خطوط ارائه، دستورها و سرتیترها) تولید ماشینی است (کلاس FA-NEW) و بازخوانی انسانی نشده است —
+                عناوین یونیت‌ها، نام بخش‌ها، کلید چاپی درون‌کتابی (صفحات ۱۲۶–۱۶۰) و Index عین متن کتاب و بدون ترجمه‌اند؛
+                نمره‌دهی تمرین‌ها عین قراردادهای نمره‌دهی مصوب مالک است (تطبیق حرف · درست/نادرست · تطبیق exact-verbatim بدون fuzzy — قضاوت تطبیق آزاد با خودِ کاربر) و
+                پروتکل اصلاح موردی همیشه باز است؛ هیچ صوت/تصویری دانلود نشده است.
+              </p>
+            </div>
           </div>
         </div>
       </div>

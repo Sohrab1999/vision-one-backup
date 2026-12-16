@@ -34,6 +34,8 @@ const LOADERS: Record<BookId, () => Promise<BookData | null>> = {
   "tyv-upp": () => import("../tyv-upp").then((m) => m.TYV_UPP_BOOK),
   // کتاب بیستم قفسه — Reading for the Real World 1 (فاز A5-rw1 — خارج از سری TYV)
   rw1: () => import("../reading-rw1/book").then((m) => m.RW1_BOOK_DATA),
+  // کتاب بیست‌ویکم قفسه — English Idioms in Use Advanced (فاز A5-iiu-adv)
+  "iiu-adv": () => import("../iiu-adv/book").then((m) => m.IIU_ADV_BOOK_DATA),
 };
 
 /** دادهٔ کامل یک جزوه — فقط سمت سرور (لایهٔ سرویس) بارگذاری می‌شود */
