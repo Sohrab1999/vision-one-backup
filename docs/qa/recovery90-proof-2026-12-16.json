@@ -1,0 +1,64 @@
+{
+  "protocol": "recovery-90 (hidden reset #51)",
+  "date": "2026-12-16",
+  "localHeadBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "remoteTip": "0d629b4ae6226a1ee1a7365ec7423a76e53d4a68",
+  "anchor": "193269b",
+  "ancestorCheck": {
+    "remoteOnlyCommits": 365,
+    "localOnlyCommits": 0,
+    "verdict": "ANCESTOR-YES"
+  },
+  "stashEmpty": true,
+  "hookLiveSha256": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+  "hookTrackedSha256": "ee679bc1b642db0f5ecc206544d1c10daf71cffe3827dad33d3b0177c58aed71",
+  "hashToHash": {
+    "worktreeFiles": 5775,
+    "SAME": 5764,
+    "DIFF": 3,
+    "READERR": 0,
+    "NOTINREMOTE": 8,
+    "missingFromWorktree": 0
+  },
+  "diffs": [
+    {
+      "path": ".gitignore",
+      "wt": "ecdc517b",
+      "remote": "a8d4f0b4",
+      "mode": "100755"
+    },
+    {
+      "path": "db/custom.db",
+      "wt": "d9bb7790",
+      "remote": "301654c4",
+      "mode": "100755"
+    },
+    {
+      "path": "docs/owner-persistence-mandate-2026-11-04.md",
+      "wt": "2851d4a8",
+      "remote": "1ae4d520",
+      "mode": "100644"
+    }
+  ],
+  "notInRemote": [
+    "db/backups/backup-log.json",
+    "db/backups/custom-2026-12-10-000107.db",
+    "db/backups/custom-2026-12-12-000107.db",
+    "db/backups/custom-2026-12-13-000107.db",
+    "db/backups/custom-2026-12-14-000115.db",
+    "db/backups/custom-2026-12-16-000107.db",
+    "db/backups/pre-recovery90-db-2026-12-16.db",
+    "scripts/qa/recovery90-proof.mjs"
+  ],
+  "missing": [],
+  "readErrs": [],
+  "db": {
+    "wtSha256_8": "20df56a5",
+    "bytes": 1236992,
+    "remoteBlob8": "301654c4"
+  },
+  "insuranceDbCopy": {
+    "sha256_8": "20df56a5",
+    "bytes": 1236992
+  }
+}
