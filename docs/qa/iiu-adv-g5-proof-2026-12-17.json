@@ -1,0 +1,84 @@
+{
+  "contract": "iiu-adv-g5-review-v1",
+  "date": "2026-12-17",
+  "reviewer": "GLM executor (G5 مرور مجری)",
+  "authorization": "owner trace 1a284915adcf611d («A6 پذیرش شما») + delegation trace 1a28055f8107ae05",
+  "preStepRecovery92": {
+    "protocol": "hidden reset #53",
+    "localHeadBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteTip": "a82be63f0d2463c15a84a47151175a797e68cadf",
+    "ancestorCheck": { "remoteOnlyCommits": 369, "localOnlyCommits": 0, "verdict": "ANCESTOR-YES" },
+    "hashToHashPre": { "worktreeFiles": 5778, "SAME": 5753, "DIFF": 16, "READERR": 0, "NOTINREMOTE": 9, "missingFromWorktree": 73 },
+    "hashToHashPost": { "worktreeFiles": 5844, "SAME": 5842, "DIFF": 0, "READERR": 0, "NOTINREMOTE": 2, "missingFromWorktree": 0 },
+    "insuranceDbCopy": "db/backups/pre-recovery92-db-2026-12-17.db (20df56a5/1236992B — gitignored local-only)",
+    "dbPost": { "sha256_8": "1e5b8b6e", "bytes": 6303744, "blob_8": "078ec6ec" },
+    "hookLiveEqualsTracked": true,
+    "stashEmpty": true,
+    "casualties": "none — nightly 12-17 backup (592a8889) present on disk, hash-equal to 12-16 backup",
+    "proofFile": "docs/qa/recovery92-proof-2026-12-17.json",
+    "scriptFile": "scripts/qa/recovery92-proof.mjs"
+  },
+  "server": {
+    "incident": "first /b/iiu-adv visit post-recovery: GET /api/book-data/iiu-adv?v=3 -> 404 (stale dev-server module cache from anchor-era tree — hidden reset #53, NOT an A5 code defect)",
+    "fix": "scripts/revive-server.sh (revived-after-2x5s, sync-guard in sync 0/0) — zero code/data change",
+    "postFixBookData": { "status": 200, "bytes": 1802642, "matchesA5Proof": true }
+  },
+  "shelf": {
+    "badge21": true,
+    "cardVioletLightbulb": true,
+    "bookHomeIsbn": "978-0-521-74429-4 Paperback (CUP 2010) — matches roadmap §1",
+    "stats": { "texts": 60, "tests": 43, "words": 0, "dictEntries": 0 },
+    "footerAttributionO4": true
+  },
+  "study": {
+    "contents60UnitsRealTitles": true,
+    "readerBilingualEnVerbatimFaNew": true,
+    "verbatimBadge": true,
+    "pageRefBadge": "ص ۶–۷ چاپی",
+    "crossRefsPreserved": ["See Unit 9 for more similes", "See Unit 10 for more binomials"],
+    "bookOwnErrorWarningBoxRendered": true,
+    "exercisesToggleBilingual": true,
+    "rawPrintedKeyRevealOnly": true,
+    "interactiveCrosswordNotRendered": true
+  },
+  "test": {
+    "exerciseTabPanel": true,
+    "quizStartedQuestion1of3": "تمرین 1.3 (انتخاب حرف)",
+    "answerFeedback": "صحیح ۱ + کارنامهٔ زنده ۱۰۰٪ + سؤال بعدی CTA",
+    "metaApi": { "total": 43, "byLevel": { "استاندارد": 43 }, "byCategory": { "vocabulary": 43 } },
+    "apiPool": 43,
+    "trueFalseExampleSeen": "یونیت ۵۸ — تمرین 58.2 (درست/نادرست) — explanation: کلید چاپی کتاب (عین کلید درون‌کتابی)"
+  },
+  "regression": {
+    "rw1Renders": true,
+    "rw1Meta": { "total": 168, "byCategory": { "reading": 168 } },
+    "scopeDrift": 0
+  },
+  "screenshots": [
+    "docs/qa/iiu-adv-g5-smoke-01-shelf-21books.png",
+    "docs/qa/iiu-adv-g5-smoke-02-iiu-card-violet.png",
+    "docs/qa/iiu-adv-g5-smoke-03-iiu-book-home.png",
+    "docs/qa/iiu-adv-g5-smoke-04-study-unit01.png",
+    "docs/qa/iiu-adv-g5-smoke-05-reader-unit01.png",
+    "docs/qa/iiu-adv-g5-smoke-06-reading-u1.png",
+    "docs/qa/iiu-adv-g5-smoke-07-reading-u1-selfcheck.png",
+    "docs/qa/iiu-adv-g5-smoke-08-reading-u1-exercises.png",
+    "docs/qa/iiu-adv-g5-smoke-08b-error-warning.png",
+    "docs/qa/iiu-adv-g5-smoke-09-reading-u1-exercises.png",
+    "docs/qa/iiu-adv-g5-smoke-10-key-reveal-only.png",
+    "docs/qa/iiu-adv-g5-smoke-11-exercise-tab.png",
+    "docs/qa/iiu-adv-g5-smoke-12-quiz-question.png",
+    "docs/qa/iiu-adv-g5-smoke-13-quiz-feedback.png",
+    "docs/qa/iiu-adv-g5-smoke-14-regression-rw1.png"
+  ],
+  "verdict": "G5-iiu-adv PASS — shelf/study/test ALL-GREEN — zero code defects — zero scope-drift",
+  "standingGates": "FA-REVIEWED=0 · G3-③ open (interactive crossword) · G3 ⑥ · O2 · U1 refund ⛔ · R13/R6/R8/R9 ⛔ · case-fix protocol always-on",
+  "reassertion22": {
+    "diffVsReferenceSection1": "empty",
+    "sha256": "42747cb62b9be7f810c3655c790b45f2e732cc88381454fce46eadb5c6b6acf8",
+    "variant": "نده (reference variant)"
+  },
+  "aiVlmCalls": 0,
+  "lintExit": 0,
+  "dbChanged": false
+}
