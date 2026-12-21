@@ -1,0 +1,70 @@
+{
+  "protocol": "recovery-93 (hidden reset #54) — phase 1",
+  "date": "2026-12-21",
+  "trigger": "cron-trace 1a297bd49777cc19 (owner command: extraction roadmap for 4000EEW Book 1) — pre-step per recovery 83..92 protocol",
+  "localHeadBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "remoteTip": "382de0790218fa879b32f4eec0968d3348d33e22",
+  "anchor": "193269b",
+  "ancestorCheck": {
+    "remoteOnlyCommits": 371,
+    "localOnlyCommits": 0,
+    "verdict": "ANCESTOR-YES"
+  },
+  "headEqualsRemote": false,
+  "stashEmpty": true,
+  "hookLiveSha256_8": "ee679bc1",
+  "hookTrackedSha256_8": "ee679bc1",
+  "hashToHash": {
+    "worktreeFiles": 5876,
+    "SAME": 5860,
+    "DIFF": 2,
+    "READERR": 0,
+    "NOTINREMOTE": 14,
+    "missingFromWorktree": 0
+  },
+  "diffs": [
+    {
+      "path": ".gitignore",
+      "wt": "ecdc517b",
+      "remote": "a8d4f0b4",
+      "mode": "100755",
+      "bytes": 686,
+      "mtime": "2026-10-30T08:53:32.000Z"
+    },
+    {
+      "path": "db/custom.db",
+      "wt": "0daacb62",
+      "remote": "078ec6ec",
+      "mode": "100755",
+      "bytes": 1253376,
+      "mtime": "2026-12-19T00:00:58.557Z"
+    }
+  ],
+  "notInRemote": [
+    "db/backups/backup-log.json",
+    "db/backups/custom-2026-12-10-000107.db",
+    "db/backups/custom-2026-12-12-000107.db",
+    "db/backups/custom-2026-12-13-000107.db",
+    "db/backups/custom-2026-12-14-000115.db",
+    "db/backups/custom-2026-12-16-000107.db",
+    "db/backups/custom-2026-12-17-000106.db",
+    "db/backups/custom-2026-12-18-000105.db",
+    "db/backups/custom-2026-12-19-000058.db",
+    "db/backups/custom-2026-12-20-000224.db",
+    "db/backups/custom-2026-12-21-000104.db",
+    "db/backups/pre-recovery93-db-2026-12-21.db",
+    "scripts/qa/recovery93-proof.mjs",
+    "upload/4000_Essential_English_Words,_Book_1,_z_library_sk,_1lib_sk,.pdf"
+  ],
+  "missing": [],
+  "readErrs": [],
+  "db": {
+    "wtSha256_8": "068c2b6c",
+    "bytes": 1253376,
+    "remoteBlob8": "078ec6ec"
+  },
+  "insuranceDbCopy": {
+    "sha256_8": "068c2b6c",
+    "bytes": 1253376
+  }
+}
