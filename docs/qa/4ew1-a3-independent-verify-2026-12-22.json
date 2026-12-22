@@ -1,0 +1,191 @@
+{
+ "doc": "راستی‌آزمایی مستقل مکانیکی صفر-AI پیشا-رأی A3-4ew1 (قراردادهای نمره‌دهی §C ①..⑧ + پنج medium §E) — عین الگوی پروب G2",
+ "date": "2026-12-22",
+ "keyPackageSha256": "0514b47c8ee3f654014f258940dcd5f6aa8badc9de4bf50789a4c9692f352771",
+ "proofPackageSha256": "56eccd351d5fd983d1c40895ea02b4ae2b412106d4d0863d06f3d17271a1a5df",
+ "axes": 30,
+ "pass": 27,
+ "fail": 0,
+ "quoteProvenanceCensus": {
+  "classA": 118,
+  "classB": 1,
+  "classC": 1,
+  "classBRecords": [
+   {
+    "unit": 13,
+    "n": 1,
+    "key": "a",
+    "lines": [
+     1,
+     5,
+     7
+    ]
+   }
+  ],
+  "classCRecords": [
+   {
+    "unit": 1,
+    "n": 2,
+    "key": "b"
+   }
+  ]
+ },
+ "docDriftDetails": [
+  "مقدار سند «۲۸۲ اسلات option-choice» نادرست است — مقدار واقعی باز-محاسبه‌شده = ۳۴۶",
+  "مقدار سند «۱۹۱ اسلات» نادرست است — واقعی: ۲۵۵ جای‌خالی کلیددار (۲۱۳ پرسش) برای خانواده‌های ۹..۱۳ + صلیب‌واژه",
+  "جمع سند §C «۷۳۱ کلید قابل‌نمره‌دهی» نادرست است — واقعی: ۷۶۱ (۳۴۶+۲۵۵+۲۰+۲۰+۱۲۰)"
+ ],
+ "results": [
+  {
+   "axis": "۱ hash-key-json",
+   "verdict": "PASS",
+   "detail": "SHA256 بستهٔ کلید == بازاجرای دستی اسکریپت (بایت‌به‌بیت — 0514b47c)"
+  },
+  {
+   "axis": "۱b hash-proof-base",
+   "verdict": "PASS",
+   "detail": "baseKeySha256_8 proof == پیشوند هش واقعی (0514b47c)"
+  },
+  {
+   "axis": "۲ unwired",
+   "verdict": "PASS",
+   "detail": "صفر فایل خارج src/data/4ew1 به لایهٔ کلید A3 ارجاع می‌دهد"
+  },
+  {
+   "axis": "۲b zero-ai-static",
+   "verdict": "PASS",
+   "detail": "اسکن ایستای دو اسکریپت A3: صفر فراخوان شبکه/AI + پرچم‌های zeroAiCalls/unwired در JSON"
+  },
+  {
+   "axis": "۳ structure",
+   "verdict": "PASS",
+   "detail": "فیلدهای شناسنامه/بلوک‌ها/rc/stats حاضر"
+  },
+  {
+   "axis": "۳b counts-91-120",
+   "verdict": "PASS",
+   "detail": "blocks=91 · rc=120"
+  },
+  {
+   "axis": "۴ census-lock",
+   "verdict": "PASS",
+   "detail": "از یونیت‌ها: ۹۱ تمرین · ۱٬۴۳۲ آیتم · ۶۰۰ واژه · ۱۲۰ MCQ · ۳۰ باز"
+  },
+  {
+   "axis": "۵ coverage-1:1",
+   "verdict": "PASS",
+   "detail": "هر ۹۱ بلوک تمرین دقیقاً یک‌بار کلید خورده — صفر جاافتاده/تکراری"
+  },
+  {
+   "axis": "۶a taxonomy-total",
+   "verdict": "PASS",
+   "detail": "صفر دستور چاپی خارج از تاکسونومی مستقل پروب"
+  },
+  {
+   "axis": "۶b taxonomy-census",
+   "verdict": "PASS",
+   "detail": "۱۷ خانواده — per-family blocks/questions == بازمحاسبهٔ مستقل (۹۱ بلوک/۵۹۹ اسلات)"
+  },
+  {
+   "axis": "۶c md-§B-drift-known",
+   "verdict": "PASS",
+   "detail": "جدول §B سند دقیقاً ۳ سلول مغایرت شناخته‌شده دارد (circleDefinition/checkBestFit/writeSimilar) — جمع ردیف ۹۱/۵۹۹ درست — DOC-DRIFT ثبت شد"
+  },
+  {
+   "axis": "۷ option-choice-①",
+   "verdict": "PASS",
+   "detail": "۳۴۶ اسلات option-choice (خانواده‌های ۱..۸) — حرف ∈ گزینه‌ها + keyText verbatim == گزینه + باز-یابی در متن خام تمرین"
+  },
+  {
+   "axis": "۷b md-§C①-number",
+   "verdict": "DOC-DRIFT",
+   "detail": "مقدار سند «۲۸۲ اسلات option-choice» نادرست است — مقدار واقعی باز-محاسبه‌شده = ۳۴۶"
+  },
+  {
+   "axis": "۸ pair-keys-③",
+   "verdict": "PASS",
+   "detail": "۲۰ اسلات جفتی — مجموعهٔ ۲حرفی مرتب‌شده + هر دو حرف ∈ گروه + keyWords == واژه‌های گروه"
+  },
+  {
+   "axis": "۹ matchPos-④",
+   "verdict": "PASS",
+   "detail": "۲۰ اسلات matchPos — تطبیق کامل یکتای head×tail باز-محاسبه شد + key/pos == واژهٔ یونیت مونتاژشده"
+  },
+  {
+   "axis": "۱۰ word-keys-②",
+   "verdict": "PASS",
+   "detail": "۲۵۵ جای‌خالی واژه‌نویسی (خانواده‌های ۹..۱۳ + صلیب‌واژه — writeBestFit دوکلیدی) — عضویت یونیت/بانک/سربرغ/صرف‌قاعده‌مند + بانک exactly-once"
+  },
+  {
+   "axis": "۱۰b cloze-exactly-once",
+   "verdict": "PASS",
+   "detail": "هر بلوک بانک‌واژه: تعداد کلیدها == بانک و مجموعهٔ کلیدها == بانک exactly-once (شامل u19-C ده‌تایی و u21-A پنج‌تایی)"
+  },
+  {
+   "axis": "۱۰c md-§C②-number",
+   "verdict": "DOC-DRIFT",
+   "detail": "مقدار سند «۱۹۱ اسلات» نادرست است — واقعی: ۲۵۵ جای‌خالی کلیددار (۲۱۳ پرسش) برای خانواده‌های ۹..۱۳ + صلیب‌واژه"
+  },
+  {
+   "axis": "۱۱ rc-mcq-⑤",
+   "verdict": "PASS",
+   "detail": "۱۲۰ MCQ — سؤال/گزینه‌ها == یونیت خام · حرف ∈ گزینه‌ها · keyText verbatim · خطوط ∈ passage (صحت مکانیکی)"
+  },
+  {
+   "axis": "۱۱b quote-provenance-census",
+   "verdict": "PASS",
+   "detail": "سِنسوس پروونانس ۱۲۰ نقل‌قول: A=۱۱۸ (لنگر verbatim ∈ خط‌های استنادشده) · B=۱ (u13-q1 — لنگر verbatim در L6 خارج خط‌های ثبت‌شده [1،5،7] — یافتهٔ A3-V1) · C=۱ (u1-q2 — نقل‌قول خلاصه/استدلال-منفی — توکن‌ها ∈ خط‌ها)"
+  },
+  {
+   "axis": "۱۲ open-rc-⑥",
+   "verdict": "PASS",
+   "detail": "۳۰ پرسش باز RC هیچ کلیدی ندارند (صفر نشت) — خودسنجی"
+  },
+  {
+   "axis": "۱۳ confidence-⑦",
+   "verdict": "PASS",
+   "detail": "اطمینان باز-شمارش: high ۷۱۴ · medium ۵ · low ۰ (assert ممنوع)"
+  },
+  {
+   "axis": "۱۳b basis-⑧",
+   "verdict": "PASS",
+   "detail": "مبنا (provenance) برای تک‌تک ۷۶۱ کلید حاضر — 6 نوع مبنا: cloze · def · form · mechanical-matching · passage-lines · sem"
+  },
+  {
+   "axis": "۱۴ mediums-§E",
+   "verdict": "PASS",
+   "detail": "پنج رکورد medium == عین پنج مورد §E سند (u2-A g3 a+b · u6-A q5 c · u13-B q4 invests · RC-u2 q3 d · RC-u4 q3 b)"
+  },
+  {
+   "axis": "۱۵ mediums-deep",
+   "verdict": "PASS",
+   "detail": "دادهٔ خام پنج medium تأیید: گروه u2 (nervous/terrible=a,b) · u6 گزینهٔ c=Sprint با stem dash · u13 stem investments · RC-u2 خط ۱۰ · RC-u4 خطوط ۱/۵/۶"
+  },
+  {
+   "axis": "۱۶ sampling-proof",
+   "verdict": "PASS",
+   "detail": "نمونهٔ ۷۶/۷۶۱ (۹٫۹۹٪) — گذر دوم مستقل: ۷۶ AGREE / ۰ DISAGREE — بازاجرای اسکریپت proof بایت‌به‌بیت (56eccd35)"
+  },
+  {
+   "axis": "۱۶b proof-stats",
+   "verdict": "PASS",
+   "detail": "بلوک stats اثبات == بلوک stats بستهٔ کلید"
+  },
+  {
+   "axis": "۱۷ coverage-total",
+   "verdict": "PASS",
+   "detail": "پوشش کامل: ۷۶۱ کلید (۶۴۱ تمرین + ۱۲۰ MCQ) روی ۵۹۹ اسلات + ۵۴ سربرگ — ۳۰ باز خودسنجی"
+  },
+  {
+   "axis": "۱۷b md-§C-sum",
+   "verdict": "DOC-DRIFT",
+   "detail": "جمع سند §C «۷۳۱ کلید قابل‌نمره‌دهی» نادرست است — واقعی: ۷۶۱ (۳۴۶+۲۵۵+۲۰+۲۰+۱۲۰)"
+  },
+  {
+   "axis": "۱۸ structural-653",
+   "verdict": "PASS",
+   "detail": "۶۵۳ اسلات ساختاری ادعای §A == ۵۹۹ پرسش + ۱۲ سربرگ صلیب‌واژه + ۴۲ سربرگ جفت‌نویسی"
+  }
+ ],
+ "verdict": "ALL-CHECKS-PASS"
+}

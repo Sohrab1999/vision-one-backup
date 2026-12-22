@@ -18,21 +18,21 @@
 | شمارش‌ها | ۹۱ بلوک تمرین · ۱٬۴۳۲ آیتم خام (== census قفل‌شدهٔ G2) · ۵۹۹ اسلات پرسش · ۱۲ سربرگ صلیب‌واژه · ۴۲ سربرگ جفت‌نویسی · ۷۶۱ کلید (۶۴۱ تمرین + ۱۲۰ MCQ) · ۳۰ باز بدون کلید |
 | اطمینان | high = ۷۱۴ · medium = ۵ · low = ۰ (assert ممنوع) |
 
-## §B تاکسونومی قاطع ۱۵خانواده‌ای (تکمیل‌کنندهٔ رأی G2-⑤ — بر پایهٔ دستور چاپیِ خود تمرین، نه سرنخ‌ها)
+## §B تاکسونومی قاطع ۱۷خانواده‌ای (۱۶ ردیف جدول — ردیف ۱۵ دو خانوادهٔ circleRelated/circleOpposites را ادغام می‌کند؛ اصلاح محاسباتی §G — تکمیل‌کنندهٔ رأی G2-⑤ — بر پایهٔ دستور چاپیِ خود تمرین، نه سرنخ‌ها)
 
 | # | خانواده (دستور چاپی نرمال‌شده) | بلوک | اسلات پرسش | شکل کلید |
 |---|---|---|---|---|
-| ۱ | circleDefinition — «Circle the right definition for the given word» / «Circle the definition that fits the word» | ۱۲ | ۸۰ | حرف a..d |
+| ۱ | circleDefinition — «Circle the right definition for the given word» / «Circle the definition that fits the word» | ۱۱ | ۸۰ | حرف a..d |
 | ۲ | circleWordForDef — «Circle the word that fits the definition» / «…best fits the given definition» / «…right word for the given definition» | ۱۰ | ۵۵ | حرف a..d |
 | ۳ | circleOpposite — «Circle the word that is opposite in meaning to the given word» | ۱ | ۵ | حرف a..d |
 | ۴ | circleSimilar — «Circle the one that is similar in meaning to the given word» | ۱ | ۱۰ | حرف a..d |
 | ۵ | circleAnswerFits — «Circle the answer that best fits the question» | ۲ | ۱۳ | حرف a..d |
-| ۶ | checkBestFit — «Check (✓) the one that best fits the blank» | ۱۴ | ۷۶ | حرف a/b |
+| ۶ | checkBestFit — «Check (✓) the one that best fits the blank» | ۱۲ | ۸۰ | حرف a/b |
 | ۷ | checkBoldSense — «Check (✓) the sentence that makes the most sense according to the bold word» | ۹ | ۶۸ | حرف a/b |
 | ۸ | checkBetterResponse — «Check (✓) the better response to each question» | ۵ | ۳۵ | حرف a/b |
 | ۹ | wordBankFill — «Write the word from the word bank…» (شامل دو واریانت بسته: u19-C ده‌جای‌خالی یک‌پارچه · u21-A پنج‌جای‌خالی دوآیتمی) | ۱۰ | ۷۵ | واژهٔ بانک (بستهٔ بانک exactly-once برای بسته‌ها) |
 | ۱۰ | writeBestFit — «Write the word that best fits each sentence» (ساختار جفت‌سربرگ «N. word1 / word2» + دو جمله) | ۷ | ۴۲ | ۲ واژه per گروه — مجموعهٔ سربرگ authoritative |
-| ۱۱ | writeSimilar — «Write a word that is similar in meaning to the underlined word(s)/part» | ۶ | ۵۴ | واژهٔ یونیت یا صرف اعلان‌شدهٔ آن (با الگوی حروف چاپی) |
+| ۱۱ | writeSimilar — «Write a word that is similar in meaning to the underlined word(s)/part» | ۷ | ۵۴ | واژهٔ یونیت یا صرف اعلان‌شدهٔ آن (با الگوی حروف چاپی) |
 | ۱۲ | wordFormFill — «Fill each blank with another form of a word from the same sentence» | ۱ | ۷ | صرف هم‌جمله (اعتبارسنجی پیشوند مشترک ≥۵) |
 | ۱۳ | writePhrase — «Write the phrase that best fits each sentence» | ۱ | ۵ | عبارت بانک (verbatim) |
 | ۱۴ | crossword — «Complete the puzzle… bolded part» (DOWN/ACROSS — کلید بخش‌دار d1/a3) | ۶ | ۳۰ (+۱۲ سربرگ) | واژهٔ یونیت یا صرف اعلان‌شده |
@@ -46,8 +46,8 @@
 
 | # | مادهٔ رأی | دادهٔ واقعی A3 | پیشنهاد مجری |
 |---|---|---|---|
-| ① | کلید انتخاب-گزینه (حروف) | ۲۸۲ اسلات option-choice (خانواده‌های ۱..۸) | **قابل‌نمره‌دهی خودکار** — تطبیق حرف؛ نمایش متن گزینهٔ verbatim کنار حرف |
-| ② | کلید واژه‌نویسی | ۱۹۱ اسلات (خانواده‌های ۹..۱۳ + صلیب‌واژه) | **قابل‌نمره‌دهی خودکار با تطبیق exact-verbatim** (trim · صفر fuzzy) — صرف‌های اعلان‌شده (§D-A3-H2) به‌عنوان پاسخ پذیرفته‌شدهٔ چاپی با همان الگوی حروف — قضاوت صرف آزاد دیگر = خودسنجی کاربر |
+| ① | کلید انتخاب-گزینه (حروف) | ۳۴۶ اسلات option-choice (خانواده‌های ۱..۸ — اصلاح محاسباتی §G) | **قابل‌نمره‌دهی خودکار** — تطبیق حرف؛ نمایش متن گزینهٔ verbatim کنار حرف |
+| ② | کلید واژه‌نویسی | ۲۵۵ جای‌خالی کلیددار در ۲۱۳ پرسش (خانواده‌های ۹..۱۳ + صلیب‌واژه — writeBestFit دوکلیدی — اصلاح محاسباتی §G) | **قابل‌نمره‌دهی خودکار با تطبیق exact-verbatim** (trim · صفر fuzzy) — صرف‌های اعلان‌شده (§D-A3-H2) به‌عنوان پاسخ پذیرفته‌شدهٔ چاپی با همان الگوی حروف — قضاوت صرف آزاد دیگر = خودسنجی کاربر |
 | ۳ | کلید جفتی circleRelated/Opposites | ۲۰ اسلات (جفت حروف) | **قابل‌نمره‌دهی خودکار** — تطبیق مجموعهٔ دو حرف (ترتیب بی‌اثر) |
 | ۴ | کلید matchPos | ۲۰ اسلات | **قابل‌نمره‌دهی خودکار** — تطبیق واژهٔ سر + POS (مکانیکی محض — تطبیق کامل یکتا در واژه‌های یونیت) |
 | ۵ | کلید RC-MCQ | ۱۲۰ اسلات (حرف + خط‌های passage + نقل‌قول قطعی‌ساز) | **قابل‌نمره‌دهی خودکار** — تطبیق حرف؛ نمایش ارجاع خطوط پسا-پاسخ |
@@ -55,7 +55,7 @@
 | ۷ | کلاس اطمینان | high ۷۱۴ · medium ۵ · low ۰ | mediumها = ۵ مورد صادقانهٔ §E — داوری مالک اولویت‌دار؛ صفر مورد low |
 | ۸ | مبنای هر کلید | basis per کلید در JSON (def:W · ex:W · form:W · sem · clue-word · passage-lines) | حفظ basis به‌عنوان پروونانس قابل‌رس‌رسی — مبنای هر کلید در گذر داوری بازبینی‌شدنی است |
 
-جمع قابل‌نمره‌دهی خودکار پیشنهادی: **۷۳۱ کلید** (①..⑤) · خودسنجی: ۳۰ باز (⑥) — پوشش کامل ۷۶۱ + ۳۰.
+جمع قابل‌نمره‌دهی خودکار پیشنهادی: **۷۶۱ کلید** (①..⑤ = ۳۴۶+۲۵۵+۲۰+۲۰+۱۲۰ — اصلاح محاسباتی §G) · خودسنجی: ۳۰ باز (⑥) — پوشش کامل ۷۶۱ + ۳۰.
 
 ## §D انحرافات/کشف‌های صادقانهٔ A3 (صفر اصلاح خاموش)
 
@@ -77,6 +77,11 @@
 
 ## §F گام بعدی مجاز
 
-- **رأی مالک روی قراردادهای نمره‌دهی A3 (§C ①..⑪ این بسته + پنج مورد medium §E)** ⇒ در صورت رأی مثبت: قراردادها نهایی می‌شوند و گام بعدی مجاز = **A4 ترجمهٔ FA-NEW** (منشور اختصاصی — عین ماندات RW1/IIU-ADV — فقط با فرمان صریح مستقل مالک).
+- **رأی مالک روی قراردادهای نمره‌دهی A3 (§C ①..⑧ این بسته + پنج مورد medium §E)** ⇒ در صورت رأی مثبت: قراردادها نهایی می‌شوند و گام بعدی مجاز = **A4 ترجمهٔ FA-NEW** (منشور اختصاصی — عین ماندات RW1/IIU-ADV — فقط با فرمان صریح مستقل مالک).
 - تا رأی: هیچ seed نمره‌دهی · لایهٔ کلید UNWIRED · صفر wiring.
 - گیت‌های ایستادهٔ پابرجا دست‌خوردهٔ صفر: **A5-4ew1 ⛔ unwired تا فرمان صریح مالک** · رجیستری قفسهٔ ۲۲کتابه دست‌خوردهٔ صفر · `4ew1` در هیچ رجیستری/db/UI وارد نشده · FA-REVIEWED = صفر · O2 (صفر بایت تصویر/صوت) · U1 refund ⛔ · R13/R6/R8/R9 ⛔ · گزینه‌های باز iiu (FA-REVIEWED/②/③/G3-③) · نقشهٔ rw1 دست‌خوردهٔ صفر (گام بعدی مجاز آن: G5).
+
+## §G اصلاحات محاسباتی سند (اعمال‌شده در گام رأی A3-4ew1 — باز-محاسبهٔ پروب مستقل ۳۰محور — صفر تغییر داده)
+
+> کشف پروب مستقل `scripts/qa/4ew1-a3-independent-verify.mjs` (۲۰۲۶-۱۲-۲۲ — ثبت رأی: `docs/qa/4ew1-a3-decision-2026-12-22.md`): شش مغایرت محاسباتی لایهٔ سند با دادهٔ JSON (SHA256 `0514b47c…` — دست‌نخورده) — همگی اصلاح شد (صفر اصلاح خاموش — عین فرهنگ G2-F2):
+> ① §B جدول — سلول بلوک circleDefinition: ۱۲ → **۱۱** ② §B جدول — سلول‌های checkBestFit: ۱۴/۷۶ → **۱۲/۸۰** ③ §B جدول — سلول بلوک writeSimilar: ۶ → **۷** ④ سربرگ §B — «۱۵خانواده‌ای» → **۱۷خانواده‌ای (۱۶ ردیف — ردیف ۱۵ ادغامی)** ⑤ §C ① — «۲۸۲ اسلات» → **۳۴۶** · §C ② — «۱۹۱ اسلات» → **۲۵۵ جای‌خالی در ۲۱۳ پرسش** ⑥ §C جمع — «۷۳۱ کلید» → **۷۶۱** · §F — «§C ①..⑪» → **§C ①..⑧** (فراتررفت الگو از بستهٔ iiu-adv — بستهٔ حاضر ۸ ماده دارد). جمع ردیف §B (۹۱/۵۹۹+۵۴) و همهٔ شمارش‌های §A از ابتدا درست بودند — دادهٔ JSON صفرتغییر.
