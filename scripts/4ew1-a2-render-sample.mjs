@@ -25,12 +25,12 @@ const inline = (raw) =>
 
 const en = (s) => `<span class="en">${s}</span>`;
 
-const renderWord = (w) => `
+const renderWord = (w, unit) => `
   <div class="word${w.ipa !== w.ipaNormalized ? " anom" : ""}">
     <div class="whead">${en(`<b>${inline(w.word)}</b>`)}
       <span class="ipa">${en(inline(w.ipa))}</span>
       <span class="pos">${en(esc(w.pos))}</span>
-      <span class="idx">واژهٔ ${w.idx.toLocaleString("fa-IR")} — کلید (u${w.unit}·p${w.pagePart}·i${w.perPageIdx}) · ص ${w.printedPage.toLocaleString("fa-IR")} چاپی</span>
+      <span class="idx">واژهٔ ${w.idx.toLocaleString("fa-IR")} — کلید (u${unit}·p${w.pagePart}·i${w.perPageIdx}) · ص ${w.printedPage.toLocaleString("fa-IR")} چاپی</span>
     </div>
     <p class="def">${en(inline(w.definition))}</p>
     <p class="ex">${en(inline(w.example))}</p>
@@ -62,7 +62,7 @@ const renderUnit = (u) => `
     </div>
 
     <h3 class="sechead">WORD LIST — واژه‌لیست دولصفه‌ای (PDF ${u.pages.wordListPdf1}–${u.pages.wordListPdf2})</h3>
-    ${u.words.map(renderWord).join("")}
+    ${u.words.map((w) => renderWord(w, u.unit)).join("")}
 
     <h3 class="sechead">EXERCISES — تمرین‌ها (PDF ${u.pages.exercisesPdf1}–${u.pages.exercisesPdf2})</h3>
     ${u.exercises.map(renderExercise).join("")}
