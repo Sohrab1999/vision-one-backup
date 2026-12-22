@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4ew1 — رندر نمونهٔ G2 (A2 — UNWIRED)</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #f6f7f4; color: #1c231c; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  header.doc { background: #ffffff; border: 1px solid #d9ddcf; border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .sub { color: #5a6357; font-size: 13.5px; line-height: 1.9; margin: 0; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: Georgia, serif; }
+  .unit { background: #ffffff; border: 1px solid #d9ddcf; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+  h2 { font-size: 17px; margin: 0 0 10px; color: #274e36; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { background: #eef1e8; border: 1px solid #dfe4d4; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; color: #44513f; }
+  .chip.unwired { background: #fdf3d7; border-color: #ecd9a0; color: #7a631f; }
+  .chip.warn { background: #fbeaea; border-color: #ecc8c8; color: #7a2f2f; }
+  .sechead { font-size: 14.5px; color: #274e36; margin: 18px 0 8px; direction: ltr; text-align: left; border-top: 1px solid #e7ebe0; padding-top: 12px; }
+  .word { border-top: 1px dashed #e3e8db; padding: 8px 0; }
+  .whead { font-size: 14px; }
+  .ipa { color: #55624f; margin-left: 8px; }
+  .pos { color: #7a631f; margin-left: 6px; }
+  .idx { float: left; font-size: 11px; color: #8a9284; }
+  .def, .ex { margin: 3px 0; font-size: 13.5px; line-height: 1.8; }
+  .ex { color: #35513c; }
+  .note { font-size: 11.5px; color: #7a631f; margin: 2px 0; }
+  .note.warn { color: #7a2f2f; }
+  mark.unclear { background: #fff3ad; }
+  .exercise { display: flex; gap: 10px; border-top: 1px solid #ecefdf; padding: 10px 0; }
+  .exlab { min-width: 26px; height: 26px; border-radius: 8px; background: #e7efe4; color: #274e36; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .exbody { flex: 1; }
+  .exinst { margin: 0 0 6px; font-size: 13.5px; direction: ltr; text-align: left; }
+  .wbank { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+  .wbank .chip { font-size: 11px; }
+  .line { margin: 3px 0; direction: ltr; text-align: left; font-size: 13.5px; line-height: 1.8; }
+  .opt { margin-right: 14px; color: #46523f; }
+  .meta { font-size: 11.5px; color: #6a7365; margin: 4px 0; }
+  .passage { background: #fbfcf8; border: 1px solid #e7ebe0; border-radius: 10px; padding: 12px 14px; }
+  .ptitle { font-size: 15px; margin: 0 0 8px; color: #274e36; direction: ltr; text-align: left; }
+  .rcq { border-top: 1px solid #ecefdf; padding: 8px 0; }
+  .q { margin: 0 0 4px; font-size: 13.5px; }
+  .straybox { background: #fbeaea; border: 1px solid #ecc8c8; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .boxhead { font-size: 12.5px; color: #7a2f2f; margin-bottom: 6px; }
+  .pagebox { border: 1px dashed #cfd6c2; border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+  .pagelab { font-size: 11.5px; color: #6a7365; margin-bottom: 6px; }
+  .blk { margin: 6px 0; }
+  .blab { font-size: 11px; background: #eef1e8; border-radius: 4px; padding: 1px 6px; color: #44513f; }
+  .ucls { color: #55624f; }
+  .pics { color: #8a9284; font-size: 12.5px; }
+  .idx-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .idx-table th, .idx-table td { border: 1px solid #e3e8db; padding: 5px 8px; text-align: right; }
+  footer.doc { text-align: center; color: #6a7365; font-size: 12px; margin-top: 30px; line-height: 2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="doc">
+    <h1>4ew1 — رندر نمونهٔ G2 (پس از A2 — پارس ساختاری مکانیکی صفر-AI)</h1>
+    <p class="sub">کتاب ۲۲م قفسه — 4000 Essential English Words — Book 1 — Second Edition (Paul Nation — Compass Publishing — CEFR A2) — یونیت‌های نمونه: ۱ (پایه) · ۸ (echo-سرگردان RC) · ۲۰ (‹[؟]› IPA + هوموگلیف) — دادهٔ UNWIRED — ‹[؟]›/echo/هوموگلیف با mark/برچسب «مستند نه پنهان» — صفر تصویر کتاب (O2 — یادداشت‌ها فقط متن) — صفر کلید/پاسخ (A3 ⛔) — صفر ترجمه (A4 ⛔) — تولید: scripts/4ew1-a2-render-sample.mjs — 2026-12-22</p>
+  </header>
+  
+  <section class="unit">
+    <h2><span class="en">Unit 1</span> <span class="sub">— یونیت ۱ · PDF ۸–۱۳ (چاپی ۸–۱۳)</span></h2>
+    <div class="chips">
+      <span class="chip unwired">UNWIRED — A5 ⛔</span>
+      <span class="chip">۲۰ واژه</span>
+      <span class="chip">۳ تمرین A..D</span>
+      <span class="chip">۵ پرسش RC (۴ MCQ + ۱ باز)</span>
+      
+      <span class="chip">title = null (عنوان چاپی ندارد — رندر مکانیکی Unit N)</span>
+    </div>
+
+    <h3 class="sechead">WORD LIST — واژه‌لیست دولصفه‌ای (PDF 8–9)</h3>
+    
+  <div class="word">
+    <div class="whead"><span class="en"><b>agree</b></span>
+      <span class="ipa"><span class="en">[əgriː]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱ — کلید (uundefined·p1·i1) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To agree is to have the same opinion or belief as another person.</span></p>
+    <p class="ex"><span class="en">The students agree they have too much homework.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>alcohol</b></span>
+      <span class="ipa"><span class="en">[ˈælkəhɔ̀ːl]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۲ — کلید (uundefined·p1·i2) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">Alcohol is a type of drink that can make people drunk.</span></p>
+    <p class="ex"><span class="en">A person should not drive a car after he or she has been drinking alcohol.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>arrive</b></span>
+      <span class="ipa"><span class="en">[əraiv]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۳ — کلید (uundefined·p1·i3) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To arrive is to get somewhere.</span></p>
+    <p class="ex"><span class="en">They arrived at school at 7 a.m.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>August</b></span>
+      <span class="ipa"><span class="en">[ɔːgəst]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۴ — کلید (uundefined·p1·i4) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">August is the eighth month of the year.</span></p>
+    <p class="ex"><span class="en">Is your birthday in August?</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>boat</b></span>
+      <span class="ipa"><span class="en">[bəut]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۵ — کلید (uundefined·p1·i5) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A boat is a vehicle that moves across water.</span></p>
+    <p class="ex"><span class="en">There is a small boat on the lake.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>breakfast</b></span>
+      <span class="ipa"><span class="en">[brekfəst]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۶ — کلید (uundefined·p1·i6) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">Breakfast is the morning meal.</span></p>
+    <p class="ex"><span class="en">I ate eggs for breakfast.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>camera</b></span>
+      <span class="ipa"><span class="en">[kǽmərə]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۷ — کلید (uundefined·p1·i7) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A camera is a piece of equipment that takes pictures.</span></p>
+    <p class="ex"><span class="en">I brought my camera on my vacation.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>capital</b></span>
+      <span class="ipa"><span class="en">[kæpətl]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۸ — کلید (uundefined·p1·i8) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A capital is a city where a country’s government is based.</span></p>
+    <p class="ex"><span class="en">The capital of the United States is Washington, D.C.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>catch</b></span>
+      <span class="ipa"><span class="en">[kætʃ]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۹ — کلید (uundefined·p1·i9) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To catch is to grab or get something.</span></p>
+    <p class="ex"><span class="en">Did you catch the ball during the baseball game?</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>duck</b></span>
+      <span class="ipa"><span class="en">[dʌk]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۰ — کلید (uundefined·p1·i10) · ص ۸ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A duck is a small water bird.</span></p>
+    <p class="ex"><span class="en">People feed ducks at the lake.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>enjoy</b></span>
+      <span class="ipa"><span class="en">[ɪndʒɔi]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۱ — کلید (uundefined·p2·i11) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>enjoy</b> is to like something.</span></p>
+    <p class="ex"><span class="en">The woman <b>enjoys</b> riding her bicycle.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>invite</b></span>
+      <span class="ipa"><span class="en">[ɪnvàit]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۲ — کلید (uundefined·p2·i12) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>invite</b> is to ask someone to come to a place or event.</span></p>
+    <p class="ex"><span class="en">I will <b>invite</b> my friends to my birthday party.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>love</b></span>
+      <span class="ipa"><span class="en">[lʌv]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۳ — کلید (uundefined·p2·i13) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>love</b> is to like something or someone a lot.</span></p>
+    <p class="ex"><span class="en">I <b>love</b> my family very much.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>month</b></span>
+      <span class="ipa"><span class="en">[mʌnθ]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۴ — کلید (uundefined·p2·i14) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>month</b> is one of 12 periods of time in one year.</span></p>
+    <p class="ex"><span class="en">January is the first <b>month</b> of the year.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>travel</b></span>
+      <span class="ipa"><span class="en">[træ̀vəl]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۵ — کلید (uundefined·p2·i15) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>travel</b> is to go to a faraway place on vacation or business.</span></p>
+    <p class="ex"><span class="en">They will <b>travel</b> to Argentina this summer.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>typical</b></span>
+      <span class="ipa"><span class="en">[tipikəl]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۶ — کلید (uundefined·p2·i16) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>typical</b>, it is normal, or something that usually happens.</span></p>
+    <p class="ex"><span class="en">My <b>typical</b> breakfast is toast and eggs.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>visit</b></span>
+      <span class="ipa"><span class="en">[vìzit]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۷ — کلید (uundefined·p2·i17) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>visit</b> is to go and spend time in another place or see another person.</span></p>
+    <p class="ex"><span class="en">She wants to <b>visit</b> her grandmother.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>weather</b></span>
+      <span class="ipa"><span class="en">[weðər]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۸ — کلید (uundefined·p2·i18) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en"><b>Weather</b> is the temperature and the state of the outdoors.</span></p>
+    <p class="ex"><span class="en">Today’s <b>weather</b> is rainy and cloudy.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>week</b></span>
+      <span class="ipa"><span class="en">[wi:k]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۹ — کلید (uundefined·p2·i19) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>week</b> is a period of time that is seven days long.</span></p>
+    <p class="ex"><span class="en">What are you doing next <b>week</b>?</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>wine</b></span>
+      <span class="ipa"><span class="en">[wain]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۲۰ — کلید (uundefined·p2·i20) · ص ۹ چاپی</span>
+    </div>
+    <p class="def"><span class="en"><b>Wine</b> is an alcoholic drink made from grapes.</span></p>
+    <p class="ex"><span class="en">The store carried both red and white <b>wine</b>.</span></p>
+    
+    
+  </div>
+
+    <h3 class="sechead">EXERCISES — تمرین‌ها (PDF 10–11)</h3>
+    
+  <div class="exercise">
+    <div class="exlab"><span class="en">A</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Write the word from the word bank that best fits each sentence.</span></p>
+      <div class="wbank"><span class="chip"><span class="en">agree</span></span><span class="chip"><span class="en">invite</span></span><span class="chip"><span class="en">August</span></span><span class="chip"><span class="en">boat</span></span><span class="chip"><span class="en">camera</span></span><span class="chip"><span class="en">capital</span></span><span class="chip"><span class="en">month</span></span><span class="chip"><span class="en">travel</span></span><span class="chip"><span class="en">typical</span></span><span class="chip"><span class="en">weather</span></span></div>
+      <div class="items"><p class="line"><span class="en">1. Tom uses a(n) ____________ to take photos.</span></p><p class="line"><span class="en">2. The ____________ today is hot and sunny.</span></p><p class="line"><span class="en">3. December is a cold ____________ in South Korea.</span></p><p class="line"><span class="en">4. The parents ____________ that their children should go to bed early.</span></p><p class="line"><span class="en">5. My family likes to ____________ during the winter.</span></p><p class="line"><span class="en">6. How many people did you ____________ to the party?</span></p><p class="line"><span class="en">7. The boy is annoying his sister like a(n) ____________ brother does.</span></p><p class="line"><span class="en">8. ____________ is in the summer in Canada.</span></p><p class="line"><span class="en">9. What is the ____________ of South Korea?</span></p><p class="line"><span class="en">10. Let's take the ____________ out on the lake tomorrow.</span></p></div>
+      <p class="meta">۱۰ آیتم (۱۰ شماره‌دار · ۰ بی‌شمارهٔ چاپی) · سرنخ: <code>wordBankFill</code> · <code>writeTask</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">B</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Circle the two words in each group that are opposites.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. a. exciting  b. enjoy  c. dislike  d. disapprove</span></p><p class="line"><span class="en">2. a. leave  b. fly  c. arrive  d. swim</span></p><p class="line"><span class="en">3. a. stay  b. enjoy  c. walk  d. travel</span></p><p class="line"><span class="en">4. a. nervous  b. tired  c. love  d. hate</span></p><p class="line"><span class="en">5. a. wear  b. drop  c. use  d. catch</span></p></div>
+      <p class="meta">۵ آیتم (۵ شماره‌دار · ۰ بی‌شمارهٔ چاپی) · سرنخ: <code>circleTask</code> · <code>opposites</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">C</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Complete the puzzle with the word that is similar in meaning to the bolded part.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">DOWN</span></p><p class="line"><span class="en">1. She will <b>ask</b> her friend to dinner.</span></p><p class="line"><span class="en">2. The <b>bird</b> floats on the lake.</span></p><p class="line"><span class="en">3. We will <b>go to other places</b> this coming fall.</span></p><p class="line"><span class="en">ACROSS</span></p><p class="line"><span class="en">4. He always eats cereal for <b>his first meal of the day</b>.</span></p><p class="line"><span class="en">5. Do you have a busy <b>period of seven days</b>?</span></p></div>
+      <p class="meta">۷ آیتم (۵ شماره‌دار · ۲ بی‌شمارهٔ چاپی) · سرنخ: <code>similarMeaning</code> · <code>puzzleFill</code></p>
+    </div>
+  </div>
+
+    <h3 class="sechead">READING — متن خواندنی (PDF 12)</h3>
+    <div class="passage">
+      <h4 class="ptitle"><span class="en">The Amalfi Coast</span></h4>
+      <p class="line"><span class="en">The Amalfi Coast in Italy is a beautiful place to <b>travel</b>. It’s a beautiful area with an interesting culture. Located on the Tyrrhenian Sea next to the Mediterranean in southern Italy, the Amalfi Coast has high mountains and amazing beaches. Amalfi is on the west coast of Italy, and it takes less than four hours to drive there from Rome, the country’s <b>capital</b>. You’ll <b>love</b> it from the moment you <b>arrive</b> there!</span></p><p class="line"><span class="en">There are many activities for travelers, including beautiful beaches for swimming. You can also play games on the beach and <b>catch</b> frisbees. A <b>boat</b> trip is a good way to spend the day, and you may see <b>ducks</b> and other birds sitting on the water. Fishing is also a popular activity. There are dozens of villages on the Amalfi Coast, and you can <b>visit</b> one of them to see how a <b>typical</b> local person lives. If you’re friendly, you might even get <b>invited</b> into someone’s house to <b>enjoy</b> home-cooked Italian food!</span></p><p class="line"><span class="en">Italians like drinking <b>alcohol</b>, especially <b>wine</b>. The Amalfi Coast has lots of gardens to explore. Italy is famous for its pizza and pasta. However, the Amalfi Coast is also well known for fish and octopus because it is located next to the water. Pastries are a popular <b>breakfast</b> food on the Amalfi Coast.</span></p><p class="line"><span class="en"><b>August</b> is a popular <b>month</b> to travel to the Amalfi Coast because the <b>weather</b> is warm. It’s easy to spend a <b>week</b> traveling around the area. Make sure to take a <b>camera</b> so you can take a lot of photos. We’re sure you’ll <b>agree</b> that it’s a great place!</span></p>
+    </div>
+
+    <h3 class="sechead">READING COMPREHENSION — درک مطلب (PDF 13)</h3>
+    
+      <div class="rcq">
+        <p class="q"><span class="en"><b>1.</b> What is the passage about?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. Eating Italian food</span></p><p class="line opt"><span class="en">b. Traveling around the world</span></p><p class="line opt"><span class="en">c. Going fishing</span></p><p class="line opt"><span class="en">d. Visiting the Amalfi Coast</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>2.</b> What is not an activity travelers can do on their trip?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. Go to the beach</span></p><p class="line opt"><span class="en">b. Ski in the mountains</span></p><p class="line opt"><span class="en">c. Go on a boat</span></p><p class="line opt"><span class="en">d. Eat great food</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>3.</b> What is a popular breakfast food?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. Potatoes</span></p><p class="line opt"><span class="en">b. Pasta</span></p><p class="line opt"><span class="en">c. Pastries</span></p><p class="line opt"><span class="en">d. Pizza</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>4.</b> According to the passage, why is August a popular time to visit?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. Many people do not work in August.</span></p><p class="line opt"><span class="en">b. The weather is warm.</span></p><p class="line opt"><span class="en">c. Italian food is best in August.</span></p><p class="line opt"><span class="en">d. It does not rain.</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>5.</b> Do you think the author likes the Amalfi Coast? Give at least one reason that explains your thinking.</span></p>
+        <p class="meta">پاسخ باز — خط‌های نوشتن (کلید = A3 ⛔)</p>
+      </div>
+
+    
+
+    <h3 class="sechead">کروم صفحات (verbatim — O2: صفر بایت تصویر)</h3>
+    
+      <div class="pagebox">
+        <div class="pagelab">PDF 8 (چاپی 8) — ۱ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading · UNIT 1</span><p class="line"><span class="en">UNIT 1</span></p><p class="line"><span class="en">WORD LIST</span></p></div>
+        
+        <p class="line pics">🖼 <span class="en">10 small word illustrations, one per word list entry (students reading, bottles/bar scene, people arriving at school, calendar page, boat on lake, plate of breakfast food, DSLR camera, Washington D.C. map, person catching ball, white duck on water)</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 9 (چاپی 9) — ۰ بلوک · ۲ unclassified · ۱ یادداشت تصویر</div>
+        
+        <p class="line ucls">⊕ <span class="en">Track 1-1</span></p><p class="line ucls">⊕ <span class="en">QR code above the Track 1-1 label</span></p>
+        <p class="line pics">🖼 <span class="en">10 small photographs, one per word list entry (woman on bicycle, woman at door, two hearts on clothesline, calendar, people with luggage at airport, breakfast plate, two people talking, cloudy landscape, days-of-the-week notes, wine bottles)</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 10 (چاپی 10) — ۱ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading</span><p class="line"><span class="en">EXERCISES</span></p></div>
+        
+        <p class="line pics">🖼 <span class="en">Dark decorative header banner with bokeh circles containing the word 'EXERCISES'</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 11 (چاپی 11) — ۲ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">other</span><p class="line"><span class="en">UNIT 1 (banner at top of page, printed vertically in dark header bar)</span></p></div>
+          <div class="blk"><span class="blab">table</span><p class="line"><span class="en">Crossword puzzle grid with numbered cells 1-5: 1 (across, 6 cells), 2 (down, 4 cells), 3 (down, 3 cells), 4 (down, 9 cells), 5 (across, 4 cells)</span></p></div>
+        
+        <p class="line pics">🖼 <span class="en">Crossword puzzle grid (empty squares with numbers 1-5), left half of lower page</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 12 (چاپی 12) — ۰ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+        
+        <p class="line pics">🖼 <span class="en">Full-page background photograph of a coastal town on cliffs (Hotel La Bussola sign visible on a building); passage text is on a white overlay panel; title banner at top</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 13 (چاپی 13) — ۲ بلوک · ۲ unclassified · ۲ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading · READING COMPREHENSION</span><p class="line"><span class="en">READING COMPREHENSION</span></p></div>
+          <div class="blk"><span class="blab">note</span><p class="line"><span class="en"><b>Answer the questions.</b></span></p></div>
+        <p class="line ucls">⊕ <span class="en">Track 1-2</span></p><p class="line ucls">⊕ <span class="en">UNIT 1</span></p>
+        <p class="line pics">🖼 <span class="en">Tall left-side photograph of a coastal town on cliffs by the sea (Amalfi Coast style), with boats in the harbor</span></p><p class="line pics">🖼 <span class="en">QR code block with headphone icon and printed label 'Track 1-2' at bottom left</span></p>
+      </div>
+  </section>
+  <section class="unit">
+    <h2><span class="en">Unit 8</span> <span class="sub">— یونیت ۸ · PDF ۵۰–۵۵ (چاپی ۵۰–۵۵)</span></h2>
+    <div class="chips">
+      <span class="chip unwired">UNWIRED — A5 ⛔</span>
+      <span class="chip">۲۰ واژه</span>
+      <span class="chip">۳ تمرین A..D</span>
+      <span class="chip">۵ پرسش RC (۴ MCQ + ۱ باز)</span>
+      <span class="chip warn">۱ echo-سرگردان RC</span>
+      <span class="chip">title = null (عنوان چاپی ندارد — رندر مکانیکی Unit N)</span>
+    </div>
+
+    <h3 class="sechead">WORD LIST — واژه‌لیست دولصفه‌ای (PDF 50–51)</h3>
+    
+  <div class="word">
+    <div class="whead"><span class="en"><b>accept</b></span>
+      <span class="ipa"><span class="en">[æksépt]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱ — کلید (uundefined·p1·i1) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>accept</b> something that is offered is to take it.</span></p>
+    <p class="ex"><span class="en">I <b>accepted</b> the girl's very nice gift.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>arrange</b></span>
+      <span class="ipa"><span class="en">[əréindʒ]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۲ — کلید (uundefined·p1·i2) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>arrange</b> things is to put them in the right place.</span></p>
+    <p class="ex"><span class="en">Please <b>arrange</b> the words in order from A to Z.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>attend</b></span>
+      <span class="ipa"><span class="en">[əténd]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۳ — کلید (uundefined·p1·i3) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>attend</b> something is to go to it.</span></p>
+    <p class="ex"><span class="en">My sister and I <b>attend</b> the same school.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>chase</b></span>
+      <span class="ipa"><span class="en">[tʃeis]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۴ — کلید (uundefined·p1·i4) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">You <b>chase</b> people when you run after them and try to catch them.</span></p>
+    <p class="ex"><span class="en">I was <b>chased</b> by a dog.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>contrast</b></span>
+      <span class="ipa"><span class="en">[kántræst]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۵ — کلید (uundefined·p1·i5) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>contrast</b> is a sharp difference between two things.</span></p>
+    <p class="ex"><span class="en">The <b>contrast</b> between my parents is very noticeable.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>encourage</b></span>
+      <span class="ipa"><span class="en">[inkʌ́:ridʒ]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۶ — کلید (uundefined·p1·i6) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>encourage</b> people is to make them want to do something.</span></p>
+    <p class="ex"><span class="en">My football coach will <b>encourage</b> us when we are losing.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>familiar</b></span>
+      <span class="ipa"><span class="en">[fəmiljər]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۷ — کلید (uundefined·p1·i7) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">People or things <b>familiar</b> to you are those you know well.</span></p>
+    <p class="ex"><span class="en">The two friends were very <b>familiar</b> with each other.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>grab</b></span>
+      <span class="ipa"><span class="en">[græb]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۸ — کلید (uundefined·p1·i8) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>grab</b> is to take a hold of someone or something suddenly.</span></p>
+    <p class="ex"><span class="en">I <b>grabbed</b> a pear from the tree.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>hang</b></span>
+      <span class="ipa"><span class="en">[hæŋ]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۹ — کلید (uundefined·p1·i9) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>hang</b> something is to keep it above the ground.</span></p>
+    <p class="ex"><span class="en">I drew a picture of my family, and my mother <b>hung</b> it on the wall.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>huge</b></span>
+      <span class="ipa"><span class="en">[hju:dʒ]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۰ — کلید (uundefined·p1·i10) · ص ۵۰ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>huge</b>, it is very big.</span></p>
+    <p class="ex"><span class="en">At work, my father drives a <b>huge</b> truck.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>necessary</b></span>
+      <span class="ipa"><span class="en">[nésəséri]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۱ — کلید (uundefined·p2·i1) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>necessary</b>, you must do it.</span></p>
+    <p class="ex"><span class="en">A passport is <b>necessary</b> if you travel to other countries.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>pattern</b></span>
+      <span class="ipa"><span class="en">[pæ̀tərn]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۲ — کلید (uundefined·p2·i2) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>pattern</b> is a way in which something is done or organized.</span></p>
+    <p class="ex"><span class="en">My <b>pattern</b> of brushing my teeth is the same as most people's.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>propose</b></span>
+      <span class="ipa"><span class="en">[prəpóuz]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۳ — کلید (uundefined·p2·i3) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>propose</b> something is to say that it should be done.</span></p>
+    <p class="ex"><span class="en">My grandmother <b>proposed</b> that we have our picture taken with Santa.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>purpose</b></span>
+      <span class="ipa"><span class="en">[pèːrpəs]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۴ — کلید (uundefined·p2·i4) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>purpose</b> is the reason that you do something.</span></p>
+    <p class="ex"><span class="en">The <b>purpose</b> of exercising is to get into shape.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>release</b></span>
+      <span class="ipa"><span class="en">[riliːs]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۵ — کلید (uundefined·p2·i5) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>release</b> something is to stop holding it.</span></p>
+    <p class="ex"><span class="en">She <b>released</b> the bird from her hands.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>require</b></span>
+      <span class="ipa"><span class="en">[rikwàiəːr]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۶ — کلید (uundefined·p2·i6) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>require</b> something is to say that it is necessary.</span></p>
+    <p class="ex"><span class="en">We <b>require</b> teachers to have a university degree.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>satisfied</b></span>
+      <span class="ipa"><span class="en">[sæ̀tisfàid]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۷ — کلید (uundefined·p2·i7) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">You are <b>satisfied</b> when you have what you wanted.</span></p>
+    <p class="ex"><span class="en">I am very <b>satisfied</b> with your work.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>single</b></span>
+      <span class="ipa"><span class="en">[singəl]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۸ — کلید (uundefined·p2·i8) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>single</b>, then there is only one.</span></p>
+    <p class="ex"><span class="en">I have a <b>single</b> key in my hand.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>tear</b></span>
+      <span class="ipa"><span class="en">[teər]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۹ — کلید (uundefined·p2·i9) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>tear</b> something means to pull it apart.</span></p>
+    <p class="ex"><span class="en">It is easy to <b>tear</b> paper.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>theory</b></span>
+      <span class="ipa"><span class="en">[θiːəri]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۲۰ — کلید (uundefined·p2·i10) · ص ۵۱ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>theory</b> is an idea about how something works.</span></p>
+    <p class="ex"><span class="en">We talked about Einstein's <b>theory</b> of relativity in class.</span></p>
+    
+    
+  </div>
+
+    <h3 class="sechead">EXERCISES — تمرین‌ها (PDF 52–53)</h3>
+    
+  <div class="exercise">
+    <div class="exlab"><span class="en">A</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Write a word that is similar in meaning to the underlined word(s).</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. She looks <u class="u">like someone that I know well</u>.</span></p><p class="line"><span class="en"><u class="u"> a </u> i <u class="u"> </u> <u class="u"> </u></span></p><p class="line"><span class="en">2. Drinking water is <u class="u">something that she must do</u>.</span></p><p class="line"><span class="en"><u class="u"> e </u> es <u class="u"> </u> <u class="u"> </u></span></p><p class="line"><span class="en">3. He has an <u class="u">idea</u> of how the machine works.</span></p><p class="line"><span class="en"><u class="u"> he </u> <u class="u"> </u></span></p><p class="line"><span class="en">4. The <u class="u">reason that I am doing this</u> is to help children.</span></p><p class="line"><span class="en">p <u class="u"> r </u> <u class="u"> </u> __</span></p><p class="line"><span class="en">5. My teacher will <u class="u">make me want</u> to get good grades.</span></p><p class="line"><span class="en"><u class="u"> </u> <u class="u"> </u> <u class="u"> </u> <u class="u"> </u> __ me</span></p><p class="line"><span class="en">6. I <u class="u">agree</u> with your idea. I think it will work.</span></p><p class="line"><span class="en">ac <u class="u"> </u> <u class="u"> </u></span></p><p class="line"><span class="en">7. He is <u class="u">running after</u> her.</span></p><p class="line"><span class="en"><u class="u"> h </u> <u class="u"> </u></span></p><p class="line"><span class="en">8. There is a <u class="u">big difference</u> between day and night.</span></p><p class="line"><span class="en">c <u class="u"> </u> <u class="u"> </u> <u class="u"> </u> __</span></p><p class="line"><span class="en">9. The Earth has a <u class="u">solitary</u> moon.</span></p><p class="line"><span class="en"><u class="u"> i </u> <u class="u"> </u> __</span></p></div>
+      <p class="meta">۱۸ آیتم (۹ شماره‌دار · ۹ بی‌شمارهٔ چاپی) · سرنخ: <code>writeTask</code> · <code>similarMeaning</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">B</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Circle the right word for the given definition.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. to say that it should be done</span></p><p class="line"><span class="en">a. propose    b. hang    c. require    d. tear</span></p><p class="line"><span class="en">2. to run after someone</span></p><p class="line"><span class="en">a. chase    b. arrange    c. attend    d. release</span></p><p class="line"><span class="en">3. a way that something is very different</span></p><p class="line"><span class="en">a. grab    b. satisfy    c. accept    d. contrast</span></p><p class="line"><span class="en">4. an idea about something</span></p><p class="line"><span class="en">a. theory    b. familiar    c. necessary    d. encourage</span></p><p class="line"><span class="en">5. the only one</span></p><p class="line"><span class="en">a. pattern    b. single    c. huge    d. attend</span></p></div>
+      <p class="meta">۱۰ آیتم (۵ شماره‌دار · ۵ بی‌شمارهٔ چاپی) · سرنخ: <code>circleTask</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">C</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Check ( ✓ ) the one that best fits the blank.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. It started to rain, ______________.</span></p><p class="line"><span class="en">☐ a. so it hung on the wall    ☐ b. so I grabbed my umbrella</span></p><p class="line"><span class="en">2. When she heard I was leaving, ______________.</span></p><p class="line"><span class="en">☐ a. she proposed a party    ☐ b. she had huge fun</span></p><p class="line"><span class="en">3. Don't pull on my shirt, or ______________.</span></p><p class="line"><span class="en">☐ a. you might tear it    ☐ b. you might arrange it</span></p><p class="line"><span class="en">4. If you try hard, ______________.</span></p><p class="line"><span class="en">☐ a. no one will agree    ☐ b. you will be satisfied</span></p><p class="line"><span class="en">5. When I catch fish, ______________.</span></p><p class="line"><span class="en">☐ a. I usually release them back into the water</span></p><p class="line"><span class="en">☐ b. they require a good dinner</span></p></div>
+      <p class="meta">۱۱ آیتم (۵ شماره‌دار · ۶ بی‌شمارهٔ چاپی) · سرنخ: <code>checkTask</code> · <code>bestFitBlank</code></p>
+    </div>
+  </div>
+
+    <h3 class="sechead">READING — متن خواندنی (PDF 54)</h3>
+    <div class="passage">
+      <h4 class="ptitle"><span class="en">How the Sun and the Moon Were Made</span></h4>
+      <p class="line"><span class="en">Do you ever wonder where the moon and the sun came from? The Inuit people of Alaska have a <b>theory</b>.</span></p><p class="line"><span class="en">They tell a story about a beautiful girl. She was very nice. In <b>contrast</b>, her brother was a mean little boy. One day he <b>proposed</b> something. “We should go to a party,” he said. The girl <b>accepted</b>. First, it was <b>necessary</b> for her to get ready. She <b>arranged</b> her hair and put on nice clothes. This <b>required</b> a lot of time. But the girl worked hard, and soon she was <b>satisfied</b>. She looked perfect.</span></p><p class="line"><span class="en">They <b>attended</b> the party together. The girl was having fun. Later, she walked into the bathroom. Suddenly, the lights were turned off! Someone <b>grabbed</b> her hair and <b>tore</b> her clothes. She ran out of the bathroom. She wanted to know who did this to her.</span></p><p class="line"><span class="en">Then she had an idea. She fixed her hair again. This time it was even more beautiful. She even arranged beautiful jewels in it. She wanted to <b>encourage</b> the person to grab it again. She put black dirt in her hair. The <b>purpose</b> of this was to catch the person.</span></p><p class="line"><span class="en">She went to the bathroom again, and it was the same <b>pattern</b>. The lights went off, and someone grabbed her hair. When he <b>released</b> it, his hand was black. The girl returned to the party. She knew there was only a <b>single</b> person with a black hand. When she saw that person, he was very <b>familiar</b>. It was her brother!</span></p><p class="line"><span class="en">He ran into the woods. The girl ran after him. They both carried fire so they could see in the dark. The smoke went into the air. As they ran, they grew. They became <b>huge</b>. Then they went into space. When the girl’s fire went out, she <b>hung</b> in the sky. She became the moon, and her brother became the sun. They <b>chase</b> each other forever.</span></p>
+    </div>
+
+    <h3 class="sechead">READING COMPREHENSION — درک مطلب (PDF 55)</h3>
+    
+      <div class="rcq">
+        <p class="q"><span class="en"><b>1.</b> What is this story about?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. The contrast between the sun and the moon</span></p><p class="line opt"><span class="en">b. A theory of how the moon and the sun were made</span></p><p class="line opt"><span class="en">c. The purpose of the sun and the moon</span></p><p class="line opt"><span class="en">d. An unhappy family</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>2.</b> Why does the girl encourage someone to grab her hair?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. She doesn't want him to tear her dress.</span></p><p class="line opt"><span class="en">b. She wants to become huge and hang in the sky.</span></p><p class="line opt"><span class="en">c. She wants to know who grabbed her hair.</span></p><p class="line opt"><span class="en">d. She was satisfied with the party.</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>3.</b> What was true of the boy in the story?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. He accepted the invitation when his sister proposed a party.</span></p><p class="line opt"><span class="en">b. He didn't want to attend the party.</span></p><p class="line opt"><span class="en">c. He was the only person with a black hand.</span></p><p class="line opt"><span class="en">d. He wore a shirt with a beautiful pattern.</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>4.</b> Why does the girl become angry?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. The boy doesn't release her hair.</span></p><p class="line opt"><span class="en">b. She is required to arrange her hair.</span></p><p class="line opt"><span class="en">c. The smoke from her fire went into the air.</span></p><p class="line opt"><span class="en">d. She sees someone familiar with a black hand.</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>5.</b> How does the girl get ready for the party?</span></p>
+        <p class="meta">پاسخ باز — خط‌های نوشتن (کلید = A3 ⛔)</p>
+      </div>
+
+    <div class="straybox"><div class="boxhead">echo-سرگردان RC (کلاس rc-echo — verbatim — کاندید رأی G2)</div>
+          <p class="meta">PDF 55 · label=Answer the questions. · ۰ آیتم</p>
+          <p class="line"><span class="en">Answer the questions.</span></p>
+          </div>
+
+    <h3 class="sechead">کروم صفحات (verbatim — O2: صفر بایت تصویر)</h3>
+    
+      <div class="pagebox">
+        <div class="pagelab">PDF 50 (چاپی 50) — ۱ بلوک · ۱ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading</span><p class="line"><span class="en">WORD LIST</span></p></div>
+        <p class="line ucls">⊕ <span class="en">UNIT 8</span></p>
+        <p class="line pics">🖼 <span class="en">10 small word illustrations, one per word list entry (accept through huge)</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 51 (چاپی 51) — ۰ بلوک · ۱ unclassified · ۱ یادداشت تصویر</div>
+        
+        <p class="line ucls">⊕ <span class="en">Track 8-1</span></p>
+        <p class="line pics">🖼 <span class="en">10 small photographs, one per word list entry, each next to a checkbox</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 52 (چاپی 52) — ۱ بلوک · ۰ unclassified · ۰ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading</span><p class="line"><span class="en">EXERCISES</span></p></div>
+        
+        
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 53 (چاپی 53) — ۰ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+        
+        <p class="line pics">🖼 <span class="en">Header banner image with bokeh circles and a large &quot;UNIT 8&quot; numeral at top right</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 54 (چاپی 54) — ۰ بلوک · ۰ unclassified · ۲ یادداشت تصویر</div>
+        
+        
+        <p class="line pics">🖼 <span class="en">Watermark 'irlanguage' at top of page</span></p><p class="line pics">🖼 <span class="en">Full-page dark night-sky background with constellation line-art and decorative illustrated figures (hair/face motifs) surrounding the passage</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 55 (چاپی 55) — ۱ بلوک · ۲ unclassified · ۲ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading · READING COMPREHENSION</span><p class="line"><span class="en">READING COMPREHENSION</span></p></div>
+        <p class="line ucls">⊕ <span class="en">Track 8-2</span></p><p class="line ucls">⊕ <span class="en">UNIT 8</span></p>
+        <p class="line pics">🖼 <span class="en">Decorative black vertical strip on the left with constellation/star and wave motifs</span></p><p class="line pics">🖼 <span class="en">QR code box with headphone icon labeled 'Track 8-2'</span></p>
+      </div>
+  </section>
+  <section class="unit">
+    <h2><span class="en">Unit 20</span> <span class="sub">— یونیت ۲۰ · PDF ۱۲۲–۱۲۷ (چاپی ۱۲۲–۱۲۷)</span></h2>
+    <div class="chips">
+      <span class="chip unwired">UNWIRED — A5 ⛔</span>
+      <span class="chip">۲۰ واژه</span>
+      <span class="chip">۳ تمرین A..D</span>
+      <span class="chip">۵ پرسش RC (۴ MCQ + ۱ باز)</span>
+      
+      <span class="chip">title = null (عنوان چاپی ندارد — رندر مکانیکی Unit N)</span>
+    </div>
+
+    <h3 class="sechead">WORD LIST — واژه‌لیست دولصفه‌ای (PDF 122–123)</h3>
+    
+  <div class="word">
+    <div class="whead"><span class="en"><b>achieve</b></span>
+      <span class="ipa"><span class="en">[ətʃíːv]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱ — کلید (uundefined·p1·i1) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>achieve</b> something is to successfully do it after trying hard.</span></p>
+    <p class="ex"><span class="en">I was happy that I could <b>achieve</b> my goal.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>advise</b></span>
+      <span class="ipa"><span class="en">[ədváiz]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۲ — کلید (uundefined·p1·i2) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>advise</b> someone is to tell them what to do.</span></p>
+    <p class="ex"><span class="en">My mother often <b>advises</b> people about their money.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>already</b></span>
+      <span class="ipa"><span class="en">[ɔːlrédi]</span></span>
+      <span class="pos"><span class="en">adv.</span></span>
+      <span class="idx">واژهٔ ۳ — کلید (uundefined·p1·i3) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something happens <b>already</b>, it happens before a certain time.</span></p>
+    <p class="ex"><span class="en">It is <b>already</b> time for the movie to start. Let’s go in.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>basic</b></span>
+      <span class="ipa"><span class="en">[béisik]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۴ — کلید (uundefined·p1·i4) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>basic</b>, it is very simple or easy.</span></p>
+    <p class="ex"><span class="en">I learned some <b>basic</b> English skills in school today.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>bit</b></span>
+      <span class="ipa"><span class="en">[bit]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۵ — کلید (uundefined·p1·i5) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>bit</b> is a small amount of something.</span></p>
+    <p class="ex"><span class="en">I ate a <b>bit</b> of chocolate before I went to bed.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>consider</b></span>
+      <span class="ipa"><span class="en">[kənsidər]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۶ — کلید (uundefined·p1·i6) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>consider</b> something means to think about it.</span></p>
+    <p class="ex"><span class="en">Pete didn’t like his job. He <b>considered</b> getting a new one.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>destroy</b></span>
+      <span class="ipa"><span class="en">[dist)ròi]<mark class="unclear">[?]</mark></span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۷ — کلید (uundefined·p1·i7) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>destroy</b> means to damage something so badly that it cannot be used.</span></p>
+    <p class="ex"><span class="en">The glass was <b>destroyed</b>.</span></p>
+    
+    <p class="note warn">‹[؟]› verbatim حفظ — بازداوری مالک (A2-H4)</p>
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>entertain</b></span>
+      <span class="ipa"><span class="en">[èntertéin]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۸ — کلید (uundefined·p1·i8) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To <b>entertain</b> someone is to do something that they enjoy.</span></p>
+    <p class="ex"><span class="en">The clown <b>entertained</b> the kids at the party.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>extra</b></span>
+      <span class="ipa"><span class="en">[ékstrə]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۹ — کلید (uundefined·p1·i9) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is <b>extra</b>, it is more than what is needed.</span></p>
+    <p class="ex"><span class="en">The squirrel had <b>extra</b> nuts for the winter.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>goal</b></span>
+      <span class="ipa"><span class="en">[goul]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۰ — کلید (uundefined·p1·i10) · ص ۱۲۲ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A <b>goal</b> is something you work toward.</span></p>
+    <p class="ex"><span class="en">Her <b>goal</b> was to become a doctor.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>lie</b></span>
+      <span class="ipa"><span class="en">[lai]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۱ — کلید (uundefined·p2·i1) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To lie is to say or write something untrue to deceive someone.</span></p>
+    <p class="ex"><span class="en">Whenever Pinocchio lied to his father, his nose grew.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>meat</b></span>
+      <span class="ipa"><span class="en">[mi:t]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۲ — کلید (uundefined·p2·i2) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">Meat is food made of animals.</span></p>
+    <p class="ex"><span class="en">This piece of meat I'm eating tastes very good.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>opinion</b></span>
+      <span class="ipa"><span class="en">[əpinjən]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۳ — کلید (uundefined·p2·i3) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">An opinion is a thought about a person or a thing.</span></p>
+    <p class="ex"><span class="en">Meg told me her opinion of my story. She said it was not funny.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>real</b></span>
+      <span class="ipa"><span class="en">[ri:əl]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۱۴ — کلید (uundefined·p2·i4) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is real, it actually exists.</span></p>
+    <p class="ex"><span class="en">Some people don't believe in aliens from space, but I think they're real.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>reflect</b></span>
+      <span class="ipa"><span class="en">[riflékt]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۵ — کلید (uundefined·p2·i5) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To reflect is when a surface sends back light, heat, sound or an image.</span></p>
+    <p class="ex"><span class="en">Her face was reflected in the smooth glass.</span></p>
+    
+    
+  </div>
+  <div class="word anom">
+    <div class="whead"><span class="en"><b>regard</b></span>
+      <span class="ipa"><span class="en">[rigа́:rd]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۶ — کلید (uundefined·p2·i6) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To regard people is to think of them in a certain way.</span></p>
+    <p class="ex"><span class="en">The boy regarded the girl as a good friend.</span></p>
+    <p class="note">نرمال‌سازی اعلان‌شده (NFC + هوموگلیف): <span class="en"><code>[rigá:rd]</code></span></p>
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>serve</b></span>
+      <span class="ipa"><span class="en">[sə:rv]</span></span>
+      <span class="pos"><span class="en">v.</span></span>
+      <span class="idx">واژهٔ ۱۷ — کلید (uundefined·p2·i7) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">To serve someone is to give them food or drinks.</span></p>
+    <p class="ex"><span class="en">He served us our drinks quickly.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>vegetable</b></span>
+      <span class="ipa"><span class="en">[védʒətəbl]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۸ — کلید (uundefined·p2·i8) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A vegetable is a plant used as food.</span></p>
+    <p class="ex"><span class="en">Carrots are my favorite vegetable.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>war</b></span>
+      <span class="ipa"><span class="en">[wɔ:r]</span></span>
+      <span class="pos"><span class="en">n.</span></span>
+      <span class="idx">واژهٔ ۱۹ — کلید (uundefined·p2·i9) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">A war is a big fight between two groups of people.</span></p>
+    <p class="ex"><span class="en">Many young men died in the war.</span></p>
+    
+    
+  </div>
+  <div class="word">
+    <div class="whead"><span class="en"><b>worth</b></span>
+      <span class="ipa"><span class="en">[wə:rθ]</span></span>
+      <span class="pos"><span class="en">adj.</span></span>
+      <span class="idx">واژهٔ ۲۰ — کلید (uundefined·p2·i10) · ص ۱۲۳ چاپی</span>
+    </div>
+    <p class="def"><span class="en">If something is worth an amount of money, it costs that amount.</span></p>
+    <p class="ex"><span class="en">Our house is worth a lot of money.</span></p>
+    
+    
+  </div>
+
+    <h3 class="sechead">EXERCISES — تمرین‌ها (PDF 124–125)</h3>
+    
+  <div class="exercise">
+    <div class="exlab"><span class="en">A</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Circle the right definition for the given word.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. achieve</span></p><p class="line"><span class="en">a. to think about something</span></p><p class="line"><span class="en">b. to get something</span></p><p class="line"><span class="en">c. to tell someone what to do</span></p><p class="line"><span class="en">d. to break into pieces</span></p><p class="line"><span class="en">2. reflect</span></p><p class="line"><span class="en">a. to tell someone what to do</span></p><p class="line"><span class="en">b. to think about something</span></p><p class="line"><span class="en">c. to damage something very badly</span></p><p class="line"><span class="en">d. to send back an image</span></p><p class="line"><span class="en">3. opinion</span></p><p class="line"><span class="en">a. a thought</span></p><p class="line"><span class="en">b. a plant</span></p><p class="line"><span class="en">c. an animal</span></p><p class="line"><span class="en">d. a fight</span></p><p class="line"><span class="en">4. already</span></p><p class="line"><span class="en">a. not made up</span></p><p class="line"><span class="en">b. before a certain time</span></p><p class="line"><span class="en">c. more than is needed</span></p><p class="line"><span class="en">d. very simple</span></p><p class="line"><span class="en">5. goal</span></p><p class="line"><span class="en">a. a thought about someone or something</span></p><p class="line"><span class="en">b. a fight between groups of people</span></p><p class="line"><span class="en">c. something you work toward</span></p><p class="line"><span class="en">d. a small amount of something</span></p></div>
+      <p class="meta">۲۵ آیتم (۵ شماره‌دار · ۲۰ بی‌شمارهٔ چاپی) · سرنخ: <code>circleTask</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">B</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Write the word from the word bank that best fits each sentence.</span></p>
+      <div class="wbank"><span class="chip"><span class="en">meat</span></span><span class="chip"><span class="en">war</span></span><span class="chip"><span class="en">serve</span></span><span class="chip"><span class="en">regard</span></span><span class="chip"><span class="en">destroy</span></span></div>
+      <div class="items"><p class="line"><span class="en">1. Chicken, pork, and beef are all kinds of ____________.</span></p><p class="line"><span class="en">2. Don't drop the glass bowl. You will ____________ it.</span></p><p class="line"><span class="en">3. Restaurants often ____________ tea and coffee with breakfast.</span></p><p class="line"><span class="en">4. Many teachers ____________ their students as smart kids.</span></p><p class="line"><span class="en">5. It is sad when two countries start a ____________ with each other.</span></p></div>
+      <p class="meta">۵ آیتم (۵ شماره‌دار · ۰ بی‌شمارهٔ چاپی) · سرنخ: <code>wordBankFill</code> · <code>writeTask</code></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <div class="exlab"><span class="en">C</span></div>
+    <div class="exbody">
+      <p class="exinst"><span class="en">Check ( ✓ ) the sentence that makes the most sense according to the bold word.</span></p>
+      
+      <div class="items"><p class="line"><span class="en">1. a. A <b>basic</b> tool has many parts.</span></p><p class="line"><span class="en">b. If a toy is <b>worth</b> $1, it costs $1.</span></p><p class="line"><span class="en">2. a. Anyone can pet a <b>real</b> dog.</span></p><p class="line"><span class="en">b. If a man has <b>extra</b> socks, he does not have enough.</span></p><p class="line"><span class="en">3. a. It is not smart to <b>lie</b> to your parents.</span></p><p class="line"><span class="en">b. People <b>consider</b> potatoes to be a fruit.</span></p><p class="line"><span class="en">4. a. If a bike is <b>worth</b> $50, it costs much less.</span></p><p class="line"><span class="en">b. When you eat <b>vegetables</b>, you are eating plants.</span></p><p class="line"><span class="en">5. a. When a teacher <b>advises</b> her students, she does not help them.</span></p><p class="line"><span class="en">b. Some people <b>entertain</b> others by telling funny stories.</span></p><p class="line"><span class="en">6. a. If a boy <b>considers</b> studying, he is thinking about doing it.</span></p><p class="line"><span class="en">b. Many people like inventing new types of <b>vegetables</b>.</span></p><p class="line"><span class="en">7. a. A <b>basic</b> answer is a simple one.</span></p><p class="line"><span class="en">b. A <b>bit</b> of food is a lot of it.</span></p><p class="line"><span class="en">8. a. If a girl brings <b>extra</b> paper, she has more than she needs.</span></p><p class="line"><span class="en">b. People <b>entertain</b> others to make them sad.</span></p><p class="line"><span class="en">9. a. People believe others who <b>lie</b> often.</span></p><p class="line"><span class="en">b. When you <b>advise</b> your friend, you tell him what to do.</span></p><p class="line"><span class="en">10. a. A <b>real</b> story never happened.</span></p><p class="line"><span class="en">b. A <b>bit</b> of paper is a small piece.</span></p></div>
+      <p class="meta">۲۰ آیتم (۱۰ شماره‌دار · ۱۰ بی‌شمارهٔ چاپی) · سرنخ: <code>checkTask</code></p>
+    </div>
+  </div>
+
+    <h3 class="sechead">READING — متن خواندنی (PDF 126)</h3>
+    <div class="passage">
+      <h4 class="ptitle"><span class="en">The Seven Cities of Gold</span></h4>
+      <p class="line"><span class="en">Many years ago, a Spanish officer named Coronado heard the story of seven great cities. &quot;The walls of these cities are made of gold,&quot; his friends told him. &quot;The people eat <b>meat</b> from golden plates and dress in nice clothes,&quot; they said. They called these cities the Seven Cities of Gold. Were the cities <b>real</b>? Coronado never <b>considered</b> asking his friends.</span></p><p class="line"><span class="en">Coronado thought to himself, &quot;The things in these cities must be <b>worth</b> a lot of money.&quot; So he went to find the Seven Cities of Gold. He took along three hundred men, many horses, and <b>extra</b> food. They headed west. Coronado wanted to <b>achieve</b> his <b>goal</b> very badly.</span></p><p class="line"><span class="en">Coronado and his men rode for many days. Then they saw some cities. &quot;We found the Seven Cities of Gold!&quot; his men said, but Coronado wasn't happy. He had a different <b>opinion</b>. &quot;These can't be the Seven Cities of Gold,&quot; he said. &quot;Look, they're made of dirt!&quot;</span></p><p class="line"><span class="en">Coronado was right. The cities weren't bright and golden. They were dirty and brown. The people didn't eat meat from golden plates. They ate <b>vegetables</b> from regular bowls. They wore the most <b>basic</b> clothes. Coronado <b>regarded</b> the cities as ugly places. &quot;What happened to the cities of gold?&quot; he thought. &quot;Did someone <b>destroy</b> them? Was there a <b>war</b>? Did someone <b>already</b> come and take the gold?&quot;</span></p><p class="line"><span class="en">That night, the people of the cities <b>entertained</b> Coronado and his men and <b>served</b> them food. They <b>advised</b> Coronado to go home. &quot;There is no gold here,&quot; they told him. Coronado was angry. Did his friends <b>lie</b> to him?</span></p><p class="line"><span class="en">He left the next morning. He looked back at the cities one more time. The sun <b>reflected</b> light on the dirt houses. Coronado thought he saw a <b>bit</b> of gold. Were his friends right after all? &quot;No,&quot; he told himself. &quot;It's just the sun.&quot; Then he turned away and went home.</span></p>
+    </div>
+
+    <h3 class="sechead">READING COMPREHENSION — درک مطلب (PDF 127)</h3>
+    
+      <div class="rcq">
+        <p class="q"><span class="en"><b>1.</b> What is this story about?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. A man who achieves his goal</span></p><p class="line opt"><span class="en">b. An officer who looks for cities of gold</span></p><p class="line opt"><span class="en">c. Men who destroy cities</span></p><p class="line opt"><span class="en">d. People who entertain and serve</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>2.</b> What did Coronado NOT consider asking his friends?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. How much money the cities were worth</span></p><p class="line opt"><span class="en">b. If the people of the cities ate meat</span></p><p class="line opt"><span class="en">c. If the Seven Cities of Gold were real</span></p><p class="line opt"><span class="en">d. How much extra food to take west</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>3.</b> Why was Coronado unhappy when he saw the cities?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. They were not made of gold.</span></p><p class="line opt"><span class="en">b. They were at war with each other.</span></p><p class="line opt"><span class="en">c. Someone had destroyed them.</span></p><p class="line opt"><span class="en">d. He had already been to the cities.</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>4.</b> What did the people of the cities advise Coronado to do?</span></p>
+        <div class="opts"><p class="line opt"><span class="en">a. Eat basic vegetables</span></p><p class="line opt"><span class="en">b. Go home</span></p><p class="line opt"><span class="en">c. Regard the cities as dirty places</span></p><p class="line opt"><span class="en">d. Talk about his opinion of the cities</span></p></div>
+      </div>
+      <div class="rcq">
+        <p class="q"><span class="en"><b>5.</b> What did Coronodo do when he thought he saw a bit of gold on the houses?</span></p>
+        <p class="meta">پاسخ باز — خط‌های نوشتن (کلید = A3 ⛔)</p>
+      </div>
+
+    
+
+    <h3 class="sechead">کروم صفحات (verbatim — O2: صفر بایت تصویر)</h3>
+    
+      <div class="pagebox">
+        <div class="pagelab">PDF 122 (چاپی 122) — ۱ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading · UNIT 20</span><p class="line"><span class="en">UNIT 20</span></p><p class="line"><span class="en">WORD LIST</span></p></div>
+        
+        <p class="line pics">🖼 <span class="en">10 small illustrations, one per word list entry (achieve through goal), each with a checkbox beside the word</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 123 (چاپی 123) — ۰ بلوک · ۱ unclassified · ۱ یادداشت تصویر</div>
+        
+        <p class="line ucls">⊕ <span class="en">Track 20-1</span></p>
+        <p class="line pics">🖼 <span class="en">10 small word illustrations, one per word list entry, each with a checkbox beside the entry</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 124 (چاپی 124) — ۲ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading</span><p class="line"><span class="en">EXERCISES</span></p></div>
+          <div class="blk"><span class="blab">box · WORD BANK</span><p class="line"><span class="en">meat war serve regard destroy</span></p></div>
+        
+        <p class="line pics">🖼 <span class="en">Decorative dark banner at top of page behind the EXERCISES heading</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 125 (چاپی 125) — ۰ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+        
+        <p class="line pics">🖼 <span class="en">Dark decorative header banner with blurred circular bokeh shapes and the 'UNIT 20' logo at top right</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 126 (چاپی 126) — ۰ بلوک · ۰ unclassified · ۱ یادداشت تصویر</div>
+        
+        
+        <p class="line pics">🖼 <span class="en">Full-page background photo of an old map with writing tools (compass, ruler, notes) surrounding the reading passage text box</span></p>
+      </div>
+      <div class="pagebox">
+        <div class="pagelab">PDF 127 (چاپی 127) — ۲ بلوک · ۱ unclassified · ۲ یادداشت تصویر</div>
+        
+          <div class="blk"><span class="blab">section-heading · READING COMPREHENSION</span><p class="line"><span class="en">READING COMPREHENSION</span></p></div>
+          <div class="blk"><span class="blab">note</span><p class="line"><span class="en">Answer the questions.</span></p></div>
+        <p class="line ucls">⊕ <span class="en">Track 20-2</span></p>
+        <p class="line pics">🖼 <span class="en">Left-side decorative illustration of a crumpled map/parchment with drawn mountains and trails, running the full height of the page</span></p><p class="line pics">🖼 <span class="en">QR code with headphone icon above the 'Track 20-2' label</span></p>
+      </div>
+  </section>
+  <section class="unit">
+    <h2>نمایهٔ ناوبری مکانیکی (book-index.json — ۳۰ یونیت)</h2>
+    <table class="idx-table">
+      <tr><th>یونیت</th><th>PDF</th><th>واژه</th><th>عنوان متن</th><th>تمرین‌ها</th><th>آیتم</th><th>RC</th><th>echo</th></tr>
+      <tr><td>۱</td><td class="en">8–13</td><td>۲۰</td><td class="en">The Amalfi Coast</td><td class="en">A·B·C</td><td>۲۲</td><td>۵</td><td>—</td></tr><tr><td>۲</td><td class="en">14–19</td><td>۲۰</td><td class="en">The Laboratory</td><td class="en">A·B·C</td><td>۳۱</td><td>۵</td><td>—</td></tr><tr><td>۳</td><td class="en">20–25</td><td>۲۰</td><td class="en">The Report</td><td class="en">A·B·C</td><td>۷۵</td><td>۵</td><td>—</td></tr><tr><td>۴</td><td class="en">26–31</td><td>۲۰</td><td class="en">The Dog's Bell</td><td class="en">A·B·C</td><td>۳۷</td><td>۵</td><td>—</td></tr><tr><td>۵</td><td class="en">32–37</td><td>۲۰</td><td class="en">Ironman Races</td><td class="en">A·B·C·D</td><td>۵۵</td><td>۵</td><td>—</td></tr><tr><td>۶</td><td class="en">38–43</td><td>۲۰</td><td class="en">The Twins</td><td class="en">A·B·C</td><td>۱۰۵</td><td>۵</td><td>—</td></tr><tr><td>۷</td><td class="en">44–49</td><td>۲۰</td><td class="en">The Best Prince</td><td class="en">A·B·C</td><td>۴۲</td><td>۵</td><td>—</td></tr><tr><td>۸</td><td class="en">50–55</td><td>۲۰</td><td class="en">How the Sun and the Moon Were Made</td><td class="en">A·B·C</td><td>۳۹</td><td>۵</td><td>—</td></tr><tr><td>۹</td><td class="en">56–61</td><td>۲۰</td><td class="en">Service Animals</td><td class="en">A·B·C</td><td>۵۵</td><td>۵</td><td>—</td></tr><tr><td>۱۰</td><td class="en">62–67</td><td>۲۰</td><td class="en">The First Peacock</td><td class="en">A·B·C</td><td>۴۰</td><td>۵</td><td>—</td></tr><tr><td>۱۱</td><td class="en">68–73</td><td>۲۰</td><td class="en">Keeping Our Earth Clean</td><td class="en">A·B·C</td><td>۳۸</td><td>۵</td><td>—</td></tr><tr><td>۱۲</td><td class="en">74–79</td><td>۲۰</td><td class="en">The Crazy Artist</td><td class="en">A·B·C</td><td>۳۲</td><td>۵</td><td>—</td></tr><tr><td>۱۳</td><td class="en">80–85</td><td>۲۰</td><td class="en">The Taxi Driver</td><td class="en">A·B·C</td><td>۲۲</td><td>۵</td><td>—</td></tr><tr><td>۱۴</td><td class="en">86–91</td><td>۲۰</td><td class="en">A Magical Book</td><td class="en">A·B·C</td><td>۵۵</td><td>۵</td><td>—</td></tr><tr><td>۱۵</td><td class="en">92–97</td><td>۲۰</td><td class="en">The Big Race</td><td class="en">A·B·C</td><td>۴۳</td><td>۵</td><td>—</td></tr><tr><td>۱۶</td><td class="en">98–103</td><td>۲۰</td><td class="en">Kwanzaa</td><td class="en">A·B·C</td><td>۳۶</td><td>۵</td><td>—</td></tr><tr><td>۱۷</td><td class="en">104–109</td><td>۲۰</td><td class="en">The Race for Water</td><td class="en">A·B·C·D</td><td>۳۹</td><td>۵</td><td>—</td></tr><tr><td>۱۸</td><td class="en">110–115</td><td>۲۰</td><td class="en">Eat Healthy!</td><td class="en">A·B·C</td><td>۶۰</td><td>۵</td><td>—</td></tr><tr><td>۱۹</td><td class="en">116–121</td><td>۲۰</td><td class="en">Shipwrecked</td><td class="en">A·B·C</td><td>۳۳</td><td>۵</td><td>—</td></tr><tr><td>۲۰</td><td class="en">122–127</td><td>۲۰</td><td class="en">The Seven Cities of Gold</td><td class="en">A·B·C</td><td>۵۰</td><td>۵</td><td>—</td></tr><tr><td>۲۱</td><td class="en">128–133</td><td>۲۰</td><td class="en">Katy</td><td class="en">A·B·C</td><td>۳۷</td><td>۵</td><td>—</td></tr><tr><td>۲۲</td><td class="en">134–139</td><td>۲۰</td><td class="en">A Better Reward</td><td class="en">A·B·C</td><td>۵۰</td><td>۵</td><td>—</td></tr><tr><td>۲۳</td><td class="en">140–145</td><td>۲۰</td><td class="en">The Camp</td><td class="en">A·B·C</td><td>۴۰</td><td>۵</td><td>—</td></tr><tr><td>۲۴</td><td class="en">146–151</td><td>۲۰</td><td class="en">A Strong Friendship</td><td class="en">A·B·C</td><td>۴۰</td><td>۵</td><td>—</td></tr><tr><td>۲۵</td><td class="en">152–157</td><td>۲۰</td><td class="en">Joe's Pond</td><td class="en">A·B·C</td><td>۳۵</td><td>۵</td><td>—</td></tr><tr><td>۲۶</td><td class="en">158–163</td><td>۲۰</td><td class="en">Archie and His Donkey</td><td class="en">A·B·C·D</td><td>۴۷</td><td>۵</td><td>—</td></tr><tr><td>۲۷</td><td class="en">164–169</td><td>۲۰</td><td class="en">The Spider and the Bird</td><td class="en">A·B·C</td><td>۷۴</td><td>۵</td><td>—</td></tr><tr><td>۲۸</td><td class="en">170–175</td><td>۲۰</td><td class="en">The Party</td><td class="en">A·B·C</td><td>۳۰</td><td>۵</td><td>—</td></tr><tr><td>۲۹</td><td class="en">176–181</td><td>۲۰</td><td class="en">The Demon's Bridge</td><td class="en">A·B</td><td>۹۰</td><td>۵</td><td>—</td></tr><tr><td>۳۰</td><td class="en">182–187</td><td>۲۰</td><td class="en">Cats and Secrets</td><td class="en">A·B</td><td>۸۰</td><td>۵</td><td>—</td></tr>
+    </table>
+    <p class="meta">۶۰۰ واژه · ۹۱ تمرین/۱٬۴۳۲ آیتم · ۳۰ متن/۲۲۲ خط · ۱۵۰ پرسش RC (۱۲۰ MCQ + ۳۰ باز) — همگی assert-cross-check با census A1</p>
+  </section>
+  <footer class="doc">4ew1-A2 — UNWIRED — بازتولید: bun scripts/4ew1-a2-render-sample.mjs — رأی G1 مالک trace 1a29a8da4f6e1579 · گیت بعدی: رأی مالک G2 روی بستهٔ docs/qa/4ew1-a2-g2-gate-package-2026-12-22.md</footer>
+</div>
+</body>
+</html>

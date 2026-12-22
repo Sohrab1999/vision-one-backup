@@ -1,0 +1,503 @@
+{
+  "doc": "گزارش گام A2-4ew1 — پارس ساختاری مکانیکی صفر-AI از کپچر A1 (کتاب ۲۲م قفسه)",
+  "date": "2026-12-22",
+  "preStep": {
+    "recovery": "بازیابی ۹۵ — ریست پنهان #۵۵ باز-باتفاق — صفرتلفاتی — ANCESTOR-YES (۱۹۳۲۶۹ب → 89231da = ۳۷۶ ریموت-یگانه/۰ محلی-یگانه)",
+    "proof": [
+      "docs/qa/recovery95-proof-phase1-2026-12-22.json",
+      "docs/qa/recovery95-proof-phase2-2026-12-22.json"
+    ],
+    "script": "scripts/qa/recovery95-proof.mjs",
+    "hashToHash": {
+      "phase1": {
+        "files": 6086,
+        "SAME": 6084,
+        "DIFF": 1,
+        "note": "تنها DIFF = db بازگشته به نسخهٔ کهنه (بیمه‌شده)"
+      },
+      "phase2": {
+        "files": 6090,
+        "SAME": 6088,
+        "DIFF": 0
+      }
+    },
+    "db": {
+      "before": "068c2b6c/1,253,376B",
+      "after": "1e5b8b6e/6,303,744B == blob ریموت 078ec6ec",
+      "insurance": "db/backups/pre-recovery95-db-2026-12-22.db"
+    }
+  },
+  "ownerVote": {
+    "gate": "G1-4ew1",
+    "trace": "1a29a8da4f6e1579",
+    "continuationTrace": "1a29d960763e7465",
+    "command": "«گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها + الزام حیاتی پایداری ۱۰بندی» — trace 1a29a8da4f6e1579 — رأی G1 (پذیرش کلی مواد A1 با پیشنهادهای مجری — ثبت: docs/qa/4ew1-g1-decision-2026-12-22.md) · ادامه پسا-بازیابی ۹۵: trace 1a29d960763e7465",
+    "registeredIn": "docs/qa/4ew1-g1-decision-2026-12-22.md",
+    "axes": {
+      "a1_captureAsA2Base": "ACCEPTED",
+      "a2_authorizeMechanicalParse": "AUTHORIZED (اجراشده در همین گام)",
+      "a3_unclear4": "PRESERVED-VERBATIM (صفر رفع ابهام — در دامنهٔ یونیت‌ها فقط p122 IPA «destroy»)",
+      "a4_indexReprint": "ACCEPTED-AS-RECORDED (196/197 تکرار 194/195 — خارج دامنهٔ نسخهٔ ۱ — D1)",
+      "a5_deviationsC": "ACCEPTED-AS-DOCUMENTED (۱۰ انحراف §C — صفر اصلاح خاموش — پارس از فرمول مکانیکی)",
+      "a6_apiIncidentAwareness": "ACKNOWLEDGED"
+    }
+  },
+  "unwired": true,
+  "aiCalls": 0,
+  "inputs": {
+    "captureDir": "docs/qa/4ew1-capture/a1",
+    "pagesTotal": 198,
+    "censusFile": "docs/qa/4ew1-a1-census-2026-12-21.json",
+    "censusSha256": "e08c8a2c1a5147acc2b983b3be2334ab8d2b459548478d8e2868068b542d37d4"
+  },
+  "outputs": [
+    {
+      "path": "src/data/4ew1/units/4ew1-u01.json",
+      "bytes": 16851,
+      "sha256": "166f6a42db2684e11ecdd0257a2c78468fe364eff1b32a117a7d367d536ff74b"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u02.json",
+      "bytes": 17378,
+      "sha256": "5f0a6e2258d2f87304b73f525c2b9aab2182e75cd7d9630514cb60ca1cfec25b"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u03.json",
+      "bytes": 17850,
+      "sha256": "fd31c553ba90d9fb686acd4bccade01a5bc9ffd489c3a3c75b00c78f642476f5"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u04.json",
+      "bytes": 17774,
+      "sha256": "981c570fe8c530bdf821e8fb77abbd3d00fd7b7135f0b251fefc38c89f7fcb87"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u05.json",
+      "bytes": 17788,
+      "sha256": "01405028ee5f8cac311e2a20de771a5fd5b65754e863b3e07b5aee1b7a26a335"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u06.json",
+      "bytes": 19594,
+      "sha256": "15f5983684a27bbdf1a8524a064487037692c2a97d14f38276f61bef84985e21"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u07.json",
+      "bytes": 17564,
+      "sha256": "13f869e3dafacf1c71c690e4d934a6ee91d7b26d682869c468cddf1077735639"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u08.json",
+      "bytes": 17197,
+      "sha256": "260698d9b0456c8df292a9d302ff216e064fbfb5f9024bd1f97176dea06bc70f"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u09.json",
+      "bytes": 17529,
+      "sha256": "0f52f295320fa581d9a27dbd2e82e20e8bfc7225ddcbafadd4835ca38168ba9e"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u10.json",
+      "bytes": 17448,
+      "sha256": "58186910be6ca005b46e373efdc54230ccc1c500a2affa72d93a18f24feed8fd"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u11.json",
+      "bytes": 17469,
+      "sha256": "6cda32de0ed34d4e82663b32f051d3c6f1098d754baa39c754c707715d340de2"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u12.json",
+      "bytes": 19809,
+      "sha256": "b2c5f7c431ddde77f0cf2f54f805e3a431d805157e033d77721f3819c6f40cdd"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u13.json",
+      "bytes": 17236,
+      "sha256": "e016397947e6de058b38aab5a3b9042bd674325ad7f039dcf2ab916b06c1fdf7"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u14.json",
+      "bytes": 17942,
+      "sha256": "0249b205602e31130578a2c5ae5b71dba4a0d4d7f70e94eaaa94145d1e6ed0a6"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u15.json",
+      "bytes": 17338,
+      "sha256": "60c29153e32896c503bf7f03fddf991eca0172f2c46662ecabfc5edd2d02c421"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u16.json",
+      "bytes": 17343,
+      "sha256": "a1e712756900e9e49db3a7fb8f53b62e1d6cb12a92eb0aedf4997d295a9d2a9e"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u17.json",
+      "bytes": 17849,
+      "sha256": "0a4e7fc699ea9a4568b700d7e9866ba7373fe0b88d2ec56728c8492a2b362a47"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u18.json",
+      "bytes": 17154,
+      "sha256": "974bd87f897454d37f010ab7c1517bda62e3058d48d2d59411b438020afe2fc7"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u19.json",
+      "bytes": 18335,
+      "sha256": "99757a28aa6cb112e59e5e96f6986303f94a49db74f3ac90f90bda69838f9c45"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u20.json",
+      "bytes": 17965,
+      "sha256": "64b00b278d274bc89b8e78b30e79046a5ae835ad41b5b25b8783858994bf6585"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u21.json",
+      "bytes": 17906,
+      "sha256": "c78216a597fc2f5f514e6e6d672312b8e0b32b1572f14c717d9d0dda3ea246f1"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u22.json",
+      "bytes": 17921,
+      "sha256": "e573ea98ffbddb5f704419aba55fce8eb1e1b6e2052087f17a1192f266ca235d"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u23.json",
+      "bytes": 16491,
+      "sha256": "0d166cfb3ddf10ba6f06999a8cca52b7a6bd80d2815c500f80a498c6f42e65fc"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u24.json",
+      "bytes": 17913,
+      "sha256": "bf4f20e004923b7bdd0c138f450b2225ed96e178698043c90890185febce60ad"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u25.json",
+      "bytes": 17317,
+      "sha256": "2c07205cddbec13a3a294ac7aa48de4197b3de2185bd3d2c391bea4d5ff60a62"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u26.json",
+      "bytes": 18362,
+      "sha256": "d328f63d70caf9bb70e94cc743b60ee53772994ebe6bf7ca85309d075ca45949"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u27.json",
+      "bytes": 17869,
+      "sha256": "6dbeb9b23ef3dd776bcf544feb129f157c6cdafdb7ae34b22975cd70b07ef07c"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u28.json",
+      "bytes": 18449,
+      "sha256": "654a10d3c4b9684f0af3b5bd4102c3458ddcb6c0bf4c2820f495063ad5688895"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u29.json",
+      "bytes": 17718,
+      "sha256": "e0d50cc7081042de449adbb82af33267cc8b3127b42ae46d990320dba5e3d589"
+    },
+    {
+      "path": "src/data/4ew1/units/4ew1-u30.json",
+      "bytes": 17896,
+      "sha256": "150e0aae3bce13d42f76aff027510410996e5a986a949f70522bbf279e2d11b1"
+    },
+    {
+      "path": "src/data/4ew1/book-index.json",
+      "bytes": 27489,
+      "sha256": "549f1fedcff3350e9e5fc1b724b351f1ac9eb2fe9d05f00d33969a372dedd994"
+    },
+    {
+      "path": "src/data/4ew1/index.ts",
+      "bytes": 3441,
+      "sha256": "853f9ebbf3a73e1f15a617041038cb090cdaa2e53f9e0b46eed3004315874f92"
+    }
+  ],
+  "crossChecks": {
+    "units": "30/30 (فرمول PDF 6(N−1)+8..13 — توالی شش‌قسمتی یکدست ۳۰/۳۰)",
+    "words": {
+      "expected": 600,
+      "actual": 600
+    },
+    "passages": {
+      "expected": 30,
+      "actual": 30,
+      "lines": {
+        "expected": 222,
+        "actual": 222
+      }
+    },
+    "rc": {
+      "expected": 150,
+      "actual": 150,
+      "mcq": 120,
+      "written": 30
+    },
+    "exercises": {
+      "blocks": {
+        "expected": 91,
+        "actual": 91
+      },
+      "items": {
+        "expected": 1432,
+        "actual": 1432
+      },
+      "wordBank": {
+        "expected": 90,
+        "actual": 90
+      },
+      "labels": {
+        "A": 30,
+        "B": 30,
+        "C": 28,
+        "D": 3
+      },
+      "printedNumbered": 584,
+      "unnumbered": 848
+    },
+    "marking": {
+      "expected": {
+        "linesTotal": 5236,
+        "bold": 1659,
+        "italic": 4,
+        "underline": 0,
+        "unclear": 4
+      },
+      "actual": {
+        "bold": 1659,
+        "italic": 4,
+        "underline": 0,
+        "unclear": 4
+      },
+      "basis": "عین collectLines سنجه‌های census (blocks+unclassified+wordList+passage+RC)"
+    },
+    "footerContract": {
+      "rule": "footer = pdf + 0",
+      "footerNullPages": [
+        1,
+        2,
+        3,
+        198
+      ],
+      "reprintMismatch": [
+        {
+          "pdfPage": 196,
+          "footer": 194,
+          "delta": -2
+        },
+        {
+          "pdfPage": 197,
+          "footer": 195,
+          "delta": -2
+        }
+      ],
+      "checked": 194
+    },
+    "pageKindDistribution": {
+      "expected": {
+        "cover": 3,
+        "front-matter": 3,
+        "toc": 2,
+        "unit": 180,
+        "appendix": 2,
+        "other": 2,
+        "index": 6
+      },
+      "actual": {
+        "cover": 3,
+        "front-matter": 3,
+        "toc": 2,
+        "unit": 180,
+        "appendix": 2,
+        "other": 2,
+        "index": 6
+      }
+    },
+    "posCanonical": {
+      "set": [
+        "n.",
+        "v.",
+        "adj.",
+        "adv.",
+        "prep.",
+        "pron.",
+        "conj."
+      ],
+      "counts": {
+        "v.": 177,
+        "n.": 279,
+        "adj.": 101,
+        "adv.": 28,
+        "prep.": 10,
+        "pron.": 2,
+        "conj.": 3
+      },
+      "note": "هر ۶۰۰ مقدار POS در مجموعهٔ بستهٔ کانونیکال هفت‌گانه — صفر نگاشت لازم"
+    },
+    "ipa": {
+      "entries": 600,
+      "distinctCharsVerbatim": 76,
+      "nfcPlusHomoglyphChanges": 4,
+      "bracketAnomalies": [
+        {
+          "pdfPage": 38,
+          "unit": 6,
+          "word": "mirror",
+          "ipa": "[mírə(r)]"
+        },
+        {
+          "pdfPage": 122,
+          "unit": 20,
+          "word": "destroy",
+          "ipa": "[dist)ròi][?]"
+        }
+      ],
+      "cyrillicHomoglyph": [
+        {
+          "pdfPage": 123,
+          "unit": 20,
+          "word": "regard",
+          "ipa": "[rigа́:rd]"
+        }
+      ],
+      "normalization": "ipaNormalized = NFC + نگاشت هوموگلیف اعلان‌شده (а U+0430 → a) — verbatim در ipa حفظ — صفر تفسیر آوایی"
+    },
+    "perUnitCensus": "۳۰/۳۰ یونیت — wordCount/blocks/items/wordBank/passageTitle/lines/rcQuestions/rcMcq/rcWritten/footers/partsOnPage/wordIdxPerPage همگی MATCH با census.unitCoverage.perUnit",
+    "unclearMarkers": {
+      "expected": [
+        1,
+        1,
+        122,
+        197
+      ],
+      "actual": [
+        1,
+        1,
+        122,
+        197
+      ],
+      "inScope": [
+        {
+          "pdfPage": 122,
+          "where": "wordList.ipa",
+          "wordIndex": 6,
+          "word": "destroy",
+          "verbatim": "[dist)ròi][?]"
+        }
+      ]
+    }
+  },
+  "strayExercises": {
+    "note": "تمرین‌های سرگردان روی صفحات RC — echo-تکرار محتوای RC توسط VLM (کپچر — صفر اصلاح) — verbatim در rcPageStrayExercises هر یونیت حفظ — صفر ادغام در تمرین‌های A..D — کاندید رأی G2",
+    "pdfPages": [
+      31,
+      55,
+      79,
+      115,
+      175,
+      187
+    ],
+    "units": [
+      4,
+      8,
+      12,
+      18,
+      28,
+      30
+    ],
+    "blocks": 6,
+    "items": 26,
+    "detail": [
+      {
+        "pdfPage": 31,
+        "unit": 4,
+        "items": 0
+      },
+      {
+        "pdfPage": 55,
+        "unit": 8,
+        "items": 0
+      },
+      {
+        "pdfPage": 79,
+        "unit": 12,
+        "items": 21
+      },
+      {
+        "pdfPage": 115,
+        "unit": 18,
+        "items": 0
+      },
+      {
+        "pdfPage": 175,
+        "unit": 28,
+        "items": 5
+      },
+      {
+        "pdfPage": 187,
+        "unit": 30,
+        "items": 0
+      }
+    ]
+  },
+  "variantTaxonomy": {
+    "note": "سرنخ‌های مکانیکی اعلان‌شده (R4) — غیرمقتدر — کاندید رأی G2؛ صفر برچسب‌سازی قاطع — چهار الگوی متغیر بین یونیت‌ها (ریسک ۳ نقشه)",
+    "rules": [
+      "wordBankFill",
+      "circleTask",
+      "checkTask",
+      "writeTask",
+      "matching",
+      "similarMeaning",
+      "opposites",
+      "bestFitBlank",
+      "bestResponse",
+      "puzzleFill",
+      "posWrite",
+      "relatedWords"
+    ],
+    "perHintCounts": {
+      "wordBankFill": 12,
+      "writeTask": 25,
+      "circleTask": 29,
+      "opposites": 3,
+      "similarMeaning": 15,
+      "puzzleFill": 6,
+      "relatedWords": 3,
+      "checkTask": 26,
+      "bestFitBlank": 12,
+      "matching": 4,
+      "posWrite": 4,
+      "bestResponse": 5
+    }
+  },
+  "honestDeviations": [
+    {
+      "id": "A2-H1",
+      "note": "idx کپچر واژه‌لیست per-page است (§C-۲ مواد G1): ۲۸ یونیت در هر دو صفحه 1..10 · یونیت‌های ۱ و ۳ در صفحهٔ دوم 11..20 — اندیس نهایی مکانیکی (1..20 به ترتیب ظاهری) ساخته شد؛ perPageIdx verbatim حفظ — کلید یگانه (unit, pagePart, perPageIdx) — صفر اثر داده‌ای"
+    },
+    {
+      "id": "A2-H2",
+      "note": "فیلد unit روی صفحات +2..+5 نویز استنتاج VLM است (§C-۱) — پارس آن را assert نمی‌کند؛ فقط روی صفحات واژه‌لیست (چاپی) assert شد — ۳۰/۳۰ MATCH"
+    },
+    {
+      "id": "A2-H3",
+      "note": "۶ تمرین سرگردان RC (echo-کلاس — ۲۶ آیتم) verbatim در rcPageStrayExercises حفظ شد — صفر ادغام در تمرین‌های A..D (شمارش‌های قفل ۹۱/۱٬۴۳۲ فقط صفحات +2/+3 را می‌شمارند — عین census)"
+    },
+    {
+      "id": "A2-H4",
+      "note": "IPA: ‹[؟]› واژهٔ destroy یونیت ۲۰ (PDF 122 — «[dist)ròi][?]») verbatim حفظ — بازداوری مالک؛ ناهنجاری‌های ثبت‌شده: mirror یونیت ۶ بدون براکت آغازین (PDF 38) · regard یونیت ۲۰ با هوموگلیف سیریلیک а (PDF 123) — ipaNormalized = NFC + نگاشت هوموگلیف اعلان‌شده — صفر تفسیر آوایی"
+    },
+    {
+      "id": "A2-H5",
+      "note": "۸۴۸ آیتم تمرین بدون شمارهٔ چاپی (۵۸۴ شماره‌دار) — شماره‌گذاری مکانیکی آیتم = ترتیب آرایه (رأی قرارداد نمره‌دهی = A3) — items verbatim بایت‌به‌بیت"
+    },
+    {
+      "id": "A2-H6",
+      "note": "unitTitle کپچر ارزش استخراجی ندارد (§C-۷ — ۹/۳۰ مقدار = سرصفحهٔ WORD LIST) — title یونیت = null؛ عنوان رندر «Unit N» مکانیکی — کاندید رأی G2"
+    }
+  ],
+  "failClosed": {
+    "rule": "هر assert شکسته ⇒ throw — خروجی فقط پس از عبور کامل نوشته می‌شود",
+    "allPassed": true
+  }
+}
