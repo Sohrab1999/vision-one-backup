@@ -1,0 +1,3025 @@
+{
+  "materials": "4ew1-a4-w1-fa-sample",
+  "step": "A4-W1",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "plan": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md",
+  "ownerCommand": {
+    "trace": "1a2a209a1f4b4c31",
+    "vote": "گام بعدی مجاز: A4 ترجمهٔ FA-NEW-4ew1 (موج‌ها W1→W2→W3) — گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی]"
+  },
+  "script": "scripts/4ew1-a4-w1-sample.mjs (tracked)",
+  "reproduce": "bun scripts/4ew1-a4-w1-sample.mjs --seed 20261223 --out docs/qa/4ew1-a4-w1-fa-sample-2026-12-23.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261223 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی",
+  "population": {
+    "N": 599,
+    "n": 234,
+    "n0Formula": "n = n₀/(1+(n₀−1)/N)",
+    "fanoutNote": "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
+    "strata": [
+      {
+        "key": "word.definition|medium",
+        "count": 439,
+        "sampled": 172
+      },
+      {
+        "key": "word.definition|long",
+        "count": 76,
+        "sampled": 30
+      },
+      {
+        "key": "word.definition|short",
+        "count": 84,
+        "sampled": 32
+      }
+    ]
+  },
+  "results": {
+    "judgedCount": 234,
+    "unjudgedCount": 0,
+    "passCount": 180,
+    "failCount": 54,
+    "failRate": 0.2308,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": false,
+      "action": "زیر خط توقف — مواد G4 با توصیهٔ مجری"
+    },
+    "byKind": {
+      "word.definition": {
+        "total": 234,
+        "fail": 54
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 172,
+        "fail": 35
+      },
+      "long": {
+        "total": 30,
+        "fail": 10
+      },
+      "short": {
+        "total": 32,
+        "fail": 9
+      }
+    },
+    "failsDetail": [
+      {
+        "id": "4EWA4S-010",
+        "gk": "85f86043",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-011",
+        "gk": "243585d6",
+        "kind": "word.definition",
+        "reason": "غلط نگارشی"
+      },
+      {
+        "id": "4EWA4S-018",
+        "gk": "d5daf9d2",
+        "kind": "word.definition",
+        "reason": "کلمهٔ bold گم‌شده"
+      },
+      {
+        "id": "4EWA4S-020",
+        "gk": "8711d6d3",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-026",
+        "gk": "eead7f07",
+        "kind": "word.definition",
+        "reason": "تکرار غیرضروری"
+      },
+      {
+        "id": "4EWA4S-027",
+        "gk": "5b2efcb6",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-028",
+        "gk": "b35ded1f",
+        "kind": "word.definition",
+        "reason": "عدم bold روی واژه"
+      },
+      {
+        "id": "4EWA4S-030",
+        "gk": "7e0b7f60",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-032",
+        "gk": "f6fe0211",
+        "kind": "word.definition",
+        "reason": "عدم bold روی واژه"
+      },
+      {
+        "id": "4EWA4S-035",
+        "gk": "fb6904ce",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-038",
+        "gk": "e35d5812",
+        "kind": "word.definition",
+        "reason": "فاصله نامرتب قبل از bold"
+      },
+      {
+        "id": "4EWA4S-039",
+        "gk": "f05765e9",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-044",
+        "gk": "c79c52eb",
+        "kind": "word.definition",
+        "reason": "ساختار شکسته"
+      },
+      {
+        "id": "4EWA4S-045",
+        "gk": "1ce8c1ce",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-046",
+        "gk": "6946f452",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-058",
+        "gk": "c1831ab3",
+        "kind": "word.definition",
+        "reason": "ساختار شکسته"
+      },
+      {
+        "id": "4EWA4S-062",
+        "gk": "cec8c5c5",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-069",
+        "gk": "008e2570",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-070",
+        "gk": "a641bcc2",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-072",
+        "gk": "e9dbf92a",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-077",
+        "gk": "8561a793",
+        "kind": "word.definition",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4S-078",
+        "gk": "230e545b",
+        "kind": "word.definition",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4S-083",
+        "gk": "163af305",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-090",
+        "gk": "d7baee41",
+        "kind": "word.definition",
+        "reason": "عدم تطور ساختار"
+      },
+      {
+        "id": "4EWA4S-091",
+        "gk": "0ce6f362",
+        "kind": "word.definition",
+        "reason": "عدم تطور ساختار"
+      },
+      {
+        "id": "4EWA4S-092",
+        "gk": "3b4647ed",
+        "kind": "word.definition",
+        "reason": "اضافه‌نویسی"
+      },
+      {
+        "id": "4EWA4S-114",
+        "gk": "58b6b628",
+        "kind": "word.definition",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4S-123",
+        "gk": "8c6b224a",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-125",
+        "gk": "e23ef1bb",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-130",
+        "gk": "4e7983dd",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-148",
+        "gk": "21621811",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-151",
+        "gk": "fc516235",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-152",
+        "gk": "cb816282",
+        "kind": "word.definition",
+        "reason": "bold گم‌شدهٔ کامل"
+      },
+      {
+        "id": "4EWA4S-155",
+        "gk": "94cf8015",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-156",
+        "gk": "2176df8e",
+        "kind": "word.definition",
+        "reason": "غیرطبیعی بودن فارسی"
+      },
+      {
+        "id": "4EWA4S-178",
+        "gk": "e3b64cf5",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-179",
+        "gk": "f24921c4",
+        "kind": "word.definition",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4S-182",
+        "gk": "7a106f72",
+        "kind": "word.definition",
+        "reason": "عدم bold روی 'دمه'"
+      },
+      {
+        "id": "4EWA4S-183",
+        "gk": "281a8590",
+        "kind": "word.definition",
+        "reason": "تکرار غیرضروری 'شلیک کردن'"
+      },
+      {
+        "id": "4EWA4S-184",
+        "gk": "c8b0d436",
+        "kind": "word.definition",
+        "reason": "فاصله نامناسب قبل از bold"
+      },
+      {
+        "id": "4EWA4S-185",
+        "gk": "375707b8",
+        "kind": "word.definition",
+        "reason": "عدم bold روی 'کمک کردن'"
+      },
+      {
+        "id": "4EWA4S-187",
+        "gk": "6a26420e",
+        "kind": "word.definition",
+        "reason": "فاصله نامناسب قبل از bold"
+      },
+      {
+        "id": "4EWA4S-190",
+        "gk": "f34ae848",
+        "kind": "word.definition",
+        "reason": "فاصله نامناسب قبل از bold"
+      },
+      {
+        "id": "4EWA4S-197",
+        "gk": "572e5db5",
+        "kind": "word.definition",
+        "reason": "عدم وفاداری معنایی"
+      },
+      {
+        "id": "4EWA4S-198",
+        "gk": "9ea183cd",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی 'مالیات'"
+      },
+      {
+        "id": "4EWA4S-204",
+        "gk": "f6e905d8",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4S-207",
+        "gk": "079d10e7",
+        "kind": "word.definition",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4S-210",
+        "gk": "d44f5c44",
+        "kind": "word.definition",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4S-219",
+        "gk": "a63f11d6",
+        "kind": "word.definition",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4S-224",
+        "gk": "7e6b941c",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-227",
+        "gk": "cb66e108",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-230",
+        "gk": "c312e1a4",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-232",
+        "gk": "de2c3d90",
+        "kind": "word.definition",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4S-234",
+        "gk": "72e3ecbb",
+        "kind": "word.definition",
+        "reason": "فضای خالی اضافه"
+      }
+    ]
+  },
+  "sweepOverlap": {
+    "sweepFile": "docs/qa/4ew1-a4-w1-sweep-2026-12-23.json",
+    "sampledFlagged": [
+      {
+        "id": "4EWA4S-045",
+        "gk": "1ce8c1ce",
+        "verdict": "fail",
+        "flags": [
+          "foreignScript"
+        ]
+      },
+      {
+        "id": "4EWA4S-059",
+        "gk": "2e5d6719",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4S-091",
+        "gk": "0ce6f362",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4S-108",
+        "gk": "aa9d431b",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4S-152",
+        "gk": "cb816282",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4S-185",
+        "gk": "375707b8",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      }
+    ]
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4 را جایگزین نمی‌کند — سنتز دامنه‌محور اعلان‌شده در داوری اعمال شد",
+  "sample": [
+    {
+      "id": "4EWA4S-001",
+      "gk": "2a1a8ca9",
+      "en": "To **avoid** something is to stay away from it.",
+      "fa": "**اجتناب کردن** از چیزی یعنی از دوری کردن از آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-002",
+      "gk": "4a21702e",
+      "en": "A **storm** is very bad weather. There is a lot of rain or snow.",
+      "fa": "**طوفان** آب‌وهوای بسیار بدی است؛ باران یا برف زیادی می‌بارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-003",
+      "gk": "9eccb947",
+      "en": "To **amaze** people is to surprise them very much.",
+      "fa": "**شگفت‌زده کردن** مردم یعنی شگفت‌زده کردن آن‌ها.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-004",
+      "gk": "f1b6839b",
+      "en": "To **disappear** means to go away or not be seen.",
+      "fa": "**ناپدید شدن** یعنی رفتن یا دیده نشدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-005",
+      "gk": "8b588b2b",
+      "en": "If something happens **already**, it happens before a certain time.",
+      "fa": "اگر چیزی **از قبل** اتفاق بیفتد، قبل از یک زمان مشخص اتفاق می‌افتد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-006",
+      "gk": "a2201739",
+      "en": "A **planet** is a large round thing in space.",
+      "fa": "**سیاره** چیز گرد و بزرگی در فضا است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-007",
+      "gk": "93808bea",
+      "en": "A **game** is an activity where people compete against each other.",
+      "fa": "یک **بازی** فعالیتی است که در آن افراد با یکدیگر رقابت می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-008",
+      "gk": "eb8913d5",
+      "en": "If something is **available**, it means you can get it.",
+      "fa": "اگر چیزی **در دسترس** باشد، یعنی می‌توانید آن را به دست آورید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-009",
+      "gk": "0f8a4f24",
+      "en": "An **instance** is an example of something.",
+      "fa": "**نمونه** یعنی مثالی از چیزی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-010",
+      "gk": "85f86043",
+      "en": "**Further** means at or from a greater distance or time.",
+      "fa": "** بیشتر**، به معنای در فاصله یا زمان بیشتر است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-011",
+      "gk": "243585d6",
+      "en": "When someone is **sociable**, they are friendly.",
+      "fa": "وقتی کسی ** اجتماعی** است، دوستانه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "غلط نگارشی"
+    },
+    {
+      "id": "4EWA4S-012",
+      "gk": "d6ac0dff",
+      "en": "To suggest something means to give an idea or plan about it.",
+      "fa": "** پیشنهاد کردن** چیزی، یعنی دادن ایده یا برنامه‌ای دربارهٔ آن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-013",
+      "gk": "29003cb3",
+      "en": "**Wood** is the thing that trees are made of.",
+      "fa": "**چوب** چیزی است که درختان از آن ساخته شده‌اند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-014",
+      "gk": "2173339a",
+      "en": "An **example** of something is a thing that is typical of it.",
+      "fa": "**مثال** چیزی، نمونه‌ای از آن است که از آن مشخص است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-015",
+      "gk": "35c65d2e",
+      "en": "A **burden** is a serious or difficult responsibility.",
+      "fa": "**بار** مسئولیتی جدی یا دشوار است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-016",
+      "gk": "0d02aa78",
+      "en": "An **animal** is a living thing that can move.",
+      "fa": "**حیوان**، موجود زنده‌ای است که می‌تواند حرکت کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-017",
+      "gk": "a62dbf63",
+      "en": "A **factory** is a building where things are made or put together.",
+      "fa": "**کارخانه** یعنی ساختمانی که در آن چیزها ساخته یا مونتاژ می‌شوند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-018",
+      "gk": "d5daf9d2",
+      "en": "A level is a point on a scale that measures something.",
+      "fa": "سطح یک نقطه در مقیاسی است که چیزی را اندازه می‌گیرد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "کلمهٔ bold گم‌شده"
+    },
+    {
+      "id": "4EWA4S-019",
+      "gk": "5635d383",
+      "en": "A **month** is one of 12 periods of time in one year.",
+      "fa": "**ماه** یکی از ۱۲ دوره زمانی در یک سال است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-020",
+      "gk": "8711d6d3",
+      "en": "To **release** something is to stop holding it.",
+      "fa": "**رها کردن** چیزی یعنی نگه داشتن آن را متوقف کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-021",
+      "gk": "fbe28511",
+      "en": "A **master** is a person who is very good at something.",
+      "fa": "یک **استاد** کسی است که در چیزی بسیار خوب است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-022",
+      "gk": "6b89a3a8",
+      "en": "To **breathe** means to let air go in and out of your body.",
+      "fa": "**تنفس کردن** یعنی ورود و خروج هوا از بدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-023",
+      "gk": "0c865944",
+      "en": "To waste means to use something carelessly and unnecessarily.",
+      "fa": "**هدر دادن** یعنی استفاده کردن از چیزی با بی‌توجهی و غیرضروری.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-024",
+      "gk": "498bcbcb",
+      "en": "If something is **ahead** of something else, it is in front of it.",
+      "fa": "اگر چیزی **جلوتر** از چیز دیگری باشد، در جلوی آن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-025",
+      "gk": "ec405052",
+      "en": "A **block** is a solid piece of wood, stone, or ice.",
+      "fa": "**بلوک** یعنی تکه‌ی جامد چوب، سنگ یا یخ.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-026",
+      "gk": "eead7f07",
+      "en": "To **allow** something to happen means to let it happen.",
+      "fa": "**اجازه دادن** به چیزی برای رخ دادن یعنی اجازه دادن که اتفاق بیفتد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "تکرار غیرضروری"
+    },
+    {
+      "id": "4EWA4S-027",
+      "gk": "5b2efcb6",
+      "en": "To **announce** something is to make it known.",
+      "fa": "**اعلام کردن** چیزی یعنی آن را شناخته شده و آشکار کنید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-028",
+      "gk": "b35ded1f",
+      "en": "A puddle is a pool of liquid on the ground.",
+      "fa": "لکه‌ی آب، یک استخر کوچک از مایع روی زمین است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم bold روی واژه"
+    },
+    {
+      "id": "4EWA4S-029",
+      "gk": "bd0ed8c5",
+      "en": "An adult is a person who is more than 18 years old.",
+      "fa": "یک بزرگسال یک شخصی است که بیش از ۱۸ سال سن دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-030",
+      "gk": "7e0b7f60",
+      "en": "To **remove** something is to take it away.",
+      "fa": "**برداشتن** چیزی یعنی آن را دور کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-031",
+      "gk": "75123eeb",
+      "en": "A **message** is a set of words that you send to someone.",
+      "fa": "**پیام** مجموعه‌ای از کلماتی است که برای کسی ارسال می‌کنید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-032",
+      "gk": "f6fe0211",
+      "en": "To agree is to have the same opinion or belief as another person.",
+      "fa": "**توافق** یعنی داشتن همان نظر یا باور با شخص دیگری.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم bold روی واژه"
+    },
+    {
+      "id": "4EWA4S-033",
+      "gk": "e5be7570",
+      "en": "An **attribute** is a characteristic of a person or thing.",
+      "fa": "یک **ویژگی** یک مشخصه از یک شخص یا چیز است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-034",
+      "gk": "9e51ed44",
+      "en": "To **think** is to have an opinion or thought about something.",
+      "fa": "**فکر کردن** یعنی داشتن نظر یا فکری در مورد چیزی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-035",
+      "gk": "fb6904ce",
+      "en": "If something is **basic**, it is very simple or easy.",
+      "fa": "اگر چیزی **ساده** باشد، خیلی ساده یا آسان است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-036",
+      "gk": "ac3a6657",
+      "en": "People who feel proud are happy about what they have done.",
+      "fa": "افرادی که احساس غرور می‌کنند، از کاری که انجام داده‌اند خوشحال هستند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-037",
+      "gk": "6a3b3f4d",
+      "en": "To **associate** means to connect something with a person or thing.",
+      "fa": "**مرتبط کردن** یعنی وصل کردن چیزی به شخص یا چیزی دیگر.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-038",
+      "gk": "e35d5812",
+      "en": "A **gift** is something you give someone.",
+      "fa": "** هدیه**، چیزی است که به کسی می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "فاصله نامرتب قبل از bold"
+    },
+    {
+      "id": "4EWA4S-039",
+      "gk": "f05765e9",
+      "en": "If something is **terrible**, it is very bad.",
+      "fa": "اگر چیزی **فاجعه‌بار** باشد، بسیار بد است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-040",
+      "gk": "d57d4ae1",
+      "en": "An object's **shape** is the arrangement of its sides and surfaces.",
+      "fa": "**شکل** یک شیء چگونگی چینش اضلاع و سطوح آن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-041",
+      "gk": "e914c2b4",
+      "en": "To **love** is to like something or someone a lot.",
+      "fa": "**عشق داشتن** یعنی چیزی یا کسی را خیلی دوست داشتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-042",
+      "gk": "efc232e6",
+      "en": "A **habit** is a thing that you do often.",
+      "fa": "یک **عادت** کاری است که شما اغلب انجام می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-043",
+      "gk": "108f0727",
+      "en": "To **involve** means to include as an active participant.",
+      "fa": "**درگیر کردن** یعنی شامل کردن به عنوان یک شرکت‌کننده فعال.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-044",
+      "gk": "c79c52eb",
+      "en": "**Rather** is used when you want to do one thing but not the other.",
+      "fa": "** ترجیحاً**، وقتی می‌خواهید یکی از دو کار را انجام دهید اما دیگری را نه.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ساختار شکسته"
+    },
+    {
+      "id": "4EWA4S-045",
+      "gk": "1ce8c1ce",
+      "en": "You use neither to connect two negative possibilities.",
+      "fa": "شما از neither برای دو可能性 منفی استفاده می‌کنید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-046",
+      "gk": "6946f452",
+      "en": "When you have a **meeting**, you are with other people.",
+      "fa": "وقتی شما یک **جلسه** دارید، با دیگران هستید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-047",
+      "gk": "09ad2a00",
+      "en": "A **project** is a type of work that you do for school or a job.",
+      "fa": "**پروژه** نوعی کار است که برای مدرسه یا شغل انجام می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-048",
+      "gk": "a84d08b9",
+      "en": "A hill is a raised area of land. It is higher than the land around it.",
+      "fa": "تپه یک قسمت بلند از زمین است. بلندتر از اطرافش است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-049",
+      "gk": "96cdf6e4",
+      "en": "A library is a place where you go to read books.",
+      "fa": "**کتابخانه** مکانی است که برای خواندن کتاب‌ها به آنجا می‌روید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-050",
+      "gk": "5e5bdae9",
+      "en": "If a sound is **loud**, it is strong and very easy to hear.",
+      "fa": "اگر صدایی **بلند** باشد، قوی و بسیار آسان شنیده می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-051",
+      "gk": "fc84de6e",
+      "en": "To **create** means to make something new.",
+      "fa": "**ایجاد کردن** یعنی چیزی جدید ساختن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-052",
+      "gk": "a1b48f52",
+      "en": "If something is **vague**, it is not clear and gives very few details.",
+      "fa": "اگر چیزی **ابهام‌آمیز** باشد، واضح نیست و جزئیات بسیار کمی می‌دهد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-053",
+      "gk": "3a98636b",
+      "en": "An **apartment** is a set of rooms in a building where people live.",
+      "fa": "**آپارتمان** مجموعه‌ای از اتاق‌ها در یک ساختمان است که مردم در آن زندگی می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-054",
+      "gk": "274135c8",
+      "en": "An **effect** is a change made by something else.",
+      "fa": "یک **اثر**، یک تغییر است که توسط چیز دیگری ایجاد می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-055",
+      "gk": "0826fbe3",
+      "en": "To **own** something means to have it. That thing belongs to you.",
+      "fa": "**مالک بودن** چیزی یعنی داشتن آن؛ آن متعلق به شماست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-056",
+      "gk": "be6ecaa7",
+      "en": "The **conclusion** of something is the final part of it.",
+      "fa": "**نتیجهٔ** چیزی، بخش آخر آن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-057",
+      "gk": "257ff0b7",
+      "en": "**Bread** is a food made from flour and water.",
+      "fa": "**نان** غذایی است که از آرد و آب درست می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-058",
+      "gk": "c1831ab3",
+      "en": "A **tour** is a short trip in which you see many sights.",
+      "fa": "** گشت**، یک سفر کوتاهی است که در آن بسیاری از جاذبه‌ها را می‌بینید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ساختار شکسته"
+    },
+    {
+      "id": "4EWA4S-059",
+      "gk": "2e5d6719",
+      "en": "To **behave** is to act in a particular way, especially to be good.",
+      "fa": "رفتار کردن یعنی به شیوه‌ای خاص عمل کردن، به‌ویژه خوب بودن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-060",
+      "gk": "d1794759",
+      "en": "A **command** is an order given to a person or animal to do something.",
+      "fa": "**فرمان**، دستوری است که به شخص یا حیوان داده می‌شود تا کاری را انجام دهد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-061",
+      "gk": "c20a853f",
+      "en": "**Yet** is used to say something has not happened up to now.",
+      "fa": "**هنوز** برای بیان چیزی که تا به حال اتفاق نیفتاده، استفاده می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-062",
+      "gk": "cec8c5c5",
+      "en": "A **gate** is a type of door. Gates are usually made of metal or wood.",
+      "fa": "**درب** نوعی در است. درها معمولاً از فلز یا چوب ساخته می‌شوند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-063",
+      "gk": "f12f9d0a",
+      "en": "To **found** a company or organization means to start it.",
+      "fa": "**تأسیس** کردن یک شرکت یا سازمان یعنی شروع کردن آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-064",
+      "gk": "5d2fc026",
+      "en": "To **dash** means to run or move quickly.",
+      "fa": "**دویدن** یعنی به سرعت دویدن یا حرکت کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-065",
+      "gk": "9b306701",
+      "en": "To **lay** means to put or place in a horizontal or flat position.",
+      "fa": "**گذاشتن** یعنی قرار دادن در حالت افقی یا تخت.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-066",
+      "gk": "9e6735f5",
+      "en": "Service is the act of helping or serving someone.",
+      "fa": "خدمت، عمل کمک کردن یا خدمت کردن به کسی است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-067",
+      "gk": "358a8dd5",
+      "en": "**Cake** is a sweet dessert made from flour, water, sugar, and eggs.",
+      "fa": "**کیک** دسر شیرینی است که از آرد، آب، شکر و تخم‌مرغ درست می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-068",
+      "gk": "06701256",
+      "en": "To pull is to hold onto something to move it toward you.",
+      "fa": "کشیدن یعنی چیزی را در دست گرفتن و به سمت خود بردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-069",
+      "gk": "008e2570",
+      "en": "To **achieve** something is to successfully do it after trying hard.",
+      "fa": "**رسیدن** به چیزی یعنی بعد از تلاش زیاد با موفقیت انجام دادن آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-070",
+      "gk": "a641bcc2",
+      "en": "To fail means you do not succeed in what you try to do.",
+      "fa": "**نخواستن** یعنی در آنچه تلاش می‌کنید انجام دهید، موفق نشدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-071",
+      "gk": "2e1d3903",
+      "en": "To **exchange** is to give one thing in return for another.",
+      "fa": "**تعویض کردن** یعنی دادن یک چیز به جای چیز دیگر.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-072",
+      "gk": "e9dbf92a",
+      "en": "To **organize** is to plan or get ready for an event.",
+      "fa": "**برگزاری کردن** یعنی برنامه‌ریزی یا آماده کردن برای یک رویداد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-073",
+      "gk": "b025af01",
+      "en": "To **match** is to be the same or similar.",
+      "fa": "**همسان بودن** یعنی یکی بودن یا شبیه بودن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-074",
+      "gk": "c0b998a2",
+      "en": "If something is **positive**, it is good.",
+      "fa": "اگر چیزی **مثبت** باشد، خوب است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-075",
+      "gk": "fa0b76c3",
+      "en": "A capital is a city where a country’s government is based.",
+      "fa": "**پایتخت** شهری است که دولت یک کشور در آن مستقر است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-076",
+      "gk": "cb8d7f9f",
+      "en": "**Clothes** are what people wear to cover their bodies.",
+      "fa": "**لباس‌ها** چیزهایی هستند که مردم می‌پوشند تا بدنشان را بپوشانند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-077",
+      "gk": "8561a793",
+      "en": "A **tradition** is something people have been doing for a long time.",
+      "fa": "** سنت**، کاری است که مردم برای مدت طولانی انجام داده‌اند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4S-078",
+      "gk": "230e545b",
+      "en": "If something is **false**, it is not correct.",
+      "fa": "اگر چیزی ** نادرست** باشد، درست نیست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4S-079",
+      "gk": "af7469d2",
+      "en": "**Water** is a clear liquid that people need to survive.",
+      "fa": "**آب** مایعی شفاف است که انسان‌ها برای زنده ماندن به آن نیاز دارند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-080",
+      "gk": "d9133202",
+      "en": "To **propose** something is to say that it should be done.",
+      "fa": "**پیشنهاد کردن** چیزی یعنی گفتن که باید انجام شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-081",
+      "gk": "c95474f1",
+      "en": "**Sport** involves games like running, jumping, football, and tennis.",
+      "fa": "**ورزش** شامل بازی‌هایی مانند دویدن، پرش، فوتبال و تنیس است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-082",
+      "gk": "787ce24d",
+      "en": "If someone **happens** to do something, he or she does it by chance.",
+      "fa": "اگر کسی **اتفاقاً** کاری را انجام دهد، یعنی به شانس و تصادف انجام داده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-083",
+      "gk": "163af305",
+      "en": "If something is worth an amount of money, it costs that amount.",
+      "fa": "اگر چیزی ارزش پولی داشته باشد، همان قیمت را می‌پردازد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-084",
+      "gk": "1273c2a3",
+      "en": "If something is primary, it is the most important thing.",
+      "fa": "اگر چیزی اصلی باشد، مهم‌ترین چیز است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-085",
+      "gk": "ccfb20a1",
+      "en": "The **environment** is the place where people work or live.",
+      "fa": "**محیط** یعنی مکانی که افراد در آن کار یا زندگی می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-086",
+      "gk": "7010f1dc",
+      "en": "If something is **social**, it is about many people in a community.",
+      "fa": "اگر چیزی **اجتماعی** باشد، دربارهٔ بسیاری از افراد در یک جامعه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-087",
+      "gk": "31f6c9c3",
+      "en": "**Grass** is the green leaves that cover the ground.",
+      "fa": "**چمن**، برگ‌های سبزی است که زمین را می‌پوشاند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-088",
+      "gk": "c5cc06e8",
+      "en": "A **mystery** is something that is difficult to understand or explain.",
+      "fa": "**معما** چیزی است که درک یا توضیح آن دشوار است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-089",
+      "gk": "ffc8d37e",
+      "en": "A **chemical** is something that scientists use in chemistry.",
+      "fa": "**مواد شیمیایی** چیزی است که دانشمندان در شیمی استفاده می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-090",
+      "gk": "d7baee41",
+      "en": "The **downtown** area is the center of most cities.",
+      "fa": "منطقه **مرکز شهر**، مرکز اکثر شهرهاست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم تطور ساختار"
+    },
+    {
+      "id": "4EWA4S-091",
+      "gk": "0ce6f362",
+      "en": "Someone's **attitude** is the way they feel and think.",
+      "fa": "**نگاه** یا **روحیه** کسی، نحوه احساس و فکر کردن اوست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم تطور ساختار"
+    },
+    {
+      "id": "4EWA4S-092",
+      "gk": "3b4647ed",
+      "en": "If something is situated somewhere, it is in that place.",
+      "fa": "اگر چیزی در جایی ** قرار گرفته** باشد، در آن مکان است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "اضافه‌نویسی"
+    },
+    {
+      "id": "4EWA4S-093",
+      "gk": "ff673bdc",
+      "en": "To **wear** is to have clothing on your body.",
+      "fa": "**پوشیدن** یعنی لباس به تن داشتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-094",
+      "gk": "6e123eec",
+      "en": "To **spread** is to move out to cover a larger area.",
+      "fa": "**پخش کردن** یعنی برای پوشش یک مساحت بزرگتر حرکت کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-095",
+      "gk": "a8d37e7c",
+      "en": "An **amount** is how much there is of something.",
+      "fa": "**مقدار** به اندازه چیزی گفته می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-096",
+      "gk": "7f12e6e5",
+      "en": "If something is **necessary**, you must do it.",
+      "fa": "اگر چیزی **ضروری** باشد، باید آن را انجام دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-097",
+      "gk": "dba41bd0",
+      "en": "A war is a big fight between two groups of people.",
+      "fa": "**جنگ** یک نبرد بزرگ بین دو گروه از مردم است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-098",
+      "gk": "864e0376",
+      "en": "A **belief** is a strong feeling that something is correct or true.",
+      "fa": "**اعتقاد** یک حس قوی است که چیزی درست یا صحیح است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-099",
+      "gk": "09677534",
+      "en": "**Later** means after the present, expected, or usual time.",
+      "fa": "**بعداً** یعنی بعد از زمان حال، مورد انتظار یا معمول.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-100",
+      "gk": "d1c4035d",
+      "en": "A **store** is a place where you can buy things.",
+      "fa": "**فروشگاه** جایی است که می‌توانید چیزها را بخرید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-101",
+      "gk": "609b1c53",
+      "en": "A lone person or thing is the only one in a given place.",
+      "fa": "یک شخص یا چیز تنها، تنها موجود در یک مکان معین است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-102",
+      "gk": "32c66b4c",
+      "en": "**Friendship** is the relationship between people who are friends.",
+      "fa": "**دوستی** یعنی رابطه‌ی بین افرادی که دوستان هستند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-103",
+      "gk": "d551c322",
+      "en": "To **ask** is to say or write something to get an answer.",
+      "fa": "**پرسیدن** یعنی گفتن یا نوشتن چیزی برای گرفتن جواب.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-104",
+      "gk": "0995eac1",
+      "en": "When something is **sudden**, it happens very quickly.",
+      "fa": "وقتی چیزی **ناگهانی** است، خیلی سریع اتفاق می‌افتد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-105",
+      "gk": "eecf4ab7",
+      "en": "A leg is a body part used for standing and walking.",
+      "fa": "پا یکی از اعضای بدن است که برای ایستادن و راه رفتن به کار می‌رود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-106",
+      "gk": "ce049607",
+      "en": "A **country** is an area of land with the same government and laws.",
+      "fa": "یک **کشور**، منطقه‌ای از زمین با یک دولت و قوانین مشترک است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-107",
+      "gk": "96ab403e",
+      "en": "To **excite** someone means to make them happy and interested.",
+      "fa": "**برانگیختن** کسی یعنی باعث خوشحال و علاقه‌مند کردن او شدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-108",
+      "gk": "aa9d431b",
+      "en": "To **hear** is to be aware of sound through your ears.",
+      "fa": "شنیدن یعنی از طریق گوش‌های خود آگاهی صدا پیدا کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-109",
+      "gk": "97e06844",
+      "en": "A **customer** is a person who buys something at a store.",
+      "fa": "**مشتری** کسی است که در فروشگاه چیزی می‌خرد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-110",
+      "gk": "69cc4340",
+      "en": "When something is **great**, it is very good.",
+      "fa": "وقتی چیزی **عالی** است، خیلی خوب است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-111",
+      "gk": "07060885",
+      "en": "To **hang** something is to keep it above the ground.",
+      "fa": "**آویزان کردن** چیزی یعنی نگه داشتن آن بالای زمین.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-112",
+      "gk": "53b36928",
+      "en": "**Evil** describes something or someone bad or cruel, not good.",
+      "fa": "**بدی** توصیف می‌کند که چیزی یا کسی بد یا ظالم است، خوب نیست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-113",
+      "gk": "5e0cee53",
+      "en": "If something is **average**, it is at a normal level.",
+      "fa": "اگر چیزی **متوسط** باشد، در سطح عادی قرار دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-114",
+      "gk": "58b6b628",
+      "en": "A **trip** is a journey to a certain place.",
+      "fa": "** سفر**، یک سفر به مخصوصی است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4S-115",
+      "gk": "08e95f8d",
+      "en": "If something is **common**, it happens often or there is much of it.",
+      "fa": "اگر چیزی **متداول** باشد، اغلب اتفاق می‌افتد یا مقدار زیادی از آن وجود دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-116",
+      "gk": "5908a611",
+      "en": "To **require** something is to say that it is necessary.",
+      "fa": "**نیاز داشتن** به چیزی یعنی گفتن که آن ضروری است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-117",
+      "gk": "be8f1368",
+      "en": "A **mirror** is usually made of glass, and you can see yourself in it.",
+      "fa": "یک **آینه** معمولاً از شیشه ساخته شده و می‌توانید خودتان را در آن ببینید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-118",
+      "gk": "b570fc0f",
+      "en": "If you **totally** agree, you agree with everything just said.",
+      "fa": "اگر شما **کاملاً** موافق باشید، با همه چیزهایی که گفته شده موافق هستید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-119",
+      "gk": "a8d1f499",
+      "en": "To **inform** someone is to tell them about something.",
+      "fa": "**اطلاع دادن** به کسی یعنی به او چیزی را گفتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-120",
+      "gk": "92c492c2",
+      "en": "A **purpose** is the reason that you do something.",
+      "fa": "**هدف**، دلیلی است که شما کاری را انجام می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-121",
+      "gk": "d3edfbd2",
+      "en": "A **family** is a group of people who are related to each other.",
+      "fa": "**خانواده** گروهی از مردم است که به همدیگر وابسته هستند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-122",
+      "gk": "10d7a0ed",
+      "en": "A **bilingual** person can speak two languages.",
+      "fa": "یک شخص **دوزبانه** می‌تواند دو زبان صحبت کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-123",
+      "gk": "8c6b224a",
+      "en": "To prove something is to show that it is true.",
+      "fa": "** اثبات کردن** چیزی، یعنی نشان دادن که آن درست است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-124",
+      "gk": "ea203d78",
+      "en": "To **celebrate** is to do something to show that an event is special.",
+      "fa": "**جشن گرفتن** یعنی کاری کردن تا نشان داده شود که یک رویداد خاص است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-125",
+      "gk": "e23ef1bb",
+      "en": "Football is a sport with eleven members and an oval-shaped ball.",
+      "fa": "**فوتبال** ورزشی است که یازده عضو و توپ بیضوی‌شکل دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-126",
+      "gk": "03f2833b",
+      "en": "When something is **usual**, it is what we expect.",
+      "fa": "وقتی چیزی **معمولی** است، همان چیزی است که انتظارش را داریم.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-127",
+      "gk": "7ed697d5",
+      "en": "If something is **extremely** good, it is very, very good.",
+      "fa": "اگر چیزی **بسیار** خوب باشد، خیلی خیلی خوب است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-128",
+      "gk": "b01a1dfd",
+      "en": "Someone who is **old** has lived for many years.",
+      "fa": "شخصی که **پیر** است، سال‌ها زندگی کرده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-129",
+      "gk": "731458fa",
+      "en": "**Several** is more than two but not many.",
+      "fa": "**چندین** بیشتر از دو است اما زیاد نیست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-130",
+      "gk": "4e7983dd",
+      "en": "To **strike** people or things is to hit them.",
+      "fa": "**زدن** به افراد یا چیزها یعنی ضربه زدن به آن‌ها.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-131",
+      "gk": "1e54eddf",
+      "en": "If something is **practical**, it is useful.",
+      "fa": "اگر چیزی **کاربردی** باشد، مفید است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-132",
+      "gk": "3b3834e9",
+      "en": "**Green** is the color of growing grass or leaves.",
+      "fa": "**سبز** رنگ علف یا برگ‌های سبز است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-133",
+      "gk": "8d5450cb",
+      "en": "A **period** is an amount of time when something happens.",
+      "fa": "**دوره** یعنی مقداری زمان که در آن چیزی اتفاق می‌افتد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-134",
+      "gk": "66252034",
+      "en": "If something is **public**, it is meant for everyone to use.",
+      "fa": "اگر چیزی **عمومی** باشد، برای استفاده‌ی همه طراحی شده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-135",
+      "gk": "034df80a",
+      "en": "To describe is to say or write what someone or something is like.",
+      "fa": "**توصیف کردن** یعنی گفتن یا نوشتن که کسی یا چیزی چگونه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-136",
+      "gk": "8b34b9ee",
+      "en": "A **jail** is a place to keep bad people.",
+      "fa": "**زندان** مکانی است که افراد بد را در آن نگه می‌دارند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-137",
+      "gk": "498a049d",
+      "en": "To **develop** is to make something larger or more advanced.",
+      "fa": "**توسعه دادن** یعنی چیزی را بزرگ‌تر یا پیشرفته‌تر کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-138",
+      "gk": "43479718",
+      "en": "An **artist** is a person who paints, draws, or makes sculptures.",
+      "fa": "**هنرمند** کسی است که نقاشی می‌کشد، طراحی می‌کند یا مجسمه‌سازی می‌کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-139",
+      "gk": "9c81b775",
+      "en": "To **approach** something means to move close to it.",
+      "fa": "**نزدیک شدن** به چیزی یعنی حرکت کردن به سمت آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-140",
+      "gk": "59accaaf",
+      "en": "A **symbol** is a thing that stands for something else.",
+      "fa": "**نماد** چیزی است که برای چیز دیگری نمایندگی می‌کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-141",
+      "gk": "6f91f2d1",
+      "en": "A standard is what people consider normal or good.",
+      "fa": "** استاندارد**، چیزی است که مردم آن را طبیعی یا خوب می‌دانند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-142",
+      "gk": "67d0559c",
+      "en": "A **puzzle** is something that is hard to understand.",
+      "fa": "** معما**، چیزی است که درک کردن آن سخت است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-143",
+      "gk": "0011359e",
+      "en": "**Mail** is letters and other things sent to people.",
+      "fa": "**نامه** نامه‌ها و چیزهای دیگر است که برای مردم ارسال می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-144",
+      "gk": "7399e207",
+      "en": "To **understand** something you need to know what it means.",
+      "fa": "برای اینکه چیزی را **بفهمید**، باید معنای آن را بدانید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-145",
+      "gk": "62c39937",
+      "en": "To **explore** is to look for new places.",
+      "fa": "**کاوش کردن** یعنی به دنبال مکان‌های جدید گشتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-146",
+      "gk": "406b0ba2",
+      "en": "To **divide** something is to split it into smaller parts.",
+      "fa": "**تقسیم کردن** چیزی یعنی آن را به بخش‌های کوچکتر شکستن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-147",
+      "gk": "4fd376a1",
+      "en": "If something is **extra**, it is more than what is needed.",
+      "fa": "اگر چیزی **اضافی** باشد، بیشتر از آنچه لازم است است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-148",
+      "gk": "21621811",
+      "en": "**Barely** means by the smallest amount, almost not.",
+      "fa": "** تقریباً**، به معنای با کمترین مقدار، تقریباً نه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-149",
+      "gk": "5f525719",
+      "en": "You use whether when you must choose between two things.",
+      "fa": "از کلمهٔ «آیا» وقتی استفاده می‌کنید که باید بین دو چیز یکی را انتخاب کنید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-150",
+      "gk": "dba8fa0d",
+      "en": "A **profit** is the extra money you make when you sell something.",
+      "fa": "**سود** پول اضافی‌ای است که هنگام فروش چیزی به دست می‌آورید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-151",
+      "gk": "fc516235",
+      "en": "To **notice** something is to see it for the first time.",
+      "fa": "**توجه کردن** به چیزی یعنی آن را برای اولین بار ببینید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-152",
+      "gk": "cb816282",
+      "en": "To **craft** something is to make it using skill.",
+      "fa": "**ساختن** چیزی با مهارت یعنی **ساختن** آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "bold گم‌شدهٔ کامل"
+    },
+    {
+      "id": "4EWA4S-153",
+      "gk": "f80cbc36",
+      "en": "A camera is a piece of equipment that takes pictures.",
+      "fa": "**دوربین** وسیله‌ای است که عکس می‌گیرد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-154",
+      "gk": "c4355a23",
+      "en": "**Beauty** is the state or quality of being beautiful.",
+      "fa": "**زیبایی** حالت یا کیفیت زیبا بودن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-155",
+      "gk": "94cf8015",
+      "en": "If something is **final**, it is the last part.",
+      "fa": "اگر چیزی ** نهایی** باشد، بخش آخر آن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-156",
+      "gk": "2176df8e",
+      "en": "**Plastic** is a material made by people.",
+      "fa": "**پلاستیک**، ماده‌ای است که توسط ساخته می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "غیرطبیعی بودن فارسی"
+    },
+    {
+      "id": "4EWA4S-157",
+      "gk": "81ccb089",
+      "en": "To **support** something is to like it and help it be successful.",
+      "fa": "**حمایت کردن** از چیزی یعنی دوست داشتن و کمک کردن تا موفق شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-158",
+      "gk": "83615c91",
+      "en": "To see is to use your eyes to look at something or someone.",
+      "fa": "دیدن یعنی استفاده از چشم‌ها برای نگاه کردن به چیزی یا کسی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-159",
+      "gk": "3df7131a",
+      "en": "A **famous** person or thing is well known.",
+      "fa": "شخص یا چیزی **مشهور**، به خوبی شناخته شده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-160",
+      "gk": "afad1109",
+      "en": "The **function** of something is what it does.",
+      "fa": "**عملکرد** چیزی، کاری است که آن انجام می‌دهد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-161",
+      "gk": "53b01083",
+      "en": "If someone or something is **thin**, they are not fat.",
+      "fa": "اگر کسی یا چیزی **لاغر** باشد، چاق نیست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-162",
+      "gk": "460837ee",
+      "en": "A **salary** is how much money a person makes at his or her job.",
+      "fa": "**حقوق** مقدار پولی است که یک فرد در شغلش به دست می‌آورد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-163",
+      "gk": "b9eaee63",
+      "en": "To **smell** something means to use your nose to sense it.",
+      "fa": "**بوییدن** چیزی یعنی استفاده از بینی برای حس کردن آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-164",
+      "gk": "91e381f0",
+      "en": "Something **foreign** is something we are not used to.",
+      "fa": "چیزی **بیگانه** چیزی است که به آن عادت نداریم.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-165",
+      "gk": "83bd472b",
+      "en": "A **mix** is different things put together.",
+      "fa": "**ترکیب** یعنی چیزهای مختلفی که با هم آمده‌اند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-166",
+      "gk": "7a279b7b",
+      "en": "A **problem** is a situation when something goes wrong.",
+      "fa": "یک **مشکل**، موقعیتی است که چیزی اشتباه می‌رود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-167",
+      "gk": "ad24fb1c",
+      "en": "**Former** describes something that used to be but is not anymore.",
+      "fa": "**سابق** چیزی را توصیف می‌کند که قبلاً وجود داشته اما دیگر وجود ندارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-168",
+      "gk": "9856260f",
+      "en": "**Behind** means to be at the back of something.",
+      "fa": "**پشت** یعنی در قسمت پشتی چیزی قرار داشتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-169",
+      "gk": "a4d505b2",
+      "en": "**Safety** means the condition of being safe and free from danger.",
+      "fa": "**امنیت** یعنی شرایطی که در آن امن و در امان از خطر هستید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-170",
+      "gk": "e53bd070",
+      "en": "A **staff** is a group of people working together in a company.",
+      "fa": "**کارکنان** گروهی از افرادی هستند که در یک شرکت با هم کار می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-171",
+      "gk": "afe43730",
+      "en": "If something is **bright**, it gives off a lot of light.",
+      "fa": "اگر چیزی **روشن** باشد، یعنی نور زیادی از خود ساطع می‌کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-172",
+      "gk": "18153eaa",
+      "en": "If people are **patient**, they don’t become angry or upset easily.",
+      "fa": "اگر مردم **صبور** باشند، به‌راحتی عصبانی یا ناراحت نمی‌شوند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-173",
+      "gk": "ee1437bb",
+      "en": "**Carefully** means with great attention, especially to detail or safety.",
+      "fa": "**با احتیاط** یعنی با توجه ویژه، به‌ویژه به جزئیات یا ایمنی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-174",
+      "gk": "08a1c4e5",
+      "en": "A **characteristic** is something that shows what a person or a thing is like.",
+      "fa": "**ویژگی** چیزی است که نشان می‌دهد یک شخص یا یک چیز چگونه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-175",
+      "gk": "22479569",
+      "en": "A **thief** is someone who quietly takes things that do not belong to them.",
+      "fa": "**دزد** کسی است که به طور مخفی چیزهایی را که متعلق به دیگران نیست برمی‌دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-176",
+      "gk": "eaf67487",
+      "en": "A **community** is a group of people who share the same area or interests.",
+      "fa": "**جامعه** گروهی از مردم است که در یک منطقه یا با علایق مشترک زندگی می‌کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-177",
+      "gk": "e740c239",
+      "en": "An **operation** is when a doctor replaces or removes something in the body.",
+      "fa": "**عمل جراحی** زمانی است که جراحی چیزی را در بدن جایگزین یا خارج می‌کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-178",
+      "gk": "e3b64cf5",
+      "en": "To **visit** is to go and spend time in another place or see another person.",
+      "fa": "**دیدن** یعنی رفتن و زمانی را در مکانی دیگر گذراندن یا دیدن شخص دیگری.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-179",
+      "gk": "f24921c4",
+      "en": "A **pole** is a long thin stick made of wood or metal that supports things.",
+      "fa": "**چوب یا میله** یعنی یک چوب یا میله‌ی بلند و نازک که چیزها را روی آن نگه می‌دارند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4S-180",
+      "gk": "e8bbde7d",
+      "en": "A **dog** is an animal with four legs and a tail that is kept as a pet or trained to work.",
+      "fa": "**سگ**، حیوانی است با چهار پا و دُم که به عنوان حیوان خانگی نگهداری می‌شود یا برای کار آموزش داده می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-181",
+      "gk": "fccc35b1",
+      "en": "A **meal** is a time when food is eaten, such as breakfast, lunch, or dinner.",
+      "fa": "**وعده‌غذا** زمانی است که غذا خورده می‌شود، مانند صبحانه، ناهار یا شام.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-182",
+      "gk": "7a106f72",
+      "en": "A tail is a part of an animal's body that sticks out from its rear or back.",
+      "fa": "دمه بخشی از بدن یک حیوان است که از پشت یا عقب آن بیرون می‌زند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم bold روی 'دمه'"
+    },
+    {
+      "id": "4EWA4S-183",
+      "gk": "281a8590",
+      "en": "To **shoot** is to fire something like a bullet at someone or something.",
+      "fa": "**شلیک کردن** یعنی شلیک کردن چیزی مانند گلوله به سمت شخص یا چیزی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "تکرار غیرضروری 'شلیک کردن'"
+    },
+    {
+      "id": "4EWA4S-184",
+      "gk": "c8b0d436",
+      "en": "To **cancel** means to decide that an event or a request will not happen.",
+      "fa": "** لغو کردن**، یعنی تصمیم گرفتن که رویداد یا درخواستی نخواهد بود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "فاصله نامناسب قبل از bold"
+    },
+    {
+      "id": "4EWA4S-185",
+      "gk": "375707b8",
+      "en": "To **help** is to do something that makes something easier for someone else.",
+      "fa": "کمک کردن یعنی کاری انجام دادن که برای دیگری آسان‌تر باشد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم bold روی 'کمک کردن'"
+    },
+    {
+      "id": "4EWA4S-186",
+      "gk": "d4b30a9f",
+      "en": "A **book** is a set of printed sheets of paper that are held together inside a cover.",
+      "fa": "**کتاب** مجموعه‌ای از برگه‌های چاپ شده است که در جلد به هم متصل شده‌اند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-187",
+      "gk": "6a26420e",
+      "en": "To **attract** means to make a person or thing come closer or be interested.",
+      "fa": "** جذب کردن**، یعنی باعث شدن که یک شخص یا چیز نزدیک‌تر شود یا علاقه‌مند شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "فاصله نامناسب قبل از bold"
+    },
+    {
+      "id": "4EWA4S-188",
+      "gk": "406fb6cc",
+      "en": "When you make a **payment**, you give someone some money for what you get.",
+      "fa": "وقتی شما یک **پرداخت** انجام می‌دهید، برای چیزی که دریافت می‌کنید پولی را به کسی می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-189",
+      "gk": "74eb363d",
+      "en": "If something is **complex**, it has many small parts. It is hard to understand.",
+      "fa": "اگر چیزی **پیچیده** باشد، بخش‌های کوچک زیادی دارد. درک آن سخت است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-190",
+      "gk": "f34ae848",
+      "en": "If something is physical, it is related to your body and not your mind.",
+      "fa": "اگر چیزی ** جسمی** باشد، به بدن شما مربوط است و نه ذهنتان.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "فاصله نامناسب قبل از bold"
+    },
+    {
+      "id": "4EWA4S-191",
+      "gk": "3672b68b",
+      "en": "A **participant** is someone who joins in a social event or competition.",
+      "fa": "یک **شرکت‌کننده** کسی است که در یک رویداد اجتماعی یا مسابقه شرکت می‌کند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-192",
+      "gk": "52b91bb2",
+      "en": "If something is **above**, it is at a higher level than something else.",
+      "fa": "اگر چیزی **بالا** باشد، در سطح بالاتری از چیز دیگری است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-193",
+      "gk": "a93cf1b6",
+      "en": "**Laugh** is the sound made when someone is happy or a funny thing occurs.",
+      "fa": "**خنده** صدایی است که وقتی کسی خوشحال است یا اتفاق بامزه‌ای می‌افتد، شنیده می‌شود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-194",
+      "gk": "bc3f8e45",
+      "en": "**Garbage** is waste material like unwanted or spoiled food, bottles, paper, etc.",
+      "fa": "** زباله**، مواد زائد مانند غذای ناخواسته یا فاسد شده، بطری‌ها، کاغذ و غیره است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-195",
+      "gk": "638432f0",
+      "en": "If you talk about something **else**, you talk about something different.",
+      "fa": "اگر در مورد چیزی **دیگری** صحبت کنید، یعنی در مورد چیز متفاوتی صحبت می‌کنید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-196",
+      "gk": "113cc1ee",
+      "en": "To **destroy** means to damage something so badly that it cannot be used.",
+      "fa": "**نابود کردن** یعنی چیزی را به‌شدت آسیب بزنید که دیگر قابل استفاده نباشد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-197",
+      "gk": "572e5db5",
+      "en": "When you **bury** something, you put it under the ground or under a lot of other things.",
+      "fa": "وقتی چیزی را **خاک می‌کنید**، آن را زیر زمین یا زیر چیزهای زیادی قرار می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "عدم وفاداری معنایی"
+    },
+    {
+      "id": "4EWA4S-198",
+      "gk": "9ea183cd",
+      "en": "People study **accounting** so they can deal with money and finance properly.",
+      "fa": "مردم **حسابداری** را می‌آموزند تا بتوانند به درستی با پول و مالیات کار کنند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی 'مالیات'"
+    },
+    {
+      "id": "4EWA4S-199",
+      "gk": "41400c06",
+      "en": "If someone is **aware**, they know that something or a situation exists.",
+      "fa": "اگر کسی **آگاه** باشد، می‌داند که چیزی یا موقعیتی وجود دارد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-200",
+      "gk": "025a50e3",
+      "en": "To **invest** means to use money in a way that will bring a profit later.",
+      "fa": "**سرمایه‌گذاری** کردن یعنی پولی را به روشی به کار ببرید که بعداً سودی به همراه داشته باشد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-201",
+      "gk": "a4b63609",
+      "en": "An **instrument** is something designed to do a certain task like play music.",
+      "fa": "** ابزار**، چیزی است که برای انجام کاری خاص مانند نواختن موسیقی طراحی شده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-202",
+      "gk": "8e4cef34",
+      "en": "A **limit** is the largest or smallest amount of something that you allow.",
+      "fa": "**حد**، بیشترین یا کمترین مقدار چیزی است که اجازه می‌دهید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-203",
+      "gk": "7be56d40",
+      "en": "A **goal** is something you work toward.",
+      "fa": "**هدف** چیزی است که برای تلاش کردن به سمت آن پیش می‌روید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-204",
+      "gk": "f6e905d8",
+      "en": "When you **speed**, you go very fast.",
+      "fa": "وقتی شما **سرعت** می‌گیرید، خیلی سریع می‌روید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4S-205",
+      "gk": "bd51cf88",
+      "en": "**People** are humans.",
+      "fa": "**مردم**، انسان‌ها هستند.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-206",
+      "gk": "0642904d",
+      "en": "A **web** is a home made by a spider.",
+      "fa": "**تار** یعنی خانه‌ای که عنکبوت می‌بافد.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-207",
+      "gk": "079d10e7",
+      "en": "A solution is a way to solve a problem.",
+      "fa": "راه‌حل، راهی برای حل یک مشکل است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4S-208",
+      "gk": "fe0a3fe7",
+      "en": "To **appear** is to seem.",
+      "fa": "**ظاهر شدن** یعنی به نظر رسیدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-209",
+      "gk": "0cf90fc8",
+      "en": "**Peace** is a time without war.",
+      "fa": "**صلح** زمانی بدون جنگ است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-210",
+      "gk": "d44f5c44",
+      "en": "A site is a place.",
+      "fa": "مکان، یک جایگاه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4S-211",
+      "gk": "d8c132ea",
+      "en": "**Spoken** language is what we say.",
+      "fa": "**زبان گفتاری** همان چیزی است که ما می‌گوییم.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-212",
+      "gk": "e5c00b90",
+      "en": "When something is bad, it is not good.",
+      "fa": "وقتی چیزی بد است، خوب نیست.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-213",
+      "gk": "1fa9a2f4",
+      "en": "Age is how many years someone has lived.",
+      "fa": "سن تعداد سال‌هایی است که کسی زندگی کرده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-214",
+      "gk": "9f343089",
+      "en": "**Seven** is the word for the number 7.",
+      "fa": "**هفت** کلمه‌ای برای عدد ۷ است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-215",
+      "gk": "8410874a",
+      "en": "To **swim** is to move through water.",
+      "fa": "**شنا کردن** یعنی حرکت کردن در آب.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-216",
+      "gk": "4fc742ec",
+      "en": "A **poet** is a person who writes poems.",
+      "fa": "**شاعر** کسی است که اشعار می‌سراید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-217",
+      "gk": "fb398d35",
+      "en": "**Red** is the color of blood.",
+      "fa": "**قرمز** رنگ خون است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-218",
+      "gk": "b5b90180",
+      "en": "**Smart** means intelligent.",
+      "fa": "**هوشمند** یعنی باهوش.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-219",
+      "gk": "a63f11d6",
+      "en": "Meat is food made of animals.",
+      "fa": "گوشت غذاست از حیوانات درست شده است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4S-220",
+      "gk": "dfc372c1",
+      "en": "To **eat** is to chew and swallow food.",
+      "fa": "**خوردن** یعنی غذا را جویدن و بلعیدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-221",
+      "gk": "4ee9117e",
+      "en": "If something is **local**, it is nearby.",
+      "fa": "اگر چیزی **محلی** باشد، در نزدیکی است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-222",
+      "gk": "b206a8b3",
+      "en": "A **bone** is a hard part of the body.",
+      "fa": "**استخوان** قسمتی سخت از بدن است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-223",
+      "gk": "dd8da3f1",
+      "en": "To arrive is to get somewhere.",
+      "fa": "**رسیدن** یعنی به جایی رسیدن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-224",
+      "gk": "7e6b941c",
+      "en": "A **prince** is the son of a king.",
+      "fa": "**شاهزاده**، پادشاه است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-225",
+      "gk": "fae674de",
+      "en": "To **suffer** is to feel pain.",
+      "fa": "**درد کشیدن** یعنی احساس درد کردن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-226",
+      "gk": "6bf0f87f",
+      "en": "To **advance** is to go forward.",
+      "fa": "**پیشرفت کردن** یعنی به جلو رفتن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-227",
+      "gk": "cb66e108",
+      "en": "A **policy** is a rule.",
+      "fa": "**سیاست** قاعده‌ای است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-228",
+      "gk": "a6c72be8",
+      "en": "An **issue** is an important topic.",
+      "fa": "یک **مسئله** یک موضوع مهم است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-229",
+      "gk": "06dce9fe",
+      "en": "A **term** is a word for something.",
+      "fa": "**واژه** یعنی کلمه‌ای برای چیزی.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-230",
+      "gk": "c312e1a4",
+      "en": "Trouble is a problem or a difficulty.",
+      "fa": "مشکل، موقعیتی است که چیزی درست پیش نمی‌رود.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-231",
+      "gk": "627fde45",
+      "en": "To **attend** something is to go to it.",
+      "fa": "**شرکت کردن** در چیزی یعنی رفتن به آن.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-232",
+      "gk": "de2c3d90",
+      "en": "**Actual** means real or true.",
+      "fa": "**واقعی** به معنای واقعی یا درست است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4S-233",
+      "gk": "4f543fe6",
+      "en": "If you are **glad**, you are happy.",
+      "fa": "اگر **خوشحال** باشید، شاد هستید.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4S-234",
+      "gk": "72e3ecbb",
+      "en": "The **coast** is the land by an ocean.",
+      "fa": "** ساحل**، خشکی کنار اقیانوس است.",
+      "kind": "word.definition",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "فضای خالی اضافه"
+    }
+  ]
+}

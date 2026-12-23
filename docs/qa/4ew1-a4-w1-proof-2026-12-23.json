@@ -1,0 +1,179 @@
+{
+  "proof": "4ew1-a4-w1-independent-verify",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "charter": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md",
+  "ownerCommand": {
+    "trace": "1a2a209a1f4b4c31",
+    "vote": "A4 FA-NEW W1→W2→W3 — گام بعدی رو شروع کن + نقشه راه + الزام ۱۰بندی"
+  },
+  "preStep": {
+    "recovery97": "docs/qa/recovery97-proof-phase1/2-2026-12-23.json — HEAD 4b5b3db == remote"
+  },
+  "script": "scripts/qa/4ew1-a4-w1-verify.mjs (independent — zero import from translate/sample)",
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر — داوری ماشینی نه انسانی — تعمیر یافته‌ها فقط با رأی G4 مالک",
+  "axes": [
+    {
+      "id": "census-population",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 599,
+        "fieldChars": 32986
+      }
+    },
+    {
+      "id": "census-unique",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 599
+      }
+    },
+    {
+      "id": "census-null-single",
+      "verdict": "PASS",
+      "detail": {
+        "key": "u03|w.11.definition",
+        "word": "photograph"
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w1-complete",
+        "faNew": 599,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-coverage",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueStrings": 599,
+        "missingFa": 0
+      }
+    },
+    {
+      "id": "cache-contract",
+      "verdict": "PASS",
+      "detail": {
+        "contract": "4ew1-a4-fa-w1-v1",
+        "cls": "FA-NEW",
+        "phase": "A4-W1"
+      }
+    },
+    {
+      "id": "verbatim-en-field-level",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "missing": 0,
+        "keyFormatBad": 0
+      }
+    },
+    {
+      "id": "unique-fanout-integrity",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "fanoutTotal": 599,
+        "uniqueKeys": 599
+      }
+    },
+    {
+      "id": "detectors-independent-recompute",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "untranslated": 0,
+          "foreignScript": 1,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        },
+        "sweep": {
+          "untranslated": 0,
+          "foreignScript": 1,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        }
+      }
+    },
+    {
+      "id": "r10-bold-pairs",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 519,
+          "enPairs": 520,
+          "faPairs": 517,
+          "bad": 13
+        },
+        "sweep": {
+          "checked": 519,
+          "en": 520,
+          "fa": 517,
+          "bad": 13
+        }
+      }
+    },
+    {
+      "id": "judge-sample-complete",
+      "verdict": "PASS",
+      "detail": {
+        "N": 599,
+        "n": 234,
+        "expected_n": 234,
+        "judged": 234,
+        "unjudged": 0
+      }
+    },
+    {
+      "id": "judge-arithmetic",
+      "verdict": "PASS",
+      "detail": {
+        "pass": 180,
+        "fail": 54,
+        "rate": 0.2308
+      }
+    },
+    {
+      "id": "judge-stop-line",
+      "verdict": "PASS",
+      "detail": {
+        "threshold": 0.25,
+        "exceeded": false,
+        "rate": 0.2308
+      }
+    },
+    {
+      "id": "scope-out-zero-leak",
+      "verdict": "PASS",
+      "detail": {
+        "leak": 0,
+        "outList": 14
+      }
+    },
+    {
+      "id": "unwired-static",
+      "verdict": "PASS",
+      "detail": {
+        "outsideRefs": "0",
+        "answerFields": "0"
+      }
+    }
+  ],
+  "identities": {
+    "faCache": {
+      "sha256_8": "46fe731f",
+      "bytes": 240009
+    },
+    "sweep": {
+      "sha256_8": "46c57750",
+      "bytes": 4090
+    },
+    "sample": {
+      "sha256_8": "6e7f470d",
+      "bytes": 99656
+    }
+  }
+}

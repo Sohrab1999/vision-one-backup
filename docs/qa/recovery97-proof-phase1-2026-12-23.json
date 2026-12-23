@@ -1,0 +1,57 @@
+{
+  "protocol": "recovery-97 (hidden reset #57, 17th return to O6 anchor) — phase 1",
+  "date": "2026-12-23",
+  "trigger": "owner command trace 1a2a209a1f4b4c31 (A4 FA-NEW-4ew1 waves W1→W2→W3 start + roadmap update + 10-item persistence mandate) — pre-step per recovery 83..96 protocol",
+  "localHeadBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "remoteTip": "4b5b3db9454c53f543db56b79809379be7d23477",
+  "anchor": "193269b",
+  "ancestorCheck": {
+    "remoteOnlyCommits": 382,
+    "localOnlyCommits": 0,
+    "verdict": "ANCESTOR-YES"
+  },
+  "headEqualsRemote": false,
+  "stashEmpty": true,
+  "hookLiveSha256_8": "ee679bc1",
+  "hookTrackedSha256_8": "ee679bc1",
+  "hashToHash": {
+    "worktreeFiles": 6147,
+    "SAME": 6145,
+    "DIFF": 1,
+    "READERR": 0,
+    "NOTINREMOTE": 1,
+    "missingFromWorktree": 0
+  },
+  "diffs": [
+    {
+      "path": "db/custom.db",
+      "wt": "0daacb62",
+      "remote": "078ec6ec",
+      "mode": "100755",
+      "bytes": 1253376,
+      "mtime": "2026-12-23T08:27:15.841Z"
+    }
+  ],
+  "notInRemote": [
+    "scripts/qa/recovery97-proof.mjs"
+  ],
+  "missing": [],
+  "readErrs": [],
+  "db": {
+    "wtSha256_8": "068c2b6c",
+    "bytes": 1253376,
+    "remoteBlob8": "078ec6ec",
+    "equalRemote": false
+  },
+  "insuranceDbCopies": [
+    {
+      "file": "db/backups/pre-recovery97-db-2026-12-23.db",
+      "sha256_8": "068c2b6c",
+      "bytes": 1253376
+    },
+    {
+      "file": "db/backups/custom-2026-12-23-000013.db",
+      "error": "Error: ENOENT: no such file or directory, open 'db/backups/custom-2026-12-23-000"
+    }
+  ]
+}
