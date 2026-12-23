@@ -1,0 +1,207 @@
+{
+  "proof": "4ew1-a4-w1-repair-independent-verify",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "authority": {
+    "trace": "1a2a2b714b102d51",
+    "option": "① پذیرش W1 + موج اصلاح هدفمند",
+    "vote": "مجاز - پذیرش"
+  },
+  "decisionDoc": "docs/qa/4ew1-g4-decision-2026-12-23.md",
+  "script": "scripts/qa/4ew1-a4-w1-repair-verify.mjs (independent — zero import from executor scripts)",
+  "law": "کلاس پابرجا FA-NEW — پوشش ≠ صحت — FA-REVIEWED صفر — رجیستری همیشه‌باز (بستن فقط با داوری انسانی مالک) — صفر نمونه‌گیری مجدد (گزینهٔ ② رأی داده نشد)",
+  "axes": [
+    {
+      "id": "census-population",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 599,
+        "fieldChars": 32986
+      }
+    },
+    {
+      "id": "census-unique",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 599
+      }
+    },
+    {
+      "id": "census-null-single",
+      "verdict": "PASS",
+      "detail": {
+        "key": "u03|w.11.definition",
+        "word": "photograph"
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w1-complete",
+        "faNew": 599,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-coverage",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueStrings": 599,
+        "missingFa": 0
+      }
+    },
+    {
+      "id": "cache-contract",
+      "verdict": "PASS",
+      "detail": {
+        "contract": "4ew1-a4-fa-w1-v1",
+        "cls": "FA-NEW",
+        "phase": "A4-W1"
+      }
+    },
+    {
+      "id": "cache-repair-authority",
+      "verdict": "PASS",
+      "detail": {
+        "trace": "1a2a2b714b102d51",
+        "mechanical": 13,
+        "api": 1
+      }
+    },
+    {
+      "id": "verbatim-en-field-level",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "missing": 0,
+        "keyFormatBad": 0
+      }
+    },
+    {
+      "id": "unique-fanout-integrity",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "fanoutTotal": 599,
+        "uniqueKeys": 599
+      }
+    },
+    {
+      "id": "post-repair-detectors-all-zero",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        },
+        "repairSweep": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        },
+        "allZero": true
+      }
+    },
+    {
+      "id": "post-repair-bold-parity",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 519,
+          "enPairs": 520,
+          "faPairs": 520,
+          "bad": 0
+        },
+        "repairSweep": {
+          "en": 520,
+          "fa": 520,
+          "bad": 0
+        }
+      }
+    },
+    {
+      "id": "repair-chain-cache-equals-after",
+      "verdict": "PASS",
+      "detail": {
+        "total": 14,
+        "bad": []
+      }
+    },
+    {
+      "id": "registry-open-54",
+      "verdict": "PASS",
+      "detail": {
+        "total": 54,
+        "allOpen": true
+      }
+    },
+    {
+      "id": "registry-fidelity",
+      "verdict": "PASS",
+      "detail": {
+        "gkReasonMatch": true,
+        "faCurrentBad": 0,
+        "faJudgedBad": 0,
+        "judgedEqualsRepairBefore": 0
+      }
+    },
+    {
+      "id": "judge-sample-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "N": 599,
+        "n": 234,
+        "judged": 234,
+        "fail": 54
+      }
+    },
+    {
+      "id": "pre-repair-sweep-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "foreign": 1,
+        "boldBad": 13,
+        "en": 520,
+        "fa": 517
+      }
+    },
+    {
+      "id": "scope-out-zero-leak",
+      "verdict": "PASS",
+      "detail": {
+        "leak": 0,
+        "outList": 14
+      }
+    },
+    {
+      "id": "unwired-static",
+      "verdict": "PASS",
+      "detail": {
+        "outsideRefs": "0",
+        "answerFields": "0"
+      }
+    }
+  ],
+  "identities": {
+    "faCache": {
+      "sha256_8": "10d27b9e",
+      "bytes": 241447
+    },
+    "repairSweep": {
+      "sha256_8": "568193d0",
+      "bytes": 1431
+    },
+    "caseRegistry": {
+      "sha256_8": "ab9d9cd4",
+      "bytes": 36937
+    },
+    "repairProof": {
+      "sha256_8": "00d33df9",
+      "bytes": 10992
+    }
+  }
+}
