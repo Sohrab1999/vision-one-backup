@@ -1,0 +1,204 @@
+{
+  "proof": "4ew1-a4-w2-independent-verify",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "charter": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md (§۳ موج W2 — قرارداد 4ew1-a4-fa-w2-v1)",
+  "ownerCommand": {
+    "trace": "1a2a319d93e96899",
+    "vote": "فرمان مستقل مالک W2: ادامه بده / گام بعدی رو شروع کن + نقشه راه + الزام ۱۰بندی — زیر سربرگ تأیید-قفل W2 — عین گرامر رأی ① («سپس W2 مثال‌ها فقط با فرمان مستقل شما»)"
+  },
+  "preStep": {
+    "recovery99": "docs/qa/recovery99-proof-2026-12-23.json — HEAD 63b8f58 == remote (ریست پنهان #۵۹ — صفرتلفاتی — ۸ PASS/۰ FAIL)"
+  },
+  "script": "scripts/qa/4ew1-a4-w2-verify.mjs (independent — zero import from translate/sample)",
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر — داوری ماشینی نه انسانی — تعمیر یافته‌ها فقط با رأی G4-W2 مالک — W3 فقط با فرمان مستقل بعدی مالک",
+  "axes": [
+    {
+      "id": "census-population",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 600,
+        "fieldChars": 29291
+      }
+    },
+    {
+      "id": "census-unique",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 600
+      }
+    },
+    {
+      "id": "census-null-zero",
+      "verdict": "PASS",
+      "detail": {
+        "nulls": 0
+      }
+    },
+    {
+      "id": "census-bold-source",
+      "verdict": "PASS",
+      "detail": {
+        "boldExamples": 520,
+        "boldPairs": 521
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w2-complete",
+        "faNew": 600,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-coverage",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueStrings": 600,
+        "missingFa": 0
+      }
+    },
+    {
+      "id": "cache-contract",
+      "verdict": "PASS",
+      "detail": {
+        "contract": "4ew1-a4-fa-w2-v1",
+        "cls": "FA-NEW",
+        "phase": "A4-W2"
+      }
+    },
+    {
+      "id": "cache-owner-command",
+      "verdict": "PASS",
+      "detail": {
+        "trace": "1a2a319d93e96899",
+        "g4Vote": "گزینهٔ ① «مجاز - پذیرش» — «سپس W2 مثال‌ها فقط با فرمان مستقل"
+      }
+    },
+    {
+      "id": "verbatim-en-field-level",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "missing": 0,
+        "keyFormatBad": 0
+      }
+    },
+    {
+      "id": "unique-fanout-integrity",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "fanoutTotal": 600,
+        "uniqueKeys": 600
+      }
+    },
+    {
+      "id": "detectors-independent-recompute",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 5
+        },
+        "sweep": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 5
+        }
+      }
+    },
+    {
+      "id": "r10-bold-pairs",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 520,
+          "enPairs": 521,
+          "faPairs": 509,
+          "bad": 26
+        },
+        "sweep": {
+          "checked": 520,
+          "en": 521,
+          "fa": 509,
+          "bad": 26
+        },
+        "note": "FA جفت ۵۰۹ پیشا-رأی — تعمیر فقط با رأی G4-W2 مالک (عین گرامر W1: ۱۳ مغایرت پیشا-موج اصلاح)"
+      }
+    },
+    {
+      "id": "judge-sample-complete",
+      "verdict": "PASS",
+      "detail": {
+        "N": 600,
+        "n": 234,
+        "expected_n": 234,
+        "judged": 234,
+        "unjudged": 0
+      }
+    },
+    {
+      "id": "judge-arithmetic",
+      "verdict": "PASS",
+      "detail": {
+        "pass": 203,
+        "fail": 31,
+        "rate": 0.1325
+      }
+    },
+    {
+      "id": "judge-stop-line",
+      "verdict": "PASS",
+      "detail": {
+        "threshold": 0.25,
+        "exceeded": false,
+        "rate": 0.1325
+      }
+    },
+    {
+      "id": "scope-out-zero-leak",
+      "verdict": "PASS",
+      "detail": {
+        "leak": 0,
+        "outList": 14
+      }
+    },
+    {
+      "id": "unwired-static",
+      "verdict": "PASS",
+      "detail": {
+        "outsideRefs": "0",
+        "answerFields": "0"
+      }
+    },
+    {
+      "id": "w1-wave-boundary-untouched",
+      "verdict": "PASS",
+      "detail": {
+        "cache": true,
+        "sweep": true,
+        "registry": true
+      }
+    }
+  ],
+  "identities": {
+    "faCache": {
+      "sha256_8": "3c222a99",
+      "bytes": 218929
+    },
+    "sweep": {
+      "sha256_8": "01271622",
+      "bytes": 7706
+    },
+    "sample": {
+      "sha256_8": "181e8468",
+      "bytes": 91586
+    }
+  }
+}

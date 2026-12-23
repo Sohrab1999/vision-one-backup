@@ -1,0 +1,132 @@
+{
+  "proof": "recovery99",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "event": "ریست پنهان #۵۹ — نوزدهمین بازگشت به لنگر O6 193269b — عقب از ریموت 63b8f58 (سربرگ ۲۱۴مین — رأی G4 ① + موج اصلاح هدفمند W1)",
+  "authority": {
+    "trace": "1a2a319d93e96899",
+    "step": "فرمان مستقل مالک برای موج W2 مثال‌ها (۶۰۰)"
+  },
+  "phase1Recorded": {
+    "method": "hash-to-hash تمام فایل‌های مرتبط (index کهنه 193269b ∪ ریموت 63b8f58 ∪ untracked-غیرمستثنی) — شمارش blob sha1",
+    "preHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteTip": "63b8f5892e52b5c358bc0fc0fd5a542f5c57e708",
+    "ancestorChecks": {
+      "anchor2ba089b": "ANCESTOR-YES",
+      "preResetHead": "HEAD-ANCESTOR-YES"
+    },
+    "identicalToRemote": 6168,
+    "staleOld": 0,
+    "uniqueContent": [],
+    "diskOnlyUntracked": 0,
+    "trackedMissingOnDisk": 0,
+    "insuranceCopy": "db/backups/custom-2026-12-23-pre-recovery59-133539.db (1e5b8b6e/۶٬۳۰۳٬۷۴۴B == db سالم tracked — کپی احتیاطی)",
+    "dbNote": "برخلاف #۵۷/#۵۸ ناهنجاری db وجود نداشت — db/custom.db پیشا-reset == blob ریموت 078ec6ec سالم"
+  },
+  "phase2": {
+    "script": "scripts/qa/recovery99-proof.mjs",
+    "axes": [
+      {
+        "id": "head-equals-remote",
+        "verdict": "PASS",
+        "detail": {
+          "head": "63b8f5892e52b5c358bc0fc0fd5a542f5c57e708",
+          "remote": "63b8f5892e52b5c358bc0fc0fd5a542f5c57e708"
+        }
+      },
+      {
+        "id": "anchor-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "anchor": "2ba089b",
+          "remoteTip": "63b8f589"
+        }
+      },
+      {
+        "id": "pre-reset-head-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "oldHead": "193269b7",
+          "remoteTip": "63b8f589"
+        }
+      },
+      {
+        "id": "no-undeclared-divergence",
+        "verdict": "PASS",
+        "detail": {
+          "relevant": 6171,
+          "same": 6168,
+          "declaredDiff": [],
+          "declaredDiskOnly": [
+            "docs/qa/4ew1-a4-w2-fa-2026-12-23.json",
+            "scripts/4ew1-a4-w2-translate.mjs",
+            "scripts/qa/recovery99-proof.mjs"
+          ],
+          "undeclaredDiff": [],
+          "undeclaredDiskOnly": 0,
+          "missing": 0
+        }
+      },
+      {
+        "id": "in-flight-observed-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "declaredList": 15,
+          "observed": 3,
+          "undeclared": [],
+          "note": "مستندات report/decision/SNAPSHOT/worklog/roadmap پس از اجرای همین پروب نوشته می‌شوند — عضویت‌شان در IN_FLIGHT اعلان آینده است؛ محور فقط واگرایی اعلان‌نشده را مردود می‌کند"
+        }
+      },
+      {
+        "id": "db-restored-official",
+        "verdict": "PASS",
+        "detail": {
+          "trackedBlob": "078ec6ec",
+          "bytes": 6303744
+        }
+      },
+      {
+        "id": "db-pre-recovery-insurance-copy",
+        "verdict": "PASS",
+        "detail": {
+          "file": "db/backups/custom-2026-12-23-pre-recovery59-133539.db",
+          "sha256_8": "1e5b8b6e",
+          "bytes": 6303744,
+          "gitignored": "db/backups/ (خط ۶۲ .gitignore) — دارایی محلی الزام ۸ — برخلاف #۵۷/#۵۸ db ناهنجار نبود — کپی احتیاطی از db سالم"
+        }
+      },
+      {
+        "id": "porcelain-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "entries": 3,
+          "undeclared": []
+        }
+      }
+    ],
+    "allPass": true,
+    "inFlightDeclared": [
+      "scripts/4ew1-a4-w2-translate.mjs",
+      "scripts/4ew1-a4-w2-sample.mjs",
+      "scripts/qa/4ew1-a4-w2-verify.mjs",
+      "scripts/qa/recovery99-proof.mjs",
+      "docs/qa/recovery99-proof-2026-12-23.json",
+      "docs/qa/4ew1-a4-w2-fa-2026-12-23.json",
+      "docs/qa/4ew1-a4-w2-sweep-2026-12-23.json",
+      "docs/qa/4ew1-a4-w2-fa-sample-2026-12-23.json",
+      "docs/qa/4ew1-a4-w2-proof-2026-12-23.json",
+      "docs/qa/4ew1-a4-g4-w2-materials-2026-12-23.md",
+      "docs/qa/4ew1-a4-w2-report-2026-12-23.md",
+      "docs/SNAPSHOT.md",
+      "worklog.md",
+      "نقشه راه ها/فهرست-مستندات.md",
+      "نقشه راه ها/نقشه-راه-استخراج-باکیفیت-4000-Essential-English-Words-Book-1-2026-12-21.md"
+    ]
+  },
+  "reset": {
+    "method": "git reset --hard backup/main (FF — صفر rewrite)",
+    "headBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "headAfter": "63b8f5892e52b5c358bc0fc0fd5a542f5c57e708"
+  },
+  "law": "صفرتلفاتی — صفر reset/rebase/force به عقب — db رسمی tracked سالم == ریموت — کار نشست به‌صورت اعلان‌شدهٔ IN_FLIGHT و پسا-commit به ریموت می‌رود"
+}

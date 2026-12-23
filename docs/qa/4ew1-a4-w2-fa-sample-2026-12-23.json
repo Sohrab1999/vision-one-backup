@@ -1,0 +1,2920 @@
+{
+  "materials": "4ew1-a4-w2-fa-sample",
+  "step": "A4-W2",
+  "date": "2026-12-23",
+  "jalali": "۱۴۰۵/۱۰/۲",
+  "plan": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md",
+  "ownerCommand": {
+    "trace": "1a2a319d93e96899",
+    "g4Vote": "گزینهٔ ① «مجاز - پذیرش» — «سپس W2 مثال‌ها فقط با فرمان مستقل شما» (trace 1a2a2b714b102d51)",
+    "vote": "ادامه بده / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی] — زیر سربرگ تأیید-قفل W2"
+  },
+  "script": "scripts/4ew1-a4-w2-sample.mjs (tracked)",
+  "reproduce": "bun scripts/4ew1-a4-w2-sample.mjs --seed 20261223 --out docs/qa/4ew1-a4-w2-fa-sample-2026-12-23.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261223 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی",
+  "population": {
+    "N": 600,
+    "n": 234,
+    "n0Formula": "n = n₀/(1+(n₀−1)/N)",
+    "fanoutNote": "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
+    "strata": [
+      {
+        "key": "word.example|medium",
+        "count": 413,
+        "sampled": 162
+      },
+      {
+        "key": "word.example|short",
+        "count": 157,
+        "sampled": 61
+      },
+      {
+        "key": "word.example|long",
+        "count": 30,
+        "sampled": 11
+      }
+    ]
+  },
+  "results": {
+    "judgedCount": 234,
+    "unjudgedCount": 0,
+    "passCount": 203,
+    "failCount": 31,
+    "failRate": 0.1325,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": false,
+      "action": "زیر خط توقف — مواد G4-W2 با توصیهٔ مجری"
+    },
+    "byKind": {
+      "word.example": {
+        "total": 234,
+        "fail": 31
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 162,
+        "fail": 26
+      },
+      "short": {
+        "total": 61,
+        "fail": 4
+      },
+      "long": {
+        "total": 11,
+        "fail": 1
+      }
+    },
+    "failsDetail": [
+      {
+        "id": "4EWA4W2S-014",
+        "gk": "e0b85c6b",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-028",
+        "gk": "9092860b",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-036",
+        "gk": "2696ed92",
+        "kind": "word.example",
+        "reason": "عدم طبیعی‌بودن فارسی"
+      },
+      {
+        "id": "4EWA4W2S-043",
+        "gk": "2dacad4c",
+        "kind": "word.example",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4W2S-051",
+        "gk": "3747ee36",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-056",
+        "gk": "e1a8c94a",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-067",
+        "gk": "1f922b9a",
+        "kind": "word.example",
+        "reason": "نویسه‌های اسکریپت بیگانه"
+      },
+      {
+        "id": "4EWA4W2S-068",
+        "gk": "baaaf8fd",
+        "kind": "word.example",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4W2S-073",
+        "gk": "e5044108",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-083",
+        "gk": "b2eef8cb",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-086",
+        "gk": "d0a24e40",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-089",
+        "gk": "ad93340d",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-098",
+        "gk": "d2422a02",
+        "kind": "word.example",
+        "reason": "عدم طبیعی‌بودن فارسی"
+      },
+      {
+        "id": "4EWA4W2S-102",
+        "gk": "b504a7c0",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-105",
+        "gk": "31364c3b",
+        "kind": "word.example",
+        "reason": "bold اضافه"
+      },
+      {
+        "id": "4EWA4W2S-113",
+        "gk": "13b1b076",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-121",
+        "gk": "1c60a52b",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-129",
+        "gk": "201ef7ac",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-130",
+        "gk": "5377b415",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-138",
+        "gk": "549d4530",
+        "kind": "word.example",
+        "reason": "عدم طبیعی‌بودن"
+      },
+      {
+        "id": "4EWA4W2S-143",
+        "gk": "eae1a9ba",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-145",
+        "gk": "57985c1a",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-146",
+        "gk": "9f2d31f2",
+        "kind": "word.example",
+        "reason": "خطای نگارشی"
+      },
+      {
+        "id": "4EWA4W2S-149",
+        "gk": "edcd01cb",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-150",
+        "gk": "e32a8ec6",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-156",
+        "gk": "a3c0f21e",
+        "kind": "word.example",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W2S-176",
+        "gk": "30367859",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-185",
+        "gk": "5e849609",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-193",
+        "gk": "19ec9a27",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-203",
+        "gk": "d0f56420",
+        "kind": "word.example",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W2S-233",
+        "gk": "7b098313",
+        "kind": "word.example",
+        "reason": "متن گمراه‌کننده"
+      }
+    ]
+  },
+  "sweepOverlap": {
+    "sweepFile": "docs/qa/4ew1-a4-w2-sweep-2026-12-23.json",
+    "sampledFlagged": [
+      {
+        "id": "4EWA4W2S-041",
+        "gk": "0a80c9b5",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-067",
+        "gk": "1f922b9a",
+        "verdict": "fail",
+        "flags": [
+          "intraWordLatin"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-068",
+        "gk": "baaaf8fd",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-076",
+        "gk": "7b5ca79f",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-082",
+        "gk": "002c29eb",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-105",
+        "gk": "31364c3b",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-134",
+        "gk": "6025f708",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-145",
+        "gk": "57985c1a",
+        "verdict": "fail",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-174",
+        "gk": "5ff159b0",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W2S-233",
+        "gk": "7b098313",
+        "verdict": "fail",
+        "flags": [
+          "intraWordLatin"
+        ]
+      }
+    ]
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4-W2 را جایگزین نمی‌کند — سنتز دامنه‌محور اعلان‌شده در داوری اعمال شد — W3 فقط با فرمان مستقل بعدی مالک",
+  "sample": [
+    {
+      "id": "4EWA4W2S-001",
+      "gk": "2da8a152",
+      "en": "A jigsaw puzzle can be **complex** because it has so many pieces.",
+      "fa": "یک پازل جیگ‌ساوی می‌تواند **پیچیده** باشد چون قطعات زیادی دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-002",
+      "gk": "572433ce",
+      "en": "I made a small **profit** from selling my old clothes.",
+      "fa": "من از فروش لباس‌های قدیمی‌ام یک **سود** کوچک کردم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-003",
+      "gk": "c633fc5c",
+      "en": "He was sent to **jail** for taking other people’s cars.",
+      "fa": "او به خاطر گرفتن ماشین‌های دیگران به **زندان** فرستاده شد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-004",
+      "gk": "9748ff6c",
+      "en": "I **expect** the bus to be here very soon.",
+      "fa": "من **انتظار** دارم اتوبوس خیلی زود اینجا باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-005",
+      "gk": "849d875b",
+      "en": "One **passenger** was standing near the subway train.",
+      "fa": "یک **مسافر** نزد قطار مترو ایستاده بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-006",
+      "gk": "2ef89cf1",
+      "en": "Marriage is a **tradition** all over the world.",
+      "fa": "ازدواج یک **سنت** در سراسر جهان است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-007",
+      "gk": "dec4659e",
+      "en": "Pete didn’t like his job. He **considered** getting a new one.",
+      "fa": "پیت شغلش را دوست نداشت. او **در نظر گرفت** که شغل جدیدی پیدا کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-008",
+      "gk": "36b11443",
+      "en": "I ate a **bit** of chocolate before I went to bed.",
+      "fa": "من قبل از خوابیدن یک **تا** شکلات خوردم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-009",
+      "gk": "ee328db6",
+      "en": "This car is only **temporary**; I’ll get a new one soon.",
+      "fa": "این ماشین فقط **موقت** است؛ به زودی یک ماشین جدید می‌گیرم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-010",
+      "gk": "12969f68",
+      "en": "For his own **safety**, he was placed in a car seat.",
+      "fa": "برای **امنیت** خودش، او در یک صندلی کودک قرار گرفت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-011",
+      "gk": "1ad95daf",
+      "en": "He spent all his money. There is **none** left.",
+      "fa": "او تمام پولش را خرج کرد. **هیچ‌چیز** باقی نمانده است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-012",
+      "gk": "4d19c330",
+      "en": "I left a **message** for you in the envelope.",
+      "fa": "من یک **پیام** برای تو در پاکت گذاشتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-013",
+      "gk": "48da7019",
+      "en": "To **control** the TV, just push the buttons.",
+      "fa": "برای **کنترل** تلویزیون، فقط دکمه‌ها را فشار دهید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-014",
+      "gk": "e0b85c6b",
+      "en": "The **memory** of my first time in the city will always be the best.",
+      "fa": "**یادآوری** اولین بارم در شهر همیشه بهترین خواهد بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-015",
+      "gk": "05d8239e",
+      "en": "Some adults have a fear of little creatures such as **spiders**.",
+      "fa": "برخی بزرگسالان از موجودات کوچکی مانند **عنکبوت‌ها** می‌ترسند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-016",
+      "gk": "08ebb499",
+      "en": "Tyler is a medical student studying to become a doctor.",
+      "fa": "تایلر یک دانشجوی پزشکی است که برای پزشک شدن درس می‌خواند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-017",
+      "gk": "d2632e5c",
+      "en": "Turn off the water so you don’t waste it.",
+      "fa": "آب را ببندید تا هدر نرود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-018",
+      "gk": "eb2f9bae",
+      "en": "The chart shows how his production has **lowered** over the year.",
+      "fa": "نمودار نشان می‌دهد که تولیدش طی سال **کاهش یافته** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-019",
+      "gk": "61fd7ec5",
+      "en": "A courtroom should be a place of **honesty**.",
+      "fa": "یک دادگاه باید مکانی **صداقت** باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-020",
+      "gk": "916406ab",
+      "en": "It's **appropriate** to wear a suit when you go to the office.",
+      "fa": "وقتی به اداره می‌روی، پوشیدن کت و شلوار **مناسب** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-021",
+      "gk": "6d41d1f5",
+      "en": "She **released** the bird from her hands.",
+      "fa": "او پرنده را از دستش **رها کرد**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-022",
+      "gk": "f1e65322",
+      "en": "A hot iron can cause great **harm** if you are not careful.",
+      "fa": "آهن داغ اگر احتیاط نکنید می‌تواند **آسیب** زیادی وارد کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-023",
+      "gk": "3bc2d988",
+      "en": "The long **driveway** led us to their new house.",
+      "fa": "**مسیر ورودی** طولانی ما را به خانه جدیدشان رساند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-024",
+      "gk": "4df295ec",
+      "en": "My sister had to remain home since she was sick.",
+      "fa": "خواهرم مجبور بود در خانه بماند چون بیمار بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-025",
+      "gk": "df666707",
+      "en": "The **local** market in my neighborhood sells all the food we need.",
+      "fa": "**محلی** بازار در محله‌ام تمام غذاهایی را که نیاز داریم می‌فروشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-026",
+      "gk": "efa315f9",
+      "en": "There are many problems. We need solutions!",
+      "fa": "مشکلات زیادی وجود دارد. ما به راه‌حل نیاز داریم!",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-027",
+      "gk": "7355a700",
+      "en": "A small amount of water **dropped** from the bottle.",
+      "fa": "مقدار کمی آب از بطری **ریخت**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-028",
+      "gk": "9092860b",
+      "en": "The boy regarded the girl as a good friend.",
+      "fa": "پسربند آن دختر را یک دوست خوب می‌دانست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-029",
+      "gk": "a0b74e29",
+      "en": "She has a nice **apartment** in the city.",
+      "fa": "او یک **آپارتمان** خوب در شهر دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-030",
+      "gk": "cb0df12d",
+      "en": "I took a **risk** and climbed the snowy mountain.",
+      "fa": "من یک **ریسک** کردم و به کوه برفی صعود کردم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-031",
+      "gk": "2b145d44",
+      "en": "They described their tree as colorful, with gold ribbon and a star.",
+      "fa": "آن‌ها درخت خود را رنگارنگ توصیف کردند، با نوار طلایی و یک ستاره.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-032",
+      "gk": "e57b1594",
+      "en": "Her face was reflected in the smooth glass.",
+      "fa": "چهره‌اش در شیشه صاف منعکس شد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-033",
+      "gk": "af1cc85b",
+      "en": "I made a **silly** mistake of dropping mom’s vase.",
+      "fa": "من یک **احمقانه** اشتباه کردم و گلدان مادرم را شکستم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-034",
+      "gk": "18de340a",
+      "en": "Keeping our **environment** clean is important to our health.",
+      "fa": "نگه داشتن **محیط** ما تمیز برای سلامتی‌مان مهم است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-035",
+      "gk": "512ab512",
+      "en": "When people **shake** hands, it usually means they agree.",
+      "fa": "وقتی مردم **با هم دست می‌دهند**، معمولاً به این معنی است که با هم موافق هستند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-036",
+      "gk": "2696ed92",
+      "en": "Michael likes to **view** himself in the mirror.",
+      "fa": "مایکل دوست دارد **نگاه** کند به تصویر خود در آینه.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم طبیعی‌بودن فارسی"
+    },
+    {
+      "id": "4EWA4W2S-037",
+      "gk": "19f5bfdd",
+      "en": "The **idiom** “when pigs fly” means that something will never happen.",
+      "fa": "**ضرب‌المثل** «وقت خوک‌ها پرواز کند» به این معناست که هرگز اتفاق نخواهد افتاد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-038",
+      "gk": "64a747a2",
+      "en": "The student became **aware** that the teacher was watching him.",
+      "fa": "دانشگاهی **آگاه** شد که معلم در حال تماشای اوست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-039",
+      "gk": "450300a5",
+      "en": "Learning English is **practical**; you can use it in many places.",
+      "fa": "یادگیری انگلیسی **کاربردی** است؛ می‌توانید در بسیاری از مکان‌ها از آن استفاده کنید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-040",
+      "gk": "628322e8",
+      "en": "They **never** eat meat because they are vegetarians.",
+      "fa": "آن‌ها **هرگز** گوشت نمی‌خورند چون گیاهخوار هستند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-041",
+      "gk": "0a80c9b5",
+      "en": "Please choose a **specific** place on the map.",
+      "fa": "لطفاً یک **مکان** **خاص** روی نقشه انتخاب کن.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-042",
+      "gk": "8b782541",
+      "en": "He was in the hospitality business for most of his **career**.",
+      "fa": "او بیشتر از **حرفه** خود در صنعت مهمان‌نوازی فعالیت داشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-043",
+      "gk": "2dacad4c",
+      "en": "Make a list to help you **organize** the things you need.",
+      "fa": "یک لیست درست کن تا به تو کمک کند چیزهایی که نیاز داری **منظم** کنی.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4W2S-044",
+      "gk": "8db3e26a",
+      "en": "My boss **shouted** at me because I was late for work.",
+      "fa": "رئیس من به من **فریاد** زد چون برای کار دیر رسیده بودم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-045",
+      "gk": "fc3fbb7b",
+      "en": "Swimming is an **effective** way to stay healthy.",
+      "fa": "شنا کردن یک راه **مؤثر** برای حفظ سلامتی است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-046",
+      "gk": "4125bc6c",
+      "en": "What is your class **schedule** for today?",
+      "fa": "برنامه **کلاس** شما برای امروز چیست؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-047",
+      "gk": "fc5e5866",
+      "en": "A preacher or priest should have a strong **belief** in God.",
+      "fa": "یک مبلغ یا کشیش باید **اعتقاد** قوی به خدا داشته باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-048",
+      "gk": "ca7f74db",
+      "en": "I drew a picture of my family, and my mother **hung** it on the wall.",
+      "fa": "من یک نقاشی از خانواده‌ام کشیدم و مادرم آن را روی دیوار **آویخت**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-049",
+      "gk": "69c13f22",
+      "en": "There are only a few houses in my **village**.",
+      "fa": "در **روستای** من فقط چند خانه وجود دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-050",
+      "gk": "5820c09b",
+      "en": "Saturn is the **planet** with the ring around it.",
+      "fa": "زحل، **سیاره‌ای** با حلقه دورش است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-051",
+      "gk": "3747ee36",
+      "en": "**Chicken** is his favorite kind of meat.",
+      "fa": "مرغ **نوع** مورد علاقه او از گوشت است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-052",
+      "gk": "25110d4a",
+      "en": "I got an **excellent** score on my school test.",
+      "fa": "من در امتحان مدرسه **عالی** نمره گرفتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-053",
+      "gk": "86a46ee8",
+      "en": "He used the **mirror** to shine light in their eyes.",
+      "fa": "او از **آینه** برای تابش نور به چشمانشان استفاده کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-054",
+      "gk": "8cdbe7d4",
+      "en": "The man's voice was so **loud** that we all could hear him.",
+      "fa": "صدای مرد آنقدر **بلند** بود که همه ما او را می‌شنیدیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-055",
+      "gk": "be51cb61",
+      "en": "He had to read **several** books for class.",
+      "fa": "او مجبود بود برای کلاس **چندین** کتاب بخواند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-056",
+      "gk": "e1a8c94a",
+      "en": "Breakfast is my favorite **meal** because I enjoy cereal.",
+      "fa": "صبحانه مورد علاقه من **وعده** غذایی است چون از غلات لذت می‌برم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-057",
+      "gk": "1cb9200b",
+      "en": "The **customer** put a few items in a bag.",
+      "fa": "**مشتری** چند موردی را در کیسه گذاشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-058",
+      "gk": "afaa98d3",
+      "en": "My brother needs a **battery** for his clock.",
+      "fa": "برادرم به یک **باتری** برای ساعتش نیاز دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-059",
+      "gk": "d7373228",
+      "en": "The last day of the year is **December** 31st.",
+      "fa": "آخرین روز سال، **دسامبر** ۳۱ است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-060",
+      "gk": "f4ca0c1e",
+      "en": "Since he is a senior, my grandfather pays a low **fare** for the bus.",
+      "fa": "از آنجایی که پدربزرگم پیرسال است، برای اتوبوس **بهای** ارزان پرداخت می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-061",
+      "gk": "9406ecb9",
+      "en": "**Though** he was overweight, he liked to be active.",
+      "fa": "**با اینکه** اضافه‌وزن داشت، دوست داشت فعال باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-062",
+      "gk": "dc115086",
+      "en": "The doctor talks to a patient at the hospital.",
+      "fa": "پزشک با یک بیمار در بیمارستان صحبت می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-063",
+      "gk": "bcc34e2c",
+      "en": "The **operation** on my arm was a success.",
+      "fa": "**عمل جراحی** روی بازویم موفقیت‌آمیز بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-064",
+      "gk": "8c9f9789",
+      "en": "Our **regular** lunch time is around noon.",
+      "fa": "زمان ناهار **معمولی** ما حدود ظهر است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-065",
+      "gk": "06555b7d",
+      "en": "What is the name of the **street** you live on?",
+      "fa": "نام **خیابان**ی که در آن زندگی می‌کنی چیست؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-066",
+      "gk": "122adc80",
+      "en": "She **predicted** that I would get married next year.",
+      "fa": "او **پیش‌بینی** کرد که سال بعد ازدواج خواهم کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-067",
+      "gk": "1f922b9a",
+      "en": "The machine can divide the book in **half**.",
+      "fa": "ماchine می‌تواند کتاب را به **نیم** تقسیم کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "نویسه‌های اسکریپت بیگانه"
+    },
+    {
+      "id": "4EWA4W2S-068",
+      "gk": "baaaf8fd",
+      "en": "**Avoid** the broken bottle on the floor.",
+      "fa": "**از** بطری شکسته روی زمین **دور** بایست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4W2S-069",
+      "gk": "f8fd3d05",
+      "en": "The **downtown** area is filled with many tall buildings.",
+      "fa": "منطقه **مرکز شهر** پر از ساختمان‌های بلند زیادی است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-070",
+      "gk": "b6aa0459",
+      "en": "It is important to be active and not sit around all the time.",
+      "fa": "مهم است فعال باشیم و همه وقت نشین نمانیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-071",
+      "gk": "c205bcc5",
+      "en": "The **lawyer** left the courthouse after the judge made her decision.",
+      "fa": "**وکیل** بعد از تصمیم قاضی از دادگاه خارج شد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-072",
+      "gk": "89482399",
+      "en": "A nice warm bath makes me feel so **calm**.",
+      "fa": "یک حمام گرم و دلچسب حس **آرامش** به من می‌دهد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-073",
+      "gk": "e5044108",
+      "en": "She **demonstrated** her plan to her co-workers.",
+      "fa": "او **نمایش** داد برنامه‌اش را به همکارانش.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-074",
+      "gk": "84c26b66",
+      "en": "I **invested** money in a new building that should bring me a profit.",
+      "fa": "من پولی را در یک ساختمان جدید **سرمایه‌گذاری** کردم که باید برای من سودآور باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-075",
+      "gk": "a4dd81e9",
+      "en": "My football coach will **encourage** us when we are losing.",
+      "fa": "مربی فوتبال ما وقتی ما بازنده می‌شویم ما را **تشویق** خواهد کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-076",
+      "gk": "7b5ca79f",
+      "en": "We cannot take back what has been **spoken**.",
+      "fa": "ما نمی‌توانیم آنچه گفته شده را پس بگیریم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-077",
+      "gk": "b4bf0da8",
+      "en": "We all **celebrated** when we heard the great news.",
+      "fa": "ما همه وقتی خبر عالی را شنیدیم **جشن** گرفتیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-078",
+      "gk": "77f75c53",
+      "en": "Amy likes to open the window to let fresh air in.",
+      "fa": "امی دوست دارد پنجره را باز تا هوا تازه وارد شود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-079",
+      "gk": "f86521c1",
+      "en": "William Shakespeare was one of the greatest **poets**.",
+      "fa": "ویلیام شکسپیر یکی از بزرگترین **شاعران** بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-080",
+      "gk": "e76b5294",
+      "en": "Each of my sisters has a **different** hair style.",
+      "fa": "هر یک از خواهرهای من یک **متفاوت** سبک مو دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-081",
+      "gk": "75f2507b",
+      "en": "The sound of her **laugh** filled the room.",
+      "fa": "صدای **خندهٔ** او اتاق را پر کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-082",
+      "gk": "002c29eb",
+      "en": "The girls **climbed** to the top of the mountain.",
+      "fa": "دخترها به **قله** کوه **صعود** کردند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-083",
+      "gk": "b2eef8cb",
+      "en": "I managed to **beat** everyone in the race.",
+      "fa": "من توانستم در مسابقه همه را **بازنده** کنم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-084",
+      "gk": "f63b42c2",
+      "en": "In one **period** in Europe, there were many knights.",
+      "fa": "در یک **دوره** در اروپا، شوالیه‌های زیادی بودند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-085",
+      "gk": "c3c4a01d",
+      "en": "The Eiffel Tower in Paris is very **famous**.",
+      "fa": "برج ایفل در پاریس بسیار **مشهور** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-086",
+      "gk": "d0a24e40",
+      "en": "My mother often **advises** people about their money.",
+      "fa": "مادر من اغلب به مردم درباره پولشان **مشاوره** می‌دهد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-087",
+      "gk": "050a5fa2",
+      "en": "My father was **buried** in his hometown when he died.",
+      "fa": "وقت که پدرم مرد، در شهرش **خاکسپاری** شد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-088",
+      "gk": "f742ccc9",
+      "en": "Some **athletes** can play many sports very well.",
+      "fa": "برخی **ورزشکاران** می‌توانند ورزش‌های زیادی را خیلی خوب بازی کنند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-089",
+      "gk": "ad93340d",
+      "en": "The young mother **wondered** if she'd have a boy or a girl.",
+      "fa": "مادر جوان **تعجب** می‌کرد که پسری یا دختری خواهد داشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-090",
+      "gk": "e27b4ee8",
+      "en": "Michelle cannot **hear** what you are saying.",
+      "fa": "میشل نمی‌تواند حرف شما را **بشنود**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-091",
+      "gk": "053e56a7",
+      "en": "It is **common** for snow to fall in the winter.",
+      "fa": "برای برف در زمستان **معمول** است که ببارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-092",
+      "gk": "68b8f9da",
+      "en": "He was given a **reward** for his excellent performance.",
+      "fa": "به خاطر عملکرد عالی‌اش، یک **پاداش** به او دادند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-093",
+      "gk": "2d653004",
+      "en": "I went to the **public** park to play with my friends.",
+      "fa": "من به پارک **عمومی** رفتم تا با دوستانم بازی کنم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-094",
+      "gk": "e319edfe",
+      "en": "I often use the **term** \"oops\" when I make a mistake.",
+      "fa": "وقتی اشتباه می‌کنم، من اغلب از **عبارت** «اوپس» استفاده می‌کنم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-095",
+      "gk": "06fb947c",
+      "en": "**Speeding** is the cause of most car accidents.",
+      "fa": "**سرعت‌زدگی** عامل اکثر تصادفات اتومبیل است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-096",
+      "gk": "c086975c",
+      "en": "Football is a popular sport in the United States.",
+      "fa": "فوتبال یک ورزش محبوب در ایالات متحده است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-097",
+      "gk": "04a76392",
+      "en": "This older model TV is below our store’s standards.",
+      "fa": "این تلویزیون مدل قدیمی‌تر از استاندارد فروشگاه ما است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-098",
+      "gk": "d2422a02",
+      "en": "It was just the **usual** people who came.",
+      "fa": "فقط **معمولی**‌ها آمدند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم طبیعی‌بودن فارسی"
+    },
+    {
+      "id": "4EWA4W2S-099",
+      "gk": "bb81dc8c",
+      "en": "You can take the **stairs** to the second floor.",
+      "fa": "می‌توانید از **پله‌ها** برای رفتن به طبقه دوم استفاده کنید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-100",
+      "gk": "b0e2f2bd",
+      "en": "You need two pieces of **bread** to make a sandwich.",
+      "fa": "تو به دو تکه **نان** برای ساخت یک ساندویچ نیاز داری.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-101",
+      "gk": "cad6578e",
+      "en": "We found the perfect site for our picnic.",
+      "fa": "ما مکان مناسبی برای پیک‌نیک خود پیدا کردیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-102",
+      "gk": "b504a7c0",
+      "en": "These designer shoes **cost** more than the regular ones.",
+      "fa": "این کفش‌های طراح **هزینه** بیشتری نسبت به معمولی‌ها دارند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-103",
+      "gk": "a0c6886e",
+      "en": "Being able to fly is a **benefit** to birds.",
+      "fa": "توانایی پرواز یک **مزیت** برای پرنده‌هاست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-104",
+      "gk": "0be62546",
+      "en": "Did you catch the ball during the baseball game?",
+      "fa": "تو در بازی بیسبال توپ را گرفتی؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-105",
+      "gk": "31364c3b",
+      "en": "My teacher **instructs** us in several subjects.",
+      "fa": "معلم من در چندین **مبحث** به ما **تدریس** می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "bold اضافه"
+    },
+    {
+      "id": "4EWA4W2S-106",
+      "gk": "58c66ef8",
+      "en": "January is the first **month** of the year.",
+      "fa": "ژانویه اولین **ماه** سال است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-107",
+      "gk": "6bd2affa",
+      "en": "Michael and Lisa have a very strong **friendship** with each other.",
+      "fa": "مایکل و لیزا یک **دوستی** خیلی قوی با هم دارند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-108",
+      "gk": "86516697",
+      "en": "There were thousands of **participants** in this year’s marathon.",
+      "fa": "هزاران **شرکت‌کننده** در ماراتن امسال وجود داشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-109",
+      "gk": "e0172ccc",
+      "en": "He told us that his **policy** was to put customers first.",
+      "fa": "او به ما گفت که **سیاست** او این بود که مشتریان در اولویت باشند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-110",
+      "gk": "e4e793ee",
+      "en": "The **bright** light from the explosion hurt my eyes.",
+      "fa": "نور **درخشان** انفجار به چشمانم آسیب زد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-111",
+      "gk": "56be57b5",
+      "en": "We both **compromised** about the game we decided to play.",
+      "fa": "ما هر دو در مورد بازی که تصمیم گرفتیم انجام دهیم **سازش** کردیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-112",
+      "gk": "21787348",
+      "en": "This practice will help you **develop** your math skills.",
+      "fa": "این تمرین به شما کمک می‌کند تا مهارت‌های ریاضی خود را **توسعه** دهید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-113",
+      "gk": "13b1b076",
+      "en": "The police officer will **guard** us from any harm.",
+      "fa": "افسر پلیس از ما در برابر هرگونه آسیب **محافظت** خواهد کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-114",
+      "gk": "941c7a82",
+      "en": "The **clerk** added up her bill for the groceries.",
+      "fa": "**کارمند** مبلغ خریدهای خواربارش را جمع کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-115",
+      "gk": "69877ed2",
+      "en": "She **struck** the other girl in the face.",
+      "fa": "او دختر دیگری را به صورت **زد**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-116",
+      "gk": "4bad43cb",
+      "en": "It was a **challenge** to climb to the top of the mountain.",
+      "fa": "کوهنوردی به قله کوه یک **چالش** بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-117",
+      "gk": "a4e01078",
+      "en": "It’s good to stay active; otherwise, you’ll gain weight.",
+      "fa": "ماندن فعال خوب است؛ در غیر این صورت، اضافه وزن خواهی گرفت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-118",
+      "gk": "bfb2dbcc",
+      "en": "All the students could easily **solve** the math problem.",
+      "fa": "تمام دانش‌آموزان به راحتی مسئله ریاضی را **حل** کردند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-119",
+      "gk": "3b370657",
+      "en": "She has a **positive** future ahead of her after finishing college.",
+      "fa": "او آینده‌ای **مثبت** پیش روی خود دارد پس از اینکه دانشگاه را تمام کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-120",
+      "gk": "6cb9bd07",
+      "en": "The patient’s **condition** was very good.",
+      "fa": "وضعیت **بیمار** بسیار خوب بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-121",
+      "gk": "1c60a52b",
+      "en": "The boy took a big **bite** of his hamburger.",
+      "fa": "پسر یک **بزرگ** از همبرگرش خورد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-122",
+      "gk": "539dde56",
+      "en": "Catherine has to **start** work at 8 o'clock in the morning.",
+      "fa": "کاترین باید صبح ساعت ۸ **شروع** به کار کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-123",
+      "gk": "432a96dd",
+      "en": "Society expects people to be good and honest.",
+      "fa": "جامعه انتظار دارد مردم خوب و **صادق** باشند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-124",
+      "gk": "ac003806",
+      "en": "You must use your **brain** to solve the problem.",
+      "fa": "تو باید از **مغز** خود برای حل مسئله استفاده کنی.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-125",
+      "gk": "24687ea8",
+      "en": "Please take out the **trash**; it smells bad.",
+      "fa": "لطفاً **زباله** را بیرون ببر؛ بوی بدی می‌دهد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-126",
+      "gk": "949b8958",
+      "en": "I could not **locate** my keys in the house.",
+      "fa": "من نتوانستم کلیدهایم را در خانه **پیدا** کنم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-127",
+      "gk": "b2baba30",
+      "en": "The capital of the United States is Washington, D.C.",
+      "fa": "پایتخت ایالات متحده واشنگتن، دی.سی. است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-128",
+      "gk": "0ee43848",
+      "en": "Please **arrange** the words in order from A to Z.",
+      "fa": "لطفاً کلمات را از A تا Z **مرتب کنید**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-129",
+      "gk": "201ef7ac",
+      "en": "My uncle was **scared** by what he saw in the room.",
+      "fa": "عموم من از آنچه در اتاق دید **ترسیده** بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-130",
+      "gk": "5377b415",
+      "en": "The men tried to **steal** money from the bank.",
+      "fa": "مردان سعی کردند پول را از بانک **دزدیده** ببرند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-131",
+      "gk": "73dc9a98",
+      "en": "Some car companies make **electric** cars.",
+      "fa": "برخی شرکت‌های خودروسازی **برقی** ماشین می‌سازند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-132",
+      "gk": "bcb83355",
+      "en": "It is **essential** to have oxygen when you scuba dive.",
+      "fa": "**ضروری** است که هنگام غواصی اکسیژن داشته باشید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-133",
+      "gk": "eac30d88",
+      "en": "She is a great cook. **However**, she never had professional lessons.",
+      "fa": "او یک آشپز عالی است. **با این حال**، هرگز درس‌های حرفه‌ای ندیده است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-134",
+      "gk": "6025f708",
+      "en": "My boss always yells at me when I make a **mistake**.",
+      "fa": "مدیرم همیشه وقتی من اشتباهی می‌کنم فریاد می‌زند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-135",
+      "gk": "32be2f06",
+      "en": "Did that **storm** wake you up last night?",
+      "fa": "آن **طوفان** شب گذشته شما را بیدار کرد؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-136",
+      "gk": "b3256eaa",
+      "en": "They will **travel** to Argentina this summer.",
+      "fa": "آن‌ها **سفر** می‌کنند به آرژانتین این تابستان.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-137",
+      "gk": "fb37189f",
+      "en": "The **captain** sailed his ship to Australia.",
+      "fa": "**کاپیتان** کشتی خود را به استرالیا برد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-138",
+      "gk": "549d4530",
+      "en": "I **recognized** an old friend from many years ago.",
+      "fa": "من یک دوست قدیمی را از سال‌ها پیش **شناسایی** کردم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "عدم طبیعی‌بودن"
+    },
+    {
+      "id": "4EWA4W2S-139",
+      "gk": "eea80571",
+      "en": "A passport is **necessary** if you travel to other countries.",
+      "fa": "گذرنامه **ضروری** است اگر به کشورهای دیگر سفر کنید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-140",
+      "gk": "d4f73297",
+      "en": "Putting an innocent person in jail is an act of **injustice**.",
+      "fa": "محکوم کردن یک بی‌گناه به زندان، یک عمل از **ظلم** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-141",
+      "gk": "40ef18f9",
+      "en": "The green **mix** we made in science class spilled onto the table.",
+      "fa": "**ترکیب** سبز که در کلاس علوم ساختیم روی میز ریخت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-142",
+      "gk": "4c0e4acf",
+      "en": "We need to take care of the **natural** world.",
+      "fa": "ما باید از **طبیعی** دنیا مراقبت کنیم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-143",
+      "gk": "eae1a9ba",
+      "en": "It is not **proper** to throw your garbage on the road.",
+      "fa": "انداختن زباله در خیابان **مناسب** نیست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-144",
+      "gk": "3386e12f",
+      "en": "The doctor gave me **medicine** for my cold.",
+      "fa": "دکتر برای سرماخوردگی من **دارو** داد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-145",
+      "gk": "57985c1a",
+      "en": "Paul is a fast runner, so he easily won the **race**.",
+      "fa": "پل یک دویدن سریع است، پس به راحتی مسابقه را برد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-146",
+      "gk": "9f2d31f2",
+      "en": "The hunter raised his gun to **shoot** at the target.",
+      "fa": "شکارچند تفنگش را بالا برد تا به هدف **شلیک** کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "خطای نگارشی"
+    },
+    {
+      "id": "4EWA4W2S-147",
+      "gk": "e4b6c6d0",
+      "en": "I made a **chocolate** cake for my mom’s party.",
+      "fa": "من یک کیک **شکلاتی** برای مهمانی مادرم درست کردم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-148",
+      "gk": "defded05",
+      "en": "He didn’t appear at all **surprised** when he read the article.",
+      "fa": "وقتی مقاله را خواند اصلاً **متعجب** به نظر نمی‌رسید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-149",
+      "gk": "edcd01cb",
+      "en": "He **earns** his living as a chef in a great restaurant.",
+      "fa": "او در یک رستوران عالی به عنوان آشپز **درآمد** کسب می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-150",
+      "gk": "e32a8ec6",
+      "en": "The two shoes **matched**. They looked the same.",
+      "fa": "دو کفش **هماهنگ** بودند. آن‌ها یکسان به نظر می‌رسیدند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-151",
+      "gk": "23ab78bb",
+      "en": "They put **pressure** on him to change his mind.",
+      "fa": "آن‌ها روی او **فشار** آوردند تا نظرش را تغییر دهد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-152",
+      "gk": "6ffb5f86",
+      "en": "The **length** of the floor is three meters.",
+      "fa": "**طول** کف سه متر است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-153",
+      "gk": "32e40957",
+      "en": "I could **sense** that he was watching me.",
+      "fa": "من می‌توانستم **احساس کنم** که او مرا تماشا می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-154",
+      "gk": "b3034171",
+      "en": "To **punish** me, my teacher had me stand in the corner.",
+      "fa": "برای **مجازات** من، معلمم مرا گوشه‌ای ایستاد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-155",
+      "gk": "b55fdc4e",
+      "en": "Meg told me her opinion of my story. She said it was not funny.",
+      "fa": "مگ به من نظرش را درباره داستانم گفت. گفت که خنده‌دار نیست.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-156",
+      "gk": "a3c0f21e",
+      "en": "I learned some **basic** English skills in school today.",
+      "fa": "امروز در مدرسه چند **اصلی** مهارت زبان انگلیسی یاد گرفتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W2S-157",
+      "gk": "bde70bf4",
+      "en": "My **typical** breakfast is toast and eggs.",
+      "fa": "**صبحانهٔ معمولی** من نان تست و تخم‌مرغ است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-158",
+      "gk": "23d7d7e5",
+      "en": "I **accepted** the girl's very nice gift.",
+      "fa": "من هدیه بسیار خوب دختر را **پذیرفتم**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-159",
+      "gk": "e68817e4",
+      "en": "The men spoke about **issues** that were important to the people.",
+      "fa": "مردان درباره **مسائل**ی صحبت کردند که برای مردم مهم بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-160",
+      "gk": "db3bf7d9",
+      "en": "My dream is to go to a good **university**.",
+      "fa": "رویای من این است که به یک **دانشگاه** خوب بروم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-161",
+      "gk": "20634585",
+      "en": "People should come together and fix the world’s **social** problems.",
+      "fa": "مردم باید با هم متحد شوند و مشکلات **اجتماعی** جهان را حل کنند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-162",
+      "gk": "e5e78c7f",
+      "en": "The medicine had a good **effect** on the boy.",
+      "fa": "دارو **تأثیر** خوبی روی پسر داشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-163",
+      "gk": "c2c6a345",
+      "en": "I’m not rich or poor; I’m **average**.",
+      "fa": "من نه ثروتمندم و نه فقیرم؛ من **متوسط** هستم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-164",
+      "gk": "e28b8978",
+      "en": "The **inside** of the box was empty.",
+      "fa": "**داخل** جعبه خالی بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-165",
+      "gk": "6a894667",
+      "en": "A **nurse** helped me get better.",
+      "fa": "یک **پرستار** به من کمک کرد تا بهتر شوم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-166",
+      "gk": "6be76e23",
+      "en": "The children pull the rope.",
+      "fa": "بچه‌ها طناب را می‌کشند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-167",
+      "gk": "b481b2a4",
+      "en": "He works for an **accounting** firm.",
+      "fa": "او در یک شرکت **حسابداری** کار می‌کند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-168",
+      "gk": "0b849980",
+      "en": "The question was a **puzzle** to him.",
+      "fa": "سوال برای او یک **پازل** بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-169",
+      "gk": "34724534",
+      "en": "The **charge** for the shirts was $15.",
+      "fa": "**مبلغ** پیراهن‌ها ۱۵ دلار بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-170",
+      "gk": "6d685c14",
+      "en": "I love to **swim** in the ocean.",
+      "fa": "من دوست دارم در اقیانوس **شنا کنم**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-171",
+      "gk": "d7f32444",
+      "en": "I was **fortunate** to get a seat.",
+      "fa": "من **خوش‌شانس** بودم که جایی نشستم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-172",
+      "gk": "52767f37",
+      "en": "I brought my camera on my vacation.",
+      "fa": "من دوربینم را در تعطیلات همراهم داشتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-173",
+      "gk": "76208fec",
+      "en": "I got a **loan** from the bank.",
+      "fa": "من از بانک **وام** گرفتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-174",
+      "gk": "5ff159b0",
+      "en": "What are you doing next **week**?",
+      "fa": "تو هفتهٔ آینده چه کاری انجام می‌دهی؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-175",
+      "gk": "5765f6dc",
+      "en": "Can you close the **door**, please?",
+      "fa": "لطفاً **در** را ببندید؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-176",
+      "gk": "30367859",
+      "en": "I **love** my family very much.",
+      "fa": "من **عشق** زیادی به خانواده‌ام دارم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-177",
+      "gk": "0d4661ec",
+      "en": "She hurt her leg.",
+      "fa": "او پایش را آسیب دید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-178",
+      "gk": "a935495f",
+      "en": "I had to **manage** the meeting myself.",
+      "fa": "من مجبور بودم **مدیریت** جلسه را خودم انجام دهم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-179",
+      "gk": "59664a69",
+      "en": "Windows are made of **glass**.",
+      "fa": "پنجره‌ها از **شیشه** ساخته شده‌اند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-180",
+      "gk": "ca753f7a",
+      "en": "James reacted badly to the news.",
+      "fa": "جیمز به خبر **واکنش** بدی نشان داد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-181",
+      "gk": "bacdc265",
+      "en": "I **contacted** Sue about my party.",
+      "fa": "من با **سو** درباره مهمانی‌م تماس گرفتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-182",
+      "gk": "ebbfa5cd",
+      "en": "He paid a **quarter** for the candy.",
+      "fa": "او یک **چهارم** برای شیرینی پرداخت کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-183",
+      "gk": "2294f7fd",
+      "en": "When did the thunderstorm **occur**?",
+      "fa": "طوفان برقی چه وقتی **رخ داد**؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-184",
+      "gk": "a5b2b154",
+      "en": "The scientist mixed the **chemicals**.",
+      "fa": "علممند **مواد شیمیایی** را با هم مخلوط کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-185",
+      "gk": "5e849609",
+      "en": "I like sky-**diving** from an airplane.",
+      "fa": "من **پاراگلایدرسواری** از روی هواپیما را دوست دارم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-186",
+      "gk": "63a6cf04",
+      "en": "My brother is in a rock **band**.",
+      "fa": "برادرم در یک گروه **موسیقی** راک است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-187",
+      "gk": "3db800b5",
+      "en": "I **grabbed** a pear from the tree.",
+      "fa": "من یک گلابی از درخت **گرفتم**.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-188",
+      "gk": "d66c745b",
+      "en": "The sky was filled with white clouds.",
+      "fa": "آسمان پر از ابرهای سفید بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-189",
+      "gk": "78eead71",
+      "en": "He rides his bike to school every day.",
+      "fa": "او هر روز با دوچرخه به مدرسه می‌رود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-190",
+      "gk": "e3f0f2d9",
+      "en": "John has a bad **personality**.",
+      "fa": "جان یک **شخصیت** بدی دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-191",
+      "gk": "42176a47",
+      "en": "I took a **tour** of Asia and Europe.",
+      "fa": "من یک **گردش** در آسیا و اروپا داشتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-192",
+      "gk": "ca8b7f58",
+      "en": "People play **golf** in nice weather.",
+      "fa": "در آب و هوای خوب مردم **گلف** بازی می‌کنند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-193",
+      "gk": "19ec9a27",
+      "en": "I will **lead** you to the right place.",
+      "fa": "من شما را به **مکان** درست راهنمایی خواهم کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-194",
+      "gk": "cec03bf1",
+      "en": "I don't like **green** apples.",
+      "fa": "من سیب‌های **سبز** را دوست ندارم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-195",
+      "gk": "5a133112",
+      "en": "Is your birthday in August?",
+      "fa": "تولدت در اوت است؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-196",
+      "gk": "ba7b3577",
+      "en": "The magnet **attracted** the metal.",
+      "fa": "مغناطیس فلز را **جذب** کرد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-197",
+      "gk": "8c9a2bbf",
+      "en": "A marathon is 42.2 **kilometers**.",
+      "fa": "یک ماراتن ۴۲.۲ **کیلومتر** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-198",
+      "gk": "535f551e",
+      "en": "I **think** summer is the best season.",
+      "fa": "**فکر** می‌کنم تابستان بهترین فصل است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-199",
+      "gk": "5924651c",
+      "en": "The **quality** of his car is very good.",
+      "fa": "**کیفیت** ماشینش خیلی خوب است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-200",
+      "gk": "851da1a5",
+      "en": "The door was as **wide** as my arms.",
+      "fa": "درازه آنقدر **پهن** بود که بازوهای من را در بر می‌گرفت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-201",
+      "gk": "94d3f951",
+      "en": "Tokyo is a very big **city** in Japan.",
+      "fa": "توکیو یک **شهر** بسیار بزرگ در ژاپن است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-202",
+      "gk": "02b6d08c",
+      "en": "Let's eat at the Indian **restaurant**.",
+      "fa": "بیایید در رستوران **هندی** غذا بخوریم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-203",
+      "gk": "d0f56420",
+      "en": "She owned shoes of **various** styles.",
+      "fa": "او صندل‌هایی با **مختلف** استایل داشت.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W2S-204",
+      "gk": "2ea5abbf",
+      "en": "Look at the rabbit in the park.",
+      "fa": "به خرگوش در پارک نگاه کن.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-205",
+      "gk": "44cb9088",
+      "en": "I have **doubt** that the story is true.",
+      "fa": "**شک** دارم که داستان واقعی باشد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-206",
+      "gk": "ebdacd98",
+      "en": "My mom and dad are adults.",
+      "fa": "مامان و بابام بزرگسالان هستند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-207",
+      "gk": "cd1d4b8a",
+      "en": "She likes to read fashion **magazines**.",
+      "fa": "او دوست دارد مجلات **مد** بخواند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-208",
+      "gk": "f9d67a90",
+      "en": "My favorite **animal** is the panda.",
+      "fa": "**حیوان** مورد علاقه من پاندا است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-209",
+      "gk": "e663eab2",
+      "en": "I saw a **block** of ice on the floor.",
+      "fa": "من یک **بلوک** یخ را روی زمین دیدم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-210",
+      "gk": "b26c5454",
+      "en": "I have a **single** key in my hand.",
+      "fa": "من یک **تک** کلید در دستم دارم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-211",
+      "gk": "b5c19713",
+      "en": "The two boys were sharing a **secret**.",
+      "fa": "دو پسر یک **راز** را با هم به اشتراک می‌گذاشتند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-212",
+      "gk": "e4141b12",
+      "en": "I have trouble working with my boss.",
+      "fa": "من مشکل کار کردن با رئیس‌ام را دارم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-213",
+      "gk": "7e793010",
+      "en": "Brian's **friend** is very sad.",
+      "fa": "**دوست** برایان بسیار غمگین است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-214",
+      "gk": "918ec6dd",
+      "en": "The two friends **smelled** the flower.",
+      "fa": "دو دوست گل را **بو**یدند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-215",
+      "gk": "e5a61520",
+      "en": "My mother is seventy years **old** now.",
+      "fa": "مادر من اکنون هفتاد سال **سن** دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-216",
+      "gk": "7d5d8a90",
+      "en": "Pasta is a famous **food** in Italy.",
+      "fa": "پاستا یک **غذا** مشهور در ایتالیا است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-217",
+      "gk": "b045baa1",
+      "en": "I think the Internet is **boring**.",
+      "fa": "فکر می‌کنم اینترنت **خسته‌کننده** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-218",
+      "gk": "22e74bde",
+      "en": "My birthday is in **January**.",
+      "fa": "تولدمن در **ژانویه** است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-219",
+      "gk": "120a7966",
+      "en": "Firemen **protect** us from fires.",
+      "fa": "آتش‌نشانان ما را از آتش سوزی‌ها **محافظت** می‌کنند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-220",
+      "gk": "846a0643",
+      "en": "The woman **enjoys** riding her bicycle.",
+      "fa": "زن **لذت** می‌برد از دوچرخه‌سواری کردن.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-221",
+      "gk": "f46e2dc2",
+      "en": "When the ice melted, it formed a puddle.",
+      "fa": "وقتی یخ ذوب شد، یک لایه آب تشکیل داد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-222",
+      "gk": "14927bed",
+      "en": "I was **completely** wrong.",
+      "fa": "من **کاملاً** در اشتباه بودم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-223",
+      "gk": "1260e4bf",
+      "en": "The library at school is full of books.",
+      "fa": "کتابخانه در مدرسه پر از کتاب است.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-224",
+      "gk": "b0b1b993",
+      "en": "I like taking **photographs**. I took this **photograph** with my cell phone.",
+      "fa": "من گرفتن **عکس** را دوست دارم. این **عکس** را با گوشی همراهم گرفتم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-225",
+      "gk": "3bd5aa1c",
+      "en": "At the **conclusion** of the race, the spectators cheered for the winner.",
+      "fa": "**در پایان** مسابقه، تماشاچیان برای برنده تشویق کردند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-226",
+      "gk": "e0fd0bf6",
+      "en": "He isn't very clever, but he does have some other positive **attributes**.",
+      "fa": "او خیلی باهوش نیست، اما بعضی **صفات مثبت** دیگری دارد.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-227",
+      "gk": "a1415bc5",
+      "en": "It takes a **moderate** amount of patience to be around small children all day.",
+      "fa": "صبر **متوسط**ی لازم است تا تمام روز در کنار کودکان کوچک باشید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-228",
+      "gk": "123f8520",
+      "en": "The storm clouds **merged** into one large menacing cloud that filled the sky.",
+      "fa": "ابرهای طوفانی **ترکیب** شدند و به یک ابر بزرگ و تهدیدآمیز تبدیل شدند که تمام آسمان را پر کرده بود.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-229",
+      "gk": "5bfcd121",
+      "en": "One **method** to remember things is to tie a string around your finger.",
+      "fa": "یک **روش** برای به خاطر سپردن چیزها این است که یک نخ دور انگشت خود ببندید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-230",
+      "gk": "987b72a4",
+      "en": "Some people don't believe in aliens from space, but I think they're real.",
+      "fa": "برخی افراد به موجودات فضایی باور ندارند، اما من فکر می‌کنم واقعی هستند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-231",
+      "gk": "f6333261",
+      "en": "I don’t know how to study for my exams. Can you give me some **advice**?",
+      "fa": "من نمی‌دانم چطور برای امتحاناتم درس بخوانم. می‌توانی به من **نکته‌ای** بدهی؟",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-232",
+      "gk": "44526a91",
+      "en": "I made the last **payment** on my car yesterday. Now I am really the owner.",
+      "fa": "دیروز آخرین **قسط** ماشینم را پرداخت کردم. حالا واقعاً مالک آن هستم.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W2S-233",
+      "gk": "7b098313",
+      "en": "Go in this **direction** for 10 minutes, and you will get to the river.",
+      "fa": "به این **سمت** ۱۰ دقیقه بروید، و به رIVER خواهید رسید.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "متن گمراه‌کننده"
+    },
+    {
+      "id": "4EWA4W2S-234",
+      "gk": "cebc7851",
+      "en": "The Pilgrims **founded** one of the first colonies in the United States.",
+      "fa": "زیرکان‌ها یکی از اولین مستعمرات را در ایالات متحده **بنیان‌گذاری** کردند.",
+      "kind": "word.example",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    }
+  ]
+}
