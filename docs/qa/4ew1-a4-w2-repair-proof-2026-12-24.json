@@ -1,0 +1,382 @@
+{
+ "proof": "4ew1-a4-w2-repair",
+ "date": "2026-12-24",
+ "jalali": "۱۴۰۵/۱۰/۳",
+ "generatedAt": "2026-12-24T09:56:29.459Z",
+ "authority": {
+  "trace": "1a2a7676814395f9",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "channel": "zai-web",
+  "option": "① (توصیهٔ مجری) — رأی مالک: «ادامه بده / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی — ۱۰بندی]» — بلافاصله زیر سربرگ تأیید-قفلی که تنها گام بعدی ممکن را صریحاً «G4-W2 ⛔ رأی شما روی مواد W2» نام‌برده بود — عین گرامر رأی G4-W1 (trace 1a2a2b714b102d51) و فرمان W2 (trace 1a2a319d93e96899)",
+  "scope": "پذیرش W2 + موج اصلاح هدفمند W2 (۳۱ یافتهٔ مکانیکی + مردودی‌های داوری با پروتکل موردی همیشه‌باز) — سپس W3 (متن‌ها+تمرین‌ها) فقط با فرمان مستقل مالک"
+ },
+ "decisionDoc": "docs/qa/4ew1-g4-w2-decision-2026-12-24.md",
+ "script": "scripts/4ew1-a4-w2-repair.mjs",
+ "populationAsserts": {
+  "fieldSegments": 600,
+  "fieldChars": 29291,
+  "unique": 600,
+  "uniqueChars": 29291,
+  "null": {
+   "count": 0
+  },
+  "reproduced": true
+ },
+ "preWaveReproduced": {
+  "counts": {
+   "untranslated": 0,
+   "foreignScript": 0,
+   "mixedRatio": 0,
+   "intraWordLatin": 5,
+   "boldPairMismatch": 26,
+   "boldPairTotalEn": 521,
+   "boldPairTotalFa": 509
+  },
+  "equalsRegisteredSweepW2": true
+ },
+ "repairs": {
+  "total": 31,
+  "mechanicalDefinitive": 31,
+  "apiRetranslateOrFallback": 0,
+  "breakdown": {
+   "halfwordTokenReplace": 4,
+   "zwjAcronymSeparate": 1,
+   "boldReadd": 19,
+   "boldFirstRemove": 7
+  },
+  "detail": [
+   {
+    "h": "98964c46",
+    "field": "u15|w.4.example",
+    "type": "halfword-token-replace",
+    "method": "mechanical-definitive",
+    "before": "جک یک بشقپasta کامل **خورد**.",
+    "after": "جک یک بشقاب کامل پاستا **خورد**.",
+    "note": "آلودگی نیم‌واژه‌ای «بشقپasta» (بشق+پasta — plate of spaghetti) ⇒ «بشقاب کامل پاستا» — نگهداشت bold **خورد** (consumed)"
+   },
+   {
+    "h": "6a99783e",
+    "field": "u22|w.15.example",
+    "type": "halfword-token-replace",
+    "method": "mechanical-definitive",
+    "before": "من **پlates** را پایین گذاشتم تا بتوانم کمی غذا رویش بگذارم.",
+    "after": "من **بشقابم** را پایین گذاشتم تا بتوانم کمی غذا رویش بگذارم.",
+    "note": "آلودگی نیم‌واژه‌ای «**پlates**» (پ+lates — my plate) ⇒ «**بشقابم**» — نگهداشت bold روی معادل واژهٔ هدف plate"
+   },
+   {
+    "h": "7b098313",
+    "field": "u24|w.6.example",
+    "type": "halfword-token-replace",
+    "method": "mechanical-definitive",
+    "before": "به این **سمت** ۱۰ دقیقه بروید، و به رIVER خواهید رسید.",
+    "after": "به این **سمت** ۱۰ دقیقه بروید، و به رودخانه خواهید رسید.",
+    "note": "آلودگی نیم‌واژه‌ای «رIVER» (ر+IVER — the river) ⇒ «رودخانه» — نگهداشت bold **سمت** (direction)"
+   },
+   {
+    "h": "1f922b9a",
+    "field": "u29|w.6.example",
+    "type": "halfword-token-replace",
+    "method": "mechanical-definitive",
+    "before": "ماchine می‌تواند کتاب را به **نیم** تقسیم کند.",
+    "after": "ماشین می‌تواند کتاب را به **نیم** تقسیم کند.",
+    "note": "آلودگی نیم‌واژه‌ای «ماchine» (ما+chine — The machine) ⇒ «ماشین» — نگهداشت bold **نیم** (half)"
+   },
+   {
+    "h": "8f516749",
+    "field": "u30|w.10.example",
+    "type": "zwj-acronym-separate",
+    "method": "mechanical-definitive",
+    "before": "او از تصاویر به عنوان **شواهد** استفاده کرد که UFOها واقعی هستند.",
+    "after": "او از تصاویر به عنوان **شواهد** استفاده کرد که UFO‌ها واقعی هستند.",
+    "note": "هم‌جوارگی سرواژه-پس‌وند «UFOها» ⇒ «UFO‌ها» (درج ZWNJ U+200C) — نگهداشت سرواژهٔ لاتین عین مبدأ (EN «UFOs» — R10 نام‌خاص/معادل-ندار مشروع مواد §D-۱) + رفع یافتهٔ مکانیکی هم‌جوارگی — مورد محتمل-مشروع — بازداوری مالک باز (رجیستری همیشه‌باز)"
+   },
+   {
+    "h": "5ff159b0",
+    "field": "u01|w.19.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "تو هفتهٔ آینده چه کاری انجام می‌دهی؟",
+    "after": "تو **هفتهٔ** آینده چه کاری انجام می‌دهی؟",
+    "note": "باز-افزایی جفت bold روی «هفتهٔ» (week — next week) عین مبدأ"
+   },
+   {
+    "h": "7e135cd3",
+    "field": "u01|w.20.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "فروشگاه هم شراب قرمز و هم سفید را داشت.",
+    "after": "فروشگاه هم **شراب** قرمز و هم سفید را داشت.",
+    "note": "باز-افزایی جفت bold روی «شراب» (wine — both red and white wine) عین مبدأ"
+   },
+   {
+    "h": "f40cee7d",
+    "field": "u03|w.17.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "وقتی دوستانم ناگهان فریاد زدند، «تولدت مبارک!»، شگفت‌زده شدم.",
+    "after": "وقتی دوستانم **ناگهان** فریاد زدند، «تولدت مبارک!»، شگفت‌زده شدم.",
+    "note": "باز-افزایی جفت bold روی «ناگهان» (suddenly) عین مبدأ"
+   },
+   {
+    "h": "03960c0e",
+    "field": "u06|w.9.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "از زمانی که پدر و مادرشان فوت شده، شکاف بزرگی بین جیمز و تونی وجود داشته است.",
+    "after": "از زمانی که پدر و مادرشان فوت شده، **شکاف** بزرگی بین جیمز و تونی وجود داشته است.",
+    "note": "باز-افزایی جفت bold روی «شکاف» (gulf — a gulf between) عین مبدأ"
+   },
+   {
+    "h": "7b5ca79f",
+    "field": "u06|w.15.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "ما نمی‌توانیم آنچه گفته شده را پس بگیریم.",
+    "after": "ما نمی‌توانیم آنچه **گفته شده** را پس بگیریم.",
+    "note": "باز-افزایی جفت bold روی «گفته شده» (spoken — what has been spoken) عین مبدأ"
+   },
+   {
+    "h": "00d89844",
+    "field": "u12|w.1.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "پسر می‌خواست تنها بماند تا فکر کند.",
+    "after": "پسر می‌خواست **تنها** بماند تا فکر کند.",
+    "note": "باز-افزایی جفت bold روی «تنها» (alone — to be alone) عین مبدأ"
+   },
+   {
+    "h": "abce033a",
+    "field": "u12|w.3.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "مقاله‌ای را در روزنامه درباره مسابقه فوتبال خواندی؟",
+    "after": "**مقاله‌ای** را در روزنامه درباره مسابقه فوتبال خواندی؟",
+    "note": "باز-افزایی جفت bold روی «مقاله‌ای» (article — the article) عین مبدأ"
+   },
+   {
+    "h": "8d306d21",
+    "field": "u12|w.17.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "فضای زیادی برای چیزها در خانه کوچکم ندارم.",
+    "after": "**فضای** زیادی برای چیزها در خانه کوچکم ندارم.",
+    "note": "باز-افزایی جفت bold روی «فضای» (space — much space) عین مبدأ"
+   },
+   {
+    "h": "ecbb4cae",
+    "field": "u13|w.19.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "آن‌ها وقتی گنج دفن‌شده را پیدا کردند، بسیار ثروتمند شدند.",
+    "after": "آن‌ها وقتی **گنج** دفن‌شده را پیدا کردند، بسیار ثروتمند شدند.",
+    "note": "باز-افزایی جفت bold روی «گنج» (treasure — the buried treasure) عین مبدأ"
+   },
+   {
+    "h": "cce1dfca",
+    "field": "u13|w.20.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "او از آن‌ها خواست داستانش را باور کنند.",
+    "after": "او از آن‌ها **خواست** داستانش را باور کنند.",
+    "note": "باز-افزایی جفت bold روی «خواست» (urged) عین مبدأ"
+   },
+   {
+    "h": "20e72212",
+    "field": "u14|w.5.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "برای امتحان ریاضی روی تخته، چند سؤال تمرینی حل کردم.",
+    "after": "برای **امتحان** ریاضی روی تخته، چند سؤال تمرینی حل کردم.",
+    "note": "باز-افزایی جفت bold روی «امتحان» (exam — the math exam) عین مبدأ"
+   },
+   {
+    "h": "eab5c686",
+    "field": "u14|w.11.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "او یک رمان عالی دربارهٔ چین باستان نوشت.",
+    "after": "او یک **رمان** عالی دربارهٔ چین باستان نوشت.",
+    "note": "باز-افزایی جفت bold روی «رمان» (novel — a great novel) عین مبدأ"
+   },
+   {
+    "h": "6025f708",
+    "field": "u15|w.11.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "مدیرم همیشه وقتی من اشتباهی می‌کنم فریاد می‌زند.",
+    "after": "مدیرم همیشه وقتی من **اشتباهی** می‌کنم فریاد می‌زند.",
+    "note": "باز-افزایی جفت bold روی «اشتباهی» (mistake — make a mistake) عین مبدأ"
+   },
+   {
+    "h": "57985c1a",
+    "field": "u15|w.15.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "پل یک دویدن سریع است، پس به راحتی مسابقه را برد.",
+    "after": "پل یک دویدن سریع است، پس به راحتی **مسابقه** را برد.",
+    "note": "باز-افزایی جفت bold روی «مسابقه» (race — won the race) عین مبدأ"
+   },
+   {
+    "h": "99d9b971",
+    "field": "u15|w.20.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "ما هنوز نمی‌توانیم بیرون برویم؛ هنوز در حال خوردن هستیم.",
+    "after": "ما **هنوز** نمی‌توانیم بیرون برویم؛ هنوز در حال خوردن هستیم.",
+    "note": "باز-افزایی جفت bold روی «هنوز» نخست (yet — can't go out yet؛ هنوز دوم = still عین مبدأ غیر-bold)"
+   },
+   {
+    "h": "3978673e",
+    "field": "u18|w.5.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "چه کیک تولد زیبایی!",
+    "after": "چه **کیک** تولد زیبایی!",
+    "note": "باز-افزایی جفت bold روی «کیک» (cake — birthday cake) عین مبدأ"
+   },
+   {
+    "h": "e373119e",
+    "field": "u19|w.2.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "من یک استخوان خوب برای سگم به خانه آوردم.",
+    "after": "من یک **استخوان** خوب برای سگم به خانه آوردم.",
+    "note": "باز-افزایی جفت bold روی «استخوان» (bone — a nice bone) عین مبدأ"
+   },
+   {
+    "h": "cbb20629",
+    "field": "u25|w.13.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "من طیفی از ماشین‌ها برای انتخاب دیدم.",
+    "after": "من **طیفی** از ماشین‌ها برای انتخاب دیدم.",
+    "note": "باز-افزایی جفت bold روی «طیفی» (range — a range of cars) عین مبدأ"
+   },
+   {
+    "h": "02434103",
+    "field": "u29|w.1.example",
+    "type": "bold-readd",
+    "method": "mechanical-definitive",
+    "before": "کودکانی که رفتار مناسبی ندارند، بار سنگینی برای والدینشان هستند.",
+    "after": "کودکانی که رفتار مناسبی ندارند، **بار** سنگینی برای والدینشان هستند.",
+    "note": "باز-افزایی جفت bold روی «بار» (burden — a burden؛ «سنگینی» توصیف افزودنی مترجم عین مبدأ غیر-bold) عین مبدأ"
+   },
+   {
+    "h": "b94209ca",
+    "field": "u01|w.17.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "او می‌خواهد **از** مادربزرگش **بازدید** کند.",
+    "after": "او می‌خواهد از مادربزرگش **بازدید** کند.",
+    "note": "حذف جفت نخست («از» — حرف اضافهٔ ساختاری) — نگهداشت جفت دوم روی معادل واقعی «بازدید» (visit) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "2f9a585d",
+    "field": "u02|w.2.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "پسر به **سوی** مدرسه **نزدیک** شد.",
+    "after": "پسر به سوی مدرسه **نزدیک** شد.",
+    "note": "حذف جفت نخست («سوی» — عضو ساختاری حرکت) — نگهداشت جفت دوم روی معادل واقعی «نزدیک» (approached) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "baaaf8fd",
+    "field": "u04|w.2.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "**از** بطری شکسته روی زمین **دور** بایست.",
+    "after": "از بطری شکسته روی زمین **دور** بایست.",
+    "note": "حذف جفت نخست («از» — حرف اضافهٔ ساختاری فعل عبارتی از…دور بایستن) — نگهداشت جفت دوم روی معادل واقعی «دور» (Avoid) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "31364c3b",
+    "field": "u04|w.10.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "معلم من در چندین **مبحث** به ما **تدریس** می‌کند.",
+    "after": "معلم من در چندین مبحث به ما **تدریس** می‌کند.",
+    "note": "حذف جفت نخست («مبحث» — معادل subjects که در مبدأ bold نیست) — نگهداشت جفت دوم روی معادل واقعی «تدریس» (instructs) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "002c29eb",
+    "field": "u26|w.5.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "دخترها به **قله** کوه **صعود** کردند.",
+    "after": "دخترها به قله کوه **صعود** کردند.",
+    "note": "حذف جفت نخست («قله» — معادل top که در مبدأ bold نیست) — نگهداشت جفت دوم روی معادل واقعی «صعود» (climbed) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "f6b04550",
+    "field": "u27|w.1.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "پدرم کمی **بداخلاق** به نظر می‌رسد، اما **واقعاً** خیلی مهربان است.",
+    "after": "پدرم کمی بداخلاق به نظر می‌رسد، اما **واقعاً** خیلی مهربان است.",
+    "note": "حذف جفت نخست («بداخلاق» — معادل mean که در مبدأ bold نیست) — نگهداشت جفت دوم روی معادل واقعی «واقعاً» (actually) — پاریتهٔ ۱==۱"
+   },
+   {
+    "h": "0a80c9b5",
+    "field": "u27|w.17.example",
+    "type": "bold-first-remove",
+    "method": "mechanical-definitive",
+    "before": "لطفاً یک **مکان** **خاص** روی نقشه انتخاب کن.",
+    "after": "لطفاً یک مکان **خاص** روی نقشه انتخاب کن.",
+    "note": "حذف جفت نخست («مکان» — معادل place که در مبدأ bold نیست) — نگهداشت جفت دوم روی معادل واقعی «خاص» (specific) — پاریتهٔ ۱==۱"
+   }
+  ]
+ },
+ "postWaveSweep": {
+  "file": "docs/qa/4ew1-a4-w2-repair-sweep-2026-12-24.json",
+  "counts": {
+   "untranslated": 0,
+   "foreignScript": 0,
+   "mixedRatio": 0,
+   "intraWordLatin": 0,
+   "boldPairMismatch": 0,
+   "boldPairTotalEn": 521,
+   "boldPairTotalFa": 521,
+   "qmarkLost": 0,
+   "qmarkChecked": 0
+  },
+  "allZero": true
+ },
+ "boldParity": {
+  "en": 521,
+  "fa": 521,
+  "equal": true,
+  "note": "۵۰۹ پیشا-موج + ۱۹ باز-افزایی − ۷ حذف جفت نخست = ۵۲۱ == EN"
+ },
+ "caseRegistry": {
+  "file": "docs/qa/4ew1-a4-w2-case-registry-2026-12-24.json",
+  "totalCases": 32,
+  "judgmentMachine": 31,
+  "mechanicalFixedOwnerReopenable": 1,
+  "protocol": "همیشه‌باز — بستن فقط با داوری انسانی مالک",
+  "overlapRepaired": [
+   "7b098313",
+   "1f922b9a",
+   "57985c1a",
+   "baaaf8fd",
+   "31364c3b"
+  ]
+ },
+ "zeroAiCalls": "صفر فراخوان AI در موج اصلاح W2 — تمام ۳۱ یافته مکانیکی‌پذیر قطعی (برخلاف موج W1: ۱ بازترجمهٔ API)",
+ "outOfScopePerVote": [
+  "نمونه‌گیری مجدد/کالیبراسیون داور (گزینهٔ ② — رأی داده نشد)",
+  "نمونه‌گیری انسانی (گزینهٔ ③ — رأی داده نشد)",
+  "موج W3 متن‌ها+تمرین‌ها (فقط با فرمان مستقل مالک)",
+  "سیم‌کشی/seed/رجیستری (A5 ⛔)",
+  "گذار FA-REVIEWED"
+ ],
+ "standingGatesUntouched": [
+  "src/data/4ew1 UNWIRED",
+  "لایهٔ کلید A3 (docs/qa) verbatim",
+  "رجیستری قفسهٔ ۲۲کتابه",
+  "کد محصول/API/Schema/db/UI",
+  "FA-REVIEWED = صفر",
+  "رجیستری همیشه‌باز W1 (۵۴ OPEN) — دست‌خوردهٔ صفر",
+  "کش/sweep/نمونه/اثبات پیشا-موج W2 — دست‌خوردهٔ صفر (فقط کش FA-NEW با ۳۱ تعمیر مصوب به‌روز شد)",
+  "O2/U1/R13/R6/R8/R9"
+ ]
+}

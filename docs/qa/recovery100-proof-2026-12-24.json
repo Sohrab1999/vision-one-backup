@@ -1,0 +1,137 @@
+{
+  "proof": "recovery100",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "event": "ریست پنهان #۶۰ — بیستمین بازگشت به لنگر O6 193269b — عقب از ریموت 3108f725 (سربرگ ۲۱۵مین — موج W2 مثال‌ها ۶۰۰/۶۰۰ + مواد G4-W2)",
+  "authority": {
+    "trace": "1a2a7676814395f9",
+    "step": "رأی مالک G4-W2 روی مواد docs/qa/4ew1-a4-g4-w2-materials-2026-12-23.md (ادامه بده = گزینهٔ ① عین گرامر G4-W1)"
+  },
+  "phase1Recorded": {
+    "method": "hash-to-hash تمام فایل‌های مرتبط (index کهنه 193269b ∪ ریموت 3108f725 ∪ untracked-غیرمستثنی) — شمارش blob sha1",
+    "preHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteTip": "3108f725af8490621d668ec0d871c74defabc4a2",
+    "ancestorChecks": {
+      "anchor2ba089b": "ANCESTOR-YES",
+      "preResetHead193269b": "ANCESTOR-YES (بیستمین بازگشت به لنگر O6)"
+    },
+    "identicalToRemote": 6176,
+    "staleOld": [
+      ".gitignore",
+      "db/custom.db",
+      "docs/owner-persistence-mandate-2026-11-04.md"
+    ],
+    "uniqueContent": [],
+    "diskOnlyUntracked": 12,
+    "diskOnlyNote": "همه در db/backups/ — gitignored پسا-بازیابی (خط ۶۲ .gitignore جدید)",
+    "trackedMissingOnDisk": 0,
+    "insuranceCopy": "db/backups/custom-2026-12-24-pre-recovery60-094349.db (20df56a5/۱٬۲۳۶٬۹۹۲B — حفظ وضعیت پیشا-بازیابی db ناهنجار)",
+    "dbNote": "برخلاف #۵۹ — db ناهنجار بود: دیسک d9bb7790/۱٬۲۳۶٬۹۹۲B/mtime ۲۰۲۶-۱۱-۰۳ ۰۵:۱۹ (نسخهٔ دوران O6) ≠ blob سالم tracked 078ec6ec/۶٬۳۰۳٬۷۴۴B — reset --hard بازیابی کرد؛ شواهد زمانی R15 (۰۰:۰۱Z ناهنجار ۱٬۲۰۰٬۱۲۸B) ⇒ ریست پیشا-۰۰:۰۱UTC؛ تغییر میانی ۰۰:۰۱→۰۹:۳۸ سازوکار نامعلوم"
+  },
+  "phase2": {
+    "script": "scripts/qa/recovery100-proof.mjs",
+    "axes": [
+      {
+        "id": "head-equals-remote",
+        "verdict": "PASS",
+        "detail": {
+          "head": "3108f725af8490621d668ec0d871c74defabc4a2",
+          "remote": "3108f725af8490621d668ec0d871c74defabc4a2"
+        }
+      },
+      {
+        "id": "anchor-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "anchor": "2ba089b",
+          "remoteTip": "3108f725"
+        }
+      },
+      {
+        "id": "pre-reset-head-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "oldHead": "193269b7",
+          "remoteTip": "3108f725"
+        }
+      },
+      {
+        "id": "no-undeclared-divergence",
+        "verdict": "PASS",
+        "detail": {
+          "relevant": 6180,
+          "same": 6179,
+          "declaredDiff": [],
+          "declaredDiskOnly": [
+            "scripts/qa/recovery100-proof.mjs"
+          ],
+          "undeclaredDiff": [],
+          "undeclaredDiskOnly": 0,
+          "missing": 0
+        }
+      },
+      {
+        "id": "in-flight-observed-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "declaredList": 15,
+          "observed": 1,
+          "undeclared": [],
+          "note": "مستندات report/decision/SNAPSHOT/worklog/roadmap پس از اجرای همین پروب نوشته می‌شوند — عضویت‌شان در IN_FLIGHT اعلان آینده است؛ محور فقط واگرایی اعلان‌نشده را مردود می‌کند"
+        }
+      },
+      {
+        "id": "db-restored-official",
+        "verdict": "PASS",
+        "detail": {
+          "trackedBlob": "078ec6ec",
+          "bytes": 6303744,
+          "note": "برخلاف #۵۹ — این‌بار db ناهنجار بود (d9bb7790/۱٬۲۳۶٬۹۹۲B/mtime ۲۰۲۶-۱۱-۰۳ — الگوی #۵۷/#۵۸) و reset --hard آن را به blob سالم رسمی بازیابی کرد"
+        }
+      },
+      {
+        "id": "db-pre-recovery-insurance-copy",
+        "verdict": "PASS",
+        "detail": {
+          "file": "db/backups/custom-2026-12-24-pre-recovery60-094349.db",
+          "sha256_8": "20df56a5",
+          "bytes": 1236992,
+          "gitignored": "db/backups/ (خط ۶۲ .gitignore) — دارایی محلی الزام ۸ — حفظ وضعیت پیشا-بازیابی db ناهنجار برای ممیزی",
+          "r15Evidence": "backup-log.json: بکاپ R15 در 2026-12-24T00:01:15Z db ناهنجار ۱٬۲۰۰٬۱۲۸B/۱۷جدول (592a8889…/spotChecks Q2262·A182·U3/sourceUnchanged true) را ثبت کرد ⇒ ریست پیشا-۰۰:۰۱UTC؛ تغییر میانی ۱٬۲۰۰٬۱۲۸→۱٬۲۳۶٬۹۹۲B سازوکار نامعلوم — ثبت صادقانه"
+        }
+      },
+      {
+        "id": "porcelain-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "entries": 1,
+          "undeclared": []
+        }
+      }
+    ],
+    "allPass": true,
+    "inFlightDeclared": [
+      "scripts/qa/recovery100-proof.mjs",
+      "docs/qa/recovery100-proof-2026-12-24.json",
+      "docs/qa/4ew1-g4-w2-decision-2026-12-24.md",
+      "scripts/4ew1-a4-w2-repair.mjs",
+      "scripts/qa/4ew1-a4-w2-repair-verify.mjs",
+      "docs/qa/4ew1-a4-w2-repair-proof-2026-12-24.json",
+      "docs/qa/4ew1-a4-w2-repair-report-2026-12-24.md",
+      "docs/qa/4ew1-a4-w2-repair-sweep-2026-12-24.json",
+      "docs/qa/4ew1-a4-w2-repair-verify-proof-2026-12-24.json",
+      "docs/qa/4ew1-a4-w2-fa-2026-12-23.json",
+      "docs/qa/4ew1-a4-w2-sweep-2026-12-23.json",
+      "docs/SNAPSHOT.md",
+      "worklog.md",
+      "نقشه راه ها/فهرست-مستندات.md",
+      "نقشه راه ها/نقشه-راه-استخراج-باکیفیت-4000-Essential-English-Words-Book-1-2026-12-21.md"
+    ]
+  },
+  "reset": {
+    "method": "git reset --hard backup/main (FF — صفر rewrite)",
+    "headBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "headAfter": "3108f725af8490621d668ec0d871c74defabc4a2"
+  },
+  "law": "صفرتلفاتی — صفر reset/rebase/force به عقب — db رسمی tracked سالم == ریموت — کار نشست به‌صورت اعلان‌شدهٔ IN_FLIGHT و پسا-commit به ریموت می‌رود"
+}

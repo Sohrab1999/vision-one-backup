@@ -1,0 +1,246 @@
+{
+  "proof": "4ew1-a4-w2-repair-independent-verify",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "authority": {
+    "trace": "1a2a7676814395f9",
+    "option": "① پذیرش W2 + موج اصلاح هدفمند W2",
+    "vote": "ادامه بده / گام بعدی رو شروع کن"
+  },
+  "decisionDoc": "docs/qa/4ew1-g4-w2-decision-2026-12-24.md",
+  "script": "scripts/qa/4ew1-a4-w2-repair-verify.mjs (independent — zero import from executor scripts)",
+  "law": "کلاس پابرجا FA-NEW — پوشش ≠ صحت — FA-REVIEWED صفر — رجیستری همیشه‌باز (بستن فقط با داوری انسانی مالک) — صفر نمونه‌گیری مجدد (گزینهٔ ② رأی داده نشد) — صفر W3 (فقط فرمان مستقل مالک)",
+  "axes": [
+    {
+      "id": "census-population",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 600,
+        "fieldChars": 29291
+      }
+    },
+    {
+      "id": "census-unique",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 600
+      }
+    },
+    {
+      "id": "census-null-zero",
+      "verdict": "PASS",
+      "detail": {
+        "nulls": 0
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w2-complete",
+        "faNew": 600,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-coverage",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueStrings": 600,
+        "missingFa": 0
+      }
+    },
+    {
+      "id": "cache-contract",
+      "verdict": "PASS",
+      "detail": {
+        "contract": "4ew1-a4-fa-w2-v1",
+        "cls": "FA-NEW",
+        "phase": "A4-W2"
+      }
+    },
+    {
+      "id": "cache-repair-authority",
+      "verdict": "PASS",
+      "detail": {
+        "trace": "1a2a7676814395f9",
+        "mechanical": 31,
+        "api": 0
+      }
+    },
+    {
+      "id": "cache-generatedat-preserved",
+      "verdict": "PASS",
+      "detail": {
+        "generatedAt": "2026-12-23T13:44:59.645Z",
+        "repairedAt": "2026-12-24T09:56:29.478Z",
+        "note": "الزام ۸ — زمان اصلی موج W2 حفظ شد (بهبود نسبت به الگوی W1)"
+      }
+    },
+    {
+      "id": "verbatim-en-field-level",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "missing": 0,
+        "keyFormatBad": 0
+      }
+    },
+    {
+      "id": "unique-fanout-integrity",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "fanoutTotal": 600,
+        "uniqueKeys": 600
+      }
+    },
+    {
+      "id": "post-repair-detectors-all-zero",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        },
+        "repairSweep": {
+          "untranslated": 0,
+          "foreignScript": 0,
+          "mixedRatio": 0,
+          "intraWordLatin": 0
+        },
+        "allZero": true
+      }
+    },
+    {
+      "id": "post-repair-bold-parity",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 520,
+          "enPairs": 521,
+          "faPairs": 521,
+          "bad": 0
+        },
+        "repairSweep": {
+          "en": 521,
+          "fa": 521,
+          "bad": 0
+        }
+      }
+    },
+    {
+      "id": "repair-chain-cache-equals-after",
+      "verdict": "PASS",
+      "detail": {
+        "total": 31,
+        "bad": [],
+        "breakdown": {
+          "halfwordTokenReplace": 4,
+          "zwjAcronymSeparate": 1,
+          "boldReadd": 19,
+          "boldFirstRemove": 7
+        }
+      }
+    },
+    {
+      "id": "registry-open-32",
+      "verdict": "PASS",
+      "detail": {
+        "total": 32,
+        "allOpen": true,
+        "typeCounts": {
+          "judgment-machine": 31,
+          "mechanical-fixed-owner-reopenable": 1
+        }
+      }
+    },
+    {
+      "id": "registry-fidelity",
+      "verdict": "PASS",
+      "detail": {
+        "gkReasonMatch": true,
+        "faCurrentBad": 0,
+        "faJudgedBad": 0,
+        "judgedEqualsRepairBefore": 0
+      }
+    },
+    {
+      "id": "registry-ufo-special-case",
+      "verdict": "PASS",
+      "detail": {
+        "present": true,
+        "sampleId": null,
+        "notInSample": true,
+        "faCurrent": "او از تصاویر به عنوان **شواهد** استفاده کرد که UFO‌ها واقعی هستند."
+      }
+    },
+    {
+      "id": "judge-sample-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "N": 600,
+        "n": 234,
+        "judged": 234,
+        "fail": 31,
+        "pass": 203
+      }
+    },
+    {
+      "id": "pre-repair-sweep-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "iwl": 5,
+        "boldBad": 26,
+        "en": 521,
+        "fa": 509
+      }
+    },
+    {
+      "id": "scope-out-zero-leak",
+      "verdict": "PASS",
+      "detail": {
+        "leak": 0,
+        "outList": 14
+      }
+    },
+    {
+      "id": "unwired-static",
+      "verdict": "PASS",
+      "detail": {
+        "outsideRefs": "0",
+        "answerFields": "0"
+      }
+    },
+    {
+      "id": "w1-prewave-w2-boundary-byte-identical",
+      "verdict": "PASS",
+      "detail": {
+        "protectedDirty": [],
+        "src4ew1Dirty": [],
+        "a3KeyDirty": [],
+        "note": "کش/sweep/رجیستری/اسکریپت‌های موج W1 + آرتیافت‌های پیشا-موج W2 + src/data/4ew1 + لایهٔ کلید A3 — هیچ‌یک در porcelain نیستند (بایت‌به‌بیت == HEAD)"
+      }
+    }
+  ],
+  "identities": {
+    "faCache": {
+      "sha256_8": "dc987b61",
+      "bytes": 220920
+    },
+    "repairSweep": {
+      "sha256_8": "71e457b8",
+      "bytes": 1797
+    },
+    "caseRegistry": {
+      "sha256_8": "70f8f4ea",
+      "bytes": 24911
+    },
+    "repairProof": {
+      "sha256_8": "97a3c77c",
+      "bytes": 18984
+    }
+  }
+}

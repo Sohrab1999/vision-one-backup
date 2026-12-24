@@ -1,0 +1,637 @@
+{
+ "materials": "4ew1-a4-w2-case-registry",
+ "date": "2026-12-24",
+ "jalali": "۱۴۰۵/۱۰/۳",
+ "protocol": "پروتکل موردی همیشه‌باز — عین الگوی موج اصلاح W1 (docs/qa/4ew1-a4-w1-case-registry-2026-12-23.json) و iiu-adv — مصوب رأی G4-W2 گزینهٔ ①",
+ "authority": {
+  "trace": "1a2a7676814395f9",
+  "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+  "channel": "zai-web",
+  "option": "① (توصیهٔ مجری) — رأی مالک: «ادامه بده / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی — ۱۰بندی]» — بلافاصله زیر سربرگ تأیید-قفلی که تنها گام بعدی ممکن را صریحاً «G4-W2 ⛔ رأی شما روی مواد W2» نام‌برده بود — عین گرامر رأی G4-W1 (trace 1a2a2b714b102d51) و فرمان W2 (trace 1a2a319d93e96899)",
+  "scope": "پذیرش W2 + موج اصلاح هدفمند W2 (۳۱ یافتهٔ مکانیکی + مردودی‌های داوری با پروتکل موردی همیشه‌باز) — سپس W3 (متن‌ها+تمرین‌ها) فقط با فرمان مستقل مالک"
+ },
+ "gate": "هیچ موردی خودکار بسته نمی‌شود — بستن/گذار FA-REVIEWED هر مورد فقط با داوری انسانی مالک — این رجیستری همیشه‌باز است",
+ "sampling": {
+  "n": 234,
+  "seed": 20261223,
+  "failCount": 31,
+  "failRate": "13.2% زیر خط توقف ۲۵٪"
+ },
+ "totalCases": 32,
+ "typeCounts": {
+  "judgment-machine": 31,
+  "mechanical-fixed-owner-reopenable": 1
+ },
+ "statusCounts": {
+  "OPEN": 32
+ },
+ "cases": [
+  {
+   "caseId": "4EWCASE-001",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-014",
+   "gk": "e0b85c6b",
+   "fields": [
+    "u30|w.17.example"
+   ],
+   "fanout": 1,
+   "en": "The **memory** of my first time in the city will always be the best.",
+   "faJudged": "**یادآوری** اولین بارم در شهر همیشه بهترین خواهد بود.",
+   "faCurrent": "**یادآوری** اولین بارم در شهر همیشه بهترین خواهد بود.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-002",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-028",
+   "gk": "9092860b",
+   "fields": [
+    "u20|w.16.example"
+   ],
+   "fanout": 1,
+   "en": "The boy regarded the girl as a good friend.",
+   "faJudged": "پسربند آن دختر را یک دوست خوب می‌دانست.",
+   "faCurrent": "پسربند آن دختر را یک دوست خوب می‌دانست.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-003",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-036",
+   "gk": "2696ed92",
+   "fields": [
+    "u03|w.20.example"
+   ],
+   "fanout": 1,
+   "en": "Michael likes to **view** himself in the mirror.",
+   "faJudged": "مایکل دوست دارد **نگاه** کند به تصویر خود در آینه.",
+   "faCurrent": "مایکل دوست دارد **نگاه** کند به تصویر خود در آینه.",
+   "judgeReason": "عدم طبیعی‌بودن فارسی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-004",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-043",
+   "gk": "2dacad4c",
+   "fields": [
+    "u25|w.9.example"
+   ],
+   "fanout": 1,
+   "en": "Make a list to help you **organize** the things you need.",
+   "faJudged": "یک لیست درست کن تا به تو کمک کند چیزهایی که نیاز داری **منظم** کنی.",
+   "faCurrent": "یک لیست درست کن تا به تو کمک کند چیزهایی که نیاز داری **منظم** کنی.",
+   "judgeReason": "انحراف ساختاری",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-005",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-051",
+   "gk": "3747ee36",
+   "fields": [
+    "u18|w.7.example"
+   ],
+   "fanout": 1,
+   "en": "**Chicken** is his favorite kind of meat.",
+   "faJudged": "مرغ **نوع** مورد علاقه او از گوشت است.",
+   "faCurrent": "مرغ **نوع** مورد علاقه او از گوشت است.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-006",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-056",
+   "gk": "e1a8c94a",
+   "fields": [
+    "u12|w.11.example"
+   ],
+   "fanout": 1,
+   "en": "Breakfast is my favorite **meal** because I enjoy cereal.",
+   "faJudged": "صبحانه مورد علاقه من **وعده** غذایی است چون از غلات لذت می‌برم.",
+   "faCurrent": "صبحانه مورد علاقه من **وعده** غذایی است چون از غلات لذت می‌برم.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-007",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-067",
+   "gk": "1f922b9a",
+   "fields": [
+    "u29|w.6.example"
+   ],
+   "fanout": 1,
+   "en": "The machine can divide the book in **half**.",
+   "faJudged": "ماchine می‌تواند کتاب را به **نیم** تقسیم کند.",
+   "faCurrent": "ماشین می‌تواند کتاب را به **نیم** تقسیم کند.",
+   "judgeReason": "نویسه‌های اسکریپت بیگانه",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [
+    "intraWordLatin"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "آلودگی نیم‌واژه‌ای «ماchine» (ما+chine — The machine) ⇒ «ماشین» — نگهداشت bold **نیم** (half)"
+   },
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-008",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-068",
+   "gk": "baaaf8fd",
+   "fields": [
+    "u04|w.2.example"
+   ],
+   "fanout": 1,
+   "en": "**Avoid** the broken bottle on the floor.",
+   "faJudged": "**از** بطری شکسته روی زمین **دور** بایست.",
+   "faCurrent": "از بطری شکسته روی زمین **دور** بایست.",
+   "judgeReason": "انحراف ساختاری",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [
+    "r10.boldPair"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "حذف جفت نخست («از» — حرف اضافهٔ ساختاری فعل عبارتی از…دور بایستن) — نگهداشت جفت دوم روی معادل واقعی «دور» (Avoid) — پاریتهٔ ۱==۱"
+   },
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-009",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-073",
+   "gk": "e5044108",
+   "fields": [
+    "u30|w.8.example"
+   ],
+   "fanout": 1,
+   "en": "She **demonstrated** her plan to her co-workers.",
+   "faJudged": "او **نمایش** داد برنامه‌اش را به همکارانش.",
+   "faCurrent": "او **نمایش** داد برنامه‌اش را به همکارانش.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-010",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-083",
+   "gk": "b2eef8cb",
+   "fields": [
+    "u17|w.3.example"
+   ],
+   "fanout": 1,
+   "en": "I managed to **beat** everyone in the race.",
+   "faJudged": "من توانستم در مسابقه همه را **بازنده** کنم.",
+   "faCurrent": "من توانستم در مسابقه همه را **بازنده** کنم.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-011",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-086",
+   "gk": "d0a24e40",
+   "fields": [
+    "u20|w.2.example"
+   ],
+   "fanout": 1,
+   "en": "My mother often **advises** people about their money.",
+   "faJudged": "مادر من اغلب به مردم درباره پولشان **مشاوره** می‌دهد.",
+   "faCurrent": "مادر من اغلب به مردم درباره پولشان **مشاوره** می‌دهد.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-012",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-089",
+   "gk": "ad93340d",
+   "fields": [
+    "u15|w.19.example"
+   ],
+   "fanout": 1,
+   "en": "The young mother **wondered** if she'd have a boy or a girl.",
+   "faJudged": "مادر جوان **تعجب** می‌کرد که پسری یا دختری خواهد داشت.",
+   "faCurrent": "مادر جوان **تعجب** می‌کرد که پسری یا دختری خواهد داشت.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-013",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-098",
+   "gk": "d2422a02",
+   "fields": [
+    "u29|w.20.example"
+   ],
+   "fanout": 1,
+   "en": "It was just the **usual** people who came.",
+   "faJudged": "فقط **معمولی**‌ها آمدند.",
+   "faCurrent": "فقط **معمولی**‌ها آمدند.",
+   "judgeReason": "عدم طبیعی‌بودن فارسی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-014",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-102",
+   "gk": "b504a7c0",
+   "fields": [
+    "u30|w.7.example"
+   ],
+   "fanout": 1,
+   "en": "These designer shoes **cost** more than the regular ones.",
+   "faJudged": "این کفش‌های طراح **هزینه** بیشتری نسبت به معمولی‌ها دارند.",
+   "faCurrent": "این کفش‌های طراح **هزینه** بیشتری نسبت به معمولی‌ها دارند.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-015",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-105",
+   "gk": "31364c3b",
+   "fields": [
+    "u04|w.10.example"
+   ],
+   "fanout": 1,
+   "en": "My teacher **instructs** us in several subjects.",
+   "faJudged": "معلم من در چندین **مبحث** به ما **تدریس** می‌کند.",
+   "faCurrent": "معلم من در چندین مبحث به ما **تدریس** می‌کند.",
+   "judgeReason": "bold اضافه",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [
+    "r10.boldPair"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "حذف جفت نخست («مبحث» — معادل subjects که در مبدأ bold نیست) — نگهداشت جفت دوم روی معادل واقعی «تدریس» (instructs) — پاریتهٔ ۱==۱"
+   },
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-016",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-113",
+   "gk": "13b1b076",
+   "fields": [
+    "u10|w.10.example"
+   ],
+   "fanout": 1,
+   "en": "The police officer will **guard** us from any harm.",
+   "faJudged": "افسر پلیس از ما در برابر هرگونه آسیب **محافظت** خواهد کرد.",
+   "faCurrent": "افسر پلیس از ما در برابر هرگونه آسیب **محافظت** خواهد کرد.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-017",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-121",
+   "gk": "1c60a52b",
+   "fields": [
+    "u27|w.2.example"
+   ],
+   "fanout": 1,
+   "en": "The boy took a big **bite** of his hamburger.",
+   "faJudged": "پسر یک **بزرگ** از همبرگرش خورد.",
+   "faCurrent": "پسر یک **بزرگ** از همبرگرش خورد.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-018",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-129",
+   "gk": "201ef7ac",
+   "fields": [
+    "u02|w.15.example"
+   ],
+   "fanout": 1,
+   "en": "My uncle was **scared** by what he saw in the room.",
+   "faJudged": "عموم من از آنچه در اتاق دید **ترسیده** بود.",
+   "faCurrent": "عموم من از آنچه در اتاق دید **ترسیده** بود.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-019",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-130",
+   "gk": "5377b415",
+   "fields": [
+    "u22|w.19.example"
+   ],
+   "fanout": 1,
+   "en": "The men tried to **steal** money from the bank.",
+   "faJudged": "مردان سعی کردند پول را از بانک **دزدیده** ببرند.",
+   "faCurrent": "مردان سعی کردند پول را از بانک **دزدیده** ببرند.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-020",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-138",
+   "gk": "549d4530",
+   "fields": [
+    "u25|w.14.example"
+   ],
+   "fanout": 1,
+   "en": "I **recognized** an old friend from many years ago.",
+   "faJudged": "من یک دوست قدیمی را از سال‌ها پیش **شناسایی** کردم.",
+   "faCurrent": "من یک دوست قدیمی را از سال‌ها پیش **شناسایی** کردم.",
+   "judgeReason": "عدم طبیعی‌بودن",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-021",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-143",
+   "gk": "eae1a9ba",
+   "fields": [
+    "u30|w.19.example"
+   ],
+   "fanout": 1,
+   "en": "It is not **proper** to throw your garbage on the road.",
+   "faJudged": "انداختن زباله در خیابان **مناسب** نیست.",
+   "faCurrent": "انداختن زباله در خیابان **مناسب** نیست.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-022",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-145",
+   "gk": "57985c1a",
+   "fields": [
+    "u15|w.15.example"
+   ],
+   "fanout": 1,
+   "en": "Paul is a fast runner, so he easily won the **race**.",
+   "faJudged": "پل یک دویدن سریع است، پس به راحتی مسابقه را برد.",
+   "faCurrent": "پل یک دویدن سریع است، پس به راحتی **مسابقه** را برد.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [
+    "r10.boldPair"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "باز-افزایی جفت bold روی «مسابقه» (race — won the race) عین مبدأ"
+   },
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-023",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-146",
+   "gk": "9f2d31f2",
+   "fields": [
+    "u23|w.17.example"
+   ],
+   "fanout": 1,
+   "en": "The hunter raised his gun to **shoot** at the target.",
+   "faJudged": "شکارچند تفنگش را بالا برد تا به هدف **شلیک** کند.",
+   "faCurrent": "شکارچند تفنگش را بالا برد تا به هدف **شلیک** کند.",
+   "judgeReason": "خطای نگارشی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-024",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-149",
+   "gk": "edcd01cb",
+   "fields": [
+    "u22|w.8.example"
+   ],
+   "fanout": 1,
+   "en": "He **earns** his living as a chef in a great restaurant.",
+   "faJudged": "او در یک رستوران عالی به عنوان آشپز **درآمد** کسب می‌کند.",
+   "faCurrent": "او در یک رستوران عالی به عنوان آشپز **درآمد** کسب می‌کند.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-025",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-150",
+   "gk": "e32a8ec6",
+   "fields": [
+    "u23|w.8.example"
+   ],
+   "fanout": 1,
+   "en": "The two shoes **matched**. They looked the same.",
+   "faJudged": "دو کفش **هماهنگ** بودند. آن‌ها یکسان به نظر می‌رسیدند.",
+   "faCurrent": "دو کفش **هماهنگ** بودند. آن‌ها یکسان به نظر می‌رسیدند.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-026",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-156",
+   "gk": "a3c0f21e",
+   "fields": [
+    "u20|w.4.example"
+   ],
+   "fanout": 1,
+   "en": "I learned some **basic** English skills in school today.",
+   "faJudged": "امروز در مدرسه چند **اصلی** مهارت زبان انگلیسی یاد گرفتم.",
+   "faCurrent": "امروز در مدرسه چند **اصلی** مهارت زبان انگلیسی یاد گرفتم.",
+   "judgeReason": "انحراف معنایی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-027",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-176",
+   "gk": "30367859",
+   "fields": [
+    "u01|w.13.example"
+   ],
+   "fanout": 1,
+   "en": "I **love** my family very much.",
+   "faJudged": "من **عشق** زیادی به خانواده‌ام دارم.",
+   "faCurrent": "من **عشق** زیادی به خانواده‌ام دارم.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-028",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-185",
+   "gk": "5e849609",
+   "fields": [
+    "u29|w.4.example"
+   ],
+   "fanout": 1,
+   "en": "I like sky-**diving** from an airplane.",
+   "faJudged": "من **پاراگلایدرسواری** از روی هواپیما را دوست دارم.",
+   "faCurrent": "من **پاراگلایدرسواری** از روی هواپیما را دوست دارم.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-029",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-193",
+   "gk": "19ec9a27",
+   "fields": [
+    "u29|w.8.example"
+   ],
+   "fanout": 1,
+   "en": "I will **lead** you to the right place.",
+   "faJudged": "من شما را به **مکان** درست راهنمایی خواهم کرد.",
+   "faCurrent": "من شما را به **مکان** درست راهنمایی خواهم کرد.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-030",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-203",
+   "gk": "d0f56420",
+   "fields": [
+    "u21|w.20.example"
+   ],
+   "fanout": 1,
+   "en": "She owned shoes of **various** styles.",
+   "faJudged": "او صندل‌هایی با **مختلف** استایل داشت.",
+   "faCurrent": "او صندل‌هایی با **مختلف** استایل داشت.",
+   "judgeReason": "انحراف معنایی جدی",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [],
+   "repairApplied": null,
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-031",
+   "type": "judgment-machine",
+   "sampleId": "4EWA4W2S-233",
+   "gk": "7b098313",
+   "fields": [
+    "u24|w.6.example"
+   ],
+   "fanout": 1,
+   "en": "Go in this **direction** for 10 minutes, and you will get to the river.",
+   "faJudged": "به این **سمت** ۱۰ دقیقه بروید، و به رIVER خواهید رسید.",
+   "faCurrent": "به این **سمت** ۱۰ دقیقه بروید، و به رودخانه خواهید رسید.",
+   "judgeReason": "متن گمراه‌کننده",
+   "judgeLabel": "ماشینی (GLM — seed 20261223) — نه داوری انسانی",
+   "sweepOverlap": [
+    "intraWordLatin"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "آلودگی نیم‌واژه‌ای «رIVER» (ر+IVER — the river) ⇒ «رودخانه» — نگهداشت bold **سمت** (direction)"
+   },
+   "status": "OPEN"
+  },
+  {
+   "caseId": "4EWCASE-032",
+   "type": "mechanical-fixed-owner-reopenable",
+   "sampleId": null,
+   "gk": "8f516749",
+   "fields": [
+    "u30|w.10.example"
+   ],
+   "fanout": 1,
+   "en": "He used the pictures as **evidence** that UFOs are real.",
+   "faJudged": "او از تصاویر به عنوان **شواهد** استفاده کرد که UFOها واقعی هستند.",
+   "faCurrent": "او از تصاویر به عنوان **شواهد** استفاده کرد که UFO‌ها واقعی هستند.",
+   "judgeReason": null,
+   "judgeLabel": "نمونه‌گیری‌نشده (خارج از n=۲۳۴ — seed 20261223) — یافتهٔ مکانیکی sweep (intraWordLatin) — مواد §D-۱: محتمل-مشروع — بازداوری مالک باز",
+   "sweepOverlap": [
+    "intraWordLatin"
+   ],
+   "repairApplied": {
+    "method": "mechanical-definitive",
+    "note": "هم‌جوارگی سرواژه-پس‌وند «UFOها» ⇒ «UFO‌ها» (درج ZWNJ U+200C) — نگهداشت سرواژهٔ لاتین عین مبدأ (EN «UFOs» — R10 نام‌خاص/معادل-ندار مشروع مواد §D-۱) + رفع یافتهٔ مکانیکی هم‌جوارگی — مورد محتمل-مشروع — بازداوری مالک باز (رجیستری همیشه‌باز)"
+   },
+   "status": "OPEN",
+   "ownerReopenNote": "مواد G4-W2 §D-۱: «محتمل-مشروع — بازداوری مالک باز» — در صورت رأی مالک به مشروعیت حالت پیشا-ZWNJ، برگرداندن با یک تعمیر معکوس بایت‌به‌بیت مستند انجام می‌شود"
+  }
+ ]
+}
