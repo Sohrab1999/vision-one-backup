@@ -1,0 +1,361 @@
+{
+  "proof": "4ew1-a4-w3-repair-verify",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "method": "راستی‌آزمایی مستقل صفر-AI — بازپیاده‌سازی مستقل (صفر import از اسکریپت مجری) — جمعیت/EN/طبقه‌بندی نقش/اجازه‌نامه‌ها/زنجیرهٔ حواله/آشکارسازها/R10/رجیستری/مرزها از منابع اولیه",
+  "authority": {
+    "trace": "1a2a9834ae154985",
+    "option": "①",
+    "decisionDoc": "docs/qa/4ew1-g4-w3-decision-2026-12-24.md"
+  },
+  "axes": [
+    {
+      "id": "population-fail-closed",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 2405,
+        "fieldChars": 128320,
+        "expect": {
+          "fieldSegments": 2405,
+          "fieldChars": 128320,
+          "unique": 2304,
+          "uniqueChars": 123982
+        }
+      }
+    },
+    {
+      "id": "unique-population",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 2304,
+        "uniqueChars": 123982
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w3-complete",
+        "faNew": 2405,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-en-byte-identity",
+      "verdict": "PASS",
+      "detail": {
+        "drift": 0,
+        "unique": 2304
+      }
+    },
+    {
+      "id": "pre-cache-from-head",
+      "verdict": "PASS",
+      "detail": {
+        "headCacheUniques": 2304
+      }
+    },
+    {
+      "id": "findings-324",
+      "verdict": "PASS",
+      "detail": {
+        "findings": 324
+      }
+    },
+    {
+      "id": "independent-classification-complete",
+      "verdict": "PASS",
+      "detail": {
+        "counts": {
+          "ECHO": 68,
+          "WORDPROMPT": 34,
+          "DEFINPROMPT": 5,
+          "WORDOPT": 10,
+          "WORDPAIR": 18,
+          "WORDPUZZLE": 20,
+          "CROSSWORD": 6,
+          "WORDGROUP": 5,
+          "OTHER": 55,
+          "GRIDU02": 6,
+          "CHECKMECH": 13,
+          "BLANK": 75,
+          "LETTERREG": 9
+        }
+      }
+    },
+    {
+      "id": "plan-union-324",
+      "verdict": "PASS",
+      "detail": {
+        "planSize": 324,
+        "findings": 324
+      }
+    },
+    {
+      "id": "plan-verbatim-matches-independent",
+      "verdict": "PASS",
+      "detail": {
+        "planVerbatim": 88,
+        "derivedVerbatimFaEqualsEn": 90,
+        "counts": {
+          "ECHO": 68,
+          "WORDPROMPT": 34,
+          "DEFINPROMPT": 5,
+          "WORDOPT": 10,
+          "WORDPAIR": 18,
+          "WORDPUZZLE": 20,
+          "CROSSWORD": 6,
+          "WORDGROUP": 5,
+          "OTHER": 55,
+          "GRIDU02": 6,
+          "CHECKMECH": 13,
+          "BLANK": 75,
+          "LETTERREG": 9
+        }
+      }
+    },
+    {
+      "id": "plan-letter-registry-matches-independent",
+      "verdict": "PASS",
+      "detail": {
+        "plan": 9,
+        "derived": 9
+      }
+    },
+    {
+      "id": "plan-underline-registry-matches-independent",
+      "verdict": "PASS",
+      "detail": {
+        "derived": [
+          "fb56bdc3"
+        ]
+      }
+    },
+    {
+      "id": "mechanical-chain-of-custody",
+      "verdict": "PASS",
+      "detail": {
+        "count": 74,
+        "bad": []
+      }
+    },
+    {
+      "id": "api-targets-structure-valid",
+      "verdict": "PASS",
+      "detail": {
+        "targets": 151,
+        "bad": []
+      }
+    },
+    {
+      "id": "post-sweep-untranslated-defect-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 90,
+        "verbatimAllow": 93,
+        "defect": []
+      }
+    },
+    {
+      "id": "post-sweep-foreign-script-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 0
+      }
+    },
+    {
+      "id": "post-sweep-mixed-ratio-defect-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 20,
+        "defect": []
+      }
+    },
+    {
+      "id": "post-sweep-intra-word-latin-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 0
+      }
+    },
+    {
+      "id": "post-sweep-bold-defect-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 2,
+        "allow": [
+          "fd4493b1",
+          "4daf0ae4"
+        ],
+        "defect": []
+      }
+    },
+    {
+      "id": "post-sweep-bold-parity-767",
+      "verdict": "PASS",
+      "detail": {
+        "en": 767,
+        "fa": 767
+      }
+    },
+    {
+      "id": "post-sweep-blank-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 0,
+        "checked": 269
+      }
+    },
+    {
+      "id": "post-sweep-num-prefix-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 0
+      }
+    },
+    {
+      "id": "post-sweep-letter-dot-defect-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 9,
+        "allow": 9
+      }
+    },
+    {
+      "id": "post-sweep-checkbox-zero",
+      "verdict": "PASS",
+      "detail": {
+        "raw": 0,
+        "checked": 191
+      }
+    },
+    {
+      "id": "boundary-bold-fd4493b1-source-cross-sentence",
+      "verdict": "PASS",
+      "detail": {
+        "note": "bold مبدأ «standards. Prove» نقطهٔ میان‌جمله‌ای دارد"
+      }
+    },
+    {
+      "id": "boundary-bold-4daf0ae4-phrasal-split",
+      "verdict": "PASS",
+      "detail": {
+        "note": "فعل عبارتی دو-جفت figure…out"
+      }
+    },
+    {
+      "id": "registry-fidelity",
+      "verdict": "PASS",
+      "detail": {
+        "totalCases": 155,
+        "typeCounts": {
+          "judgment-machine": 50,
+          "boundary-letter-fa-variant": 9,
+          "reclassification-proposed-verbatim": 88,
+          "boundary-bold-source-markup": 2,
+          "threshold-artifact-underline": 1,
+          "mechanical-fixed-owner-reopenable": 5
+        },
+        "bad": []
+      }
+    },
+    {
+      "id": "registry-judgment-fidelity",
+      "verdict": "PASS",
+      "detail": {
+        "sampleFails": 50,
+        "judgmentCases": 50
+      }
+    },
+    {
+      "id": "registry-newly-observed-census",
+      "verdict": "PASS",
+      "detail": {
+        "typo": [
+          14,
+          14
+        ],
+        "drift": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "id": "porcelain-subset-of-declared",
+      "verdict": "PASS",
+      "detail": {
+        "entries": 16,
+        "undeclared": []
+      }
+    },
+    {
+      "id": "protected-paths-untouched",
+      "verdict": "PASS",
+      "detail": {
+        "touched": [],
+        "protected": 11
+      }
+    },
+    {
+      "id": "pre-wave-sweep-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "sha": "42aced81"
+      }
+    },
+    {
+      "id": "sample-historical-intact",
+      "verdict": "PASS",
+      "detail": {
+        "sha": "135c3a24"
+      }
+    },
+    {
+      "id": "generated-at-preserved",
+      "verdict": "PASS",
+      "detail": {
+        "generatedAt": "2026-12-24T12:58:06.441Z",
+        "repairedAt": "2026-12-24T21:01:47.196Z"
+      }
+    },
+    {
+      "id": "repair-sweep-artifact-consistent",
+      "verdict": "PASS",
+      "detail": {
+        "allZero": true,
+        "parity": {
+          "en": 767,
+          "fa": 767,
+          "equal": true
+        }
+      }
+    }
+  ],
+  "allPass": true,
+  "counts": {
+    "population": 2405,
+    "unique": 2304,
+    "findings": 324,
+    "mechanical": 74,
+    "api": 151,
+    "verbatim": 88,
+    "registryCases": 155
+  },
+  "classificationCounts": {
+    "ECHO": 68,
+    "WORDPROMPT": 34,
+    "DEFINPROMPT": 5,
+    "WORDOPT": 10,
+    "WORDPAIR": 18,
+    "WORDPUZZLE": 20,
+    "CROSSWORD": 6,
+    "WORDGROUP": 5,
+    "OTHER": 55,
+    "GRIDU02": 6,
+    "CHECKMECH": 13,
+    "BLANK": 75,
+    "LETTERREG": 9
+  },
+  "law": "کلاس پابرجا FA-NEW — FA-REVIEWED صفر — A5 ⛔ فقط فرمان مستقل مالک — رجیستری‌های همیشه‌باز W1/W2 دست‌خوردهٔ صفر"
+}

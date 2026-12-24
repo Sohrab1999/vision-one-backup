@@ -1,0 +1,132 @@
+{
+  "proof": "recovery102",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "event": "ریست پنهان #۶۲ — بیست‌ودومین بازگشت به لنگر O6 193269b — عقب از ریموت 9fdd302 (سربرگ ۲۱۷مین — A4-W3 + مواد G4-W3 §A..§G)",
+  "authority": {
+    "trace": "1a2a9834ae154985",
+    "step": "فرمان مالک «پذیرش و ادامه» روی مواد G4-W3 — گزینهٔ ① (توصیهٔ مجری: پذیرش W3 + موج اصلاح هدفمند W3 سپس A5 فقط با فرمان مستقل) — عین گرامر رأی‌های G4-W1/G4-W2"
+  },
+  "phase1Recorded": {
+    "method": "hash-to-hash تمام فایل‌های مرتبط (index کهنه 193269b ∪ ریموت 9fdd302 ∪ untracked-غیرمستثنی) — شمارش blob sha1",
+    "preHead": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "remoteTip": "9fdd3026e2fced71190b6b00b77305ba5fa7bd55",
+    "ancestorChecks": {
+      "anchor2ba089b": "ANCESTOR-YES",
+      "preResetHead193269b": "ANCESTOR-YES (بیست‌ودومین بازگشت به لنگر O6 — ریست پنهان #۶۲ — سازوکار نامعلوم — ثبت صادقانه)"
+    },
+    "identicalToRemote": 6200,
+    "staleOld": [],
+    "uniqueContent": [],
+    "diskOnlyUntracked": 0,
+    "trackedMissingOnDisk": 0,
+    "dbNote": "db سالم از پیش: دیسک 078ec6ec/۶٬۳۰۳٬۷۴۴B/mtime ۲۰۲۶-۱۲-۲۴T۱۲:۱۷:۴۲Z == blob ریموت tracked — الگوی #۵۹/#۶۱ — صفر کپی بیمه‌ای لازم بود",
+    "cleanestPossibleDivergence": "درخت کار بایت‌به‌بیت == درخت ریموت — ریست فقط HEAD+index را عقب برده بود (الگوی mixed-reset)"
+  },
+  "phase2": {
+    "script": "scripts/qa/recovery102-proof.mjs",
+    "axes": [
+      {
+        "id": "head-equals-remote",
+        "verdict": "PASS",
+        "detail": {
+          "head": "9fdd3026e2fced71190b6b00b77305ba5fa7bd55",
+          "remote": "9fdd3026e2fced71190b6b00b77305ba5fa7bd55"
+        }
+      },
+      {
+        "id": "anchor-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "anchor": "2ba089b",
+          "remoteTip": "9fdd3026"
+        }
+      },
+      {
+        "id": "pre-reset-head-ancestor",
+        "verdict": "PASS",
+        "detail": {
+          "oldHead": "193269b7",
+          "remoteTip": "9fdd3026"
+        }
+      },
+      {
+        "id": "no-undeclared-divergence",
+        "verdict": "PASS",
+        "detail": {
+          "relevant": 6204,
+          "same": 6200,
+          "declaredDiff": [],
+          "declaredDiskOnly": [
+            "docs/qa/4ew1-a4-w3-repair-plan-2026-12-24.json",
+            "docs/qa/4ew1-g4-w3-decision-2026-12-24.md",
+            "docs/qa/recovery102-proof-2026-12-24.json",
+            "scripts/qa/recovery102-proof.mjs"
+          ],
+          "undeclaredDiff": [],
+          "undeclaredDiskOnly": 0,
+          "missing": 0
+        }
+      },
+      {
+        "id": "in-flight-observed-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "declaredList": 15,
+          "observed": 4,
+          "undeclared": [],
+          "note": "مستندات report/decision/registry/SNAPSHOT/worklog/roadmap پس از اجرای همین پروب نوشته می‌شوند — عضویت‌شان در IN_FLIGHT اعلان آینده است؛ محور فقط واگرایی اعلان‌نشده را مردود می‌کند"
+        }
+      },
+      {
+        "id": "db-official-healthy",
+        "verdict": "PASS",
+        "detail": {
+          "trackedBlob": "078ec6ec",
+          "bytes": 6303744,
+          "note": "db ناهنجار نبود (الگوی #۵۹/#۶۱): دیسک از پیش == blob سالم tracked 078ec6ec/۶٬۳۰۳٬۷۴۴B — reset --hard FF محتوا را بایت‌به‌بیت ثابت نگه داشت"
+        }
+      },
+      {
+        "id": "db-phase1-no-abnormality-insurance-not-required",
+        "verdict": "PASS",
+        "detail": {
+          "phase1Recorded": "فاز۱ (پیشا-reset — اسکریپت یک‌بارمصرف خارج-ریپو /home/z/recovery62-compare.mjs — روش در worklog ثبت شد): ۶٬۲۰۰ یکسان / ۰ کهنه / ۰ محتوای-یگانه / ۰ فقط-دیسک / ۰ غایب — db دیسک 078ec6ec/۶٬۳۰۳٬۷۴۴B/mtime ۲۰۲۶-۱۲-۲۴T۱۲:۱۷:۴۲Z == blob ریموت — صفر ناهنجاری ⇒ صفر کپی بیمه‌ای (صفر دارایی از دست رفت)",
+          "insuranceCopy": null
+        }
+      },
+      {
+        "id": "porcelain-subset-of-declared",
+        "verdict": "PASS",
+        "detail": {
+          "entries": 4,
+          "undeclared": []
+        }
+      }
+    ],
+    "allPass": true,
+    "inFlightDeclared": [
+      "scripts/qa/recovery102-proof.mjs",
+      "docs/qa/recovery102-proof-2026-12-24.json",
+      "docs/qa/4ew1-g4-w3-decision-2026-12-24.md",
+      "docs/qa/4ew1-a4-w3-repair-plan-2026-12-24.json",
+      "scripts/4ew1-a4-w3-repair.mjs",
+      "scripts/qa/4ew1-a4-w3-repair-verify.mjs",
+      "docs/qa/4ew1-a4-w3-repair-sweep-2026-12-24.json",
+      "docs/qa/4ew1-a4-w3-repair-proof-2026-12-24.json",
+      "docs/qa/4ew1-a4-w3-case-registry-2026-12-24.json",
+      "docs/qa/4ew1-a4-w3-repair-report-2026-12-24.md",
+      "docs/qa/4ew1-a4-w3-fa-2026-12-24.json",
+      "docs/SNAPSHOT.md",
+      "worklog.md",
+      "نقشه راه ها/فهرست-مستندات.md",
+      "نقشه راه ها/نقشه-راه-استخراج-باکیفیت-4000-Essential-English-Words-Book-1-2026-12-21.md"
+    ]
+  },
+  "reset": {
+    "method": "git reset --hard backup/main (FF — صفر rewrite)",
+    "headBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+    "headAfter": "9fdd3026e2fced71190b6b00b77305ba5fa7bd55"
+  },
+  "law": "صفرتلفاتی — صفر reset/rebase/force به عقب — db رسمی tracked سالم == ریموت — کار نشست به‌صورت اعلان‌شدهٔ IN_FLIGHT و پسا-commit به ریموت می‌رود"
+}

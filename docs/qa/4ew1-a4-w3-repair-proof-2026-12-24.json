@@ -1,0 +1,301 @@
+{
+  "proof": "4ew1-a4-w3-repair",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "authority": {
+    "trace": "1a2a9834ae154985",
+    "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574",
+    "channel": "zai-web",
+    "option": "① (توصیهٔ مجری) — رأی مالک: «پذیرش و ادامه» + «گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی — ۱۰بندی]»",
+    "scope": "پذیرش W3 + موج اصلاح هدفمند W3 (۳۲۴ یافته — بازترجمهٔ کنترل‌شده + تعمیر مکانیکی + رجیستری همیشه‌باز) — سپس A5 فقط با فرمان مستقل مالک"
+  },
+  "decisionDoc": "docs/qa/4ew1-g4-w3-decision-2026-12-24.md",
+  "contract": "4ew1-a4-fa-w3-v1",
+  "planFile": "docs/qa/4ew1-a4-w3-repair-plan-2026-12-24.json",
+  "phase0": {
+    "method": "بازتولید sweep پیشا-موج از کش == sweep-W3 ثبت‌شده (fail-closed بایت‌به‌بیت)",
+    "preCounts": {
+      "untranslated": 158,
+      "foreignScript": 15,
+      "mixedRatio": 64,
+      "intraWordLatin": 3,
+      "boldPairMismatch": 48,
+      "boldPairsChecked": 369,
+      "boldPairTotalEn": 767,
+      "boldPairTotalFa": 782.5,
+      "blankMismatch": 80,
+      "blanksChecked": 269,
+      "numberPrefixMismatch": 7,
+      "numberPrefixChecked": 584,
+      "letterDotMismatch": 14,
+      "letterDotChecked": 126,
+      "checkboxMismatch": 0,
+      "checkboxChecked": 191,
+      "qmarkLost": 0,
+      "qmarkChecked": 0
+    }
+  },
+  "unionCheck": {
+    "findings": 324,
+    "plan": 324,
+    "mechanical": 74,
+    "api": 151,
+    "verbatim": 88,
+    "registryBoundary": 12
+  },
+  "phase1": {
+    "mechanicalApplied": 74,
+    "types": {
+      "mechanical": 69,
+      "verbatim-restore": 5
+    },
+    "failClosed": "before==cache + validate(after) + verbatim==EN"
+  },
+  "phase2": {
+    "apiApplied": 150,
+    "byClass": {
+      "blank": 74,
+      "echo": 73,
+      "heavy": 3
+    },
+    "fallbacks": [],
+    "method": "GLM backend SDK — batch 3k + pacing 20s + ۳ راند اعتبارسنجی + split + single×۸ + fallback پیشوند (عین گرامر W1)",
+    "tokensPrinted": false
+  },
+  "phase3": {
+    "postWave": {
+      "untranslated": 90,
+      "foreignScript": 0,
+      "mixedRatio": 20,
+      "intraWordLatin": 0,
+      "boldPairMismatch": 2,
+      "boldPairsChecked": 369,
+      "boldPairTotalEn": 767,
+      "boldPairTotalFa": 767,
+      "blankMismatch": 0,
+      "blanksChecked": 269,
+      "numberPrefixMismatch": 0,
+      "numberPrefixChecked": 584,
+      "letterDotMismatch": 9,
+      "letterDotChecked": 126,
+      "checkboxMismatch": 0,
+      "checkboxChecked": 191,
+      "qmarkLost": 0,
+      "qmarkChecked": 0
+    },
+    "defects": {
+      "untranslated": 0,
+      "foreignScript": 0,
+      "mixedRatio": 0,
+      "intraWordLatin": 0,
+      "boldPairMismatch": 0,
+      "blankMismatch": 0,
+      "numberPrefixMismatch": 0,
+      "letterDotMismatch": 0,
+      "checkboxMismatch": 0,
+      "qmarkLost": 0
+    },
+    "allZero": true,
+    "parity": {
+      "en": 767,
+      "fa": 767
+    },
+    "allowLists": {
+      "verbatim": 93,
+      "letter": 9,
+      "bold": 2,
+      "underline": 1
+    }
+  },
+  "phase4": {
+    "cacheUpdated": "docs/qa/4ew1-a4-w3-fa-2026-12-24.json",
+    "sweepOut": "docs/qa/4ew1-a4-w3-repair-sweep-2026-12-24.json",
+    "generatedAtPreserved": "2026-12-24T12:58:06.441Z"
+  },
+  "phase5": {
+    "registryOut": "docs/qa/4ew1-a4-w3-case-registry-2026-12-24.json",
+    "totalCases": 155,
+    "newlyObserved": {
+      "corruptedGrids": [
+        {
+          "h": "63b14b36",
+          "fields": [
+            "u08|ex.A.item.10"
+          ],
+          "en": "__ __ __ __ __ __ __ __ __ me",
+          "fa": "__ ا __ ن __ گ __ ا __ ر __ م"
+        },
+        {
+          "h": "be89968e",
+          "fields": [
+            "u18|ex.C.item.6"
+          ],
+          "en": "6. Oranges __have__ a lot of vitamins. __ o __ __ __ __ n",
+          "fa": "۶. پرتقال‌ها **دارای** مقادیر زیادی ویتامین هستند. __ ح __ __ ت __ __"
+        },
+        {
+          "h": "6f7e3699",
+          "fields": [
+            "u23|ex.A.item.8"
+          ],
+          "en": "so __ __ __ ed",
+          "fa": "پس __ به __ آمد"
+        },
+        {
+          "h": "08b25949",
+          "fields": [
+            "u23|ex.A.item.12"
+          ],
+          "en": "__ __ __ __ __ r",
+          "fa": "__ عضو"
+        }
+      ],
+      "persianizedPrefix": [
+        "ed651d7a",
+        "56424d05",
+        "3ae2a669",
+        "f9a717a1",
+        "081f21f5",
+        "82288513",
+        "0bce019a",
+        "d6172ff8",
+        "49a5c14a",
+        "4a005b76",
+        "a4194b23",
+        "7b85a811",
+        "f6994d90",
+        "35785466",
+        "86e1d556",
+        "bee0df80",
+        "116193b5",
+        "dd6cd2bc",
+        "fcce8b26",
+        "3e85adc0",
+        "aacb72d3",
+        "82490cdb",
+        "95c58987",
+        "2c4db8b2",
+        "cc596933",
+        "aef86268",
+        "b43edd5a",
+        "eb993bb8",
+        "56e983b8",
+        "674d0308",
+        "e93f5381",
+        "27dcc2bf",
+        "70a185c0",
+        "5b2d8a0d",
+        "c436e682",
+        "8df6302b",
+        "22f862ab",
+        "7ea8cf70",
+        "af4ef1fb",
+        "eebbd8c0",
+        "84d591a3",
+        "42a601c8",
+        "1f3a15e6",
+        "9d11952c",
+        "2a9981e0",
+        "82eac7f3",
+        "111ae1f1",
+        "5159f180",
+        "26ff8791",
+        "aab168cb",
+        "18cb41f7",
+        "52d37fa7",
+        "d44c277b",
+        "de8d2ef6",
+        "73e08421",
+        "fb56bdc3",
+        "197b5b0e",
+        "9890e565",
+        "f40b177c",
+        "fb481f1a",
+        "8148518c",
+        "d2b28963",
+        "6d1a5c68",
+        "299008f2",
+        "acd1e128",
+        "705f68c3",
+        "76065adc",
+        "1c5680d7",
+        "d7f10673",
+        "d58dcc79",
+        "faf61b6f",
+        "84edd0f8",
+        "8c2dadd7",
+        "3516511a",
+        "030e21b0",
+        "73990628",
+        "2ecc9a1f",
+        "898d2520",
+        "a3af6245",
+        "5bc3b7a2",
+        "be89968e",
+        "b515bcf9",
+        "ac978a79",
+        "2ea667a8",
+        "40c41ef0",
+        "2950908e",
+        "cfb172e5",
+        "f2fd004b",
+        "d11c06e5",
+        "b508fcf4",
+        "ba52f9b5",
+        "7e7d6b6c",
+        "04ec7805",
+        "150021d5",
+        "c3ea1b20",
+        "7443578e",
+        "95ab1478",
+        "c68e524c",
+        "8d30ff9f",
+        "0821573e",
+        "3aa10129",
+        "9a615df4",
+        "3ac49589",
+        "98d51219",
+        "6b3c03d5",
+        "4eca4765",
+        "d31143db",
+        "5ad0e427",
+        "bb81efdb",
+        "b4b51938",
+        "35a37308",
+        "f53e9a57",
+        "24fe4fcb",
+        "b0d59b71",
+        "95afabd6",
+        "e77c8257",
+        "269f85b2"
+      ],
+      "typoAnkaboot": [
+        "f564804e",
+        "c4e67a74",
+        "cc24a9af",
+        "22c2a202",
+        "4daf0ae4",
+        "ba85f16d",
+        "46a32caf",
+        "94a96978",
+        "9582301c",
+        "13839183",
+        "babb74b2",
+        "a2afcf0a",
+        "ef1b8f8b",
+        "8b8ffeb4"
+      ],
+      "checkboxVariantDrift": [
+        "e4a0a97d",
+        "0602002e",
+        "e8879fb6",
+        "2ca569f0",
+        "675ee57c",
+        "126ac27b",
+        "263351fb"
+      ]
+    }
+  },
+  "law": "صفرتلفاتی — صفر تغییر src/data/4ew1 · کد محصول · API · Schema · db · UI · رجیستری قفسه — کش W3 فقط با تعمیرات مصوب ① — W1/W2 بایت‌به‌بیت — FA-REVIEWED صفر — A5 ⛔ فرمان مستقل مالک",
+  "durationMs": 155
+}
