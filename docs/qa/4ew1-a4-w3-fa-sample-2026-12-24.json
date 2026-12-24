@@ -1,0 +1,4447 @@
+{
+  "materials": "4ew1-a4-w3-fa-sample",
+  "step": "A4-W3",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "plan": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md",
+  "ownerCommand": {
+    "trace": "1a2a7f811b1ab951",
+    "g4W2Vote": "گزینهٔ ① — «سپس موج W3 فقط با فرمان مستقل مالک» (trace 1a2a7676814395f9)",
+    "vote": "موافقم ومیپذیرم / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن و در انتها [الزام حیاتی پایداری — ۱۰بندی] — زیر سربرگ تأیید-قفل W3"
+  },
+  "script": "scripts/4ew1-a4-w3-sample.mjs (tracked)",
+  "reproduce": "bun scripts/4ew1-a4-w3-sample.mjs --seed 20261224 --out docs/qa/4ew1-a4-w3-fa-sample-2026-12-24.json",
+  "method": "stratified (kind×length) روی رشته‌های یکتای پسا-ددوپ — n₀=384 با تصحیح جمعیت متناهی — mulberry32 seed 20261224 — بدون جایگزینی درون استرا — داوری GLM با ۴ معیار ثابت + سنتز دامنه‌محور اعلان‌شده — داوری ماشینی، نه داوری انسانی",
+  "population": {
+    "N": 2304,
+    "n": 329,
+    "n0Formula": "n = n₀/(1+(n₀−1)/N)",
+    "fanoutNote": "N = رشته‌های یکتا پسا-ددوپ؛ هر گاه یک رشته چند مصداق سطح-فیلد دارد، داوریِ یکتا به همهٔ مصداق‌ها تعمیم می‌یابد (fanout ذخیره شده)",
+    "strata": [
+      {
+        "key": "ex.item|medium",
+        "count": 428,
+        "sampled": 62
+      },
+      {
+        "key": "rc.question|medium",
+        "count": 68,
+        "sampled": 10
+      },
+      {
+        "key": "ex.item|short",
+        "count": 917,
+        "sampled": 131
+      },
+      {
+        "key": "rc.opt|short",
+        "count": 330,
+        "sampled": 48
+      },
+      {
+        "key": "rc.question|short",
+        "count": 57,
+        "sampled": 9
+      },
+      {
+        "key": "passage.line|long",
+        "count": 207,
+        "sampled": 30
+      },
+      {
+        "key": "ex.item|long",
+        "count": 72,
+        "sampled": 11
+      },
+      {
+        "key": "rc.opt|medium",
+        "count": 148,
+        "sampled": 21
+      },
+      {
+        "key": "passage.title|short",
+        "count": 30,
+        "sampled": 4
+      },
+      {
+        "key": "ex.instruction|medium",
+        "count": 21,
+        "sampled": 2
+      },
+      {
+        "key": "ex.instruction|long",
+        "count": 4,
+        "sampled": 0
+      },
+      {
+        "key": "rc.question|long",
+        "count": 6,
+        "sampled": 0
+      },
+      {
+        "key": "passage.line|medium",
+        "count": 11,
+        "sampled": 1
+      },
+      {
+        "key": "passage.line|short",
+        "count": 4,
+        "sampled": 0
+      },
+      {
+        "key": "rc.opt|long",
+        "count": 1,
+        "sampled": 0
+      }
+    ]
+  },
+  "results": {
+    "judgedCount": 329,
+    "unjudgedCount": 0,
+    "passCount": 279,
+    "failCount": 50,
+    "failRate": 0.152,
+    "stopRule": {
+      "threshold": 0.25,
+      "exceeded": false,
+      "action": "زیر خط توقف — مواد G4-W3 با توصیهٔ مجری"
+    },
+    "byKind": {
+      "ex.item": {
+        "total": 204,
+        "fail": 38
+      },
+      "rc.question": {
+        "total": 19,
+        "fail": 0
+      },
+      "rc.opt": {
+        "total": 69,
+        "fail": 7
+      },
+      "passage.line": {
+        "total": 31,
+        "fail": 5
+      },
+      "passage.title": {
+        "total": 4,
+        "fail": 0
+      },
+      "ex.instruction": {
+        "total": 2,
+        "fail": 0
+      }
+    },
+    "byLen": {
+      "medium": {
+        "total": 96,
+        "fail": 12
+      },
+      "short": {
+        "total": 192,
+        "fail": 32
+      },
+      "long": {
+        "total": 41,
+        "fail": 6
+      }
+    },
+    "failsDetail": [
+      {
+        "id": "4EWA4W3S-008",
+        "gk": "64a4f56c",
+        "kind": "ex.item",
+        "reason": "ترجمه ناقص"
+      },
+      {
+        "id": "4EWA4W3S-015",
+        "gk": "4c513912",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W3S-017",
+        "gk": "58d0b15d",
+        "kind": "ex.item",
+        "reason": "کاراکتر ناخوانا"
+      },
+      {
+        "id": "4EWA4W3S-022",
+        "gk": "ac978a79",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-024",
+        "gk": "e627935a",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-025",
+        "gk": "a71b46c2",
+        "kind": "ex.item",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4W3S-030",
+        "gk": "a95666bd",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-037",
+        "gk": "2e64c790",
+        "kind": "ex.item",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4W3S-038",
+        "gk": "a13489cb",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-039",
+        "gk": "5ee8cc88",
+        "kind": "ex.item",
+        "reason": "انحراف ساختاری"
+      },
+      {
+        "id": "4EWA4W3S-045",
+        "gk": "d7c8f0f0",
+        "kind": "ex.item",
+        "reason": "محرک در مقابل تولید"
+      },
+      {
+        "id": "4EWA4W3S-059",
+        "gk": "8838e1ee",
+        "kind": "ex.item",
+        "reason": "اضافی به معنی کافی"
+      },
+      {
+        "id": "4EWA4W3S-080",
+        "gk": "432b8f01",
+        "kind": "ex.item",
+        "reason": "ترجمه ناقص"
+      },
+      {
+        "id": "4EWA4W3S-084",
+        "gk": "7576431b",
+        "kind": "ex.item",
+        "reason": "ترجمهٔ ناقص گزینه‌ها"
+      },
+      {
+        "id": "4EWA4W3S-085",
+        "gk": "bcbdc8e7",
+        "kind": "ex.item",
+        "reason": "اضافه‌کاری در ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-086",
+        "gk": "e01d7e90",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-089",
+        "gk": "eb5d4486",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-090",
+        "gk": "7b85a811",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-099",
+        "gk": "6dd95100",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-109",
+        "gk": "0f08bacf",
+        "kind": "ex.item",
+        "reason": "عدم تطابق حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-113",
+        "gk": "d8319870",
+        "kind": "ex.item",
+        "reason": "عدم تطابق حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-116",
+        "gk": "89d652b9",
+        "kind": "ex.item",
+        "reason": "وجود نویسه‌های اسکریپت بیگانه"
+      },
+      {
+        "id": "4EWA4W3S-134",
+        "gk": "86e1d556",
+        "kind": "ex.item",
+        "reason": "عدم تطابق عدد"
+      },
+      {
+        "id": "4EWA4W3S-136",
+        "gk": "1ae66f01",
+        "kind": "ex.item",
+        "reason": "ترجمه ناقص"
+      },
+      {
+        "id": "4EWA4W3S-140",
+        "gk": "7dbdf6ef",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-141",
+        "gk": "7d8e8ce4",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-143",
+        "gk": "a1412ee9",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-145",
+        "gk": "603f7bfd",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-147",
+        "gk": "7d3d9e7a",
+        "kind": "ex.item",
+        "reason": "گزینهٔ اشتباه"
+      },
+      {
+        "id": "4EWA4W3S-149",
+        "gk": "e72ad51e",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-152",
+        "gk": "9be07338",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه"
+      },
+      {
+        "id": "4EWA4W3S-170",
+        "gk": "0ed82224",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه کلمه"
+      },
+      {
+        "id": "4EWA4W3S-174",
+        "gk": "c13f9c68",
+        "kind": "ex.item",
+        "reason": "اشتباه حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-176",
+        "gk": "18b3c1ca",
+        "kind": "ex.item",
+        "reason": "عدم ترجمه کلمه"
+      },
+      {
+        "id": "4EWA4W3S-180",
+        "gk": "71f0a42c",
+        "kind": "ex.item",
+        "reason": "اشتباه حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-188",
+        "gk": "53d68499",
+        "kind": "ex.item",
+        "reason": "ترجمه ناقص"
+      },
+      {
+        "id": "4EWA4W3S-198",
+        "gk": "24fe4fcb",
+        "kind": "ex.item",
+        "reason": "عدم تطابق ساختاری"
+      },
+      {
+        "id": "4EWA4W3S-214",
+        "gk": "d9f71af2",
+        "kind": "rc.opt",
+        "reason": "ترجمه نادرست demon"
+      },
+      {
+        "id": "4EWA4W3S-232",
+        "gk": "21e52e4e",
+        "kind": "rc.opt",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4W3S-236",
+        "gk": "4e255b26",
+        "kind": "rc.opt",
+        "reason": "عدم تطابق حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-237",
+        "gk": "3064761b",
+        "kind": "rc.opt",
+        "reason": "عدم تطابق حرف گزینه"
+      },
+      {
+        "id": "4EWA4W3S-238",
+        "gk": "d2df6377",
+        "kind": "rc.opt",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4W3S-240",
+        "gk": "bfa9b5e5",
+        "kind": "rc.opt",
+        "reason": "bold گم‌شده"
+      },
+      {
+        "id": "4EWA4W3S-249",
+        "gk": "e269a577",
+        "kind": "rc.opt",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-273",
+        "gk": "baf8498b",
+        "kind": "passage.line",
+        "reason": "خطای نگارشی"
+      },
+      {
+        "id": "4EWA4W3S-274",
+        "gk": "73838b23",
+        "kind": "passage.line",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W3S-277",
+        "gk": "76f6fe8e",
+        "kind": "passage.line",
+        "reason": "انحراف معنایی"
+      },
+      {
+        "id": "4EWA4W3S-283",
+        "gk": "adeb6730",
+        "kind": "passage.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-290",
+        "gk": "067bd359",
+        "kind": "passage.line",
+        "reason": "انحراف معنایی جدی"
+      },
+      {
+        "id": "4EWA4W3S-295",
+        "gk": "38338020",
+        "kind": "ex.item",
+        "reason": "انحراف معنایی جدی"
+      }
+    ]
+  },
+  "sweepOverlap": {
+    "sweepFile": "docs/qa/4ew1-a4-w3-sweep-2026-12-24.json",
+    "sampledFlagged": [
+      {
+        "id": "4EWA4W3S-001",
+        "gk": "55adabbf",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-004",
+        "gk": "c18501dd",
+        "verdict": "pass",
+        "flags": [
+          "r10.numberPrefix"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-008",
+        "gk": "64a4f56c",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-010",
+        "gk": "cd926914",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-013",
+        "gk": "5905db2e",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-016",
+        "gk": "30393bfb",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-030",
+        "gk": "a95666bd",
+        "verdict": "fail",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-031",
+        "gk": "c96c24d8",
+        "verdict": "pass",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-034",
+        "gk": "814902a5",
+        "verdict": "pass",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-036",
+        "gk": "522911c4",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-037",
+        "gk": "2e64c790",
+        "verdict": "fail",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-039",
+        "gk": "5ee8cc88",
+        "verdict": "fail",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-041",
+        "gk": "4e52b3d6",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-045",
+        "gk": "d7c8f0f0",
+        "verdict": "fail",
+        "flags": [
+          "r10.numberPrefix"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-053",
+        "gk": "3cb272a3",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-079",
+        "gk": "2be41373",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-080",
+        "gk": "432b8f01",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-084",
+        "gk": "7576431b",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-089",
+        "gk": "eb5d4486",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-099",
+        "gk": "6dd95100",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-135",
+        "gk": "875983fd",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-136",
+        "gk": "1ae66f01",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-137",
+        "gk": "3ab26f43",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-140",
+        "gk": "7dbdf6ef",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-141",
+        "gk": "7d8e8ce4",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-143",
+        "gk": "a1412ee9",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-145",
+        "gk": "603f7bfd",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-149",
+        "gk": "e72ad51e",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-151",
+        "gk": "915c08f5",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-152",
+        "gk": "9be07338",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-168",
+        "gk": "cf8eed8a",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-170",
+        "gk": "0ed82224",
+        "verdict": "fail",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-172",
+        "gk": "1d631cbf",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-176",
+        "gk": "18b3c1ca",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-185",
+        "gk": "c7c94837",
+        "verdict": "pass",
+        "flags": [
+          "untranslated"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-188",
+        "gk": "53d68499",
+        "verdict": "fail",
+        "flags": [
+          "untranslated",
+          "mixedRatio"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-266",
+        "gk": "6043faea",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-267",
+        "gk": "2f45d2a4",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-271",
+        "gk": "03d22b2e",
+        "verdict": "pass",
+        "flags": [
+          "foreignScript"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-273",
+        "gk": "baf8498b",
+        "verdict": "fail",
+        "flags": [
+          "intraWordLatin"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-280",
+        "gk": "537115c6",
+        "verdict": "pass",
+        "flags": [
+          "foreignScript"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-281",
+        "gk": "a079f491",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-282",
+        "gk": "5e13a101",
+        "verdict": "pass",
+        "flags": [
+          "r10.boldPair"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-294",
+        "gk": "8aa4e65f",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      },
+      {
+        "id": "4EWA4W3S-299",
+        "gk": "f69a4cb3",
+        "verdict": "pass",
+        "flags": [
+          "r10.blank"
+        ]
+      }
+    ]
+  },
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر (فقط داوری انسانی مالک) — داوری نمونه، ارجاع G4-W3 را جایگزین نمی‌کند — سنتز دامنه‌محور اعلان‌شده در داوری اعمال شد — A5 فقط با فرمان صریح بعدی مالک",
+  "sample": [
+    {
+      "id": "4EWA4W3S-001",
+      "gk": "55adabbf",
+      "en": "3. I like living ____________; it is an exciting place.",
+      "fa": "۳. من دوست دارم در **شهر** زندگی کنم؛ جایی هیجان‌انگیز است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-002",
+      "gk": "dd3c89a2",
+      "en": "6. We were scared because the dog __________.",
+      "fa": "6. ما می‌ترسیدیم چون سگ __________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-003",
+      "gk": "3ac7f15d",
+      "en": "d. a feeling that something is correct or true",
+      "fa": "d. احساس اینکه چیزی درست یا واقعی است",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-004",
+      "gk": "c18501dd",
+      "en": "10. □ a. An **instance** of kindness is sharing food.",
+      "fa": "○ a. **موردی** از مهربانی، به اشتراک گذاشتن غذاست.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-005",
+      "gk": "5f471448",
+      "en": "b. relationship between people who are friends",
+      "fa": "b. رابطه بین افرادی که دوستان هستند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-006",
+      "gk": "1d81c320",
+      "en": "□ a. because they are essential for good health",
+      "fa": "□ a. چون برای سلامتی خوب ضروری هستند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-007",
+      "gk": "5beb8638",
+      "en": "1. something of value that is given to the winner",
+      "fa": "1. چیزی با ارزش که به برنده داده می‌شود",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-008",
+      "gk": "64a4f56c",
+      "en": "c. reasonable or in a right way d. a way to solve a problem",
+      "fa": "c. reasonable or in a right way d. a way to solve a problem",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص"
+    },
+    {
+      "id": "4EWA4W3S-009",
+      "gk": "b841cde8",
+      "en": "3. This is a(n) __very normal__ morning. Nothing bad has happened.",
+      "fa": "3. این یک صبح __کاملاً معمولی__ است. اتفاق بدی نیفتاده است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-010",
+      "gk": "cd926914",
+      "en": "6. A borrower is a person who __________s something.",
+      "fa": "۶. یک گیرنده، شخصی است که چیزی **قرض** می‌گیرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-011",
+      "gk": "8c678ede",
+      "en": "1. He is **not dead**; I saw him yesterday.",
+      "fa": "1. او **مرده نیست**؛ دیروز او را دیدم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-012",
+      "gk": "048b53e0",
+      "en": "4. The bell __rang__, so we changed classes.",
+      "fa": "4. زنگ __به صدا درآمد__، پس کلاس‌هایمان را عوض کردیم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-013",
+      "gk": "5905db2e",
+      "en": "Do you like to ______________ hard math problems?",
+      "fa": "آیا دوست داری مسائل ریاضی سخت را **حل** کنی؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-014",
+      "gk": "259b5409",
+      "en": "7. Jesse is a very good __sports player__.",
+      "fa": "7. جسی یک **ورزشکار** بسیار خوب است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-015",
+      "gk": "4c513912",
+      "en": "5. My teacher will __make me want__ to get good grades.",
+      "fa": "5. معلم من مرا **میل** به گرفتن نمرات خوب خواهد کرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W3S-016",
+      "gk": "30393bfb",
+      "en": "If you break a ________, you will get seven years of bad luck.",
+      "fa": "اگر یک **آینه** بشکنی، هفت سال بدشانسی خواهی داشت.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-017",
+      "gk": "58d0b15d",
+      "en": "☐ b. There was a person buying something.",
+      "fa": "☐ b. یک شخص در حال خرید چیزی بود。",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "کاراکتر ناخوانا"
+    },
+    {
+      "id": "4EWA4W3S-018",
+      "gk": "2f59519b",
+      "en": "b. Many people like inventing new types of **vegetables**.",
+      "fa": "b. بسیاری از افراد دوست دارند انواع جدیدی از **سبزیجات** را اختراع کنند.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-019",
+      "gk": "439c8e19",
+      "en": "□ b. I made an **effort** to get the job done.",
+      "fa": "□ b. من **تلاش** کردم کار را انجام دهم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-020",
+      "gk": "2833de4e",
+      "en": "6. Who would you probably see at a meeting?",
+      "fa": "6. احتمالاً چه کسی را در یک **جلسه** می‌بینید؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-021",
+      "gk": "6d1a5c68",
+      "en": "3. Diane needs new **clothes** ______________.",
+      "fa": "۳. داینی به لباس‌های **جدید** ______________ نیاز دارد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-022",
+      "gk": "ac978a79",
+      "en": "8. Did you know that a __bird__ lays eggs? __ __ __ c k __ __",
+      "fa": "۸. می‌دانی که یک **مرغ** تخم می‌گذارد؟ __ __ __ ک __ __",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-023",
+      "gk": "389f522d",
+      "en": "5. The company will ____________ its new product.",
+      "fa": "5. شرکت محصول جدید خود را ____________ خواهد کرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-024",
+      "gk": "e627935a",
+      "en": "□ b. I decided to **leave** early so that I could be late.",
+      "fa": "□ b. من تصمیم گرفتم **ترک** کنم تا دیر برسم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-025",
+      "gk": "a71b46c2",
+      "en": "The ____________ of the rain was slippery roads.",
+      "fa": "«___________ باران، جاده‌های لغزنده بود.»",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4W3S-026",
+      "gk": "f5e8500f",
+      "en": "4. ☐ a. You can use **stairs** to go up inside a building.",
+      "fa": "4. ☐ a. می‌توانی از **پله‌ها** برای رفتن به بالا در یک ساختمان استفاده کنی.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-027",
+      "gk": "a76e2840",
+      "en": "□ b. I had an **operation** to fix my broken nose.",
+      "fa": "□ b. من برای ترمیم بین شکسته‌ام **عمل** کردم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-028",
+      "gk": "6a4c4331",
+      "en": "4. Give me a ____________ if you need help.",
+      "fa": "4. اگر نیاز به کمک داشتی به من ____________ بده.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-029",
+      "gk": "297b8c80",
+      "en": "1. It wasn’t right for the coach __________.",
+      "fa": "1. برای مربی درست نبود __________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-030",
+      "gk": "a95666bd",
+      "en": "I have to ____________ in school for four more years.",
+      "fa": "«من باید چهار سال دیگر در مدرسه **باقی** بمانم.»",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-031",
+      "gk": "c96c24d8",
+      "en": "a. a pool of liquid b. a part of the year",
+      "fa": "a. a pool of liquid b. a part of the year",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-032",
+      "gk": "40920814",
+      "en": "☐ a. We went to Rome. ☐ b. We like to stay home.",
+      "fa": "☐ a. ما به رم رفتیم. ☐ b. ما ترجیح می‌دهیم خانه بمانیم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-033",
+      "gk": "dbe87526",
+      "en": "We'll have chicken for ______________ tonight.",
+      "fa": "امشب مرغ برای ______________ می‌خوریم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-034",
+      "gk": "814902a5",
+      "en": "c. a high area of land d. to move easily and continuously",
+      "fa": "c. a high area of land d. to move easily and continuously",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-035",
+      "gk": "cb8c1639",
+      "en": "3. The house is very dirty, ______________ .",
+      "fa": "3. خانه خیلی کثیف است، ______________ .",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-036",
+      "gk": "522911c4",
+      "en": "2. The ____________ today is hot and sunny.",
+      "fa": "2. **آب‌وهوا** امروز گرم و آفتابی است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-037",
+      "gk": "2e64c790",
+      "en": "1. William wanted to __make__ a new thing. ___ ___ e ___ ___ ___",
+      "fa": "1. ویلیام می‌خواست یک چیز جدید ___ساخت___ کند. ___c___r___e___a___t___e",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4W3S-038",
+      "gk": "a13489cb",
+      "en": "☐ b. **Neighbors** are people who live far from you.",
+      "fa": "☐ b. **همسایه‌ها** افرادی هستند که دور از تو زندگی می‌کنند.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-039",
+      "gk": "5ee8cc88",
+      "en": "2. You can ____________ my hat, but you have to give it back to me.",
+      "fa": "۲. می‌توانی **از** کلاه من **استفاده** کنی، ولی باید دوباره به من پس بدهی.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "انحراف ساختاری"
+    },
+    {
+      "id": "4EWA4W3S-040",
+      "gk": "07a83ef2",
+      "en": "3. □ a. We put the **trash** outside so it could be taken away.",
+      "fa": "3. ○ a. ما **زباله‌ها** را بیرون گذاشتیم تا برداشته شوند.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-041",
+      "gk": "4e52b3d6",
+      "en": "Maybe a movie will give us more information than a ______________.",
+      "fa": "شاید یک فیلم اطلاعات بیشتری به ما بدهد تا یک **عکس**.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-042",
+      "gk": "f98c3782",
+      "en": "5. The dog seemed unhappy when ___________.",
+      "fa": "5. سگ ناراضی به نظر می‌رسید وقتی ___________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-043",
+      "gk": "ba91c590",
+      "en": "5. a. When a teacher **advises** her students, she does not help them.",
+      "fa": "5. a. وقتی معلمی به دانش‌آموزانش **توصیه** می‌کند، به آن‌ها کمک نمی‌کند.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-044",
+      "gk": "e76ba6be",
+      "en": "☐ b. Your **attitude** is the way you look.",
+      "fa": "☐ b. **نگرش** تو روش نگاه توست.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-045",
+      "gk": "d7c8f0f0",
+      "en": "5. □ a. The garbage truck came and **produced** some sunshine.",
+      "fa": "○ a. کامیون زباله آمد و کمی **آفتاب** تولید کرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "محرک در مقابل تولید"
+    },
+    {
+      "id": "4EWA4W3S-046",
+      "gk": "2ad3aa7a",
+      "en": "8. There is a __big difference__ between day and night.",
+      "fa": "8. تفاوت **بزرگی** بین روز و شب وجود دارد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-047",
+      "gk": "7ffc104b",
+      "en": "5. Did he put the table in the center of the room?",
+      "fa": "5. او میز را در **مرکز** اتاق گذاشت؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-048",
+      "gk": "ea0fb4b2",
+      "en": "5. Let's turn around and go back, ________ .",
+      "fa": "5. برگردیم و به عقب برویم، ________ .",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-049",
+      "gk": "069471aa",
+      "en": "b. I **lowered** the box onto the ground.",
+      "fa": "b. من جعبه را روی زمین **پایین آوردم**.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-050",
+      "gk": "5d90a4c0",
+      "en": "I accidentally ________________ my phone in the snow.",
+      "fa": "من تصادفاً گوشی‌ام را در برف ________________ کردم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-051",
+      "gk": "2d9dcec4",
+      "en": "6. Clara is a __person in a group__ of the running club.",
+      "fa": "6. کلارا یکی از **اعضای** باشگاه دویدن است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-052",
+      "gk": "a9b17205",
+      "en": "It's snowing, so let's eat at ______________.",
+      "fa": "برف می‌بارد، پس بیایید در ______________ غذا بخوریم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-053",
+      "gk": "3cb272a3",
+      "en": "Each ________ will receive a t-shirt and a sticker.",
+      "fa": "هر **شرکت‌کننده** یک تی‌شرت و یک استیکر دریافت خواهد کرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-054",
+      "gk": "8bc01355",
+      "en": "☐ b. Black usually **represents** happiness.",
+      "fa": "☐ ب. سیاه معمولاً **نماد** شادی است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-055",
+      "gk": "7c6e49aa",
+      "en": "3. She has a good **way of thinking about things**.",
+      "fa": "3. او یک **روش خوب برای فکر کردن درباره چیزها** دارد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-056",
+      "gk": "ea56ab7e",
+      "en": "3. We will **go to other places** this coming fall.",
+      "fa": "3. ما در پاییز آینده **به مکان‌های دیگر خواهیم رفت**.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-057",
+      "gk": "6b79ec90",
+      "en": "The artist created a piece of ______________ for the gallery.",
+      "fa": "هنرمند یک قطعه ______________ برای گالری ساخت.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-058",
+      "gk": "af953f22",
+      "en": "1. Something completely different _______.",
+      "fa": "1. کاملاً متفاوت _______.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-059",
+      "gk": "8838e1ee",
+      "en": "b. If a man has **extra** socks, he does not have enough.",
+      "fa": "b. اگر مردی **اضافی** جوراب داشته باشد، جوراب کافی ندارد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "fail",
+      "reason": "اضافی به معنی کافی"
+    },
+    {
+      "id": "4EWA4W3S-060",
+      "gk": "08db4ef9",
+      "en": "1. a. exciting b. enjoy c. dislike d. disapprove",
+      "fa": "1. a. هیجان‌انگیز b. لذت بردن c. نپسندیدن d. مخالفت کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-061",
+      "gk": "cedbb71f",
+      "en": "2. a. shout b. carefully c. create d. laugh",
+      "fa": "2. a. فریاد b. با احتیاط c. ساخت d. خنده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-062",
+      "gk": "1d6687a9",
+      "en": "He was ____________ when he got the best score.",
+      "fa": "«او وقتی بهترین نمره را گرفت، ___________ بود.»",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-063",
+      "gk": "d1cee600",
+      "en": "How might people cook and eat vegetables?",
+      "fa": "مردم چگونه می‌توانند سبزیجات را بپزند و بخورند؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-064",
+      "gk": "ec9abbab",
+      "en": "Why did Zeus turn Argos into a group of stars?",
+      "fa": "چرا زئوس آرگوس را به گروهی از ستارگان تبدیل کرد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-065",
+      "gk": "4862b0b5",
+      "en": "How did the nurse know Katy did not feel well?",
+      "fa": "پرستار چگونه متوجه شد کتی خوب احساس نمی‌کند؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-066",
+      "gk": "565ee033",
+      "en": "What planets did Lee see in the photographs?",
+      "fa": "سیاراتی که لی در عکس‌ها دید چه بود؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-067",
+      "gk": "9ab2738b",
+      "en": "What was the last thing the Sky did in the story?",
+      "fa": "آخرین کاری که آسمان در داستان کرد چه بود؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-068",
+      "gk": "e9e26f0b",
+      "en": "What are service dogs trained to do when a person needs medical help?",
+      "fa": "سگ‌های خدماتی برای چه کاری آموزش می‌بینند وقتی شخصی به کمک پزشکی نیاز دارد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-069",
+      "gk": "36f4cf74",
+      "en": "Why does the bird make a deal instead of flying away?",
+      "fa": "چرا پرنده به جای فرار، یک معامله انجام می‌دهد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-070",
+      "gk": "ef1b8f8b",
+      "en": "What is the spider's response to the bird's answer?",
+      "fa": "واکنش عنکبووت به پاسخ پرنده چیست؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-071",
+      "gk": "3b17dec5",
+      "en": "What did Stacie start to like about the camp?",
+      "fa": "چه چیزی را در مورد کمپ استیسی شروع به دوست داشتن کرد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-072",
+      "gk": "8b8ffeb4",
+      "en": "What is the first thing the spider does when a bug gets into his web?",
+      "fa": "اولین کاری که عنکبووت وقتی حشره‌ای به تار او می‌افتد انجام می‌دهد، چیست؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-073",
+      "gk": "b215f1a7",
+      "en": "a. steal b. include c. amaze d. plate",
+      "fa": "a. دزدیدن b. شامل کردن c. شگفت‌زده کردن d. پِیت",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-074",
+      "gk": "6b396987",
+      "en": "b. natural",
+      "fa": "b. طبیعی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-075",
+      "gk": "07ad6eb3",
+      "en": "3. large from side to side",
+      "fa": "3. بزرگ از طرف به طرف",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-076",
+      "gk": "e96b13ef",
+      "en": "a. museum",
+      "fa": "ا. موزه",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-077",
+      "gk": "e5bbf7da",
+      "en": "a. in the future",
+      "fa": "a. در آینده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-078",
+      "gk": "71ff8eff",
+      "en": "3. ☐ a. The baby is an **adult**.",
+      "fa": "3. ☐ a. نوزاد یک **بزرگسال** است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-079",
+      "gk": "2be41373",
+      "en": "3. foot • • meter → ____________",
+      "fa": "3. foot • • meter → ____________",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-080",
+      "gk": "432b8f01",
+      "en": "c. a group",
+      "fa": "c. a group",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص"
+    },
+    {
+      "id": "4EWA4W3S-081",
+      "gk": "f1730d75",
+      "en": "c. in fact",
+      "fa": "c. در واقع",
+      "kind": "ex.item",
+      "fanout": 2,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-082",
+      "gk": "cbd7930a",
+      "en": "3. What do you look like?",
+      "fa": "3. تو به چه شکل هستی؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-083",
+      "gk": "3fb4eede",
+      "en": "c. correct",
+      "fa": "c. درست",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-084",
+      "gk": "7576431b",
+      "en": "1. a. cancel b. see c. notice d. own",
+      "fa": "1. a. cancel b. see c. notice d. own",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمهٔ ناقص گزینه‌ها"
+    },
+    {
+      "id": "4EWA4W3S-085",
+      "gk": "bcbdc8e7",
+      "en": "Let's ______________ email addresses.",
+      "fa": "بیایید ______________ آدرس‌های ایمیل را با هم مبادله کنیم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "اضافه‌کاری در ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-086",
+      "gk": "e01d7e90",
+      "en": "c. proof",
+      "fa": "c. مدرک",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-087",
+      "gk": "44394f41",
+      "en": "c. the ground moving",
+      "fa": "c. زمین در حال حرکت",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-088",
+      "gk": "8635215d",
+      "en": "1. It started to rain, ______________.",
+      "fa": "1. باران شروع به باریدن کرد، ______________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-089",
+      "gk": "eb5d4486",
+      "en": "c. in place of",
+      "fa": "c. in place of",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-090",
+      "gk": "7b85a811",
+      "en": "6. participant / tense",
+      "fa": "۶. شرکت‌کننده / تنش",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-091",
+      "gk": "cc00f566",
+      "en": "b. an agreement with another person",
+      "fa": "b. یک توافق با شخص دیگر",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-092",
+      "gk": "ed5a390c",
+      "en": "4. a. inside",
+      "fa": "4. a. داخل",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-093",
+      "gk": "de8d2ef6",
+      "en": "6. clothes / family",
+      "fa": "۶. لباس / خانواده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-094",
+      "gk": "7a2d26a3",
+      "en": "6. bilingual",
+      "fa": "6. دو زبانه",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-095",
+      "gk": "4a005b76",
+      "en": "4. natural / vague",
+      "fa": "۴. طبیعی / مبهم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-096",
+      "gk": "be8b8e2c",
+      "en": "3. Sarah **let** Tim go to the game.",
+      "fa": "3. سارا **اجازه** داد تیم به بازی برود.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-097",
+      "gk": "3b169483",
+      "en": "a. mix b. range c. populate d. recognize",
+      "fa": "a. ترکیب کردن b. طیف c. پر کردن d. تشخیص دادن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-098",
+      "gk": "b2b08e93",
+      "en": "1. That ________ is too high to climb.",
+      "fa": "1. آن ________ خیلی بلند است که بتوان آن را صعود کرد.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-099",
+      "gk": "6dd95100",
+      "en": "b. at any time",
+      "fa": "b. at any time",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-100",
+      "gk": "1aff4062",
+      "en": "a. wide b. period c. produce d. factory",
+      "fa": "a. وسیع b. دوره c. تولید کردن d. کارخانه",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-101",
+      "gk": "bc7fe91b",
+      "en": "a. a strong need for food",
+      "fa": "a. یک نیاز قوی برای غذا",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-102",
+      "gk": "d52462d9",
+      "en": "a. a strong feeling",
+      "fa": "a. یک احساس قوی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-103",
+      "gk": "613cef98",
+      "en": "b. to move",
+      "fa": "b. حرکت کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-104",
+      "gk": "07e5bd8d",
+      "en": "☐ a. I can control it",
+      "fa": "☐ a. می‌توانم آن را کنترل کنم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-105",
+      "gk": "3c66e30a",
+      "en": "☐ b. Yes, it is right in the middle.",
+      "fa": "☐ b. بله، دقیقاً در وسط است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-106",
+      "gk": "e0c72adf",
+      "en": "☐ a. the sun was so bright",
+      "fa": "☐ a. خورشید آنقدر تند بود",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-107",
+      "gk": "f9df8af3",
+      "en": "2. a. leave b. fly c. arrive d. swim",
+      "fa": "2. a. رفتن b. پرواز کردن c. رسیدن d. شنا کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-108",
+      "gk": "815950a4",
+      "en": "b. to float",
+      "fa": "b. شناور ماندن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-109",
+      "gk": "0f08bacf",
+      "en": "c. hot",
+      "fa": "پ. داغ",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-110",
+      "gk": "a0bae1bf",
+      "en": "4. overwhelm",
+      "fa": "4. غرق‌کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-111",
+      "gk": "73bc2f05",
+      "en": "a. sand",
+      "fa": "a. ماسه",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-112",
+      "gk": "a76310ab",
+      "en": "a. to move toward you",
+      "fa": "a. حرکت کردن به سمت شما",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-113",
+      "gk": "d8319870",
+      "en": "d. swimming pool",
+      "fa": "ت. استخر",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-114",
+      "gk": "5ad0e427",
+      "en": "1. suggest / advice",
+      "fa": "۱. پیشنهاد کردن / توصیه",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-115",
+      "gk": "598caf2e",
+      "en": "c. interested",
+      "fa": "c. علاقه‌مند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-116",
+      "gk": "89d652b9",
+      "en": "☐ a. Yes, and it is often locked.",
+      "fa": "☐ a. بله، و اغلب قفل است。",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "وجود نویسه‌های اسکریپت بیگانه"
+    },
+    {
+      "id": "4EWA4W3S-117",
+      "gk": "2e5fedfb",
+      "en": "6. Is lightning common here?",
+      "fa": "6. آیا صاعقه در اینجا رایج است؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-118",
+      "gk": "534aa2e7",
+      "en": "b. question",
+      "fa": "b. سؤال",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-119",
+      "gk": "d7ee4e31",
+      "en": "☐ b. he gives a description of airplanes",
+      "fa": "☐ b. او توصیفی از هواپیماها می‌دهد",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-120",
+      "gk": "7e2231c9",
+      "en": "d. a cooking appliance",
+      "fa": "d. یک دستگاه آشپزی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-121",
+      "gk": "2fc2e224",
+      "en": "b. He wants my advice",
+      "fa": "b. او توصیه من را می‌خواهد",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-122",
+      "gk": "94ca1852",
+      "en": "7. to let air in and out of your body",
+      "fa": "7. ورود هوا به بدن و خروج آن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-123",
+      "gk": "7ef7745e",
+      "en": "□ a. I return to the site of my birth",
+      "fa": "□ a. به مکان تولد خود برمی‌گردم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-124",
+      "gk": "21c35650",
+      "en": "b. now",
+      "fa": "b. حالا",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-125",
+      "gk": "ebc66cf6",
+      "en": "a. to feel awake",
+      "fa": "a. احساس بیداری",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-126",
+      "gk": "73b05a38",
+      "en": "b. might bring us peace",
+      "fa": "b. ممکن بود به ما صلح بیاورد",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-127",
+      "gk": "fbc1877b",
+      "en": "1. pocket",
+      "fa": "1. جیب",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-128",
+      "gk": "31225de5",
+      "en": "☐ b. I am over the limit",
+      "fa": "☐ b. من از محدودیت فراتر رفته‌ام",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-129",
+      "gk": "5ebc5753",
+      "en": "☐ b. No, it is in the other city.",
+      "fa": "☐ b. نه، در شهر دیگری است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-130",
+      "gk": "34124e49",
+      "en": "a. pattern b. single c. huge d. attend",
+      "fa": "a. الگو b. تنهای c. غول‌پیکر d. شرکت کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-131",
+      "gk": "c511559e",
+      "en": "c. an animal",
+      "fa": "c. یک حیوان",
+      "kind": "ex.item",
+      "fanout": 2,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-132",
+      "gk": "2adb2075",
+      "en": "4. Your phone will not work ___________.",
+      "fa": "4. تلفنت کار نخواهد کرد ___________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-133",
+      "gk": "8fb0be77",
+      "en": "a. lively",
+      "fa": "a. پرانرژی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-134",
+      "gk": "86e1d556",
+      "en": "9. sport / gulf",
+      "fa": "۹. ورزش / شکاف",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق عدد"
+    },
+    {
+      "id": "4EWA4W3S-135",
+      "gk": "875983fd",
+      "en": "5. dur • • ing → ____________",
+      "fa": "5. dur • • ing → ____________",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-136",
+      "gk": "1ae66f01",
+      "en": "d. a paper written for school",
+      "fa": "d. a paper written for school",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص"
+    },
+    {
+      "id": "4EWA4W3S-137",
+      "gk": "3ab26f43",
+      "en": "5. whe • • appear → ____________",
+      "fa": "5. whe • • appear → ____________",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-138",
+      "gk": "32171d2e",
+      "en": "c. down",
+      "fa": "c. پایین",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-139",
+      "gk": "dab5c4b4",
+      "en": "c __ __ __ __ __ __ __",
+      "fa": "__ ف __ ا __ ق __ ت",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-140",
+      "gk": "7dbdf6ef",
+      "en": "1. adult / doctor",
+      "fa": "1. adult / doctor",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-141",
+      "gk": "7d8e8ce4",
+      "en": "4. quite",
+      "fa": "4. quite",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-142",
+      "gk": "84c413af",
+      "en": "5. to make or create",
+      "fa": "5. ساختن یا ایجاد کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-143",
+      "gk": "a1412ee9",
+      "en": "4. bike / football",
+      "fa": "4. bike / football",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-144",
+      "gk": "150ad0c2",
+      "en": "3. to eat",
+      "fa": "3. خوردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-145",
+      "gk": "603f7bfd",
+      "en": "c. to not believed",
+      "fa": "c. to not believed",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-146",
+      "gk": "611947d6",
+      "en": "b. to use your eyes",
+      "fa": "b. استفاده از چشمانتان",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-147",
+      "gk": "7d3d9e7a",
+      "en": "c. healthy",
+      "fa": "پ. سالم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "گزینهٔ اشتباه"
+    },
+    {
+      "id": "4EWA4W3S-148",
+      "gk": "62bb6329",
+      "en": "1. If you are unusual, you are _______.",
+      "fa": "1. اگر تو عجیب باشی، تو _______ هستی.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-149",
+      "gk": "e72ad51e",
+      "en": "5. bother",
+      "fa": "5. bother",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-150",
+      "gk": "b4f04365",
+      "en": "c. in the past",
+      "fa": "c. در گذشته",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-151",
+      "gk": "915c08f5",
+      "en": "__ __ __ __ __ __ l",
+      "fa": "__ __ __ __ __ __ l",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-152",
+      "gk": "9be07338",
+      "en": "3. choose",
+      "fa": "3. choose",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه"
+    },
+    {
+      "id": "4EWA4W3S-153",
+      "gk": "47fdf18c",
+      "en": "9. How much did your shirt cost?",
+      "fa": "9. پیراهنت چقدر هزینه داشت؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-154",
+      "gk": "2595f5d0",
+      "en": "☐ b. they require a good dinner",
+      "fa": "☐ b. آنها یک شام خوب نیاز دارند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-155",
+      "gk": "8cda72fd",
+      "en": "☐ a. He uses helpful examples",
+      "fa": "☐ a. او از مثال‌های مفید استفاده می‌کند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-156",
+      "gk": "c234b4ca",
+      "en": "d. Walk",
+      "fa": "d. راه رفتن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-157",
+      "gk": "853a153f",
+      "en": "4. vague",
+      "fa": "4. مبهم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-158",
+      "gk": "be719568",
+      "en": "b. **Webs** are made by spiders.",
+      "fa": "ب. **تارهای عنکبوت** توسط عنکبوت‌ها ساخته می‌شود.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-159",
+      "gk": "a90a47ab",
+      "en": "5. a. wear b. drop c. use d. catch",
+      "fa": "5. a. پوشیدن b. انداختن c. استفاده کردن d. گرفتن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-160",
+      "gk": "14083e5d",
+      "en": "b. the top layer",
+      "fa": "b. لایهٔ بالایی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-161",
+      "gk": "b475e7c3",
+      "en": "4. What is your belief about ghosts?",
+      "fa": "4. **اعتقاد** تو درباره ارواح چیست؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-162",
+      "gk": "fb2a3da7",
+      "en": "a. a person who dislikes",
+      "fa": "a. کسی که از چیزی متنفر است",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-163",
+      "gk": "871c0195",
+      "en": "☐ a. Yes, he’s very nice.",
+      "fa": "☐ a. بله، او خیلی مهربان است.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-164",
+      "gk": "8272a233",
+      "en": "c. Soccer",
+      "fa": "c. فوتبال",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-165",
+      "gk": "c03a4cf8",
+      "en": "c. respond d. observe",
+      "fa": "c. پاسخ دادن d. مشاهده کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-166",
+      "gk": "c13a5606",
+      "en": "d. using two languages",
+      "fa": "d. استفاده از دو زبان",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-167",
+      "gk": "25a2b0ee",
+      "en": "c. Your father",
+      "fa": "c. پدرت",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-168",
+      "gk": "cf8eed8a",
+      "en": "4. expe • • ead → ______",
+      "fa": "4. expe • • ead → ______",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-169",
+      "gk": "0b6f64ab",
+      "en": "2. Will you go to the store?",
+      "fa": "2. به فروشگاه می‌روی؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-170",
+      "gk": "0ed82224",
+      "en": "6. deal",
+      "fa": "6. deal",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه کلمه"
+    },
+    {
+      "id": "4EWA4W3S-171",
+      "gk": "64d1e77c",
+      "en": "a. not made up",
+      "fa": "a. ساخته نشده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-172",
+      "gk": "1d631cbf",
+      "en": "Those kinds of bugs ________ me.",
+      "fa": "انواع آن حشرات **من** را اذیت می‌کنند.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-173",
+      "gk": "f368a0ca",
+      "en": "c. to treat the same",
+      "fa": "c. یکسان رفتار کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-174",
+      "gk": "c13f9c68",
+      "en": "d. maybe",
+      "fa": "ت. شاید",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "اشتباه حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-175",
+      "gk": "29e2c5ab",
+      "en": "1. Who should manage the classroom?",
+      "fa": "1. چه کسی باید کلاس درس را مدیریت کند؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-176",
+      "gk": "18b3c1ca",
+      "en": "a. something written for school",
+      "fa": "a. something written for school",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم ترجمه کلمه"
+    },
+    {
+      "id": "4EWA4W3S-177",
+      "gk": "bb6dfc91",
+      "en": "b. a place to sleep",
+      "fa": "b. مکانی برای خوابیدن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-178",
+      "gk": "6bfb7af8",
+      "en": "d. something you think about",
+      "fa": "d. چیزی که درباره‌اش فکر می‌کنی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-179",
+      "gk": "33a26b5a",
+      "en": "b. something you give",
+      "fa": "b. چیزی که می‌دهی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-180",
+      "gk": "71f0a42c",
+      "en": "a. sour",
+      "fa": "ا. ترش",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "اشتباه حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-181",
+      "gk": "8a6b5e8b",
+      "en": "b. to treat the same",
+      "fa": "b. یکسان رفتار کردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-182",
+      "gk": "76520f14",
+      "en": "c. to show how to do",
+      "fa": "c. نشان دادن نحوه انجام دادن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-183",
+      "gk": "64fd62cd",
+      "en": "d. a material",
+      "fa": "d. یک ماده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-184",
+      "gk": "08ffff5e",
+      "en": "b. great",
+      "fa": "ب. عالی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-185",
+      "gk": "c7c94837",
+      "en": "__ ec __ __ __ __ __ __ __",
+      "fa": "__ ec __ __ __ __ __ __ __",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-186",
+      "gk": "45fd94c2",
+      "en": "b. a place to play",
+      "fa": "b. مکانی برای بازی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-187",
+      "gk": "c70d7b9a",
+      "en": "b. something you give someone",
+      "fa": "b. چیزی که به کسی می‌دهی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-188",
+      "gk": "53d68499",
+      "en": "a. solve b. suppose c. fail d. instead",
+      "fa": "a. solve b. suppose c. fail d. instead",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه ناقص"
+    },
+    {
+      "id": "4EWA4W3S-189",
+      "gk": "dcab0aae",
+      "en": "d. weak",
+      "fa": "d. ضعیف",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-190",
+      "gk": "68872599",
+      "en": "1. probably",
+      "fa": "1. احتمالاً",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-191",
+      "gk": "3f26a613",
+      "en": "a. exciting",
+      "fa": "ا. هیجان‌انگیز",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-192",
+      "gk": "ef604c5c",
+      "en": "a. angry",
+      "fa": "a. عصبانی",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-193",
+      "gk": "dccd1afc",
+      "en": "2. When did the theft occur?",
+      "fa": "2. سرقت چه زمانی رخ داد؟",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-194",
+      "gk": "a8ddec01",
+      "en": "c. a road",
+      "fa": "c. یک جاده",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-195",
+      "gk": "de5e07ee",
+      "en": "7. The police wanted __________.",
+      "fa": "7. پلیس می‌خواست __________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-196",
+      "gk": "cc2bc303",
+      "en": "c. a need to eat",
+      "fa": "c. نیاز به خوردن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-197",
+      "gk": "3d5dd39b",
+      "en": "c. door",
+      "fa": "c. در",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-198",
+      "gk": "24fe4fcb",
+      "en": "1. She was angry when __________.",
+      "fa": "۱. او عصبانی بود وقتی __________.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق ساختاری"
+    },
+    {
+      "id": "4EWA4W3S-199",
+      "gk": "6c43385c",
+      "en": "b. It gets very hot.",
+      "fa": "b. خیلی داغ می‌شود.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-200",
+      "gk": "35785466",
+      "en": "8. spoken / totally",
+      "fa": "۸. گفتاری / کاملاً",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-201",
+      "gk": "aed8cf0d",
+      "en": "a. The people you work with",
+      "fa": "a. افراد با کدام کار می‌کنید",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-202",
+      "gk": "3aa10129",
+      "en": "4. describing the body",
+      "fa": "۴. توصیف بدن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-203",
+      "gk": "7dd8d9b4",
+      "en": "a. We announced the winners",
+      "fa": "a. ما برندگان را اعلام کردیم",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-204",
+      "gk": "65ce31e0",
+      "en": "b. They can make soup.",
+      "fa": "b. آن‌ها می‌توانند سوپ درست کنند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-205",
+      "gk": "9de470ef",
+      "en": "b. the bright sun became very hot",
+      "fa": "b. خورشید تند خیلی گرم شد",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-206",
+      "gk": "e3b4c51b",
+      "en": "d. Peter loaned him twenty-five cents.",
+      "fa": "د. پیتر به او بیست و پنج سنت قرض داد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-207",
+      "gk": "02aa1eec",
+      "en": "a. It did not involve hard work.",
+      "fa": "الف. نیازمند کار سخت نبود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-208",
+      "gk": "b307b17a",
+      "en": "b. Its outline is hard to understand.",
+      "fa": "b. طرح کلی آن سخت درک است.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-209",
+      "gk": "93b44fd4",
+      "en": "b. They spoke the same way.",
+      "fa": "b. آن‌ها به یک شکل صحبت می‌کردند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-210",
+      "gk": "0c95f82d",
+      "en": "c. His dad owns a restaurant.",
+      "fa": "c. پدرش یک رستوران دارد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-211",
+      "gk": "61f4adb3",
+      "en": "d. How much extra food to take west",
+      "fa": "d. چه مقدار غذای اضافی برای بردن به غرب",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-212",
+      "gk": "c52df3c6",
+      "en": "a. At a fancy hotel",
+      "fa": "a. در یک هتل لوکس",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-213",
+      "gk": "1ed5ecd9",
+      "en": "b. If the people of the cities ate meat",
+      "fa": "b. اگر مردم شهرها گوشت می‌خوردند",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-214",
+      "gk": "d9f71af2",
+      "en": "c. He warned her about a demon.",
+      "fa": "c. او او را دربارهٔ یک دِویِن هشدار داد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "ترجمه نادرست demon"
+    },
+    {
+      "id": "4EWA4W3S-215",
+      "gk": "711cdc94",
+      "en": "a. It is printed on sheets of gold.",
+      "fa": "a. روی برگه‌هایی از طلای چاپ شده است.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-216",
+      "gk": "7d6fe666",
+      "en": "d. Where Kwanzaa was started",
+      "fa": "d. جایی که کوانزا شروع شد",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-217",
+      "gk": "876ae67c",
+      "en": "d. 226.31 kilometers",
+      "fa": "d. ۲۲۶.۳۱ کیلومتر",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-218",
+      "gk": "7f8d8ddf",
+      "en": "d. He lifted a block of ice for them.",
+      "fa": "d. برای آن‌ها یک تکه یخ را بلند کرد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-219",
+      "gk": "b2db0d27",
+      "en": "c. A wave pushes him off the ship.",
+      "fa": "c. یک موج او را از کشتی پرتاب می‌کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-220",
+      "gk": "098beda0",
+      "en": "d. To get her cow",
+      "fa": "d. برای گرفتن گاوش",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-221",
+      "gk": "90e7607a",
+      "en": "b. They were at war with each other.",
+      "fa": "b. آن‌ها با یکدیگر در جنگ بودند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-222",
+      "gk": "05052dd5",
+      "en": "c. The man was ahead of her.",
+      "fa": "c. مرد از او جلوتر بود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-223",
+      "gk": "667c2fbd",
+      "en": "b. A way to keep the door closed",
+      "fa": "ب. راهی برای بستن در",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-224",
+      "gk": "292fdec0",
+      "en": "a. The fighting between the two princes",
+      "fa": "a. درگیری بین دو شاهزاده",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-225",
+      "gk": "5db818ad",
+      "en": "a. Paper",
+      "fa": "الف. کاغذ",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-226",
+      "gk": "82d0fe83",
+      "en": "b. They can pull the wheelchair around.",
+      "fa": "b. آن‌ها می‌توانند ویلچر را بکشند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-227",
+      "gk": "f224e4a7",
+      "en": "d. There is no age limit",
+      "fa": "d. محدودیتی برای سن وجود ندارد",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-228",
+      "gk": "7533636a",
+      "en": "b. Under his arm",
+      "fa": "b. زیر بغلش",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-229",
+      "gk": "ae2c9982",
+      "en": "b. She does not like adventures.",
+      "fa": "ب. او ماجراجویی را دوست ندارد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-230",
+      "gk": "3abce90d",
+      "en": "a. In his pocket",
+      "fa": "a. در جیبش",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-231",
+      "gk": "33d81781",
+      "en": "a. His dad calling him \"sir\"",
+      "fa": "a. اینکه پدرش او را «سِر» صدا می‌کند",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-232",
+      "gk": "21e52e4e",
+      "en": "a. A musical instrument",
+      "fa": "a. یک **instrument** موسیقی",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4W3S-233",
+      "gk": "3927c444",
+      "en": "d. They had the same interests.",
+      "fa": "d. آن‌ها علایق یکسانی داشتند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-234",
+      "gk": "7e11e2d7",
+      "en": "a. The bag was moving.",
+      "fa": "a. کیسه در حال حرکت بود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-235",
+      "gk": "5333ebd5",
+      "en": "c. He made more sense.",
+      "fa": "c. او منطقی‌تر صحبت می‌کرد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-236",
+      "gk": "4e255b26",
+      "en": "c. He grumbles about his job.",
+      "fa": "ج. او در مورد شغلش شکایت می‌کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-237",
+      "gk": "3064761b",
+      "en": "a. She was scared.",
+      "fa": "ا. او ترسیده بود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "عدم تطابق حرف گزینه"
+    },
+    {
+      "id": "4EWA4W3S-238",
+      "gk": "d2df6377",
+      "en": "c. Someone to share it with",
+      "fa": "c. کسی که با او **share** کند",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4W3S-239",
+      "gk": "e8752366",
+      "en": "b. He didn't want to attend the party.",
+      "fa": "b. او نمی‌خواست در جشن شرکت کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-240",
+      "gk": "bfa9b5e5",
+      "en": "d. It is on sale at a famous store.",
+      "fa": "د. این نقاشی **در یک فروشگاه معروف به فروش می‌رسد**.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "bold گم‌شده"
+    },
+    {
+      "id": "4EWA4W3S-241",
+      "gk": "91c3acee",
+      "en": "a. It has three sentences.",
+      "fa": "a. این گزارش سه جمله دارد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-242",
+      "gk": "257ada31",
+      "en": "a. They open doors.",
+      "fa": "a. آن‌ها درها را باز می‌کنند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-243",
+      "gk": "72941e2a",
+      "en": "b. He gave them a prize.",
+      "fa": "ب. به آن‌ها جایزه داد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-244",
+      "gk": "0fb31f0f",
+      "en": "d. The desert",
+      "fa": "d. بیابان",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-245",
+      "gk": "192b403d",
+      "en": "a. They can create health problems.",
+      "fa": "a. آن‌ها می‌توانند مشکلات سلامتی ایجاد کنند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-246",
+      "gk": "ea6ccf0c",
+      "en": "d. She should not read during an exam.",
+      "fa": "d. نباید در حین امتحان بخواند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-247",
+      "gk": "16d9d6c2",
+      "en": "d. The turtle was not fortunate.",
+      "fa": "د. لاک‌پشت **fortunate** نبود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-248",
+      "gk": "a30b2d2d",
+      "en": "a. Eating healthy food",
+      "fa": "a. خوردن غذای سالم",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-249",
+      "gk": "e269a577",
+      "en": "d. He took her across the bridge.",
+      "fa": "d. او او را از روی پر کرد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-250",
+      "gk": "a7213044",
+      "en": "a. African heritage",
+      "fa": "a. میراث آفریقایی",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-251",
+      "gk": "803dbbfe",
+      "en": "c. Men who destroy cities",
+      "fa": "c. مردانی که شهرها را نابود می‌کنند",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-252",
+      "gk": "817513e4",
+      "en": "What gets Cody's attention?",
+      "fa": "چه چیزی توجه کدی را جلب می‌کند؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-253",
+      "gk": "cdeef8c8",
+      "en": "What did Beth say after she was tricked?",
+      "fa": "بت پس از اینکه فریب خورد چه گفت؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-254",
+      "gk": "16464b7d",
+      "en": "What does Peter do downtown?",
+      "fa": "پیتر در مرکز شهر چه کاری انجام می‌دهد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-255",
+      "gk": "b00e0834",
+      "en": "What is this reading about?",
+      "fa": "این متن در مورد چیست؟",
+      "kind": "rc.question",
+      "fanout": 2,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-256",
+      "gk": "2b2723e0",
+      "en": "What is this story mainly about?",
+      "fa": "این داستان در مورد چیست؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-257",
+      "gk": "9e2e8911",
+      "en": "What does Cody want for his birthday?",
+      "fa": "کدی برای تولدش چه می‌خواهد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-258",
+      "gk": "817d1d5d",
+      "en": "What is true of the dog?",
+      "fa": "در مورد سگ چه چیزی درست است؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-259",
+      "gk": "9c0e6197",
+      "en": "What did Kate change her mind about?",
+      "fa": "کتی درباره چه چیزی نظرش را تغییر داد؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-260",
+      "gk": "30141173",
+      "en": "What is Lee unable to understand?",
+      "fa": "لی چه چیزی را نمی‌تواند درک کند؟",
+      "kind": "rc.question",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-261",
+      "gk": "380b5f93",
+      "en": "The Sky laughed. \"Little boy, I am the Sky. I am above everything **else**. You cannot **beat** me.\" But the boy knew he would win.",
+      "fa": "آسمان خندید. «پسر کوچک، من آسمان هستم. من بالای هر چیز **دیگر** هستم. تو نمی‌توانی من را **بازیابی** کنی.» اما پسر می‌دانست که او برنده خواهد شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-262",
+      "gk": "2fe0013c",
+      "en": "\"The kingdom is mine!\" Pelias **claimed**. \"Father will give it to me—or I'll use **force** to take it!\"",
+      "fa": "«پادشاهی متعلق به من است!» پلیاس **ادعا** کرد. «پادشاهی را به من خواهد داد—یا با **زور** آن را از او خواهم گرفت!»",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-263",
+      "gk": "65e71d84",
+      "en": "Mia’s father ran into the room and turned on the lights. “Oh, no,” he said. “You must have learned my **secret**.”",
+      "fa": "پدر میا به اتاق دوید و چراغ‌ها را روشن کرد. «اوه، نه،» او گفت. «شما باید **راز** من را فهمیده باشید.»",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-264",
+      "gk": "e3be8f3e",
+      "en": "Do you ever wonder where the moon and the sun came from? The Inuit people of Alaska have a **theory**.",
+      "fa": "آیا تا به حال به این فکر کرده‌اید که ماه و خورشید از کجا آمده‌اند؟ مردم اینوی آلاسکا یک **تئوری** دارند.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-265",
+      "gk": "329d0c2a",
+      "en": "\"I don't have anything to do today,\" the dog said. \"I want to buy a ticket, too.\"",
+      "fa": "«امروز هیچ کاری برای انجام ندارم»، سگ گفت. «من هم می‌خواهم بلیت بخرم».",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-266",
+      "gk": "6043faea",
+      "en": "One night, Mia **approached** the door to the laboratory. She stopped and thought, “I wonder what crazy **experiment** he is doing now.” Suddenly, she heard a **loud noise**. It sounded like an **evil laugh**. The noise **scared** her, so she walked quickly back to her room.",
+      "fa": "یک شب، میا به **سوی** درب **آزمایشگاه** رفت. او ایستاد و فکر کرد، «**داره** چه **آزمایش** عجیب و غریبی الان انجام می‌ده؟» ناگهان، صدای **پر سر و صدا**یی شنید. این صدا شبیه به **خنده شیطانی** بود. این صدا **ترس**ش داد، پس با سرعت به سمت اتاقش برگشت.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-267",
+      "gk": "2f45d2a4",
+      "en": "Argos lived in Ancient Greece. He was a husband and a **proud** father. He worked hard and did well at his job. But one thing about him wasn't normal. He was born with 100 eyes. Having many eyes was usually a **benefit** to him. He had a **chance** to see many things.",
+      "fa": "آرگوس در یونان باستان زندگی می‌کرد. او همسر و **پر افتخار** پدر بود. او سخت کار می‌کرد و در کارش خوب عمل می‌کرد. اما چیزی درباره او عادی نبود. او با **صد چشم** متولد شده بود. داشتن چشم‌های زیاد معمولاً یک **مزیت** برای او بود. او **فرصت** دیدن بسیاری از چیزها را داشت.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-268",
+      "gk": "13d5fb3b",
+      "en": "Also, since he had so many eyes, he was very good at **guarding** things. While sleeping, he only **rested** a few eyes at a time. The others stayed open. He worked for Hera, a great goddess. His **primary function** was to guard a special cow. The cow was very important to Hera. She loved it. The most **essential** part of his job was to keep the cow alone. It had to be kept **separate** from all the other cows and **far** away from people.",
+      "fa": "همچنین، از آنجایی که او این همه چشم داشت، بسیار خوب در **محافظت کردن** از چیزها بود. هنگام خواب، فقط چند چشمش را **استراحت** می‌داد. بقیه باز می‌ماندند. او برای هرا، یک ایزدبانوی بزرگ کار می‌کرد. **وظیفه اصلی** او محافظت از یک گاو خاص بود. این گاو برای هرا بسیار مهم بود. او آن را دوست داشت. **مهم‌ترین بخش** کارش این بود که گاو را تنها نگه دارد. باید از **جدای** تمام گاوهای دیگر و **دور** از مردم نگه داشته می‌شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-269",
+      "gk": "d4746a43",
+      "en": "Coronado and his men rode for many days. Then they saw some cities. \"We found the Seven Cities of Gold!\" his men said, but Coronado wasn't happy. He had a different **opinion**. \"These can't be the Seven Cities of Gold,\" he said. \"Look, they're made of dirt!\"",
+      "fa": "کورونادو و مردانش برای چند روز سوار شدند. سپس چند شهر دیدند. «ما شهرهای هفت طلا را پیدا کردیم!» مردانش گفتند، اما کورونادو خوشحال نبود. او **نظر** دیگری داشت. «این‌ها نمی‌توانند شهرهای هفت طلا باشند»، گفت. «ببینید، آن‌ها از خاک ساخته شده‌اند!»",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-270",
+      "gk": "9b3eda58",
+      "en": "Near the **conclusion** of their **international** trip, the weather turned bad. A wave pushed Simon off the boat. But he was **alive**. He swam **toward** an island. After a long time he got there.",
+      "fa": "نزدیک **پایان** سفر **بین‌المللی** آن‌ها، آب و هوا بد شد. یک موج سیمون را از قایق انداخت. اما او **زنده** بود. او شنا **به سمت** یک جزیره کرد. پس از مدتی طولانی به آنجا رسید.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-271",
+      "gk": "03d22b2e",
+      "en": "Later, the man returned to trick more people. Beth saw him, and the **memory** of the cat came back. She told her friends. They stopped him. But no one knew what to do next.",
+      "fa": "بعداً، مرد دوباره برگشت تا更多人 را فریب دهد.بت او را دید و **خاطره** گربه به یادش آمد. او به دوستانش گفت. آنها او را متوقف کردند. اما کسی نمی‌دانست بعد چه کاری انجام دهد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-272",
+      "gk": "907960b6",
+      "en": "There are many reasons why some countries recycle more than others. The **fact** is that these governments support recycling, and they are **aware** of its importance. There is also a lot of money spent on recycling. However, it is also necessary for **people** to try hard to recycle what they can from their own homes.",
+      "fa": "دلایل زیادی وجود دارد که چرا برخی کشورها بیشتر از دیگران بازیافت می‌کنند. **واقعیت** این است که این دولت‌ها از بازیافت حمایت می‌کنند و از **اهمیت** آن آگاه هستند. همچنین پول زیادی برای بازیافت هزینه می‌شود. با این حال، **افراد** نیز باید تلاش کنند تا آنچه را که از خانه خود می‌توانند بازیافت کنند.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-273",
+      "gk": "baf8498b",
+      "en": "That night, the people of the cities **entertained** Coronado and his men and **served** them food. They **advised** Coronado to go home. \"There is no gold here,\" they told him. Coronado was angry. Did his friends **lie** to him?",
+      "fa": "آن شب، مردم شهرها کورونادو و مردانش را **پذیرایی** کردند و به آن‌ها غذا **سerved** کردند. آن‌ها به کورونادو **توصیه** کردند که به خانه برگردد. «طلا اینجا نیست،» به او گفتند. کورونادو خشمگین بود. آیا دوستانش به او **دروغ** گفته بودند؟",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "خطای نگارشی"
+    },
+    {
+      "id": "4EWA4W3S-274",
+      "gk": "73838b23",
+      "en": "\"Don't worry,\" he told her as he began **crafting** a bridge. He **merged** the pieces of the bridge together with amazing **speed**. Soon, it was finished.",
+      "fa": "«نگران نباش،» به او گفت در حالی که شروع به **crafting** یک پل کرد. او قطعات پل را با شگفت‌انگیز **speed** **merged** کرد. به زودی کار تمام شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W3S-275",
+      "gk": "e4bbe879",
+      "en": "They tell a story about a beautiful girl. She was very nice. In **contrast**, her brother was a mean little boy. One day he **proposed** something. “We should go to a party,” he said. The girl **accepted**. First, it was **necessary** for her to get ready. She **arranged** her hair and put on nice clothes. This **required** a lot of time. But the girl worked hard, and soon she was **satisfied**. She looked perfect.",
+      "fa": "داستانی درباره یک دختر زیبا تعریف می‌کنند. او بسیار مهربان بود. در **مقابل**، برادرش پسری بدخلق و کوچولو بود. روزی او چیزی **پیشنهاد** کرد. \"باید به یک مهمانی برویم,\" گفت. دختر **پذیرفت**. اول، برای او آماده شدن **ضروری** بود. موهایش را **مرتب** کرد و لباس‌های خوبی پوشید. این کار **نیاز** به زمان زیادی داشت. اما دختر سخت کار کرد و به زودی **راضی** بود. او بی‌نقص به نظر می‌رسید.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-276",
+      "gk": "68ed8e47",
+      "en": "Two months later, it was the twins’ birthday. All their lives, they’d had a **ritual**. Before their birthday, they’d talk all night long. That night, Alice came into Katie’s bedroom.",
+      "fa": "دو ماه بعد، تولد دوقلوها فرا رسید. تمام عمرشان، یک **سنت** داشتند. قبل از تولدشان، کل شب با هم حرف می‌زدند. آن شب، آلیس وارد اتاق خواب کتی شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-277",
+      "gk": "76f6fe8e",
+      "en": "Simon Yates was a **lawyer**. He helped many people. **However**, he was not a nice man. His **policy** was to help only rich people. He didn't **bother** about **social injustice**. He made a lot of money, but many people didn't like him. Even people on his **staff** didn't like him. In fact, they were **glad** when he got into trouble.",
+      "fa": "سیمون ییتس یک **وکیل** بود. او به بسیاری از مردم کمک می‌کرد. **با این حال**، او مرد خوبی نبود. **سیاست** او این بود که فقط به افراد ثروتمند کمک کند. او به **عدالت اجتماعی** **اهمیت** نمی‌داد. او پول زیادی به دست آورد، اما بسیاری از او خوششان نمی‌آمد. حتی افراد در **کارکنان** او از او خوششان نمی‌آمد. در واقع، آن‌ها **خوشحال** بودند وقتی او دچار مشکل می‌شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی"
+    },
+    {
+      "id": "4EWA4W3S-278",
+      "gk": "da5168bb",
+      "en": "The dog sat down to **observe** the **race**. It would be many kilometers in **length**. The rabbit and the turtle stood next to each other. They waited for the race to start. The dog **wondered** why the turtle agreed to run against the rabbit. Being fast was not a **characteristic** of turtles. The rabbit was going to win easily.",
+      "fa": "سگ برای **مشاهده** **مسابقه** نشست. این مسابقه چند کیلومتر **طول** داشت. خرگوش و لاک‌پشت کنار هم ایستادند. منتظر شروع مسابقه شدند. سگ **تعجب** می‌کرد که چرا لاک‌پشت با خرگوش مسابقه می‌دهد. **ویژگی** لاک‌پشت‌ها، سرعت نبود. خرگوش به راحتی برنده می‌شد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-279",
+      "gk": "b2f65335",
+      "en": "While sweets may not be considered healthy foods, they are fine if you don't eat too many. **Chocolate** and **cake** are well-loved sweets commonly found at **restaurants** and grocery stores. They are often served at **special** events such as birthday parties and weddings.",
+      "fa": "اگرچه شیرینی‌ها ممکن است به عنوان غذاهای سالم در نظر گرفته نشوند، اما اگر زیاد نخورید مشکلی ندارند. **شکلات** و **کیک** شیرینی‌های محبوبی هستند که معمولاً در **رستوران‌ها** و فروشگاه‌های مواد غذایی یافت می‌شوند. آن‌ها اغلب در **رویدادهای** خاصی مانند جشن‌های تولد و عروسی سرو می‌شوند.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-280",
+      "gk": "537115c6",
+      "en": "Zeus saw this, and he took the cow. Hera was very angry with Argos. She turned him into a peacock. She put his many eyes on his **tail**. Argos was very sad. Zeus saw how much **trouble** he had given Argos. He made another plan. He turned Argos into a group of stars. He wanted Argos to **remain** in the sky forever. Even today, Argos' **image** remains there, above the **site** where all his problems began. We can still see him in the night sky.",
+      "fa": "زئوس این را دید و گاو را برداشت. هرا بسیار با آργوس عصبانی بود. او را به یک طوطی‌کشان تبدیل کرد. چشمان فراوان او را روی **دم**‌اش گذاشت. آργوس بسیار غمگین بود. زئوس دید که چقدر **مزاحمت** برای آργوس به بار آورده است. نقشهٔ دیگری کرد. آργوس را به گروهی از ستارگان تبدیل کرد. می‌خواست آργوس **باقی** بماند تا ابد در آسمان. حتی امروز، **تصویر** آργوس هنوز آنجا، بالای **مکان**ی است که همه مشکلاتش آغاز شد. ما هنوز می‌توانیم او را در آسمان شب ببینیم.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-281",
+      "gk": "a079f491",
+      "en": "There are many activities for travelers, including beautiful beaches for swimming. You can also play games on the beach and **catch** frisbees. A **boat** trip is a good way to spend the day, and you may see **ducks** and other birds sitting on the water. Fishing is also a popular activity. There are dozens of villages on the Amalfi Coast, and you can **visit** one of them to see how a **typical** local person lives. If you’re friendly, you might even get **invited** into someone’s house to **enjoy** home-cooked Italian food!",
+      "fa": "فعالیت‌های بسیاری برای مسافران وجود دارد، از جمله سواحل زیبا برای شنا. شما همچنین می‌توانید بازی‌هایی روی ساحل انجام دهید و دیسک‌های **frisbee** را **بگیرید**. یک **قایق‌سواری** روش خوبی برای گذراندن روز است و ممکن است **اردک‌ها** و پرندگان دیگری را روی آب نشسته ببینید. ماهیگیری نیز یک فعالیت محبوب است. ده‌ها روستا در ساحل آمالفی وجود دارد و می‌توانید یکی از آن‌ها را **ببینید** تا ببینید یک فرد **معمولی** محلی چگونه زندگی می‌کند. اگر دوستانه باشید، شاید حتی به خانه‌ای **دعوت** شوید تا از غذای خانگی ایتالیایی **لذت** ببرید!",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-282",
+      "gk": "5e13a101",
+      "en": "Cody’s family moved to a new house. His dad got a new job as a **professor**. Cody liked his new town, but he missed his grandparents. For his birthday, Cody wanted to have a party. His dad said, “Yes, we could even have a band play!”",
+      "fa": "خانوادهٔ کدی به یک خانهٔ جدید نقل مکان کردند. پدرش شغل جدیدی به عنوان **استاد** دانشگاه پیدا کرد. کدی به شهر جدیدش علاقه داشت، اما به پدربزرگ و مادربزرگش فکر می‌کرد. برای روز تولدش، کادی می‌خواست یک **پارتی** بگیرد. پدرش گفت: «بله، می‌توانیم حتی یک گروه موسیقی هم دعوت کنیم!»",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-283",
+      "gk": "adeb6730",
+      "en": "Suddenly, a man appeared across the river. \"A **fragile** young lady like you shouldn't have to work so hard to get across a river,\" he said. \"I'll build you a bridge.\"",
+      "fa": "ناگهان، مردی در طرف دیگر رود ظاهر شد. «یک زن جوان **fragile** مثل تو نباید این‌قدر تلاش کند تا از رود عبور کند،» گفت. «من برایت یک پل می‌سازم.»",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-284",
+      "gk": "cc7fc27a",
+      "en": "Two of the **princes** stood waiting outside the king's room. Theseus was the oldest and strongest. He thought his father would make him king. Pelias, the second son, thought differently. He was an **expert** in fighting. He thought the king would choose him.",
+      "fa": "دو **شاهزاده** در اتاق پادشاه منتظر ایستاده بودند. تسئوس قدیمی‌ترین و قوی‌ترین بود. او فکر می‌کرد پدرش او را پادشاه می‌کند. پلیاس، دومین پسر، فکر متفاوتی داشت. او یک **کارشناس** در مبارزه بود. او فکر می‌کرد پادشاه او را انتخاب خواهد کرد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-285",
+      "gk": "f03d3a51",
+      "en": "Ironman races are held all over the world. Some well-known competitions take place in New Zealand, Germany, and California in the United States. There are several rules for those who want to compete in the Ironman. The minimum **age** of racers is 18, so everyone who competes is an **adult**. Training for the Ironman can take more than a year. People who train **often** start practicing the events at shorter distances first and then **increase** the amount of length and time they swim, bike, and run. Training can be difficult because people need to find a **balance** of strength and endurance training. Without enough training, people can get **bad** injuries. Some people even gain **weight** when training because their bodies store calories instead of using them for energy. All people in training should drink **plenty** of water.",
+      "fa": "مسابقات آیرونمن در سراسر جهان برگزار می‌شوند. برخی از مسابقات معروف در نیوزیلند، آلمان و کالیفرنیا در ایالات متحده برگزار می‌شوند. چندین قانون برای کسانی که می‌خواهند در آیرونمن شرکت کنند وجود دارد. **حداقل سن** شرکت‌کنندگان ۱۸ سال است، بنابراین همه شرکت‌کنندگان **بزرگسال** هستند. تمرین برای آیرونمن می‌تواند بیش از یک سال طول بکشد. افرادی که **اغلب** تمرین می‌کنند، ابتدا مسابقات را با فواصل کوتاه‌تر تمرین می‌کنند و سپس **افزایش** می‌دهند مقدار طول و زمانی که شنا، دوچرخه‌سواری و دویدن می‌کنند. تمرین می‌تواند دشوار باشد، زیرا افراد باید **تعادل** تمرینات قدرتی و استقامتی را پیدا کنند. بدون تمرین کافی، افراد می‌توانند **بد** آسیب ببینند. برخی افراد حتی هنگام تمرین **وزن** اضافه می‌کنند، زیرا بدنشان کالری را ذخیره می‌کند به جای اینکه از آن‌ها برای انرژی استفاده کنند. همه افراد در حال تمرین باید **زیاد** آب بنوشند.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-286",
+      "gk": "236b86cc",
+      "en": "The Amalfi Coast in Italy is a beautiful place to **travel**. It’s a beautiful area with an interesting culture. Located on the Tyrrhenian Sea next to the Mediterranean in southern Italy, the Amalfi Coast has high mountains and amazing beaches. Amalfi is on the west coast of Italy, and it takes less than four hours to drive there from Rome, the country’s **capital**. You’ll **love** it from the moment you **arrive** there!",
+      "fa": "ساحل آمالفی در ایتالیا مکانی زیبا برای **سفر** کردن است. این منطقه زیبا دارای فرهنگی جالب است. ساحل آمالفی که در جنوب ایتالیا، در کناره دریای تیره‌ای (تیرنی) و در کنار دریای مدیترانه قرار دارد، کوه‌های بلند و سواحل شگفت‌انگیزی دارد. آمالفی در ساحل غربی ایتالیا واقع شده و برای رانندگی تا آنجا از رم، **پایتخت** این کشور، کمتر از چهار ساعت زمان لازم است. شما از لحظه‌ای که به آنجا **برسید**، آن را **دوست** خواهید داشت!",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-287",
+      "gk": "46ef377d",
+      "en": "One day, they had a class. **Mental** exercise **sounded** good to Stacie. But it was a **course** on water **safety**. They learned how to be safe **passengers** on a boat. Stacie didn’t ever plan to go on a boat.",
+      "fa": "یکی از روزها، آن‌ها کلاسی داشتند. ورزش **ذهنی** برای استیسی **جالب** به نظر می‌رسید. اما این یک **درس** درباره **امنیت** در آب بود. آن‌ها یاد گرفتند که چگونه **مسافران** امنی در یک قایق باشند. استیسی هرگز قصد نداشت قایق‌سواری کند.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-288",
+      "gk": "22982c7d",
+      "en": "At restaurants, you can **ask** the waiters to tell you which ingredients are included in different dishes. At home, you can **always** find healthy and **delicious recipes** in cookbooks or on the internet.",
+      "fa": "در رستوران‌ها، می‌توانید از **گارسون‌ها** بخواهید که به شما بگویند چه مواد تشکیل‌دهنده‌ای در غذاهای مختلف وجود دارد. در خانه، می‌توانید همیشه **دستور پخت‌های** سالم و **لذیذ** را در کتاب‌های آشپزی یا در اینترنت پیدا کنید.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-289",
+      "gk": "d6d8fb87",
+      "en": "The Sky kept raining. The water **flowed** down into the river. When the boy reached the top of the hill, the river was full. The people began to **celebrate**. It was the highest **level** the river had ever been at before.",
+      "fa": "آسمان ادامه باریدن را داشت. آب به پایین **جاری** شد و وارد رودخانه شد. وقتی پسربچه به بالای تپه رسید، رودخانه پر بود. مردم شروع به **جشن** گرفتن کردند. این **سطح**ی بود که رودخانه تا به حال به آن نرسیده بود.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-290",
+      "gk": "067bd359",
+      "en": "Jenny felt bad. She tried to **comfort** the dogs with another **plate** of food. Then she took them back to the store. Everyone there took a puppy home. Jenny called the police. She told them there was no real thief.",
+      "fa": "جنی احساس بدی کرد. او سعی کرد با یک **پِیت** دیگر از غذا **آرامش** سگ‌ها را بدهد. سپس آن‌ها را به فروشگاه برگرداند. همه آنجا یک توله سگ را به خانه بردند. جنی به پلیس زنگ زد. او به آن‌ها گفت که دزد واقعی وجود ندارد.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-291",
+      "gk": "6b90a7be",
+      "en": "8. Glad is __________. a. another term for happy b. the way people unite",
+      "fa": "8. خوشحال به معنای __________ است. a. واژه دیگر برای شاد b. روشی که مردم با هم متحد می‌شوند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-292",
+      "gk": "eea7e2d9",
+      "en": "2. ☐ a. If you make a **profit**, you have more money than you did before.",
+      "fa": "2. ☐ a. اگر **سود** ببری، پول بیشتری از قبل داری.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-293",
+      "gk": "2a9981e0",
+      "en": "9. treasure a. money for school b. to encourage c. a valuable collection d. the center of a town",
+      "fa": "۹. گنج a. پول برای دانشگاه b. تشویق کردن c. یک مجموعه ارزشمند d. مرکز یک شهر",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-294",
+      "gk": "8aa4e65f",
+      "en": "4. Don't worry. I won't tell anyone your __thing that other people don't know__. ___ e ___ ___ ___ ___",
+      "fa": "4. نگران نباش. راز ___چیزی که دیگران نمی‌دانند___ را به کسی نمی‌گویم. ___s___e___c___r___e___t",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-295",
+      "gk": "38338020",
+      "en": "9. The artist made his art __________. a. from a block of wood b. the people cheered for victory",
+      "fa": "9. هنرمند هنرش را ساخت __________. a. از یک تکه چوب b. مردم برای پیروزی تشویق کردند",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "fail",
+      "reason": "انحراف معنایی جدی"
+    },
+    {
+      "id": "4EWA4W3S-296",
+      "gk": "004e0695",
+      "en": "2. I had to walk **to the other side of** the school to get to my next class.",
+      "fa": "2. مجبور بودم از **طرف دیگر** مدرسه راه بروم تا به کلاس بعدی برسم.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-297",
+      "gk": "399ae086",
+      "en": "4. Brad chose not to **give an answer** when I asked about his weekend.",
+      "fa": "4. برد وقتی درباره آخر هفته‌ام پرسیدم، **پاسخ نداد**.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-298",
+      "gk": "75427031",
+      "en": "2. If someone is too talkative during a movie, then others may _______.",
+      "fa": "2. اگر کسی در طول فیلم خیلی **گفتگوگر** باشد، دیگران ممکن است _______.",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-299",
+      "gk": "f69a4cb3",
+      "en": "2. I'm not having fun, so let's go on __an exciting trip__. ___ ___ v ___ n ___ ___ ___ ___",
+      "fa": "2. من سرم را نمی‌گیرم، پس برویم ___به یک سفر هیجان‌انگیز___. ___a___d___v___e___n___t___u___r___e",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-300",
+      "gk": "82eac7f3",
+      "en": "10. temporary a. a small amount of money b. to establish c. existing for a short time d. to give, and get back later",
+      "fa": "۱۰. موقت a. مقدار کمی پول b. تأسیس کردن c. برای مدتی کوتاه وجود کردن d. دادن و بعداً پس گرفتن",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-301",
+      "gk": "22f862ab",
+      "en": "1. salary a. a system of beliefs b. to lend something and get it back later c. the money one makes at a job d. the center of a town",
+      "fa": "۱. حقوق a. یک سیستم از باورها b. برای مدتی چیزی را قرض دادن و دوباره پس گرفتن c. پولی که یک شغل به دست می‌آورد d. مرکز یک شهر",
+      "kind": "ex.item",
+      "fanout": 1,
+      "lengthBand": "long",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-302",
+      "gk": "3a83fff1",
+      "en": "c. Being fast was not a characteristic of turtles.",
+      "fa": "ج. تند بودن از ویژگی‌های لاک‌پشت‌ها نبود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-303",
+      "gk": "79435cfb",
+      "en": "a. How a poor taxi driver got a new job by being kind",
+      "fa": "الف. چگونه یک راننده تاکسی فقیر با مهربانی بودن شغل جدیدی پیدا کرد",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-304",
+      "gk": "8f2dbaf7",
+      "en": "a. It didn't want to be carried along the road.",
+      "fa": "a. او نمی‌خواست به جلو **روی** جاده حمل شود.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-305",
+      "gk": "d5e5943a",
+      "en": "b. She is too tired from trying to get out of the web.",
+      "fa": "b. از تلاش برای خارج شدن از تار، خسته شده است.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-306",
+      "gk": "9c0fc709",
+      "en": "b. Cake, fruit, grains, protein, vegetables",
+      "fa": "b. کیک، میوه، غلات، پروتئین، سبزیجات",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-307",
+      "gk": "e3ebd0c9",
+      "en": "c. How two men unite and support each other",
+      "fa": "c. چگونه دو مرد با هم متحد شده و یکدیگر را حمایت می‌کنند",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-308",
+      "gk": "57e59eef",
+      "en": "d. He wanted to cause Argos immediate trouble.",
+      "fa": "d. او می‌خواست درد فوری برای آرگوس ایجاد کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-309",
+      "gk": "95ddbee6",
+      "en": "b. He beat the rain to the top of the hill.",
+      "fa": "b. او باران را برای رسیدن به بالای تپه شکست.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-310",
+      "gk": "64e6e3bd",
+      "en": "b. He performed and exercised in public places.",
+      "fa": "b. در مکان‌های عمومی اجرا و ورزش کرد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-311",
+      "gk": "c33ee18f",
+      "en": "b. Teenage boys are the nicest people in society.",
+      "fa": "b. پسران نوجوان بهترین افراد در جامعه هستند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-312",
+      "gk": "984d1251",
+      "en": "c. He can embarrass other people by being rude.",
+      "fa": "ج. او می‌تواند با بی‌ادبی کردن دیگران را شرمگین کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-313",
+      "gk": "909129c8",
+      "en": "b. He thought the storm was an unusual event.",
+      "fa": "b. فکر کرد طوفان رویداد عجیبی است.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-314",
+      "gk": "fc9e7aa4",
+      "en": "c. The smoke from her fire went into the air.",
+      "fa": "c. دود از آتشش به هوا رفت.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-315",
+      "gk": "4b7c24fa",
+      "en": "a. It is made with low-quality materials.",
+      "fa": "ا. این نقاشی با **مواد بی‌کیفیت** ساخته شده است.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-316",
+      "gk": "c51bbadb",
+      "en": "d. He will have to rush to get ready for the party.",
+      "fa": "d. او برای آماده شدن برای مهمانی مجبور خواهد شد **rush** کند.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-317",
+      "gk": "9834ea41",
+      "en": "a. A doll to give to Mia for her birthday",
+      "fa": "الف. یک عروسک برای هدیه دادن به میا در روز تولدش",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-318",
+      "gk": "50a88149",
+      "en": "b. He was certain that Argos would fall asleep.",
+      "fa": "b. او مطمئن بود آرگوس خواهد خوابید.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-319",
+      "gk": "46c8f7c6",
+      "en": "b. An officer who looks for cities of gold",
+      "fa": "b. افسری که به دنبال شهرهای طلایی می‌گردد",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-320",
+      "gk": "670695a3",
+      "en": "a. After he saw a video about a factory harming a river with its trash",
+      "fa": "الف. پس از دیدن یک ویدئو درباره کارخانه‌ای که زباله‌هایش را به رودخانه می‌ریخت",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-321",
+      "gk": "c1a9fe33",
+      "en": "a. Katy refuses to go back to the hospital.",
+      "fa": "a. کتی نمی‌خواهد به بیمارستان برگردد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-322",
+      "gk": "21dfb937",
+      "en": "c. It reacted badly to a group of teenage boys' teasing.",
+      "fa": "c. او به بدی به دست انداختن گروهی از پسران نوجوان واکنش نشان داد.",
+      "kind": "rc.opt",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-323",
+      "gk": "20f7b6c8",
+      "en": "The Big Race",
+      "fa": "مسابقهٔ بزرگ",
+      "kind": "passage.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-324",
+      "gk": "72c06275",
+      "en": "Katy",
+      "fa": "کتی",
+      "kind": "passage.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-325",
+      "gk": "ea1d9e43",
+      "en": "A Magical Book",
+      "fa": "یک کتاب جادویی",
+      "kind": "passage.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-326",
+      "gk": "70638bac",
+      "en": "Joe's Pond",
+      "fa": "برکه جو",
+      "kind": "passage.title",
+      "fanout": 1,
+      "lengthBand": "short",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-327",
+      "gk": "a20c4d4e",
+      "en": "Write a word that is similar in meaning to the underlined part.",
+      "fa": "یک واژه‌ای که معنای آن شبیه به بخش خط‌خورده است، بنویس.",
+      "kind": "ex.instruction",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-328",
+      "gk": "5c44ea3a",
+      "en": "Match to complete the words. Then write the part of speech.",
+      "fa": "با هماهنگی کلمات را کامل کن. سپس نوع کلمه را بنویس.",
+      "kind": "ex.instruction",
+      "fanout": 4,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    },
+    {
+      "id": "4EWA4W3S-329",
+      "gk": "e44e531c",
+      "en": "“Your monster tried to kill us,” Mia said.",
+      "fa": "«هیولای شما سعی کرد ما را بکشد،» میا گفت.",
+      "kind": "passage.line",
+      "fanout": 1,
+      "lengthBand": "medium",
+      "verdict": "pass",
+      "reason": ""
+    }
+  ]
+}

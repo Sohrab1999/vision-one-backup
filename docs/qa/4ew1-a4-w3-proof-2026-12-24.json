@@ -1,0 +1,288 @@
+{
+  "proof": "4ew1-a4-w3-independent-verify",
+  "date": "2026-12-24",
+  "jalali": "۱۴۰۵/۱۰/۳",
+  "charter": "docs/qa/4ew1-a4-translation-plan-2026-12-23.md (§۱-۴ موج W3 — قرارداد 4ew1-a4-fa-w3-v1)",
+  "ownerCommand": {
+    "trace": "1a2a7f811b1ab951",
+    "vote": "فرمان مستقل مالک W3: موافقم ومیپذیرم / گام بعدی رو شروع کن + نقشه راه + الزام ۱۰بندی — زیر سربرگ تأیید-قفل W3 — عین گرامر فرمان W2 (1a2a319d93e96899) و رأی G4-W2 ① («سپس موج W3 فقط با فرمان مستقل مالک» — 1a2a7676814395f9)"
+  },
+  "preStep": {
+    "recovery101": "docs/qa/recovery101-proof-2026-12-24.json — HEAD 2a64aef == remote (ریست پنهان #۶۱ — صفرتلفاتی — ۸ PASS/۰ FAIL)"
+  },
+  "script": "scripts/qa/4ew1-a4-w3-verify.mjs (independent — zero import from translate/sample)",
+  "law": "پوشش ≠ صحت — کلاس FA-NEW — FA-REVIEWED صفر — داوری ماشینی نه انسانی — تعمیر یافته‌ها فقط با رأی G4-W3 مالک — A5 (سیم‌کشی/seed/رجیستری) فقط با فرمان صریح بعدی مالک",
+  "axes": [
+    {
+      "id": "census-population",
+      "verdict": "PASS",
+      "detail": {
+        "fieldSegments": 2405,
+        "fieldChars": 128320,
+        "nulls": 0
+      }
+    },
+    {
+      "id": "census-kind-dist",
+      "verdict": "PASS",
+      "detail": {
+        "passage.title": 30,
+        "passage.line": 222,
+        "ex.instruction": 91,
+        "ex.item": 1432,
+        "rc.question": 150,
+        "rc.opt": 480
+      }
+    },
+    {
+      "id": "census-unique",
+      "verdict": "PASS",
+      "detail": {
+        "unique": 2304
+      }
+    },
+    {
+      "id": "census-unique-chars",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueChars": 123982
+      }
+    },
+    {
+      "id": "cache-status-complete",
+      "verdict": "PASS",
+      "detail": {
+        "status": "A4-FA-NEW-w3-complete",
+        "faNew": 2405,
+        "faReviewed": 0
+      }
+    },
+    {
+      "id": "cache-coverage",
+      "verdict": "PASS",
+      "detail": {
+        "uniqueStrings": 2304,
+        "missingFa": 0
+      }
+    },
+    {
+      "id": "cache-contract",
+      "verdict": "PASS",
+      "detail": {
+        "contract": "4ew1-a4-fa-w3-v1",
+        "cls": "FA-NEW",
+        "phase": "A4-W3"
+      }
+    },
+    {
+      "id": "cache-owner-command",
+      "verdict": "PASS",
+      "detail": {
+        "trace": "1a2a7f811b1ab951",
+        "vote": "موافقم ومیپذیرم / گام بعدی رو شروع کن و نقشه راه رو آپدیت کن"
+      }
+    },
+    {
+      "id": "verbatim-en-field-level",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "missing": 0,
+        "keyFormatBad": 0
+      }
+    },
+    {
+      "id": "unique-fanout-integrity",
+      "verdict": "PASS",
+      "detail": {
+        "bad": 0,
+        "fanoutTotal": 2405,
+        "uniqueKeys": 2304
+      }
+    },
+    {
+      "id": "detectors-independent-recompute",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "untranslated": 158,
+          "foreignScript": 15,
+          "mixedRatio": 64,
+          "intraWordLatin": 3
+        },
+        "sweep": {
+          "untranslated": 158,
+          "foreignScript": 15,
+          "mixedRatio": 64,
+          "intraWordLatin": 3
+        }
+      }
+    },
+    {
+      "id": "r10-bold-pairs",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 369,
+          "enPairs": 767,
+          "faPairs": 782.5,
+          "bad": 48
+        },
+        "sweep": {
+          "checked": 369,
+          "en": 767,
+          "fa": 782.5,
+          "bad": 48
+        }
+      }
+    },
+    {
+      "id": "r10-blanks",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 269,
+          "bad": 80
+        },
+        "sweep": {
+          "checked": 269,
+          "bad": 80
+        }
+      }
+    },
+    {
+      "id": "r10-number-prefix",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 584,
+          "bad": 7
+        },
+        "sweep": {
+          "checked": 584,
+          "bad": 7
+        }
+      }
+    },
+    {
+      "id": "r10-letter-dot",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 126,
+          "bad": 14
+        },
+        "sweep": {
+          "checked": 126,
+          "bad": 14
+        }
+      }
+    },
+    {
+      "id": "r10-checkbox",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 191,
+          "bad": 0
+        },
+        "sweep": {
+          "checked": 191,
+          "bad": 0
+        }
+      }
+    },
+    {
+      "id": "r10-qmark",
+      "verdict": "PASS",
+      "detail": {
+        "mine": {
+          "checked": 0,
+          "lost": 0
+        },
+        "sweep": {
+          "checked": 0,
+          "lost": 0
+        }
+      }
+    },
+    {
+      "id": "judge-sample-complete",
+      "verdict": "PASS",
+      "detail": {
+        "N": 2304,
+        "n": 329,
+        "expected_n": 329,
+        "judged": 329,
+        "unjudged": 0
+      }
+    },
+    {
+      "id": "judge-arithmetic",
+      "verdict": "PASS",
+      "detail": {
+        "pass": 279,
+        "fail": 50,
+        "rate": 0.152
+      }
+    },
+    {
+      "id": "judge-stop-line",
+      "verdict": "PASS",
+      "detail": {
+        "threshold": 0.25,
+        "exceeded": false,
+        "rate": 0.152
+      }
+    },
+    {
+      "id": "scope-out-zero-leak",
+      "verdict": "PASS",
+      "detail": {
+        "leak": 0,
+        "outList": 17
+      }
+    },
+    {
+      "id": "unwired-static",
+      "verdict": "PASS",
+      "detail": {
+        "outsideRefs": "0",
+        "answerFields": "0"
+      }
+    },
+    {
+      "id": "w1-wave-boundary-untouched",
+      "verdict": "PASS",
+      "detail": {
+        "cache": true,
+        "sweep": true,
+        "registry": true
+      }
+    },
+    {
+      "id": "w2-wave-boundary-untouched",
+      "verdict": "PASS",
+      "detail": {
+        "cache": true,
+        "sweep": true,
+        "registry": true,
+        "repairSweep": true
+      }
+    }
+  ],
+  "identities": {
+    "faCache": {
+      "sha256_8": "f8269a7c",
+      "bytes": 874742
+    },
+    "sweep": {
+      "sha256_8": "42aced81",
+      "bytes": 66020
+    },
+    "sample": {
+      "sha256_8": "135c3a24",
+      "bytes": 139869
+    }
+  }
+}
