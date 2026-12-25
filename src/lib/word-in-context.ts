@@ -593,6 +593,10 @@ export const SENTENCE_LOADERS: Record<BookId, SentenceLoader> = {
     readings: () => import("../data/iiu-adv/readings-fa").then((m) => ({ READING_LIST: m.IIU_ADV_READING_LIST })),
     meta: () => import("../data/iiu-adv/book-meta").then((m) => ({ CHAPTERS: m.CHAPTERS })),
   }),
+  "4ew1": readingsOnlyLoader("4ew1", {
+    readings: () => import("../data/4ew1/readings-fa").then((m) => ({ READING_LIST: m.FOUR_EW_READING_LIST })),
+    meta: () => import("../data/4ew1/book-meta").then((m) => ({ CHAPTERS: m.CHAPTERS })),
+  }),
 };
 
 const indexCache = new Map<BookId, SentenceIndex>();

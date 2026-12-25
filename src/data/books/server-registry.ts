@@ -36,6 +36,8 @@ const LOADERS: Record<BookId, () => Promise<BookData | null>> = {
   rw1: () => import("../reading-rw1/book").then((m) => m.RW1_BOOK_DATA),
   // کتاب بیست‌ویکم قفسه — English Idioms in Use Advanced (فاز A5-iiu-adv)
   "iiu-adv": () => import("../iiu-adv/book").then((m) => m.IIU_ADV_BOOK_DATA),
+  // کتاب بیست‌ودوم قفسه — 4000 Essential English Words Book 1 (فاز A5-4ew1)
+  "4ew1": () => import("../4ew1/book").then((m) => m.FOUR_EW_BOOK_DATA),
 };
 
 /** دادهٔ کامل یک جزوه — فقط سمت سرور (لایهٔ سرویس) بارگذاری می‌شود */

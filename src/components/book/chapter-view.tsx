@@ -22,6 +22,7 @@ import { QuizGame } from "./games/quiz";
 import { ReadingCard, ConversationsList } from "./texts-view";
 import { Rw1ReadingCard } from "./rw1-reader";
 import { IiuAdvUnitCard } from "./iiu-adv-reader";
+import { FourEWUnitCard } from "./4ew1-reader";
 import { cn } from "@/lib/utils";
 import type { ViewId } from "./app-header";
 import { NAV_LABEL_PRACTICE, NAV_LABEL_QUIZ } from "./app-header";
@@ -136,6 +137,18 @@ export function ChapterView({
 
 function ReadingsOfLesson({ lesson }: { lesson: number }) {
   const data = useBookData();
+  // کتاب بیست‌ودوم (A5-4ew1): رندر کامل یونیت شش‌صفحه‌ای (واژه‌ها + تمرین‌ها + متن + درک مطلب + کلید مشتق) عین قراردادهای A3
+  if (data.fourEWUnits && data.fourEWUnits.length > 0) {
+    return (
+      <>
+        {data.fourEWUnits
+          .filter((u) => u.unit === lesson)
+          .map((u) => (
+            <FourEWUnitCard key={u.unit} unit={u} />
+          ))}
+      </>
+    );
+  }
   // کتاب بیست‌ویکم (A5-iiu-adv): رندر کامل یونیت دولصفه‌ای (ارائه + تمرین‌ها + کلید چاپی) عین قراردادهای A3
   if (data.iiuUnits && data.iiuUnits.length > 0) {
     return (

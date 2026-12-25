@@ -16,6 +16,7 @@ import type {
 } from "../types";
 import type { Rw1WiredUnit } from "../reading-rw1/wired-types";
 import type { IiuAdvWiredUnit } from "../iiu-adv/wired-types";
+import type { FourEWWiredUnit } from "../4ew1/wired-types";
 
 /** شناسه یکتای هر جزوه — افزودن جزوه جدید = افزودن عضو جدید به این union */
 export type BookId =
@@ -39,7 +40,8 @@ export type BookId =
   | "tyv-pri" // Test Your English Vocabulary in Use — Pre-int & Int (فاز A5 سری TYV — کتاب تست)
   | "tyv-upp" // Test Your English Vocabulary in Use — Upper-int (فاز A5 سری TYV — کتاب تست)
   | "rw1" // Reading for the Real World 1 — Malarcher & Janzen & Worcester (فاز A5-rw1 — کتاب بیستم قفسه — خارج از سری TYV)
-  | "iiu-adv"; // English Idioms in Use Advanced — O'Dell & McCarthy (فاز A5-iiu-adv — کتاب بیست‌ویکم قفسه)
+  | "iiu-adv" // English Idioms in Use Advanced — O'Dell & McCarthy (فاز A5-iiu-adv — کتاب بیست‌ویکم قفسه)
+  | "4ew1"; // 4000 Essential English Words Book 1 — Paul Nation (فاز A5-4ew1 — کتاب بیست‌ودوم قفسه)
 
 /** نام‌های مجاز برای بخش‌های scoped در localStorage (پیشرفت مخصوص هر کتاب) */
 export const SCOPED_STORE_NAMES = [
@@ -108,6 +110,9 @@ export interface BookData {
   /** A5-iiu-adv — یونیت‌های کامل سیم‌کشی‌شده کتاب بیست‌ویکم (بلوک‌های چاپی + لایهٔ fa + کلید چاپی verbatim — قرارداد iiu-adv-a5-wired-v1)
    *  — رندر اختصاصی iiu-adv-reader؛ سایر کتاب‌ها این فیلد را ندارند */
   iiuUnits?: IiuAdvWiredUnit[];
+  /** A5-4ew1 — یونیت‌های شش‌صفحه‌ای کامل سیم‌کشی‌شده کتاب بیست‌ودوم (واژه‌لیست دولصفه‌ای دو-زبانه + تمرین‌ها + متن + RC +
+   *  لایهٔ کلید مشتق A3 verbatim — قرارداد 4ew1-a5-wired-v1) — رندر اختصاصی 4ew1-reader؛ سایر کتاب‌ها این فیلد را ندارند */
+  fourEWUnits?: FourEWWiredUnit[];
 }
 
 /** رنگ‌های مجاز کارت جلد — بدون آبی/ایندیگو */

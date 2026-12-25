@@ -54,6 +54,7 @@ const GRADE_LABELS: Record<Exclude<BookId, "vision-one">, string> = {
   "tyv-upp": "Test Your English Vocabulary in Use — upper-intermediate (McCarthy & O'Dell — Cambridge — کتاب تست فوق‌متوسط سری TYV)",
   rw1: "Reading for the Real World 1 — Second Edition (Malarcher & Janzen & Worcester — Compass Publishing — ریدینگ آکادمیک — کتاب بیستم قفسه)",
   "iiu-adv": "English Idioms in Use Advanced (O'Dell & McCarthy — Cambridge University Press — اصطلاحات پیشرفته — کتاب بیست‌ویکم قفسه)",
+  "4ew1": "4000 Essential English Words — Book 1, Second Edition (Paul Nation — Compass Publishing — واژگان هسته‌ای A2 — کتاب بیست‌ودوم قفسه)",
 };
 
 /**

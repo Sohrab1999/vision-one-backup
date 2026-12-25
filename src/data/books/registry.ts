@@ -222,6 +222,16 @@ export const BOOKS: BookMeta[] = [
     emoji: "💡",
     available: true,
   },
+  {
+    id: "4ew1",
+    title: "4000 Essential English Words — Book 1",
+    gradeLabel: "واژگان هسته‌ای — Compass",
+    author: "Paul Nation",
+    tagline: "۳۰ یونیت · ۶۰۰ واژهٔ هدف دو-زبانه با ترجمهٔ ماشینی FA-NEW، خودآزمایی با کلید مشتق و آزمون درک مطلب (ورود فاز A5 — کتاب بیست‌ودوم)",
+    color: "amber",
+    emoji: "📖",
+    available: true,
+  },
 ];
 
 /**
@@ -230,7 +240,7 @@ export const BOOKS: BookMeta[] = [
  * ⚠️ با هر تغییر محتوایی در src/data/<book>/ باید یک واحد افزایش یابد تا کش‌ها
  * (HTTP immutable + ردیف‌های ایندکس db) باطل شوند.
  */
-export const BOOKS_DATA_VERSION = 3;
+export const BOOKS_DATA_VERSION = 4;
 
 // ─── بارگذارهای تنبل هر جزوه — به server-registry.ts منتقل شد (R19) ───
 // (مرجع تاریخی برای جست‌وجو: git log — LOADERS در R19 از این فایل بیرون رفت)

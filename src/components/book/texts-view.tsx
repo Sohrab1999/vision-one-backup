@@ -14,6 +14,7 @@ import { SpeakButton } from "./speak-button";
 import { ClickableEnText } from "./word-lookup";
 import { Rw1ReadingsLibrary } from "./rw1-reader";
 import { IiuAdvReadingsLibrary } from "./iiu-adv-reader";
+import { FourEWReadingsLibrary } from "./4ew1-reader";
 import { useBook, useBookData } from "@/lib/book-context";
 import type { Reading, ReadingExercise, Conversation } from "@/data/types";
 
@@ -441,6 +442,8 @@ function ConversationCard({ conversation }: { conversation: Conversation }) {
 export function TextsView() {
   const { bookId } = useBook();
   const [tab, setTab] = useState<"readings" | "conversations">("readings");
+  // کتاب بیست‌ودوم (A5-4ew1): رندر اختصاصی یونیت‌های شش‌صفحه‌ای (واژه‌لیست دولصفه‌ای + تمرین‌ها + متن + درک مطلب) عین قراردادهای A3
+  if (bookId === "4ew1") return <FourEWReadingsLibrary />;
   // کتاب بیست‌ویکم (A5-iiu-adv): رندر اختصاصی یونیت‌های دولصفه‌ای + کلید چاپی عین قراردادهای A3
   if (bookId === "iiu-adv") return <IiuAdvReadingsLibrary />;
   // کتاب بیستم (A5-rw1): رندر اختصاصی بلوک‌های چاپی عین رأی‌های G2 — ریدر اختصاصی rw1

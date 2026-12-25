@@ -1,0 +1,125 @@
+{
+  "suite": "بازیابی ۱۰۴ — ریست پنهان #۶۴ (بیست‌وچهارمین بازگشت به لنگر O6 193269b)",
+  "date": "2026-12-25",
+  "jalali": "۱۴۰۵/۱۰/۴",
+  "pattern": "ریست پنهان با squash تاریخچه (تنوع نو نسبت به #۶۲/#۶۳) — بازگشت به نوک سالم ریموت + اعمال مجدد دلتای A5 از stash",
+  "pre": {
+    "headLocal": "d552040a244f4e3f587df8f6fd7cce056788b42d (کامیت واحد squash — نام نشست 2272b5f0-4df8-49df-b0fc-a7ed21388e4e — والد: لنگر O6 193269b)",
+    "remoteTip": "25b894427cd12540fc9e6b2a55a264354a1e3e8e",
+    "ancestry": "not-ancestor دوطرفه (واگرایی کامل — d552040 ∈ ریموت نیست و 25b89442 ∈ محلی نیست)",
+    "treeDiffLocalVsRemote": "۲۰ فایل — db 1,253,376B کهنه + ۱۲ binary بکاپ tracked + .gitignore بدون db/backups/ + mandate −۷۳ خط + ۴ mode-only",
+    "dbDisk": "e11ae5b6/4,472,832B (degraded + seed 4ew1) — پیشا-گروه‌بندی فقط ۱۰ کتاب / ۲٬۲۶۲ ردیف Question",
+    "healthyBlob": "1e5b8b6e/6,303,744B (tracked — بازیابی از clone صرف)",
+    "a5WorkInFlight": "۲۳ مسیر stash -u (۱۱ tracked-modified + ۱۲ untracked — صفر db/صفر .gitignore)"
+  },
+  "action": [
+    "git stash push -u — دلتای A5-4ew1 (۲۳ مسیر)",
+    "git reset --hard backup/main ⇒ HEAD 25b89442 == ls-remote (FF — صفر rewrite ریموت)",
+    "git stash pop ⇒ ۲۳ آیتم بازنشست — صفر تعارض (.gitignore عمداً خارج stash — نسخهٔ سالم ریموت با «db/backups/» حاضر است)",
+    "بازتولید مولد — wired بایت‌به‌بیت (f194cf3c==f194cf3c)",
+    "db:backup پیشا-seed (181b7c46/6,217,728B · tables=19) + seed دوگانه (+۳۹۸/+۰ — scope ۲۰ کتاب دست‌نخورده)",
+    "بازافزایی ۳ ثبت لاگ بکاپ از کپی /tmp (append-only)",
+    "lint=۰ · tsc صفر خطای جدید (۲ پیشا-موجود ثبت‌شده) · API ها سبز · اسپات-چک مرورگر سبز"
+  ],
+  "post": {
+    "head": "25b894427cd12540fc9e6b2a55a264354a1e3e8e",
+    "dbDisk": "b6925e5e/6569984B",
+    "question4ew1": 398,
+    "postSeedDb": "b6925e5e/6,569,984B"
+  },
+  "zeroLoss": true,
+  "insuranceCopy": "لازم نشد — db سالم داخل git tracked بود (الگوی #۵۹/#۶۱)",
+  "checks": [
+    {
+      "id": "01",
+      "title": "HEAD == ls-remote backup/main (صفر rewrite ریموت — FF)",
+      "pass": true,
+      "evidence": {
+        "head": "25b894427cd12540fc9e6b2a55a264354a1e3e8e",
+        "remote": "25b894427cd12540fc9e6b2a55a264354a1e3e8e",
+        "note": "بازگشت به نوک سالم ریموت — تاریخچهٔ squash محلی (d552040a روی لنگر 193269b) کنار گذاشته شد؛ هیچ چیزِ ریموت بازنویسی نشد"
+      }
+    },
+    {
+      "id": "02",
+      "title": "درخت پاک — tracked-modified دقیقاً دلتای A5 (۱۱) + db/seed + backup-log — صفر خارج از دامنه",
+      "pass": true,
+      "evidence": {
+        "statusCount": 26,
+        "unexpectedTrackedModified": [],
+        "note": "فایل‌های untracked = آرتیافت‌های جدید A5-4ew1 (wired/proof/QA/seed/reader/docs)"
+      }
+    },
+    {
+      "id": "03",
+      "title": "db سالم بازیابی شد — blob ریموت 1e5b8b6e/6,303,744B + بکاپ پیشا-seed (181b7c46/6,217,728B · tables=19) + دیسک پسا-seed ≥ blob",
+      "pass": true,
+      "evidence": {
+        "blob": "1e5b8b6e/6303744B",
+        "diskPostSeed": "b6925e5e/6569984B",
+        "preSeedBackup": {
+          "file": "db/backups/custom-2026-12-25-132725.db",
+          "sha256_8": "181b7c46",
+          "tables": 19
+        },
+        "note": "در لحظهٔ reset دیسک == blob بایت‌به‌بیت بود (بازیابی از clone صرف)؛ سپس seed افزایشی +۳۹۸ ردیف — اثبات محتوایی در check 04"
+      }
+    },
+    {
+      "id": "04",
+      "title": "۲۰ کتاب بانک سؤال حاضر (iiu ۴۳ · rw1 ۱۶۸ · tyv/viu کامل — رژیم squash فقط ۱۰ کتاب داشت)",
+      "pass": true,
+      "evidence": {
+        "books": 21,
+        "iiu": 43,
+        "rw1": 168,
+        "note": "پایهٔ پیشا-seed سالم — سپس +۳۹۸ ردیف 4ew1 افزایشی idempotent"
+      }
+    },
+    {
+      "id": "05",
+      "title": "دلتای A5 پس از stash-pop کامل (۲۳ مسیر — صفر تعارض)",
+      "pass": true,
+      "evidence": {
+        "wiredUnits": 30,
+        "missing": []
+      }
+    },
+    {
+      "id": "06",
+      "title": "بازتولید مولد A5 روی درخت سالم — wired بایت‌به‌بیت (f194cf3c)",
+      "pass": true,
+      "evidence": {
+        "run1": "f194cf3c",
+        "run2": "f194cf3c"
+      }
+    },
+    {
+      "id": "07",
+      "title": "seed 4ew1 روی db سالم: ۳۹۸ ردیف (اجراهای ۱/۲ — idempotent)",
+      "pass": true,
+      "evidence": {
+        "rows": 398
+      }
+    },
+    {
+      "id": "08",
+      "title": "لاگ بکاپ — ۴ ثبت ۲۰۲۶-۱۲-۲۵ حاضر (۳ ثبتِ پیشا-بازیابی بازافزایی + ۱ پسا-recovery)",
+      "pass": true,
+      "evidence": {
+        "todayEntries": [
+          "db/backups/custom-2026-12-25-132725.db",
+          "db/backups/custom-2026-12-25-000105.db",
+          "db/backups/custom-2026-12-25-131111.db",
+          "db/backups/custom-2026-12-25-131131.db"
+        ],
+        "note": "reset --hard لاگ tracked را به نسخهٔ ریموت برگردانده بود — ۳ ثبت گم‌شده از کپی /tmp بازافزایی شدند"
+      }
+    }
+  ],
+  "totals": {
+    "pass": 8,
+    "fail": 0
+  },
+  "assertsPass": true
+}
