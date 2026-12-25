@@ -1,0 +1,119 @@
+{
+  "probe": "recovery105",
+  "date": "2026-12-25",
+  "remoteTip": "d678e1cdd24353d68e278bd2a988e703b005c1db",
+  "squashHead": "c2f8beae89989aa26e63a30477a6b82c9bc7afec",
+  "variant": "squash تک‌کامیونتی هم‌درخت (سبک‌ترین واگرایی ثبت‌شده — درخت کار == درخت ریموت محتواً)",
+  "pass": 8,
+  "fail": 0,
+  "checks": [
+    {
+      "id": "01",
+      "title": "HEAD == ls-remote backup/main (بازگشت به نوک سالم — صفر rewrite ریموت)",
+      "pass": true,
+      "evidence": {
+        "head": "d678e1cdd24353d68e278bd2a988e703b005c1db",
+        "remote": "d678e1cdd24353d68e278bd2a988e703b005c1db",
+        "note": "mixed-reset — فقط HEAD+index جابه‌جا شد؛ درخت کار بایت‌به‌بیت دست‌نخورده"
+      }
+    },
+    {
+      "id": "02",
+      "title": "ریست پنهان #۶۵ — squash تک‌کامیونتی c2f8bea روی لنگر O6 — پدر در ریموت حاضر، خود squash غایب",
+      "pass": true,
+      "evidence": {
+        "squashHead": "c2f8beae89989aa26e63a30477a6b82c9bc7afec",
+        "squashParent": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+        "parentIsAncestorOfRemote": "yes",
+        "squashIsAncestorOfRemote": "no",
+        "note": "سبک‌تر از #۱۰۴ (not-ancestor دوطرفه) — واگرایی تک‌کامیونتی از خط ریموت"
+      }
+    },
+    {
+      "id": "03",
+      "title": "درخت squash == درخت ریموت در محتوا — ۵ مسیر · ۰ افزوده/۰ حذف — صفر از-دست‌رفت",
+      "pass": true,
+      "evidence": {
+        "summary": "5 files changed, 0 insertions(+), 0 deletions(-)",
+        "dbLine": "db/custom.db                                       | Bin 6569984 -> 6569984 bytes",
+        "note": "۳ tsx فقط-mode (core.filemode=false نامرئی) + ۱ md فقط-mode + db باینری هم‌اندازه — درخت کار صفر تغییر"
+      }
+    },
+    {
+      "id": "04",
+      "title": "db دیسک == blob ریموت بایت‌به‌بیت پسا-بازگردانی + توازن منطقی ۱۷ جدول پیشا-بازگردانی",
+      "pass": true,
+      "evidence": {
+        "diskBlob": "b6925e5e/6569984B",
+        "remoteBlob": "b6925e5e/6569984B",
+        "shaParity": true,
+        "countsEqual": true,
+        "diskCountsSample": [
+          "Assignment:4",
+          "AssignmentDone:3",
+          "Attempt:183",
+          "ClassChallenge:1",
+          "ClassMember:6"
+        ],
+        "remoteCountsSample": [
+          "Assignment:4",
+          "AssignmentDone:3",
+          "Attempt:183",
+          "ClassChallenge:1",
+          "ClassMember:6"
+        ],
+        "tablesParity": "17/17 شمارش-برابر (Question 7548 · Attempt 183 · User 3 · …)",
+        "note": "ناهنجاری پیشا-بازگردانی a9a23179 = بایت-نویز بی‌اثر (checkpoint اتصال باز) — کپی بیمه‌ای حفظ شد"
+      }
+    },
+    {
+      "id": "05",
+      "title": "کپی بیمه‌ای db در db/backups (gitignored — خارج از commit)",
+      "pass": true,
+      "evidence": {
+        "file": "custom-2026-12-25-pre-recovery105-200830.db",
+        "note": "نسخهٔ بایت-نویز محلی نگهداری شد — قابل بازداوری"
+      }
+    },
+    {
+      "id": "06",
+      "title": "دلتای درخت کار فقط فایل‌های مجاز گام ۲۲۰مین — untracked فقط تصاویر چت upload/ + آرتیافت اثبات بازیابی",
+      "pass": true,
+      "evidence": {
+        "trackedModified": [
+          "docs/SNAPSHOT.md",
+          "src/components/book/4ew1-reader.tsx"
+        ],
+        "untracked": [
+          "scripts/qa/recovery105-proof.mjs",
+          "upload/pasted_image_1798227552358.png",
+          "upload/pasted_image_1798228090046.png"
+        ],
+        "note": "upload/*.png آرتیافت چت‌اند — هرگز commit نمی‌شوند؛ اسکریپت/JSON اثبات بازیابی جزو آرتیافت‌های مجاز گام"
+      }
+    },
+    {
+      "id": "07",
+      "title": "reflog — حرکت HEAD فقط به نوک ریموت (reset mixed) — صفر force/rewrite",
+      "pass": true,
+      "evidence": {
+        "reflog": [
+          "d678e1c reset: moving to backup/main",
+          "c2f8bea commit: 35254d40-0a4f-496b-badb-a52b7c6ddb95",
+          "193269b commit: ثبت اثبات Dictionary Upgrade / ثبت تصمیم مالک O6 — رفتار عمومی مدخل‌های بدون تصویر Word Atlas، گزینهٔ B (GENERAL NO-IMAGE ENTRY BEHAVIOR — OPTION B): SHA کامیت محتوایی (e42b290) = SHA تأییدشدهٔ Remote با git ls-remote backup (۰/۰) — ۲۰۲۶-۱۱-۰۸ · قاعدهٔ §۱۰-۷ SNAPSHOT + الزام پایداری مالک · صفر تغییر دیگر (delta فقط یک جملهٔ §۲ SNAPSHOT + بند ثبت-اثبات worklog — ثبت SHA واقعی کامیت محتوایی e42b29012e2dcc8428931fd24d73b4ccc45faa28 و اثبات push خودکار هوک c3dd69e..e42b290) · درخت پاک · db/هوک/WAVE2 دست‌نخورده · صفر فایل تصویری/اجرایی · وضعیت: OWNER MANDATE — STANDING (RE-ASSERTED #6 — 2026-11-08) · O6 — APPROVED (GENERAL NO-IMAGE ENTRY BEHAVIOR — OPTION B) · O6 — DOCUMENTED · O1 — APPROVED · O2 — APPROVED · O3 — APPROVED (S2 — CONTROLLED SENSE-LEVEL) · O4 — APPROVED (ATTRIBUTION LEVEL — RESOURCES-SECTION-ONLY) · O5 — APPROVED (AI BUTTON BEHAVIOR — HIDE-BY-DEFAULT WITH CURATED / O1-CONFORMANT AI ONLY) · O7..O10 — OPEN · STEP 5 — CLOSED (2026-11-07) · STEP 6 — NOT AUTHORIZED — توقف اجباری"
+        ],
+        "note": "عمل صفرتلفاتی — تاریخچهٔ squash محلی کنار گذاشته شد؛ ریموت دست‌نخورده"
+      }
+    },
+    {
+      "id": "08",
+      "title": "خروجی JSON اثبات نوشته می‌شود (docs/qa/recovery105-proof-2026-12-25.json)",
+      "pass": true,
+      "evidence": {
+        "out": "docs/qa/recovery105-proof-2026-12-25.json",
+        "note": "الگوی recovery99..104"
+      }
+    }
+  ],
+  "insurance": "custom-2026-12-25-pre-recovery105-200830.db"
+}

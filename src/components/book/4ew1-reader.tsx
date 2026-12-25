@@ -21,6 +21,10 @@
  * دادهٔ wired نیست رندر نمی‌شود و نشانه‌گذاری **bold** / __underline__ / *italic* عین داده رندر می‌شود.
  * مرزهای ثبت‌شده: تعریف null (u03 w11 photograph — nullDefinitions) · رجیستری‌های همیشه‌باز W1(۵۴)/W2(۳۲)/W3(۱۵۵) OPEN.
  * مجوز اجرا: فرمان مستقل مالک trace 1a2ad354841b23f5 (فعال‌سازی A5-4ew1) — سند رأی: docs/qa/4ew1-a5-decision-2026-12-25.md.
+ *
+ * رأی نمایشی مالک (پس از پرسش trace 1a2ae8b58648da05 «چرا درک مطلب/لغات/تمرین‌ها همه یک جا هستند؟»):
+ * چهار بخش یونیت (واژه‌ها/تمرین‌ها/متن/درک مطلب) به تب‌های مستقل سطح کتابخانه ارتقا یافت — نوار تب shadcn
+ * در بالای پیل‌های یونیت؛ انتخاب یونیت تب را نگه می‌دارد. حالت کنترل‌شدهٔ کارت؛ pills داخلی فقط chapter-view.
  */
 
 import { useMemo, useState } from "react";
@@ -28,6 +32,7 @@ import { BookMarked, Check, ChevronDown, KeyRound, Type, X } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -1026,10 +1031,30 @@ function ChromeSection({ unit }: { unit: FourEWWiredUnit }) {
   );
 }
 
-// ─── کارت یونیت شش‌صفحه‌ای — واژه‌ها / تمرین‌ها / متن / درک مطلب ───
+// ─── کارت یونیت شش‌صفحه‌ای — واژه‌ها / تمرین‌ها / متن / درک مطلب (هر بخش در تب مستقل — رأی مالک) ───
 
-export function FourEWUnitCard({ unit, showFa = true }: { unit: FourEWWiredUnit; showFa?: boolean }) {
-  const [tab, setTab] = useState<"words" | "ex" | "passage" | "rc">("words");
+export type FourEWTabKey = "words" | "ex" | "passage" | "rc";
+
+/** برچسب فارسی چهار بخش یونیت — ترتیب DOM: واژه‌ها اول (راست‌ترین ستون در RTL — عین ترتیب پیشین پیل‌ها) */
+const FOUR_EW_TABS = [
+  ["words", "واژه‌ها"],
+  ["ex", "تمرین‌ها"],
+  ["passage", "متن"],
+  ["rc", "درک مطلب"],
+] as const satisfies readonly (readonly [FourEWTabKey, string])[];
+
+export function FourEWUnitCard({
+  unit,
+  showFa = true,
+  tab: controlledTab,
+}: {
+  unit: FourEWWiredUnit;
+  showFa?: boolean;
+  /** کنترل‌شده — کتابخانهٔ ریدینگ نوار تب را بالای پیل‌های یونیت نگه می‌دارد؛ undefined = خودگردان (chapter-view) */
+  tab?: FourEWTabKey;
+}) {
+  const [internalTab, setInternalTab] = useState<FourEWTabKey>("words");
+  const tab = controlledTab ?? internalTab;
   return (
     <Card className="mx-auto w-full max-w-3xl lg:max-w-5xl">
       <CardContent className="p-5 space-y-5">
@@ -1055,27 +1080,22 @@ export function FourEWUnitCard({ unit, showFa = true }: { unit: FourEWWiredUnit;
           </div>
         </div>
 
-        {/* زیر-تب چهارگانهٔ صفحات یونیت */}
-        <div className="mx-auto flex w-fit flex-wrap justify-center rounded-xl border bg-card p-1">
-          {(
-            [
-              ["words", "واژه‌ها"],
-              ["ex", "تمرین‌ها"],
-              ["passage", "متن"],
-              ["rc", "درک مطلب"],
-            ] as const
-          ).map(([key, label]) => (
-            <Button
-              key={key}
-              variant={tab === key ? "secondary" : "ghost"}
-              size="sm"
-              onClick={() => setTab(key)}
-              className="h-8 text-[12px]"
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
+        {/* زیر-تب چهارگانهٔ صفحات یونیت — فقط حالت خودگردان (chapter-view)؛ در کتابخانهٔ ریدینگ نوار تب در بالای صفحه است */}
+        {controlledTab === undefined ? (
+          <div className="mx-auto flex w-fit flex-wrap justify-center rounded-xl border bg-card p-1">
+            {FOUR_EW_TABS.map(([key, label]) => (
+              <Button
+                key={key}
+                variant={tab === key ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setInternalTab(key)}
+                className="h-8 text-[12px]"
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
 
         {tab === "words" ? <WordsTab unit={unit} showFa={showFa} /> : null}
         {tab === "ex" ? (
@@ -1106,7 +1126,7 @@ export function FourEWUnitCard({ unit, showFa = true }: { unit: FourEWWiredUnit;
 /** واریانت فشرده برای chapter-view — همان کارت یونیت با پیش‌فرض نمایش ترجمه */
 export const FourEWReadingCard = FourEWUnitCard;
 
-// ─── کتابخانهٔ ریدینگ 4ew1 — ۳۰ پیل یونیت + کلید نمایش ترجمه ───
+// ─── کتابخانهٔ ریدینگ 4ew1 — نوار تب چهارگانهٔ محتوا + ۳۰ پیل یونیت + کلید نمایش ترجمه ───
 
 const FA_NEW_DISCLOSURE =
   "ترجمهٔ فارسی تعریف‌ها، مثال‌ها، متن‌ها، دستورها و پرسش‌ها تولید ماشینی است (کلاس FA-NEW) و بازخوانی انسانی نشده است (FA-REVIEWED = صفر — گیت مالک). بانک‌واژه، برچسب تمرین‌ها، اکوی کپچر، کروم صفحات و لایهٔ کلید مشتق عین منبع و بدون ترجمه‌اند. رجیستری‌های همیشه‌باز موج‌های W1/W2/W3 (۵۴/۳۲/۱۵۵ مورد OPEN) در انتظار داوری مالک‌اند — پروتکل اصلاح موردی همیشه باز. هیچ صوت/تصویری دانلود نشده است (O2).";
@@ -1116,10 +1136,30 @@ export function FourEWReadingsLibrary() {
   const units = data.fourEWUnits ?? [];
   const [showFa, setShowFa] = useState(true);
   const [activeUnit, setActiveUnit] = useState(1);
+  const [tab, setTab] = useState<FourEWTabKey>("words");
   const unitList = units.filter((u) => u.unit === activeUnit);
 
   return (
     <div className="space-y-4">
+      {/* نوار تب چهارگانهٔ سطح کتابخانه — هر بخش یونیت فقط در تب خودش (رأی مالک) — انتخاب یونیت تب را نگه می‌دارد */}
+      {/* dir صریح — Radix بدون DirectionProvider جهت را ltr فرض می‌کند و گرید واژه‌ها را چپ می‌چیند */}
+      <Tabs value={tab} onValueChange={(v) => setTab(v as FourEWTabKey)} dir="rtl">
+        <TabsList
+          aria-label="بخش‌های یونیت — واژه‌ها، تمرین‌ها، متن، درک مطلب"
+          className="grid h-10 w-full grid-cols-4 rounded-xl border bg-card p-1"
+        >
+          {FOUR_EW_TABS.map(([key, label]) => (
+            <TabsTrigger
+              key={key}
+              value={key}
+              className="rounded-lg text-[12.5px] font-bold data-[state=active]:bg-secondary dark:data-[state=active]:bg-secondary data-[state=active]:shadow-sm"
+            >
+              {label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-1.5 overflow-x-auto pb-1">
           {Array.from({ length: 30 }, (_, i) => i + 1).map((n) => (
@@ -1147,7 +1187,7 @@ export function FourEWReadingsLibrary() {
       </div>
 
       {unitList.map((u) => (
-        <FourEWUnitCard key={u.unit} unit={u} showFa={showFa} />
+        <FourEWUnitCard key={u.unit} unit={u} showFa={showFa} tab={tab} />
       ))}
 
       <p className="rounded-xl border bg-muted/30 p-3 text-[11px] leading-6 text-muted-foreground">{FA_NEW_DISCLOSURE}</p>
