@@ -25,10 +25,16 @@
  * رأی نمایشی مالک (پس از پرسش trace 1a2ae8b58648da05 «چرا درک مطلب/لغات/تمرین‌ها همه یک جا هستند؟»):
  * چهار بخش یونیت (واژه‌ها/تمرین‌ها/متن/درک مطلب) به تب‌های مستقل سطح کتابخانه ارتقا یافت — نوار تب shadcn
  * در بالای پیل‌های یونیت؛ انتخاب یونیت تب را نگه می‌دارد. حالت کنترل‌شدهٔ کارت؛ pills داخلی فقط chapter-view.
+ *
+ * رأی پیگیری مالک (بازبینی نمای درس — «چرا همهٔ محتوای درس‌ها در تب ریدینگ ریخته شده؟ واژه‌ها در تب واژگان،
+ * سوالات در تب تمرین درس»): در نمای درس (chapter-view) توزیع صفحات یونیت روی تب‌های موجود درس:
+ *   واژه‌نامهٔ دولصفه‌ای → تب «واژگان» · متن خواندنی چاپی → تب «ریدینگ» · تمرین‌های چاپی + درک مطلب →
+ *   تب «تمرین درس» (کنار موتور تست). FourEW{Words,Passage,Exercises,Rc}Section — همان زبان بصری،
+ *   بدون pills داخلی. کتابخانهٔ متن‌ها (FourEWReadingsLibrary) با نوار تب چهارگانهٔ رأی پیشین پابرجاست.
  */
 
 import { useMemo, useState } from "react";
-import { BookMarked, Check, ChevronDown, KeyRound, Type, X } from "lucide-react";
+import { BookMarked, BookOpenText, Check, ChevronDown, FileQuestion, KeyRound, ListChecks, Type, X } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -1125,6 +1131,112 @@ export function FourEWUnitCard({
 
 /** واریانت فشرده برای chapter-view — همان کارت یونیت با پیش‌فرض نمایش ترجمه */
 export const FourEWReadingCard = FourEWUnitCard;
+
+// ─── بخش‌های یونیت سطح درس (رأی پیگیری مالک — توزیع روی تب‌های درس) ────────────
+// واژه‌نامه → تب «واژگان» · متن → تب «ریدینگ» · تمرین‌ها + درک مطلب → تب «تمرین درس».
+// همان بلوک‌های ریدر (WordsTab/PassageTab/ExerciseCard/RcTab) — فقط پوستهٔ سربرگ نازک‌تر؛ صفر دیتای تازه.
+
+/** پوستهٔ مشترک بخش‌های یونیت در نمای درس — سربرگ نازک + نشان‌های پروونانس (بدون pills چهارگانهٔ یونیت) */
+function FourEWSectionCard({
+  unit,
+  label,
+  icon,
+  children,
+  showChrome = false,
+}: {
+  unit: FourEWWiredUnit;
+  label: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  /** کروم صفحات (verbatim کپچر) فقط در بخش متن رندر می‌شود — یک‌جای مستقل از تب */
+  showChrome?: boolean;
+}) {
+  return (
+    <Card className="mx-auto w-full max-w-3xl lg:max-w-5xl">
+      <CardContent className="p-5 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+              aria-hidden
+            >
+              {icon}
+            </span>
+            <div className="space-y-0.5">
+              <h3 className="text-[14.5px] font-black text-foreground">
+                {label} — یونیت {faNum(unit.unit)}
+              </h3>
+              <p dir="ltr" className="font-en text-left text-[11px] text-muted-foreground">
+                4000 Essential English Words — Book 1 — Unit {unit.unit}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="secondary" className="gap-1 text-[10px]" dir="ltr">
+              <BookMarked size={11} />
+              4EW — Book 1
+            </Badge>
+            <VerbatimBadge />
+            <Badge variant="secondary" className="gap-1 text-[10px]">
+              ص {faNum(unit.pages.printedPageStart)}–{faNum(unit.pages.printedPageEnd)} چاپی
+            </Badge>
+          </div>
+        </div>
+        {children}
+        {showChrome ? <ChromeSection unit={unit} /> : null}
+      </CardContent>
+    </Card>
+  );
+}
+
+/** تب «واژگان» سطح درس — واژه‌نامهٔ دولصفه‌ای یونیت (۲۰ واژهٔ هدف دو-زبانه — موج‌های W1/W2) */
+export function FourEWWordsSection({ unit, showFa = true }: { unit: FourEWWiredUnit; showFa?: boolean }) {
+  return (
+    <FourEWSectionCard unit={unit} label="واژه‌های هدف" icon={<BookMarked size={17} />}>
+      <WordsTab unit={unit} showFa={showFa} />
+    </FourEWSectionCard>
+  );
+}
+
+/** تب «ریدینگ» سطح درس — فقط متن خواندنی چاپی یونیت (موج W3) + کروم صفحات */
+export function FourEWPassageSection({ unit, showFa = true }: { unit: FourEWWiredUnit; showFa?: boolean }) {
+  return (
+    <FourEWSectionCard unit={unit} label="متن خواندنی" icon={<BookOpenText size={17} />} showChrome>
+      <PassageTab unit={unit} showFa={showFa} />
+    </FourEWSectionCard>
+  );
+}
+
+/** بخش تمرین‌های چاپی یونیت — در تب «تمرین درس» (سوالات کتاب با کلید مشتق مجری — قراردادهای ①..④⑦⑧) */
+export function FourEWExercisesSection({ unit, showFa = true }: { unit: FourEWWiredUnit; showFa?: boolean }) {
+  return (
+    <FourEWSectionCard unit={unit} label="تمرین‌های یونیت" icon={<ListChecks size={17} />}>
+      <div className="space-y-5">
+        {unit.exercises.map((ex, ei) => (
+          <ExerciseCard
+            key={ex.label}
+            exercise={ex}
+            fe={unit.fa.exercises[ei]}
+            keyBlock={unit.key.blocks.find((b) => b.label === ex.label)}
+            showFa={showFa}
+          />
+        ))}
+        <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+          💡 کلید مشتق مجری — عین قراردادهای نمره‌دهی مالک (تطبیق حرف · exact-verbatim · مجموعهٔ دوحرفی) — صفر fuzzy
+        </p>
+      </div>
+    </FourEWSectionCard>
+  );
+}
+
+/** بخش درک مطلب یونیت — در تب «تمرین درس» (سوالات متن — MCQ قرارداد ⑤ · پرسش باز قرارداد ⑥) */
+export function FourEWRcSection({ unit, showFa = true }: { unit: FourEWWiredUnit; showFa?: boolean }) {
+  return (
+    <FourEWSectionCard unit={unit} label="درک مطلب متن" icon={<FileQuestion size={17} />}>
+      <RcTab unit={unit} showFa={showFa} />
+    </FourEWSectionCard>
+  );
+}
 
 // ─── کتابخانهٔ ریدینگ 4ew1 — نوار تب چهارگانهٔ محتوا + ۳۰ پیل یونیت + کلید نمایش ترجمه ───
 

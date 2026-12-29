@@ -22,7 +22,12 @@ import { QuizGame } from "./games/quiz";
 import { ReadingCard, ConversationsList } from "./texts-view";
 import { Rw1ReadingCard } from "./rw1-reader";
 import { IiuAdvUnitCard } from "./iiu-adv-reader";
-import { FourEWUnitCard } from "./4ew1-reader";
+import {
+  FourEWWordsSection,
+  FourEWPassageSection,
+  FourEWExercisesSection,
+  FourEWRcSection,
+} from "./4ew1-reader";
 import { cn } from "@/lib/utils";
 import type { ViewId } from "./app-header";
 import { NAV_LABEL_PRACTICE, NAV_LABEL_QUIZ } from "./app-header";
@@ -37,6 +42,12 @@ export function ChapterView({
   const data = useBookData();
   const chapter = data.chapters.find((c) => c.id === chapterId) ?? data.chapters[0];
   const [tab, setTab] = useState("intro");
+  // کتاب بیست‌ودوم (4ew1) — رأی پیگیری مالک: صفحات یونیت روی تب‌های درس پخش می‌شوند،
+  // نه همه در تب ریدینگ — واژه‌ها → واژگان · متن → ریدینگ · تمرین‌ها + درک مطلب → تمرین درس
+  const fourEWUnit =
+    data.fourEWUnits && data.fourEWUnits.length > 0
+      ? (data.fourEWUnits.find((u) => u.unit === chapter.id) ?? null)
+      : null;
 
   return (
     <div className="space-y-4">
@@ -108,7 +119,11 @@ export function ChapterView({
           <ChapterIntro chapterId={chapter.id} onTabChange={setTab} />
         </TabsContent>
         <TabsContent value="vocab" className="rise-in">
-          <VocabCardGrid words={data.vocab.ofLesson(chapter.id)} />
+          {fourEWUnit ? (
+            <FourEWWordsSection unit={fourEWUnit} />
+          ) : (
+            <VocabCardGrid words={data.vocab.ofLesson(chapter.id)} />
+          )}
         </TabsContent>
         <TabsContent value="conv" className="rise-in">
           <ConversationsList lessonFilter={chapter.id} />
@@ -127,7 +142,23 @@ export function ChapterView({
               برای فصل مرور، از آزمون جامع در بخش «{NAV_LABEL_QUIZ}» استفاده کنید.
             </p>
           ) : (
-            <QuizGame lessonFilter={chapter.id} />
+            <div className="space-y-5">
+              {fourEWUnit ? (
+                <>
+                  {/* سوالات چاپی کتاب — تمرین‌ها + درک مطلب (رأی مالک: سوالات در تب تمرین درس) */}
+                  <FourEWExercisesSection unit={fourEWUnit} />
+                  <FourEWRcSection unit={fourEWUnit} />
+                  <div className="flex items-center gap-3" role="separator" aria-label="جدایی بخش تمرین‌های کتاب از تست‌های آموزشی">
+                    <span className="h-px flex-1 bg-border" aria-hidden />
+                    <span className="text-[11px] font-bold text-muted-foreground">
+                      تست‌های آموزشی — بانک سؤال جزوه
+                    </span>
+                    <span className="h-px flex-1 bg-border" aria-hidden />
+                  </div>
+                </>
+              ) : null}
+              <QuizGame lessonFilter={chapter.id} />
+            </div>
           )}
         </TabsContent>
       </Tabs>
@@ -137,14 +168,15 @@ export function ChapterView({
 
 function ReadingsOfLesson({ lesson }: { lesson: number }) {
   const data = useBookData();
-  // کتاب بیست‌ودوم (A5-4ew1): رندر کامل یونیت شش‌صفحه‌ای (واژه‌ها + تمرین‌ها + متن + درک مطلب + کلید مشتق) عین قراردادهای A3
+  // کتاب بیست‌ودوم (A5-4ew1): تب ریدینگ فقط متن خواندنی چاپی یونیت (رأی پیگیری مالک —
+  // واژه‌ها در تب واژگان درس، تمرین‌ها + درک مطلب در تب تمرین درس — صفر تکرار محتوا)
   if (data.fourEWUnits && data.fourEWUnits.length > 0) {
     return (
       <>
         {data.fourEWUnits
           .filter((u) => u.unit === lesson)
           .map((u) => (
-            <FourEWUnitCard key={u.unit} unit={u} />
+            <FourEWPassageSection key={u.unit} unit={u} />
           ))}
       </>
     );
@@ -194,11 +226,35 @@ function ChapterIntro({
   const data = useBookData();
   const chapter = data.chapters.find((c) => c.id === chapterId) ?? data.chapters[0];
   const words = data.vocab.ofLesson(chapterId);
-  const sample = words.slice(0, 8);
+  // کتاب بیست‌ودوم (4ew1) — نمونه و توصیف‌های صادقانه از یونیت سیم‌کشی‌شده (بانک واژگان اپ عمداً صفر است — تصمیم D3)
+  const fourEWUnit =
+    data.fourEWUnits && data.fourEWUnits.length > 0
+      ? (data.fourEWUnits.find((u) => u.unit === chapterId) ?? null)
+      : null;
+  const sample = fourEWUnit
+    ? fourEWUnit.words.slice(0, 8).map((w) => ({
+        word: w.word,
+        meaning: fourEWUnit.fa.words[w.idx - 1]?.definitionFa ?? "",
+      }))
+    : words.slice(0, 8);
 
   const steps = [
-    { icon: BookOpen, title: "واژگان", desc: `${words.length.toLocaleString("fa-IR")} واژه کلیدی درس با کارت فلپ و روخوانی`, tab: "vocab" },
-    { icon: FileText, title: "ریدینگ", desc: "متن کتاب درسی و کتاب کار با ترجمه روان فارسی", tab: "reading" },
+    {
+      icon: BookOpen,
+      title: "واژگان",
+      desc: fourEWUnit
+        ? `${fourEWUnit.words.length.toLocaleString("fa-IR")} واژهٔ هدف یونیت — تعریف، مثال و ترجمهٔ دو-زبانه`
+        : `${words.length.toLocaleString("fa-IR")} واژه کلیدی درس با کارت فلپ و روخوانی`,
+      tab: "vocab",
+    },
+    {
+      icon: FileText,
+      title: "ریدینگ",
+      desc: fourEWUnit
+        ? "متن خواندنی چاپی یونیت با ترجمهٔ فارسی — واژه‌های هدف توپر"
+        : "متن کتاب درسی و کتاب کار با ترجمه روان فارسی",
+      tab: "reading",
+    },
     ...(data.conversations.length > 0
       ? [{ icon: MessagesSquare, title: "مکالمه", desc: "گفت‌وگوی کتاب با روایت صوتی هر جمله", tab: "conv" as const }]
       : []),
@@ -213,7 +269,14 @@ function ChapterIntro({
           tab: "grammar" as const,
         }]
       : []),
-    { icon: ClipboardList, title: NAV_LABEL_PRACTICE, desc: "تست‌های آموزشی اختصاصی همین درس", tab: "quiz" },
+    {
+      icon: ClipboardList,
+      title: NAV_LABEL_PRACTICE,
+      desc: fourEWUnit
+        ? "تمرین‌های چاپی یونیت + درک مطلب با کلید مشتق و تست‌های آموزشی"
+        : "تست‌های آموزشی اختصاصی همین درس",
+      tab: "quiz",
+    },
   ];
 
   return (

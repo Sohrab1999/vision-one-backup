@@ -1,0 +1,58 @@
+{
+  "contract": "4ew1-g5-review-v1",
+  "date": "2026-12-29",
+  "gate": "G5-4ew1",
+  "rule": "مرور مجری بر قفسه/مطالعه/تست — عین الگوی iiu-adv-g5",
+  "authorization": "فرمان مالک ۲۰۲۶-۱۲-۲۹ «گام بعدی رو شروع کن» زیر سربرگ نام‌بردهٔ G5-4ew1",
+  "preStep": {
+    "name": "بازیابی ۱۰۶",
+    "hiddenReset": "#۶۶",
+    "localHeadBefore": "193269b7",
+    "remoteTip": "bbfc1935",
+    "mergeBase": "193269b7",
+    "ffOnly": true,
+    "zeroRewriteRemote": true,
+    "insuranceTar": "db/backups/recovery106-insurance-2026-12-29-161429.tar.gz",
+    "classification": {
+      "mUniqueLocal": 59,
+      "historicalBlobsRestorableFromRemote": 57,
+      "uniqueLocalBlobs": ["db/custom.db (a9a23179 — منطقاً برابر ریموت)", "src/components/book/chapter-view.tsx (5b07379 — دلتای توزیع زبانه‌ها)"],
+      "missingFromDiskRestored": 3741,
+      "readerUniqueBlobPreserved": "09748176 (4ew1-reader.tsx — ۱۳۱۰ سطر)"
+    },
+    "postChecks": {
+      "gitStatusDelta": "1 M (chapter-view.tsx) + 12 untracked evidence",
+      "packageJsonDbBackup": true,
+      "dbMatchesRemoteBlob": true,
+      "lint": "0 errors",
+      "tsc": "2 errors — دقیقاً همان ۲ پیشا-موجود ثبت‌شده (fps/survive.ts، ui/form.tsx)",
+      "prismaGenerate": "SearchIndexCache کلاینت بازتولید شد"
+    }
+  },
+  "axes": {
+    "shelf": { "getHome": 200, "bookCardVisible": true, "screenshot": "docs/qa/4ew1-g5-07-shelf-22books.png" },
+    "study": {
+      "lessonTabs": ["معرفی", "واژگان", "ریدینگ", "تمرین درس"],
+      "vocabTab": { "words20Bilingual": true, "hasAgree": true, "hasBoat": true, "hasFaDefinition": true, "passageLeaked": false },
+      "readingTab": { "passageOnly": true, "amalfi": true, "faTitle": true, "boldTravel": true, "exercisesLeaked": false, "rcLeaked": false, "chromePages": true },
+      "practiceTab": { "exercisesSection": true, "familiesVisible": true, "rcSection": true, "separatorTestBank": true, "quizEngine": true },
+      "mobile390": { "fourTabsFit": true, "unit2PracticeVerified": true },
+      "screenshots": ["4ew1-g5-03-unit1-chapter-intro.png", "4ew1-g5-04-tab-vocab.png", "4ew1-g5-05-tab-reading.png", "4ew1-g5-06-tab-practice.png", "4ew1-g5-08-mobile-practice.png"]
+    },
+    "test": {
+      "bookData": { "http": 200, "bytes": 1372209, "chapters": 30, "fourEWUnits": 30, "readings": 30, "quizSeed": 398 },
+      "questionsMeta4ew1": { "total": 398, "reading": 120, "vocabulary": 278 },
+      "regressionIiuAdv": { "total": 43 },
+      "regressionRw1": { "total": 168, "reading": 168 },
+      "searchKimberly": "1 hit in 4ew1",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  },
+  "unfinishedWorkCompleted": "ریفکتور چهار Section ریدر (باقی‌ماندهٔ جلسهٔ ۲۶-۲۸ دسامبر) با مرمت از تار بیمه‌ای حفظ و با lint/tsc/مرورگر صفرخطا راستی‌آزمایی شد",
+  "verdict": "G5-4ew1 PASS — ALL-GREEN",
+  "nextStep": "A6 پذیرش مالک → G6 CLOSE — فقط فرمان مستقل مالک",
+  "tokenPrinted": false,
+  "faNew": true,
+  "faReviewed": 0
+}

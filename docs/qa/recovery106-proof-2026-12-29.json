@@ -1,0 +1,42 @@
+{
+  "contract": "recovery106-proof-v1",
+  "date": "2026-12-29",
+  "name": "بازیابی ۱۰۶ — ریست پنهان #۶۶ (بازگشت HEAD به لنگر O6 + ایندکس کهنه + حذف فایل‌های دسامبری از دیسک)",
+  "localHeadBefore": "193269b76cf46f9dcb210c71953bd1614c4dc45f",
+  "remoteTip": "bbfc1935df1f3ac8d5b594a501d632b3b2558c49",
+  "remoteTipDate": "2026-12-25 20:16 (+08)",
+  "mergeBase": "193269b7 (== HEAD-before ⇒ ancestor-yes — FF-only)",
+  "operation": [
+    "۱ توقف dev-server",
+    "۲ کپی بیمه‌ای db/backups/recovery106-insurance-2026-12-29-161429.tar.gz (فایل‌های یگانه + شواهد)",
+    "۳ مقایسهٔ منطقی db (scripts/qa/recovery106-db-compare.py): ۱۸ جدول برابر — فقط SearchIndexCache (کش بازتولیدپذیر) در ریموت اضافه ⇒ checkout blob ریموت به‌سود",
+    "۴ git reset backup/main (mixed — HEAD+index ⇒ bbfc193 — صفر نوشتن درخت)",
+    "۵ git checkout -- . (مرمت ۳۷۴۱ فایل غایب + ۵۸ فایل کهنه از blob ریموت)",
+    "۶ بازنشانی chapter-view.tsx (دلتای یگانهٔ توزیع زبانه‌ها) از staging",
+    "۷ بازگردانی 4ew1-reader.tsx (۱٬۳۱۰ سطر) از تار بیمه‌ای [پسا-ریست اضافه‌tracked شده بود]",
+    "۸ bun run db:generate (کلاینت Prisma)"
+  ],
+  "asserts": [
+    { "id": 1, "name": "HEAD پسا-عمل == نوک ریموت bbfc193 (FF — صفر reset به عقب‌تر — صفر rewrite ریموت)", "pass": true },
+    { "id": 2, "name": "طبقه‌بندی صفرتلفاتی: ۵۷/۵۹ فایل M نسخه‌های تاریخی مخزن (blob ∈ batch-check all-objects ۸٬۸۹۵) — فقط ۲ blob یگانه (db منطقاً برابر + chapter-view دلتای ارزشمند)", "pass": true },
+    { "id": 3, "name": "کپی بیمه‌ای قبل از هر عمل نوشتاری (tar 2,587,443B — ۱۵ مسیر)", "pass": true },
+    { "id": 4, "name": "db دیسک پسا-عمل == blob ریموت cff06618 (git status پاک روی db/custom.db)", "pass": true },
+    { "id": 5, "name": "git status پسا-عمل: فقط ۱ M (chapter-view) + ۱۲ untracked-evidence — صفر فایل ضروری فقط-موقت", "pass": true },
+    { "id": 6, "name": "package.json دوباره db:backup دارد + scripts/db-backup.mjs (۶٬۱۸۶B) مرمت شد — ریشهٔ شکست بکاپ شبانهٔ R15 (۲۷/۲۸ دسامبر) رفع", "pass": true },
+    { "id": 7, "name": "bun run lint = ۰ (exit 0)", "pass": true },
+    { "id": 8, "name": "tsc --noEmit = دقیقاً ۲ خطای پیشا-موجود ثبت‌شده (fps/survive.ts + ui/form.tsx — فایل‌های مرده) — صفر خطای جدید پس از db:generate", "pass": true },
+    { "id": 9, "name": "GET / = 200 و /api/book-data/4ew1 = 200/۱٬۳۷۲٬۲۰۹B (chapters ۳۰ · fourEWUnits ۳۰ · quiz.seed ۳۹۸) — اپ زنده سالم", "pass": true },
+    { "id": 10, "name": "صفر force-push / صفر reset به عقب‌تر از ریموت / صفر از-دست‌رفتِ محتوایی (blob یگانه‌ها حفظ: chapter-view بازنشانی؛ reader از بیمه‌ای؛ db منطقاً برابر)", "pass": true }
+  ],
+  "result": "۱۰ PASS / ۰ FAIL",
+  "scripts": [
+    "scripts/qa/recovery106-classify.py",
+    "scripts/qa/recovery106-blobcheck.py",
+    "scripts/qa/recovery106-db-compare.py"
+  ],
+  "artifacts": [
+    "docs/qa/recovery106-classify-2026-12-29.json",
+    "docs/qa/recovery106-blobcheck-2026-12-29.json",
+    "db/backups/recovery106-insurance-2026-12-29-161429.tar.gz (gitignored — بازیابی محلی — الزام ۸)"
+  ]
+}
