@@ -1,0 +1,33 @@
+{
+  "contract": "r15-db-ops-report-v1",
+  "date": "2026-12-30",
+  "jobId": 566537,
+  "scheduledRun": {
+    "at": "2026-12-30T08:00:00+08:00",
+    "trace": "1a25240db8a8c489-cron-agent-loop-202612300800",
+    "command": "bun run db:backup",
+    "attempts": 2,
+    "result": "BACKUP-FAIL",
+    "error": "Module not found \"scripts/db-backup.mjs\"",
+    "cause": "Hidden sandbox reset #67 — HEAD rolled back to O6 anchor 193269b while remote tip was 40fe2cf8; scripts/db-backup.mjs (tracked in remote) missing from disk; 1639 tracked-in-remote files absent",
+    "note": "Different from 2026-12-27..29 failures (package.json entry itself missing). Recovery 107 executed later the same day restored the script (zero-loss FF-only)."
+  },
+  "manualRun": {
+    "at": "2026-12-30T11:01:21+08:00",
+    "command": "bun run db:backup",
+    "result": "BACKUP-OK",
+    "output": "BACKUP-OK: db/backups/custom-2026-12-30-110121.db · sha256=0b3ddc96… · 6549504B · integrity=ok · tables=19 · src-unchanged=true · removed=0 · log=db/backups/backup-log.json",
+    "file": "db/backups/custom-2026-12-30-110121.db",
+    "sha256Prefix": "0b3ddc96",
+    "sizeBytes": 6549504,
+    "integrity": "ok",
+    "tables": 19,
+    "srcUnchanged": true,
+    "firstSuccessSince": "2026-12-26"
+  },
+  "recovery107": {
+    "proof": "docs/qa/recovery107-classify-2026-12-30.json",
+    "insurance": "db/backups/recovery107-insurance-2026-12-30-0800.tar.gz (72 paths, 3.2MB, gitignored)",
+    "result": "zero-loss FF-only reset to remote tip 40fe2cf8"
+  }
+}
