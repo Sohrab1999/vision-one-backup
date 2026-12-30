@@ -1,0 +1,85 @@
+{
+  "contract": "site-deploy-2026-12-30-v1",
+  "step": "223rd header — انتشار عمومی وب‌اپ (ZCode Sites) + ساید پنل",
+  "date": "2026-12-30",
+  "ownerCommand": {
+    "trace": "0cf4b712-1933-4095-8278-9325461105c1",
+    "text": "منتشر کن و در ساید پنل هم بتونم ببینم",
+    "session": "web-db5d9cf8-c8eb-44ee-996c-ef41ac30f574"
+  },
+  "preChecks": {
+    "gitTreeClean": true,
+    "localHead": "852668e3cc67796f6c9e27f646cbe771021847cb",
+    "remoteBackupMainAtStepStart": "852668e3cc67796f6c9e27f646cbe771021847cb",
+    "lsRemoteProofAtStart": true
+  },
+  "buildGate": {
+    "command": "bun run build",
+    "firstRun": {
+      "result": "FAILED",
+      "error1": "src/components/book/games/fps/survive.ts(17,10): TS2305 — SURVIVE_BOSS_EVERY not exported from ./constants",
+      "error2": "src/components/ui/form.tsx(14,8): TS2307 — Cannot find module 'react-hook-form'"
+    },
+    "fixes": [
+      {
+        "file": "src/components/book/games/fps/constants.ts",
+        "change": "افزودنی SURVIVE_BOSS_EVERY = 3 (مستند tool-results/u7-section.md — «۳ موج بعد از موج جاری» — ثابت از قلم افتاده بود) — صفر تغییر رفتار",
+        "errorFixed": "TS2305"
+      },
+      {
+        "file": "src/components/ui/form.tsx",
+        "change": "git rm — قالب مردهٔ shadcn با صفر مصرف‌کننده (rg تأیید) و وابستگی react-hook-form غایب در package.json/bun.lock — وابستگی جدید اضافه نشد",
+        "errorFixed": "TS2307"
+      }
+    ],
+    "secondRun": {
+      "result": "SUCCESS",
+      "nextVersion": "16.1.3",
+      "output": "standalone"
+    }
+  },
+  "stage": {
+    "path": ".zcode-site/stage",
+    "contents": ["server.js", "package.json", ".next", "node_modules (traced)", "public", "db/custom.db", "start.sh"],
+    "unpackedBytes": 230119441,
+    "packageBytes": 83430660,
+    "files": 2161,
+    "envPackaged": false,
+    "databaseUrl": "file:$(pwd)/db/custom.db (set in start.sh)"
+  },
+  "startShFixes": [
+    "PORT از محیط بپذیر (پیش‌فرض 3000) — چک‌کننده روی پورت خودش (13000) پینگ می‌کند",
+    "HOSTNAME=0.0.0.0 بی‌قید و شرط — HOSTNAME محیطی کانتینر (c-6b34e352-…) بایند را می‌شکست"
+  ],
+  "localCheck": {
+    "command": "zcode-site check .zcode-site/stage",
+    "result": "{\"status\":\"live\",\"httpStatus\":200}",
+    "readyIn": "113ms"
+  },
+  "deploy": {
+    "tool": "zcode-site deploy .zcode-site/stage --new",
+    "displayName": "Vision One — کتابخانهٔ کتاب‌های تعاملی",
+    "prefix": "vision-one",
+    "siteId": "2138235193387937792",
+    "deploymentId": "2138235196932124672",
+    "url": "https://vision-one-sudi.zai-ai.site",
+    "healthCheck": "site responded with 200 → site is live",
+    "deployedAt": "2026-12-30T19:26:22+08:00"
+  },
+  "externalVerification": {
+    "homePage": "GET https://vision-one-sudi.zai-ai.site/ → 200",
+    "fourEWBookApi": "GET https://vision-one-sudi.zai-ai.site/api/book-data/4ew1 → 200 (~1.3MB)"
+  },
+  "sidePanel": {
+    "devServer": "bun run dev (setsid detached)",
+    "previewCheck": "{\"status\":\"ready\",\"port\":3000,\"httpStatus\":200}"
+  },
+  "cloudLimitationsHonest": [
+    "۸ مسیر AI (ai-teacher/asr/tts/tutor/persona-chat/ai-story/word-image/game-questions) — اعتبارنامهٔ z-ai بسته‌بندی نمی‌شود ⇒ در URL عمومی کار نمی‌کنند",
+    "duel-service (پورت 3003) در ابر مستقر نشد ⇒ بازی دوئل تنزل",
+    "SQLite در ابر per-instance و موقت ⇒ نوشتارها پس از ری‌استارت نمونه باخته می‌شوند (خواندن کتاب‌ها بی‌تأثیر)"
+  ],
+  "cleanup": "۶ اسکرین‌شات موقت .verify-*.png (auto-commit محیطی 852668e) حذف شد — بازگشت به وضعیت ثبت‌شدهٔ §۱۰-۷ سربرگ ۲۲۲مین (شواهد نهایی در docs/qa/)",
+  "untouched": "صفر تغییر seed/db منطقی/Schema/رجیستری قفسه/هوک/WAVE2 — ۲۱ کتاب دیگر دست‌خوردهٔ صفر — صفر فراخوان AI",
+  "postCommitProof": "§۱۰-۷ در worklog — SHA پس از کامیت محتوایی درج می‌شود (کامیت دوم ثبت-اثبات)"
+}

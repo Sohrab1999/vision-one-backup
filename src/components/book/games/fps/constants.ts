@@ -120,3 +120,8 @@ export const SCOPE_SENS_RATIO = 0.62;
 
 export const ENV_ROCKS = [4, 6, 9];
 export const ENV_TUFTS = [4, 7, 10];
+
+// ── فاز U7 — حالت بقا (افزودنی؛ نقشهٔ docs/fps-upgrade-roadmap.md §U7 + tool-results/u7-section.md) ──
+// رفع TS2305 بیلد تولیدی: ثابت در سند U7 تعریف شده بود اما از قلم افتاده بود.
+/** فاصلهٔ بازگشت دوره‌ای رئیس در بقا — پس از هر فروپاشی، گیت ورود بعدی = موج جاری + این فاصله */
+export const SURVIVE_BOSS_EVERY = 3;
